@@ -1,0 +1,11 @@
+# Gray County Watch
+
+A public archive of Gray County, Kansas Board of County Commissioners agendas and minutes, with plain-language summaries.
+
+Official county listings: https://www.grayco.org/meetings and https://www.grayco.org/meetings/recent.
+Planning & Zoning rule: https://www.grayco.org/planning-zoning.
+
+Site: https://xxdccole.github.io/gray-county-watch/
+Schedule and calendars: https://xxdccole.github.io/gray-county-watch/schedule/
+Atom feed: https://xxdccole.github.io/gray-county-watch/feed.xml
+ICS: https://xxdccole.github.io/gray-county-watch/calendars/bocc.ics, https://xxdccole.github.io/gray-county-watch/calendars/pz.ics, https://xxdccole.github.io/gray-county-watch/calendars/all.ics

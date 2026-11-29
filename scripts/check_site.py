@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Sanity-check the generated site and calendars."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import buildstamp  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+errors = []
+
+
+def need(rel: str) -> Path:
+    path = ROOT / rel
+    if not path.exists():
+        errors.append(f"missing {rel}")
+    return path
+
+
+def check_ics() -> None:
+    manifest = json.loads((ROOT / "data" / "meetings.json").read_text(encoding="utf-8"))["meetings"]
+    by_uid = {f"{m['body']}-{m['date']}@xxdccole.github.io": m for m in manifest}
+    for path in [*ROOT.glob("calendars/*.ics"), *ROOT.glob("meetings/**/event.ics")]:
+        rel = path.relative_to(ROOT).as_posix()
+        data = path.read_bytes()
+        if b"\n" in data.replace(b"\r\n", b"") or b"\r\r" in data or not data.endswith(b"\r\n"):
+            errors.append(f"{rel} does not use CRLF line endings throughout")
+        if any(len(line) > 75 for line in data.split(b"\r\n")):
+            errors.append(f"{rel} has an unfolded line over 75 octets")
+        for ev in data.decode("utf-8").split("BEGIN:VEVENT")[1:]:
+            uid = re.search(r"UID:(\S+)", ev).group(1)
+            m = by_uid.get(uid)
+            if m is None:
+                errors.append(f"{rel}: {uid} is not in meetings.json")
+                continue
+            tentative = (m["body"] == "pz" and not m.get("confirmed") and not m.get("documents"))
+            if f"STATUS:{'TENTATIVE' if tentative else 'CONFIRMED'}" not in ev:
+                errors.append(f"{rel}: {uid} has the wrong STATUS")
+    for m in manifest:
+        for doc in (m.get("documents") or {}).values():
+            if doc.get("email_meta"):
+                errors.append(f"{m['id']}: message details must not be published")
+
+
+def check_build() -> None:
+    """Fail if the build crashed or the site no longer matches its data."""
+    try:
+        from build import published_meetings, upcoming_ids
+        errors.extend(buildstamp.problems(upcoming_ids(published_meetings())))
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"build code cannot run: {exc!r}")
+
+
+def main() -> None:
+    for rel in (
+        "index.html",
+        "schedule/index.html",
+        "about/index.html",
+        "feed.xml",
+        "css/style.css",
+        "js/search.js",
+        "calendars/bocc.ics",
+        "calendars/pz.ics",
+        "calendars/all.ics",
+        "data/meetings.json",
+        ".nojekyll",
+    ):
+        need(rel)
+    for rel in ("calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"):
+        path = ROOT / rel
+        if not path.exists():
+            continue
+        raw = path.read_bytes().decode("utf-8")
+        for token in ("BEGIN:VCALENDAR", "BEGIN:VTIMEZONE", "TZID:America/Chicago", "BEGIN:VEVENT", "UID:"):
+            if token not in raw:
+                errors.append(f"{rel} missing {token}")
+    check_ics()
+    check_build()
+    sched = (ROOT / "schedule" / "index.html").read_text(encoding="utf-8") if (ROOT / "schedule" / "index.html").exists() else ""
+    for token in ("calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics", "Add to calendar", "Get on the agenda email list", "arogers@grayco.org"):
+        if token not in sched and token != "arogers@grayco.org":
+            # mailto is urlencoded; address may only appear on about
+            if token not in sched:
+                errors.append(f"schedule page missing {token}")
+    about = (ROOT / "about" / "index.html").read_text(encoding="utf-8") if (ROOT / "about" / "index.html").exists() else ""
+    if "arogers@grayco.org" not in about and "arogers@grayco.org" not in sched:
+        errors.append("clerk email not present on about or schedule")
+    if errors:
+        print("FAIL")
+        for e in errors[:25]:
+            print(" -", e)
+        raise SystemExit(1)
+    print("ok")
+
+
+if __name__ == "__main__":
+    main()

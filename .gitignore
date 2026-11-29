@@ -1,0 +1,10 @@
+/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+/_cache/
+/inbox/incoming/*
+!/inbox/incoming/.gitkeep
+/inbox/processed/*
+!/inbox/processed/.gitkeep
+.pytest_cache/

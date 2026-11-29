@@ -1,0 +1,52 @@
+BEGIN:VCALENDAR
+PRODID:-//Gray County Watch//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gray County Commission — 2024-02-15
+X-WR-TIMEZONE:America/Chicago
+X-WR-CALDESC:Gray County\, Kansas public meeting calendar from Gray County 
+ Watch.
+URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-02-15/event.
+ ics
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+X-LIC-LOCATION:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:bocc-2024-02-15@xxdccole.github.io
+DTSTAMP:20261129T182803Z
+DTSTART;TZID=America/Chicago:20240215T090000
+DTEND;TZID=America/Chicago:20240215T120000
+SUMMARY:Gray County Commission — 2024-02-15
+LOCATION:300 S. Main Street\, Cimarron\, KS 67835
+DESCRIPTION:Gray County Commission — 2024-02-15\nhttps://xxdccole.github.
+ io/gray-county-watch/meetings/2024-02-15/\nMinutes: https://xxdccole.githu
+ b.io/gray-county-watch/docs/2024/2024-02-15/minutes.pdf\nCounty page: http
+ s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
+ ng-163\n\nThe Gray County Board of Commissioners met in regular session on
+  Thursday\, February 15\, 2024\, at 9:00 a.m. with Mark Busch\, Glenn Oyle
+ r\, Orville Williams and Amanda Thomas\, Deputy\nCounty Clerk attending. B
+ uilding Permits # #2024-001\, Timothy Isaac for a shop in the NW1/4 of Sec
+  2\, Twp 29S\, Rng 29W\; and #2024-002\, Guillermo Hamm for a home in the 
+ NW1/4 of Sec 9\, Twp 29S\, Rng 30W\; were approved.
+URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-02-15/
+SEQUENCE:0
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

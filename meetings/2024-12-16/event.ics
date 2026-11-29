@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+PRODID:-//Gray County Watch//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gray County Commission — 2024-12-16
+X-WR-TIMEZONE:America/Chicago
+X-WR-CALDESC:Gray County\, Kansas public meeting calendar from Gray County 
+ Watch.
+URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-12-16/event.
+ ics
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+X-LIC-LOCATION:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:bocc-2024-12-16@xxdccole.github.io
+DTSTAMP:20261129T182803Z
+DTSTART;TZID=America/Chicago:20241216T090000
+DTEND;TZID=America/Chicago:20241216T120000
+SUMMARY:Gray County Commission — 2024-12-16
+LOCATION:300 S. Main Street\, Cimarron\, KS 67835
+DESCRIPTION:Gray County Commission — 2024-12-16\nhttps://xxdccole.github.
+ io/gray-county-watch/meetings/2024-12-16/\nMinutes: https://xxdccole.githu
+ b.io/gray-county-watch/docs/2024/2024-12-16/minutes.pdf\nCounty page: http
+ s://www.grayco.org/county-commissioners/meeting/121624-county-commissioner
+ s-meeting\n\nThe Gray County Board of Commissioners met in regular session
+  on Monday\, December 16\, 2024\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
+ er\, and Ashley Rogers\, County Clerk attending. Building permit #2024-027
+ \, Bobby Becker for a privacy fence on a Tract in the NE1/4 of Sec 14\,
+URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-12-16/
+SEQUENCE:0
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

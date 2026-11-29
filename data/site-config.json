@@ -1,0 +1,42 @@
+{
+  "name": "Gray County Watch",
+  "tagline": "A public archive of Gray County, Kansas Board of County Commissioners agendas and minutes, with plain-language summaries.",
+  "baseUrl": "https://xxdccole.github.io/gray-county-watch/",
+  "timezone": "America/Chicago",
+  "location": {
+    "name": "Gray County Courthouse, Commissioners Room",
+    "address": "300 S. Main Street, Cimarron, KS 67835"
+  },
+  "sources": {
+    "upcoming": "https://www.grayco.org/meetings",
+    "recent": "https://www.grayco.org/meetings/recent",
+    "planningZoning": "https://www.grayco.org/planning-zoning",
+    "county": "https://www.grayco.org/"
+  },
+  "clerk": {
+    "name": "Ashley Rogers",
+    "title": "Gray County Clerk / Election Officer",
+    "email": "arogers@grayco.org",
+    "sourceUrl": "https://www.grayco.org/county-clerk/page/elections",
+    "sourceNote": "Published as a mailto:arogers@grayco.org link on the official Elections page. Directory listing at /county-clerk/directory-listing/ashley-rogers hides the address behind a contact form."
+  },
+  "agendaListMailto": {
+    "to": "arogers@grayco.org",
+    "subject": "Please add me to the Board of County Commissioners agenda email list",
+    "body": "Hello Ms. Rogers,\n\nPlease add me to the Gray County Board of County Commissioners agenda email list.\n\nName: \nEmail: \n\nThank you.\n"
+  },
+  "pz": {
+    "body": "Planning and Zoning Committee",
+    "ruleText": "The Gray County Planning and Zoning Committee holds monthly meetings on the second Wednesday of each month at 6:00 p.m. in the Gray County Commissioners Room. Cancellations are posted, or call Sean Wendel, Planning and Zoning Administrator, at 620-855-0329.",
+    "weekday": "Wednesday",
+    "nth": 2,
+    "time": "18:00",
+    "defaultDurationMinutes": 120,
+    "sourceUrl": "https://www.grayco.org/planning-zoning"
+  },
+  "bocc": {
+    "body": "Board of County Commissioners",
+    "defaultTime": "09:00",
+    "defaultDurationMinutes": 180
+  }
+}

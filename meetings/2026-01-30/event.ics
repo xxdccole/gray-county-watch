@@ -1,0 +1,52 @@
+BEGIN:VCALENDAR
+PRODID:-//Gray County Watch//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gray County Commission — 2026-01-30
+X-WR-TIMEZONE:America/Chicago
+X-WR-CALDESC:Gray County\, Kansas public meeting calendar from Gray County 
+ Watch.
+URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-01-30/event.
+ ics
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+X-LIC-LOCATION:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:bocc-2026-01-30@xxdccole.github.io
+DTSTAMP:20261129T182803Z
+DTSTART;TZID=America/Chicago:20260130T090000
+DTEND;TZID=America/Chicago:20260130T120000
+SUMMARY:Gray County Commission — 2026-01-30
+LOCATION:300 S. Main Street\, Cimarron\, KS 67835
+DESCRIPTION:Gray County Commission — 2026-01-30\nhttps://xxdccole.github.
+ io/gray-county-watch/meetings/2026-01-30/\nMinutes: https://xxdccole.githu
+ b.io/gray-county-watch/docs/2026/2026-01-30/minutes.pdf\nCounty page: http
+ s://www.grayco.org/county-commissioners/meeting/013026-county-commissioner
+ s-meeting\n\nThe Gray County Board of Commissioners met in regular session
+  on Friday\, January 30\, 2026\, at 9:00 a.m. with Mark Busch\, Glenn Oyle
+ r\, Troy Buller and Ashley Rogers\, County Clerk attending. Abatements #20
+ 25-111\, Chad & Whitney Stapleton for $55.52\; #2025-112\, City of Cimarro
+ n for $2.22\; #2025-116\, Zachary Hibbert for $24.18\; and #2025-117\, Joe
+  & Shelly Hibbert for $14.70 were approved.
+URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-01-30/
+SEQUENCE:0
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

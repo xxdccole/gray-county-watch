@@ -1,0 +1,52 @@
+BEGIN:VCALENDAR
+PRODID:-//Gray County Watch//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gray County Commission — 2021-06-29
+X-WR-TIMEZONE:America/Chicago
+X-WR-CALDESC:Gray County\, Kansas public meeting calendar from Gray County 
+ Watch.
+URL:https://xxdccole.github.io/gray-county-watch/meetings/2021-06-29/event.
+ ics
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+X-LIC-LOCATION:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:bocc-2021-06-29@xxdccole.github.io
+DTSTAMP:20261129T182803Z
+DTSTART;TZID=America/Chicago:20210629T090000
+DTEND;TZID=America/Chicago:20210629T120000
+SUMMARY:Gray County Commission — 2021-06-29
+LOCATION:300 S. Main Street\, Cimarron\, KS 67835
+DESCRIPTION:Gray County Commission — 2021-06-29\nhttps://xxdccole.github.
+ io/gray-county-watch/meetings/2021-06-29/\nMinutes: https://xxdccole.githu
+ b.io/gray-county-watch/docs/2021/2021-06-29/minutes.pdf\nCounty page: http
+ s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
+ ng-94\n\nThe Gray County Board of Commissioners met in Regular Session on 
+ Tuesday\, June 29\, 2021\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, an
+ d Ashley Rogers\, County Clerk attending. Abatements #2020-125\, Kingston 
+ Chang for $192.42\; #2020-126\, Kingston Chang for $229.76\; #2020- 127\, 
+ Abraham Neufeld for $398.52\; and #2020-129\, Lloyd Schmidt for $5.80 were
+  approved.
+URL:https://xxdccole.github.io/gray-county-watch/meetings/2021-06-29/
+SEQUENCE:0
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

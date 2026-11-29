@@ -1,0 +1,291 @@
+"""Offline tests. Each test works on a throwaway copy of the project; no network, no browser."""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+# A minimal but valid one-page PDF builder, so tests need no real county files.
+PARTS = ("data", "scripts", "summaries", "text", "meetings", "years", "calendars", "schedule", "about", "inbox", "css", "js")
+FILES = ("index.html", "feed.xml", "sitemap.xml", "llms.txt", ".nojekyll", ".gitattributes")
+
+
+def make_pdf(text="hello", author=None):
+    import io
+    from pypdf import PdfWriter
+    w = PdfWriter()
+    w.add_blank_page(200, 200)
+    w.metadata = {"/Title": text, **({"/Author": author} if author else {})}
+    out = io.BytesIO()
+    w.write(out)
+    return out.getvalue()
+
+
+@pytest.fixture
+def site(tmp_path):
+    root = tmp_path / "site"
+    for name in PARTS:
+        shutil.copytree(REPO / name, root / name, ignore=shutil.ignore_patterns("__pycache__"))
+    for name in FILES:
+        shutil.copy2(REPO / name, root / name)
+    assert run(root, "build.py").returncode == 0  # normalize to today's date
+    return root
+
+
+def run(root, script, *args, **kw):
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8", **kw.pop("env", {})}
+    return subprocess.run([sys.executable, str(root / "scripts" / script), *args], capture_output=True, text=True,
+                          encoding="utf-8", env=env, **kw)
+
+
+def py(root, code):
+    r = subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {str(root / 'scripts')!r})\n{code}"],
+                       capture_output=True, text=True, encoding="utf-8",
+                       env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8"})
+    assert r.returncode == 0, r.stderr
+    return r.stdout
+
+
+def load(root):
+    return json.loads((root / "data/meetings.json").read_text(encoding="utf-8"))
+
+
+def save(root, bundle):
+    (root / "data/meetings.json").write_bytes((json.dumps(bundle, indent=2, ensure_ascii=False) + "\n").encode())
+
+
+def get(bundle, mid):
+    return next(m for m in bundle["meetings"] if m["id"] == mid)
+
+
+def snapshot(root):
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+# ---- build determinism and stale/crash detection
+
+def test_rebuild_changes_nothing(site):
+    before = snapshot(site)
+    assert run(site, "build.py").returncode == 0
+    assert snapshot(site) == before
+    assert run(site, "check_site.py").returncode == 0
+
+
+def test_check_fails_when_data_changed_without_build(site):
+    b = load(site)
+    get(b, "bocc-2026-12-15")["time"] = "13:00"
+    save(site, b)
+    r = run(site, "check_site.py")
+    assert r.returncode != 0 and "stale" in r.stdout
+
+
+def test_check_fails_when_output_edited(site):
+    p = site / "index.html"
+    p.write_bytes(p.read_bytes() + b"x")
+    assert run(site, "check_site.py").returncode != 0
+
+
+@pytest.mark.parametrize("broken", ["def main(:", "import does_not_exist"])
+def test_check_fails_after_build_crash(site, broken):
+    p = site / "scripts/common.py"
+    p.write_text(p.read_text(encoding="utf-8") + f"\n{broken}\n", encoding="utf-8")
+    assert run(site, "build.py").returncode != 0
+    assert run(site, "check_site.py").returncode != 0
+
+
+def test_crash_is_detected_even_if_code_is_restored(site):
+    p = site / "scripts/common.py"
+    good = p.read_bytes()
+    p.write_bytes(good + b"\nimport does_not_exist\n")
+    assert run(site, "build.py").returncode != 0
+    p.write_bytes(good)
+    r = run(site, "check_site.py")
+    assert r.returncode != 0 and "did not finish" in r.stdout
+
+
+def test_one_change_touches_only_related_files(site):
+    before = snapshot(site)
+    b = load(site)
+    get(b, "bocc-2020-01-15")["summary"]["short"] = "Edited."
+    save(site, b)
+    assert run(site, "build.py").returncode == 0
+    changed = {k for k, v in snapshot(site).items() if before.get(k) != v}
+    assert {"meetings/2020-01-15/index.html", "feed.xml"} - changed <= {"feed.xml"}
+    assert not [c for c in changed if c.startswith("meetings/") and "2020-01-15" not in c]
+
+
+# ---- calendars
+
+def test_ics_is_crlf_folded_and_stable_uid(site):
+    data = (site / "calendars/all.ics").read_bytes()
+    assert b"\n" not in data.replace(b"\r\n", b"") and b"\r\r" not in data
+    assert all(len(line) <= 75 for line in data.split(b"\r\n"))
+    text = data.decode()
+    assert "UID:bocc-2026-11-30@xxdccole.github.io" in text
+    assert "BEGIN:VTIMEZONE" in text and "TZID:America/Chicago" in text
+
+
+def test_lf_only_ics_fails_check(site):
+    p = site / "calendars/all.ics"
+    p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n"))
+    r = run(site, "check_site.py")
+    assert r.returncode != 0 and "CRLF" in r.stdout
+
+
+def test_gitattributes_never_converts_ics(site):
+    assert re.search(r"^\*\.ics -text$", (site / ".gitattributes").read_text(), re.M)
+
+
+# ---- planning & zoning
+
+def test_pz_is_tentative_and_no_past_generated_dates(site):
+    today = date.today().isoformat()
+    pz = [m for m in load(site)["meetings"] if m["body"] == "pz"]
+    assert pz
+    text = (site / "calendars/pz.ics").read_text(encoding="utf-8")
+    events = text.split("BEGIN:VEVENT")[1:]
+    assert events and all("STATUS:TENTATIVE" in e and "SUMMARY:Tentative: " in e for e in events)
+    assert all(re.search(r"DTSTART[^:]*:(\d{8})", e).group(1) >= today.replace("-", "") for e in events)
+    nxt = min(m["date"] for m in pz if m["date"] >= today)
+    assert 'class="tentative"' in (site / f"meetings/pz/{nxt}/index.html").read_text(encoding="utf-8")
+
+
+def test_pz_rule_comes_from_config(site):
+    p = site / "data/site-config.json"
+    cfg = json.loads(p.read_text(encoding="utf-8"))
+    cfg["pz"].update(weekday="Thursday", nth=3, time="19:30")
+    p.write_text(json.dumps(cfg), encoding="utf-8")
+    assert run(site, "refresh_pz.py").returncode == 0
+    up = [m for m in load(site)["meetings"] if m["body"] == "pz"]
+    assert up and all(date.fromisoformat(m["date"]).weekday() == 3 and m["time"] == "19:30" for m in up)
+    assert all(15 <= date.fromisoformat(m["date"]).day <= 21 for m in up)
+
+
+def test_confirming_pz_clears_tentative_and_bumps_sequence(site):
+    day = min(m["date"] for m in load(site)["meetings"] if m["body"] == "pz" and m["date"] >= date.today().isoformat())
+    assert run(site, "refresh_pz.py", "--confirm", day).returncode != 0  # needs a source
+    assert run(site, "refresh_pz.py", "--confirm", day, "--source", "https://www.grayco.org/x").returncode == 0
+    assert get(load(site), f"pz-{day}")["sequence"] == 1
+    assert run(site, "build.py").returncode == 0
+    ev = (site / f"meetings/pz/{day}/event.ics").read_text(encoding="utf-8")
+    assert "STATUS:CONFIRMED" in ev and "SEQUENCE:1" in ev and "Tentative" not in ev
+    assert run(site, "check_site.py").returncode == 0
+
+
+def test_scraper_has_no_hardcoded_pz_rule():
+    src = (REPO / "scripts/scrape.py").read_text(encoding="utf-8")
+    assert "weekday=2" not in src and '"18:00"' not in src and '"Wednesday"' not in src
+
+
+# ---- feed
+
+def test_feed_is_newest_held_first_and_stable(site):
+    feed = (site / "feed.xml").read_text(encoding="utf-8")
+    days = re.findall(r"<entry>.*?— (\d{4}-\d{2}-\d{2})</title>", feed, re.S)
+    today = date.today().isoformat()
+    held = [d for d in days if d < today]
+    assert held and days[: len(held)] == sorted(held, reverse=True)
+    assert len(set(re.findall(r"<updated>(.*?)</updated>", feed))) > 1
+
+
+# ---- inbox, versioning, privacy
+
+def test_replacement_is_archived_before_overwrite(site):
+    day = "2026-12-15"
+    first, second, third = make_pdf("one"), make_pdf("two"), make_pdf("three")
+    for body in (first, second, third, third):
+        (site / f"inbox/incoming/{day}-agenda.pdf").write_bytes(body)
+        r = run(site, "ingest_inbox.py")
+        assert r.returncode == 0, r.stderr
+    folder = site / "docs/2026" / day
+    assert (folder / "agenda.pdf").read_bytes() == third
+    assert (folder / "agenda-v1.pdf").read_bytes() == first
+    assert (folder / "agenda-v2.pdf").read_bytes() == second
+    doc = get(load(site), f"bocc-{day}")["documents"]["agenda"]
+    assert [v["path"] for v in doc["versions"]] == [f"docs/2026/{day}/agenda-v{n}.pdf" for n in (1, 2)]
+    assert get(load(site), f"bocc-{day}")["sequence"] == 3
+
+
+def test_docx_replacement_archives_old_pdf_and_drops_author(site):
+    out = py(site, f"""
+import ingest_inbox as ii, common, io
+from pathlib import Path
+from pypdf import PdfReader, PdfWriter
+def fake(src, dest):
+    w = PdfWriter(); w.add_blank_page(200, 200)
+    w.metadata = {{"/Author": "A Person", "/Title": src.read_bytes().decode()}}
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    b = io.BytesIO(); w.write(b); dest.write_bytes(b.getvalue()); return dest
+ii.convert_docx_to_pdf = fake
+day = "2026-12-15"
+for body in (b"v-one", b"v-two", b"v-two"):
+    (ii.INCOMING / f"{{day}}-agenda.docx").write_bytes(body)
+    assert ii.main() == 0
+d = common.DOCS / "2026" / day
+print(sorted(p.name for p in d.iterdir()))
+print(PdfReader(d / "agenda-v1.pdf").metadata.title, PdfReader(d / "agenda.pdf").metadata.title)
+print(any(b"A Person" in p.read_bytes() for p in d.iterdir()))
+""")
+    assert "['agenda-v1.pdf', 'agenda.pdf']" in out
+    assert "v-one v-two" in out and out.strip().endswith("False")
+
+
+def test_ingest_publishes_no_message_details_and_rejects_html(site):
+    inc = site / "inbox/incoming"
+    (inc / "2026-12-15-agenda.pdf").write_bytes(make_pdf())
+    (inc / "2026-12-15-agenda.meta.json").write_text(json.dumps(
+        {"from": "someone@example.org", "subject": "secret subject", "source_url": "https://mail.example.org/1"}))
+    (inc / "2026-12-31-agenda.pdf").write_bytes(b"<html>pdf viewer stub</html>")
+    assert run(site, "ingest_inbox.py").returncode == 1
+    raw = (site / "data/meetings.json").read_text(encoding="utf-8")
+    assert "someone@example.org" not in raw and "secret subject" not in raw and "mail.example.org" not in raw
+    assert not (site / "docs/2026/2026-12-31").exists()
+
+
+# ---- summaries
+
+def test_nov_16_public_comment_time():
+    text = (REPO / "summaries/2026/2026-11-16.md").read_text(encoding="utf-8")
+    m = get(load(REPO), "bocc-2026-11-16")
+    if "minutes" not in m["documents"]:
+        assert "9:00–9:15 a.m." in text and "9:15 a.m. Public" not in text
+
+
+def test_summary_regenerates_only_when_sources_change(site):
+    before = snapshot(site / "summaries")
+    assert "wrote=0" in run(site, "summarize.py").stdout
+    b = load(site)
+    m = get(b, "bocc-2026-11-16")
+    (site / "text/2026/2026-11-16/minutes.txt").write_text(
+        "The Gray County Board of Commissioners met in regular session on Monday, November 16, 2026, at 9:00 a.m.\n",
+        encoding="utf-8")
+    m["documents"]["minutes"] = {"sha256": "f" * 64, "text_path": "text/2026/2026-11-16/minutes.txt",
+                                 "path": "docs/2026/2026-11-16/minutes.pdf", "imported_at": "2026-12-01T09:00:00-06:00"}
+    save(site, b)
+    assert "wrote=1" in run(site, "summarize.py").stdout
+    assert "met in regular session" in get(load(site), "bocc-2026-11-16")["summary"]["short"]
+    after = snapshot(site / "summaries")
+    assert {k for k in after if before.get(k) != after[k]} == {"2026/2026-11-16.md"}
+
+
+def test_edited_summary_is_kept_before_regeneration(site):
+    p = site / "summaries/2026/2026-11-16.md"
+    p.write_text("hand written\n", encoding="utf-8")
+    b = load(site)
+    get(b, "bocc-2026-11-16")["documents"]["agenda"]["sha256"] = "0" * 64
+    save(site, b)
+    assert run(site, "summarize.py").returncode == 0
+    assert (p.parent / "2026-11-16-v1.md").read_text(encoding="utf-8") == "hand written\n"
+    assert "hand written" not in p.read_text(encoding="utf-8")
+
+
+def test_mailto_href(site):
+    html = (site / "about/index.html").read_text(encoding="utf-8")
+    assert ("mailto:arogers@grayco.org?subject=Please%20add%20me%20to%20the%20Board%20of%20County%20Commissioners"
+            "%20agenda%20email%20list&amp;body=Hello%20Ms.%20Rogers%2C%0A%0A") in html

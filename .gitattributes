@@ -1,0 +1,13 @@
+# RFC 5545 needs CRLF, and Pages serves the exact bytes stored in git, so
+# calendars skip end-of-line conversion ("eol=crlf" would store LF in git).
+*.ics -text
+*.pdf -text
+*.html text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.css text eol=lf
+*.js text eol=lf

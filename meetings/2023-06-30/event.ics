@@ -1,0 +1,53 @@
+BEGIN:VCALENDAR
+PRODID:-//Gray County Watch//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gray County Commission — 2023-06-30
+X-WR-TIMEZONE:America/Chicago
+X-WR-CALDESC:Gray County\, Kansas public meeting calendar from Gray County 
+ Watch.
+URL:https://xxdccole.github.io/gray-county-watch/meetings/2023-06-30/event.
+ ics
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+X-LIC-LOCATION:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:bocc-2023-06-30@xxdccole.github.io
+DTSTAMP:20261129T182803Z
+DTSTART;TZID=America/Chicago:20230630T090000
+DTEND;TZID=America/Chicago:20230630T120000
+SUMMARY:Gray County Commission — 2023-06-30
+LOCATION:300 S. Main Street\, Cimarron\, KS 67835
+DESCRIPTION:Gray County Commission — 2023-06-30\nhttps://xxdccole.github.
+ io/gray-county-watch/meetings/2023-06-30/\nMinutes: https://xxdccole.githu
+ b.io/gray-county-watch/docs/2023/2023-06-30/minutes.pdf\nCounty page: http
+ s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
+ ng-148\n\nThe Gray County Board of Commissioners met in regular session on
+  Friday\, June 30\, 2023\, at 9:00 a.m. with Mark Busch\, Glenn Oyler and 
+ Ashley Rogers\, County Clerk attending. Ashley then presented a bid to rep
+ lace the courthouse sewer. Mark moved to accept the bid of $4\,427.52 for 
+ the replacement from ProFlow Plumbing LLC. Orville seconded the motion. Th
+ e motion carried. Payment will be from the General Fund. The bid is on fil
+ e.
+URL:https://xxdccole.github.io/gray-county-watch/meetings/2023-06-30/
+SEQUENCE:0
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
