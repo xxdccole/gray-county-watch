@@ -1,6 +1,6 @@
 {
   "name": "Gray County Watch",
-  "tagline": "A public archive of Gray County, Kansas Board of County Commissioners agendas and minutes, with plain-language summaries.",
+  "tagline": "People, Land, Facts, Accountability",
   "baseUrl": "https://xxdccole.github.io/gray-county-watch/",
   "timezone": "America/Chicago",
   "location": {
@@ -38,5 +38,42 @@
     "body": "Board of County Commissioners",
     "defaultTime": "09:00",
     "defaultDurationMinutes": 180
-  }
+  },
+  "description": "A public archive of Gray County, Kansas Board of County Commissioners agendas and minutes, with plain-language summaries.",
+  "contactEmail": "graycountywatch@protonmail.com",
+  "socials": [
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "followLabel": "Follow on Facebook",
+      "url": "https://www.facebook.com/profile.php?id=61594586913880",
+      "primary": true
+    }
+  ],
+  "related": [
+    {
+      "id": "kingman-accountability-project",
+      "label": "Kingman Accountability Project",
+      "url": "https://www.facebook.com/profile.php?id=61569175354213"
+    },
+    {
+      "id": "limestone-post",
+      "label": "The Limestone Post (Facebook)",
+      "url": "https://www.facebook.com/profile.php?id=61593694715891"
+    }
+  ],
+  "facebookHighlights": [
+    {
+      "image": "img/from-facebook/post-who-we-inherit",
+      "title": "Who knows what we inherit? Kansas Property Rights 2004–2026",
+      "alt": "Graphic from the Gray County Watch Facebook page: Who knows what we inherit? Kansas Property Rights, 2004 to 2026.",
+      "url": "https://www.facebook.com/profile.php?id=61594586913880"
+    },
+    {
+      "image": "img/from-facebook/post-memorandum",
+      "title": "The contemporary memorandum",
+      "alt": "Graphic from the Gray County Watch Facebook page: a public-record excerpt of a memorandum filed with the Gray County Register of Deeds.",
+      "url": "https://www.facebook.com/profile.php?id=61594586913880"
+    }
+  ]
 }

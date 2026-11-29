@@ -12,8 +12,8 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 # A minimal but valid one-page PDF builder, so tests need no real county files.
-PARTS = ("data", "scripts", "summaries", "text", "meetings", "years", "calendars", "schedule", "about", "inbox", "css", "js")
-FILES = ("index.html", "feed.xml", "sitemap.xml", "llms.txt", ".nojekyll", ".gitattributes")
+PARTS = ("data", "scripts", "summaries", "text", "meetings", "years", "calendars", "schedule", "about", "inbox", "css", "js", "img")
+FILES = ("index.html", "feed.xml", "sitemap.xml", "llms.txt", ".nojekyll", ".gitattributes", "favicon.ico")
 
 
 def make_pdf(text="hello", author=None):
@@ -351,3 +351,37 @@ def test_rebuild_workflow_is_scheduled_and_does_not_scrape():
     assert "cron:" in text
     assert "update_site.py" in text
     assert "never contacts grayco.org" in text or "never contact" in text
+
+
+def test_social_links_and_og_image(site):
+    home = (site / "index.html").read_text(encoding="utf-8")
+    about = (site / "about/index.html").read_text(encoding="utf-8")
+    meeting = (site / "meetings/2026-10-30/index.html").read_text(encoding="utf-8")
+    footer = home.split("<footer>", 1)[1]
+    assert 'property="og:image"' in home and "img/og-default.jpg" in home
+    assert 'name="twitter:card" content="summary_large_image"' in home
+    assert "rel=\"me\"" in home and "61594586913880" in home
+    assert "Follow on Facebook" in home
+    # Primary follow CTA is the Watch page, not a related page
+    assert home.count("61594586913880") >= 1
+    header = home.split("<footer>", 1)[0]
+    assert "61569175354213" not in header and "61593694715891" not in header
+    assert "rel=\"me\"" not in footer.split("Related", 1)[1]
+    assert "Kingman Accountability Project" in about and "Kingman Accountability Project" in footer
+    assert "The Limestone Post (Facebook)" in about and "The Limestone Post (Facebook)" in footer
+    assert "61569175354213" in about and "61593694715891" in about
+    assert "graycountywatch@protonmail.com" in about
+    assert "People, Land, Facts, Accountability" in home
+    assert "from-facebook/post-who-we-inherit" in home
+    assert "BALSTER" not in home and "Llewellyn" not in home
+    assert "sharer/sharer.php" in meeting and "twitter.com/intent/tweet" in meeting
+    assert "data-copy-link" in meeting and "js/share.js" in meeting
+    assert "Follow on Facebook" in meeting
+    # Renaming a related label in config is enough to change the About/footer text
+    cfg_path = site / "data/site-config.json"
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    cfg["related"][0]["label"] = "Renamed Related Page"
+    cfg_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+    assert run(site, "build.py").returncode == 0
+    about2 = (site / "about/index.html").read_text(encoding="utf-8")
+    assert "Renamed Related Page" in about2 and "Kingman Accountability Project" not in about2

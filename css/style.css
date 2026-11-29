@@ -110,3 +110,38 @@ footer a { color: var(--wheat); }
   padding: 0.05rem 0.4rem;
   vertical-align: middle;
 }
+.brand { display: flex; align-items: center; gap: 0.7rem; }
+.brand-logo { width: 52px; height: 52px; border-radius: 50%; background: #fff; flex: none; }
+.brand span { display: block; }
+nav a.follow { font-weight: 600; }
+.hero-banner { padding: 0 0 2.2rem; }
+.hero-media { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; object-position: center left; border-bottom: 4px solid var(--wheat); }
+.hero-banner .wrap { padding-top: 1.6rem; }
+.from-facebook { padding: 0 0 0.5rem; }
+.from-facebook .wrap { padding: 1.6rem 0 0.4rem; }
+.fb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.fb-card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.fb-card a { color: var(--ink); text-decoration: none; display: block; }
+.fb-card img { display: block; width: 100%; height: 220px; object-fit: cover; object-position: center top; }
+.fb-card p { margin: 0; padding: 0.75rem 0.9rem 1rem; font-weight: 600; }
+.fb-card a:hover p { color: var(--brick); }
+.share { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.8rem 0 1rem; }
+.share a, .share button {
+  font: inherit;
+  font-size: 0.9rem;
+  background: var(--card);
+  color: var(--pine);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0.35rem 0.7rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.share a:hover, .share button:hover { border-color: var(--pine); color: var(--pine-2); }
+.plain-list { padding-left: 1.2rem; }
+.plain-list li { margin: 0.25rem 0; }
+@media (max-width: 700px) {
+  .brand-logo { width: 44px; height: 44px; }
+  .hero-media { max-height: 200px; }
+  .fb-card img { height: 180px; }
+}

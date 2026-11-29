@@ -64,8 +64,130 @@ def mailto_href(config: dict) -> str:
     )
 
 
-def html_page(config: dict, title: str, body: str, *, description: str, path: str, og_type: str = "website") -> str:
+
+def primary_socials(config: dict) -> list[dict]:
+    items = [s for s in (config.get("socials") or []) if s.get("url")]
+    prim = [s for s in items if s.get("primary")]
+    return prim or items[:1]
+
+
+def official_socials(config: dict) -> list[dict]:
+    return [s for s in (config.get("socials") or []) if s.get("url")]
+
+
+def related_links(config: dict) -> list[dict]:
+    return [s for s in (config.get("related") or []) if s.get("url") and s.get("label")]
+
+
+def follow_link(config: dict) -> dict | None:
+    for item in primary_socials(config):
+        return item
+    return None
+
+
+def rel_me_links(config: dict) -> str:
+    parts = []
+    seen = set()
+    for item in official_socials(config):
+        url = item["url"]
+        if url in seen:
+            continue
+        seen.add(url)
+        parts.append(f'  <link rel="me" href="{escape(url)}">')
+    return "\n".join(parts)
+
+
+def social_anchor(item: dict, *, rel_me: bool = False, class_name: str = "", cta: bool = False) -> str:
+    rel = ' rel="me external"' if rel_me else ' rel="external"'
+    cls = f' class="{class_name}"' if class_name else ""
+    if cta:
+        label = item.get("followLabel") or item.get("label") or "Social"
+    else:
+        label = item.get("label") or item.get("followLabel") or "Social"
+    return f'<a{cls} href="{escape(item["url"])}"{rel}>{escape(label)}</a>'
+
+
+def footer_socials(config: dict) -> str:
+    official = " · ".join(social_anchor(s, rel_me=True) for s in official_socials(config))
+    related = " · ".join(
+        f'<a href="{escape(s["url"])}" rel="external">{escape(s["label"])}</a>'
+        for s in related_links(config)
+    )
+    parts = [official] if official else []
+    if related:
+        parts.append("Related: " + related)
+    return " · ".join(parts)
+
+
+def share_bar(config: dict, url: str, title: str) -> str:
+    fb = "https://www.facebook.com/sharer/sharer.php?u=" + quote(url, safe="")
+    tweet = "https://twitter.com/intent/tweet?url=" + quote(url, safe="") + "&text=" + quote(title, safe="")
+    mail = "mailto:?subject=" + quote(title, safe="") + "&body=" + quote(url + "\n", safe="")
+    return (
+        '<div class="share" role="group" aria-label="Share this page">'
+        f'<a href="{escape(fb)}" rel="noopener noreferrer">Share on Facebook</a>'
+        f'<a href="{escape(tweet)}" rel="noopener noreferrer">Share on X</a>'
+        f'<a href="{escape(mail)}">Email</a>'
+        f'<button type="button" data-copy-link="{escape(url)}">Copy link</button>'
+        "</div>"
+    )
+
+
+def from_facebook_section(config: dict) -> str:
+    items = [h for h in (config.get("facebookHighlights") or []) if h.get("image")]
+    if not items:
+        return ""
+    follow = follow_link(config)
+    dest = (follow or {}).get("url") or ""
+    cards = []
+    for h in items:
+        stem = h["image"]
+        href = h.get("url") or dest
+        title = h.get("title") or "From the Facebook page"
+        alt = h.get("alt") or title
+        src = public_url(stem + ".jpg", config)
+        webp = public_url(stem + ".webp", config)
+        cards.append(
+            f'<article class="fb-card"><a href="{escape(href)}" rel="external">'
+            f'<picture><source type="image/webp" srcset="{escape(webp)}">'
+            f'<img src="{escape(src)}" alt="{escape(alt)}" loading="lazy" width="1200"></picture>'
+            f'<p>{escape(title)}</p></a></article>'
+        )
+    follow_html = (
+        f'<p><a class="btn secondary" href="{escape(dest)}" rel="me external">'
+        f'{escape((follow or {}).get("followLabel") or "Follow on Facebook")}</a></p>'
+        if dest else ""
+    )
+    return (
+        '<section class="from-facebook" aria-labelledby="from-facebook-heading">'
+        '<div class="wrap">'
+        '<h2 id="from-facebook-heading">From the Facebook page</h2>'
+        '<p class="muted">Graphics shared on the Gray County Watch Facebook page. '
+        + (f'<a href="{escape(dest)}" rel="me external">See more on Facebook</a>.' if dest else "")
+        + "</p>"
+        f'<div class="fb-grid">{"".join(cards)}</div>{follow_html}'
+        "</div></section>"
+    )
+
+
+def html_page(config: dict, title: str, body: str, *, description: str, path: str, og_type: str = "website", og_image: str | None = None) -> str:
     url = public_url(path, config)
+    image = public_url(og_image or "img/og-default.jpg", config)
+    follow = follow_link(config)
+    logo_webp = public_url("img/logo-96.webp", config)
+    logo_jpg = public_url("img/logo-96.jpg", config)
+    follow_nav = ""
+    if follow:
+        follow_nav = (
+            f'<a class="follow" href="{escape(follow["url"])}" rel="me external">'
+            f'{escape(follow.get("followLabel") or follow.get("label") or "Follow")}</a>'
+        )
+    contact = config.get("contactEmail")
+    contact_html = (
+        f' Contact: <a href="mailto:{escape(contact)}">{escape(contact)}</a>' if contact else ""
+    )
+    footer_links = footer_socials(config)
+    me_tags = rel_me_links(config)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -74,12 +196,22 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
   <title>{escape(title)} — {escape(config['name'])}</title>
   <meta name="description" content="{escape(description)}">
   <link rel="canonical" href="{escape(url)}">
+  <link rel="icon" href="{escape(public_url('favicon.ico', config))}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{escape(public_url('img/favicon-32.png', config))}">
+  <link rel="apple-touch-icon" href="{escape(public_url('img/apple-touch-icon.png', config))}">
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:type" content="{escape(og_type)}">
   <meta property="og:url" content="{escape(url)}">
   <meta property="og:site_name" content="{escape(config['name'])}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{escape(image)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{escape(title)}">
+  <meta name="twitter:description" content="{escape(description)}">
+  <meta name="twitter:image" content="{escape(image)}">
+{me_tags}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="{escape(public_url('css/style.css', config))}">
   <link rel="alternate" type="application/atom+xml" href="{escape(public_url('feed.xml', config))}">
@@ -87,11 +219,18 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="{escape(public_url('', config))}">{escape(config['name'])}<small>Gray County, Kansas</small></a>
+      <a class="brand" href="{escape(public_url('', config))}">
+        <picture>
+          <source type="image/webp" srcset="{escape(logo_webp)}">
+          <img class="brand-logo" src="{escape(logo_jpg)}" width="52" height="52" alt="">
+        </picture>
+        <span>{escape(config['name'])}<small>{escape(config.get('tagline') or 'Gray County, Kansas')}</small></span>
+      </a>
       <nav>
         <a href="{escape(public_url('', config))}">Meetings</a>
         <a href="{escape(public_url('schedule/', config))}">Schedule</a>
         <a href="{escape(public_url('about/', config))}">About</a>
+        {follow_nav}
         <a class="btn wheat" href="{escape(mailto_href(config))}">Get on the agenda email list</a>
       </nav>
     </div>
@@ -99,10 +238,12 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
   {body}
   <footer>
     <div class="wrap">
-      <p>Unofficial public archive. Official documents remain on <a href="https://www.grayco.org/meetings">grayco.org</a>. Location: {escape(config['location']['address'])}.</p>
+      <p>Unofficial public archive. Official documents remain on <a href="https://www.grayco.org/meetings">grayco.org</a>. Location: {escape(config['location']['address'])}.{contact_html}</p>
+      <p>{footer_links}</p>
       <p><a href="{escape(public_url('feed.xml', config))}">Atom feed</a> · <a href="{escape(public_url('calendars/all.ics', config))}">Calendar</a></p>
     </div>
   </footer>
+  <script src="{escape(public_url('js/share.js', config))}"></script>
 </body>
 </html>
 """
@@ -245,6 +386,8 @@ def build_meeting_page(meeting: dict, config: dict) -> None:
       <h1>{escape(meeting.get("title") or "Meeting")}{tentative_badge(meeting)}</h1>
       <p class="muted">{escape(pretty_date(meeting["date"]))} · {escape(pretty_time(meeting, config))} America/Chicago · {escape(meeting.get("location") or config["location"]["address"])}</p>
       <p>{calendar_links(meeting, config, ics_rel)}</p>
+      {share_bar(config, meeting_page_url(meeting, config), event_summary(meeting))}
+      {("<p>" + social_anchor(follow_link(config), rel_me=True, class_name="btn secondary", cta=True) + "</p>") if follow_link(config) else ""}
       {note_html}
       <div class="summary"><p>{escape(short)}</p></div>
       <h2>Documents</h2>
@@ -282,17 +425,32 @@ def build_index(meetings: list[dict], config: dict) -> None:
             f'<td>{doc_links(m, config)}</td></tr>'
         )
     year_opts = "".join(f'<option value="{y}">{y}</option>' for y in years)
+    follow = follow_link(config)
+    follow_btn = (
+        f'<a class="btn secondary" href="{escape(follow["url"])}" rel="me external">'
+        f'{escape(follow.get("followLabel") or "Follow on Facebook")}</a>'
+        if follow else ""
+    )
+    intro = config.get("description") or config.get("tagline") or ""
     body = f"""
-  <section class="hero">
+  <section class="hero hero-banner">
+    <picture>
+      <source type="image/webp" srcset="{escape(public_url('img/banner-960.webp', config))} 960w, {escape(public_url('img/banner.webp', config))} 1600w" sizes="100vw">
+      <source type="image/jpeg" srcset="{escape(public_url('img/banner-960.jpg', config))} 960w, {escape(public_url('img/banner.jpg', config))} 1600w" sizes="100vw">
+      <img class="hero-media" src="{escape(public_url('img/banner-960.jpg', config))}" width="1600" height="609" alt="Gray County Watch cover: a county road at sunrise, with the words People, Land, Facts, Accountability.">
+    </picture>
     <div class="wrap">
+      <p class="kicker">{escape(config.get("tagline") or "")}</p>
       <h1>Gray County Watch</h1>
-      <p>{escape(config["tagline"])} Documents go back to January 2018. Summaries are unofficial; the PDFs are the record.</p>
+      <p>{escape(intro)} Documents go back to January 2018. Summaries are unofficial; the PDFs are the record.</p>
       <div class="actions">
         <a class="btn" href="{escape(public_url('schedule/', config))}">Upcoming schedule &amp; calendars</a>
+        {follow_btn}
         <a class="btn secondary" href="{escape(mailto_href(config))}">Get on the agenda email list</a>
       </div>
     </div>
   </section>
+  {from_facebook_section(config)}
   <main>
     <div class="wrap">
       <h2>Meeting archive</h2>
@@ -312,7 +470,7 @@ def build_index(meetings: list[dict], config: dict) -> None:
   </main>
   <script src="{escape(public_url('js/search.js', config))}"></script>
 """
-    write(ROOT / "index.html", html_page(config, "Meetings", body, description=config["tagline"], path="index.html"))
+    write(ROOT / "index.html", html_page(config, "Meetings", body, description=config.get("description") or config["tagline"], path="index.html"))
 
 
 def build_schedule(meetings: list[dict], config: dict, schedule: dict) -> None:
@@ -386,6 +544,17 @@ def build_about(config: dict) -> None:
       <h2>Get on the agenda email list</h2>
       <p>The county clerk can add you to the list that receives commission agendas. The button opens your own email app; nothing is sent until you click send. It is addressed to {escape(config['clerk']['name'])}, {escape(config['clerk']['title'])}, at <a href="mailto:{escape(config['clerk']['email'])}">{escape(config['clerk']['email'])}</a>, the address published on the official <a href="{escape(config['clerk']['sourceUrl'])}">Elections page</a>.</p>
       <p><a class="btn wheat" href="{escape(mailto_href(config))}">Get on the agenda email list</a></p>
+      <h2>Contact</h2>
+      <p>Public contact: <a href="mailto:{escape(config['contactEmail'])}">{escape(config['contactEmail'])}</a>.</p>
+      <h2>Follow</h2>
+      <ul class="plain-list">
+        {"".join(f'<li>{social_anchor(s, rel_me=True, cta=True)}</li>' for s in official_socials(config))}
+      </ul>
+      <h2>Related</h2>
+      <p class="muted">Independent pages we point to from this site.</p>
+      <ul class="plain-list">
+        {"".join(f'<li><a href="{escape(s["url"])}" rel="external">{escape(s["label"])}</a></li>' for s in related_links(config))}
+      </ul>
       <h2>Calendars</h2>
       <p>The <a href="{escape(public_url('schedule/', config))}">schedule page</a> offers downloadable and subscribable calendars for the Commission, Planning &amp; Zoning, or both.</p>
     </div>
@@ -487,9 +656,12 @@ def build_feed_and_sitemap(meetings: list[dict], config: dict) -> None:
 {urls}
 </urlset>
 """)
+    desc = config.get("description") or config["tagline"]
+    tag = config.get("tagline") or ""
+    tag_line = f"{tag}\n\n" if tag and tag != desc else ""
     llms = f"""# {config['name']}
 
-{config['tagline']}
+{tag_line}{desc}
 
 Official county listings: {config['sources']['upcoming']} and {config['sources']['recent']}.
 Planning & Zoning rule: {config['sources']['planningZoning']}.

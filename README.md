@@ -24,6 +24,15 @@ python scripts/refresh_pz.py                        # after changing the rule in
 python scripts/refresh_pz.py --confirm 2026-12-09 --source https://www.grayco.org/...
 ```
 
+
+## Social and branding
+
+Official social links and a Related list live in `data/site-config.json` (`socials` and `related`). Official links get a `rel=me` tag. Related pages appear in the footer and on the About page only; to rename one, change its `label` in the config. Add X or Instagram later by appending a `socials` entry with a URL.
+
+Public contact is `graycountywatch@protonmail.com`. The Gray County Watch Facebook page is https://www.facebook.com/profile.php?id=61594586913880
+
+Logo, cover, default Open Graph image, and selected Facebook graphics are committed under `img/`. Rebuild them from the private source assets with `python scripts/prepare_images.py` (those originals are not in this repo).
+
 ## Adding documents
 
 Put a file in `inbox/incoming/` (naming is described in [inbox/README.md](inbox/README.md)), then run the one-shot updater (or the individual scripts it wraps):

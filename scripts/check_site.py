@@ -68,6 +68,11 @@ def main() -> None:
         "calendars/all.ics",
         "data/meetings.json",
         ".nojekyll",
+        "favicon.ico",
+        "img/og-default.jpg",
+        "img/logo-96.jpg",
+        "img/banner.jpg",
+        "js/share.js",
     ):
         need(rel)
     for rel in ("calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"):
@@ -89,6 +94,23 @@ def main() -> None:
     about = (ROOT / "about" / "index.html").read_text(encoding="utf-8") if (ROOT / "about" / "index.html").exists() else ""
     if "arogers@grayco.org" not in about and "arogers@grayco.org" not in sched:
         errors.append("clerk email not present on about or schedule")
+    index = (ROOT / "index.html").read_text(encoding="utf-8") if (ROOT / "index.html").exists() else ""
+    for token, where, blob in (
+        ("og:image", "home page", index),
+        ("img/og-default.jpg", "home page", index),
+        ("61594586913880", "home page", index),
+        ("Follow on Facebook", "home page", index),
+        ("graycountywatch@protonmail.com", "about page", about),
+        ("Kingman Accountability Project", "about page", about),
+        ("The Limestone Post (Facebook)", "about page", about),
+        ("61569175354213", "about page", about),
+        ("61593694715891", "about page", about),
+        ("61594586913880", "about page", about),
+    ):
+        if token not in blob:
+            errors.append(f"{where} missing {token}")
+    if "BALSTER" in index or "Llewellyn" in index:
+        errors.append("home page must not publish the skipped easement-map graphic")
     if errors:
         print("FAIL")
         for e in errors[:25]:
