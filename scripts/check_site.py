@@ -138,6 +138,22 @@ def main() -> None:
         errors.append("topic index missing wind/energy entries")
     if "Resolution" not in resolutions:
         errors.append("resolutions index missing Resolution entries")
+    # The Minutes Book: front page with a TOC, yearly chapters, no future meetings.
+    for rel in ("book/index.html", "book/all/index.html", f"book/{today[:4]}/index.html", "book/gray-county-minutes-book.pdf"):
+        need(rel)
+    book_front = (ROOT / "book/index.html").read_text(encoding="utf-8") if (ROOT / "book/index.html").exists() else ""
+    for token in ("Table of contents", "Machine-drafted", "toc-meetings", "gray-county-minutes-book.pdf"):
+        if token not in book_front:
+            errors.append(f"book front page missing {token}")
+    if "book/" not in index or ">Book<" not in index:
+        errors.append("home page missing Book nav link or Index card")
+    for path in (ROOT / "book").glob("*/index.html"):
+        page = path.read_text(encoding="utf-8")
+        later = [d for d in _re.findall(r'id="m-(\d{4}-\d{2}-\d{2})"', page) if d > today]
+        if later:
+            errors.append(f"{path.relative_to(ROOT).as_posix()} includes future meetings {later[:3]}")
+        if "BALSTER" in page or "Llewellyn" in page:
+            errors.append(f"{path.relative_to(ROOT).as_posix()} must not publish the skipped easement-map names")
     css = (ROOT / "css/style.css").read_text(encoding="utf-8") if (ROOT / "css/style.css").exists() else ""
     if "max-height: 360px" in css and "hero-media" in css[css.find("hero-media"):css.find("hero-media")+200]:
         errors.append("hero banner still uses a max-height crop")

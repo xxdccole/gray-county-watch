@@ -4,7 +4,8 @@
   python scripts/update_site.py
 
 Steps: ingest inbox drops, refresh generated P&Z dates, draft any missing
-summaries, rebuild the site and calendars, then run check_site.py.
+summaries, rebuild the site, calendars and the Minutes Book (plus its PDF when
+WeasyPrint is installed), then run check_site.py.
 Does not call scrape.py or contact grayco.org.
 """
 from __future__ import annotations
@@ -19,6 +20,7 @@ SCRIPTS = (
     "refresh_pz.py",
     "summarize.py",
     "build.py",
+    "book_pdf.py",
     "check_site.py",
 )
 

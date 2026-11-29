@@ -12,7 +12,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 # A minimal but valid one-page PDF builder, so tests need no real county files.
-PARTS = ("data", "scripts", "summaries", "text", "meetings", "years", "calendars", "schedule", "about", "inbox", "css", "js", "img")
+PARTS = ("data", "scripts", "summaries", "text", "meetings", "years", "calendars", "schedule", "about", "inbox", "css", "js", "img", "book")
 FILES = ("index.html", "feed.xml", "sitemap.xml", "llms.txt", ".nojekyll", ".gitattributes", "favicon.ico")
 
 

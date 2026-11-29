@@ -159,3 +159,65 @@ nav a.follow { font-weight: 600; }
 @media (max-width: 700px) {
   .topic-list { columns: 1; }
 }
+
+/* ---- The Minutes Book ---- */
+.book { max-width: 860px; }
+.book-cover { padding: 1.4rem 0 1.2rem; border-bottom: 3px double var(--line); margin-bottom: 1.4rem; }
+.book-cover h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0.2rem 0 0.3rem; line-height: 1.1; }
+.book-sub { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 0.4rem; }
+.book-about { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.2rem; margin-bottom: 1.4rem; }
+.book-about h2 { font-size: 1.25rem; }
+.book-chapter-nav ul { display: inline-flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; list-style: none; padding: 0; margin: 0 0 0 0.5rem; }
+.book-chapter-nav { margin: 0 0 1.4rem; }
+.toc-chapter { margin: 0 0 1.6rem; }
+.toc-chapter h3 { font-size: 1.3rem; border-bottom: 1px solid var(--line); padding-bottom: 0.25rem; margin: 0 0 0.6rem; }
+.toc-chapter h3 a { text-decoration: none; color: var(--pine); }
+.toc-count { font-family: var(--sans); font-size: 0.85rem; font-weight: 400; }
+.toc-meetings { list-style: none; padding: 0; margin: 0; }
+.toc-meetings > li { padding: 0.35rem 0; border-bottom: 1px dotted var(--line); display: grid; grid-template-columns: 11.5rem 1fr; column-gap: 0.8rem; }
+.toc-date { font-weight: 700; }
+.toc-gist { color: var(--ink); }
+.toc-bullets { grid-column: 2; margin: 0.2rem 0 0; padding-left: 1rem; color: var(--muted); font-size: 0.92rem; }
+.toc-bullets li { margin: 0.05rem 0; }
+.book-pager { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 1.2rem; font-weight: 600; }
+.book-pager a { text-decoration: none; }
+.book-overview { background: var(--card); border-left: 4px solid var(--wheat); padding: 0.9rem 1.1rem; margin: 0 0 1.4rem; }
+.book-overview h3 { font-size: 1.05rem; margin: 0.8rem 0 0.3rem; }
+.book-highlights { margin: 0; padding-left: 1.2rem; }
+.book-mini-toc { margin: 0 0 1.8rem; }
+.book-mini-toc summary { cursor: pointer; font-weight: 700; margin-bottom: 0.4rem; }
+.book-meeting { padding: 1.2rem 0 0.6rem; border-top: 1px solid var(--line); }
+.book-meeting h2 { font-size: 1.35rem; margin: 0 0 0.2rem; line-height: 1.25; }
+.book-date { display: block; color: var(--brick); font-family: var(--sans); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+.book-gist { display: block; }
+.book-body { margin: 0 0 0.6rem; font-size: 0.9rem; }
+.book-keys { background: var(--paper-2); border-radius: 4px; padding: 0.6rem 0.9rem; margin: 0 0 0.8rem; font-size: 0.95rem; }
+.book-keys ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.book-opening { font-style: italic; color: var(--muted); }
+.book-meeting p { margin: 0 0 0.7rem; }
+.book-meta { font-size: 0.9rem; color: var(--muted); }
+.book-links { font-size: 0.88rem; }
+.book-chapter { border-top: 3px double var(--line); padding-top: 1rem; margin-top: 2rem; }
+.book-chapter > h1 { margin-top: 0; }
+@media (max-width: 700px) {
+  .toc-meetings > li { display: block; }
+  .toc-date { display: block; }
+}
+@media print {
+  @page { size: letter; margin: 0.8in 0.75in; }
+  body { background: #fff; font-size: 10.5pt; line-height: 1.45; }
+  .site-header, footer, .share, .actions, .book-pager, .book-mini-toc, .no-print, .book-chapter-nav, .book-links a[href="#top"] { display: none !important; }
+  main { padding: 0; }
+  .wrap, .book { width: 100%; max-width: none; }
+  a { color: inherit; text-decoration: none; }
+  .book-about, .book-overview, .book-keys { background: #fff; border-color: #bbb; }
+  .book-cover { page-break-after: always; break-after: page; border: none; padding-top: 2.5in; text-align: center; }
+  .book-toc-all { break-after: page; }
+  .book-chapter { break-before: page; border: none; margin: 0; padding: 0; }
+  .book-meeting { break-inside: auto; }
+  .book-meeting h2, .toc-chapter h3 { break-after: avoid; }
+  .toc-meetings > li { break-inside: avoid; }
+  .book-links { color: #555; }
+}
+.book-pager a, .book-chapter-nav a { color: var(--pine-2); margin-left: 0; }
+.book-pager a:hover, .book-chapter-nav a:hover { color: var(--brick); }

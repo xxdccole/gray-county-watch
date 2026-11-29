@@ -24,10 +24,12 @@ from common import (  # noqa: E402
 )
 from icsutil import event_summary, google_template_url, utc_stamp, vcalendar, vevent  # noqa: E402
 from index_minutes import build_indexes  # noqa: E402
+from book import PDF_NAME, build_book  # noqa: E402
 
 NOW = datetime.now(TZ)
 TODAY = today_local().isoformat()
 OUTPUTS: dict[str, str] = {}
+BOOK_PAGES: list[str] = []
 CHANGED: list[str] = []
 
 # data/build-state.json remembers when each event and feed entry last really
@@ -229,6 +231,7 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
       </a>
       <nav>
         <a href="{escape(public_url('', config))}">Meetings</a>
+        <a href="{escape(public_url('book/', config))}">Book</a>
         <a href="{escape(public_url('topics/', config))}">Index</a>
         <a href="{escape(public_url('schedule/', config))}">Schedule</a>
         <a href="{escape(public_url('about/', config))}">About</a>
@@ -430,6 +433,11 @@ def index_pin(config: dict, years: list[str]) -> str:
       <section id="indexes" class="indexes" aria-labelledby="indexes-heading">
         <h2 id="indexes-heading">Index</h2>
         <div class="index-pin">
+          <article class="index-card book-card">
+            <h3>The Minutes Book</h3>
+            <p>Every commission meeting summarized in plain prose, in yearly chapters, with a full table of contents and a printable PDF.</p>
+            <p><a href="{escape(public_url('book/', config))}">Open the book</a></p>
+          </article>
           <article class="index-card">
             <h3>Topic index</h3>
             <p>Browse the minutes by subject, including energy projects, conditional use permits, roads, budget, and zoning.</p>
@@ -775,7 +783,8 @@ def build_feed_and_sitemap(meetings: list[dict], config: dict) -> None:
 </feed>
 """
     write(ROOT / "feed.xml", feed)
-    pages = ["index.html", "schedule/index.html", "about/index.html", "topics/index.html", "resolutions/index.html", "calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"]
+    pages = ["index.html", "schedule/index.html", "about/index.html", "topics/index.html", "resolutions/index.html",
+             "book/index.html", "book/all/index.html", *BOOK_PAGES, "calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"]
     years = {m["date"][:4] for m in held_archive_meetings(meetings)}
     pages += [f"years/{y}/index.html" for y in sorted(years)]
     pages += [meeting_page_path(m) for m in meetings]
@@ -804,6 +813,8 @@ Atom feed: {public_url('feed.xml', config)}
 ICS: {public_url('calendars/bocc.ics', config)}, {public_url('calendars/pz.ics', config)}, {public_url('calendars/all.ics', config)}
 Topic index: {public_url('topics/', config)}
 Resolutions index: {public_url('resolutions/', config)}
+Minutes Book (every meeting summarized, by year): {public_url('book/', config)}
+Minutes Book PDF: {public_url('book/' + PDF_NAME, config)}
 """
     write(ROOT / "llms.txt", llms)
 
@@ -811,7 +822,7 @@ Resolutions index: {public_url('resolutions/', config)}
 def prune() -> int:
     """Delete generated pages whose meeting is no longer published."""
     removed = 0
-    for top in ("meetings", "years", "topics", "resolutions"):
+    for top in ("meetings", "years", "topics", "resolutions", "book"):
         for path in sorted((ROOT / top).rglob("*")):
             if path.is_file() and path.name in ("index.html", "event.ics") and rel_posix(path) not in OUTPUTS:
                 path.unlink()
@@ -846,6 +857,8 @@ def main() -> None:
     build_schedule(meetings, config, schedule)
     build_about(config)
     build_year_pages(meetings, config)
+    BOOK_PAGES[:] = [p for p in build_book(meetings, config, TODAY, indexes, write, html_page)
+                     if p not in ("book/index.html", "book/all/index.html")]
     build_calendars(meetings, config)
     build_feed_and_sitemap(meetings, config)
     removed = prune()
