@@ -26,22 +26,20 @@ python scripts/refresh_pz.py --confirm 2026-12-09 --source https://www.grayco.or
 
 ## Adding documents
 
-Put a file in `inbox/incoming/` (naming is described in [inbox/README.md](inbox/README.md)), then:
+Put a file in `inbox/incoming/` (naming is described in [inbox/README.md](inbox/README.md)), then run the one-shot updater (or the individual scripts it wraps):
 
 ```bash
 python -m venv .venv
 .venv/Scripts/activate          # Windows; on Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 
-python scripts/ingest_inbox.py  # archives any version it replaces as agenda-vN.pdf
-python scripts/summarize.py     # regenerates summaries whose source documents changed
-python scripts/build.py         # rewrites only files whose content changed
-python scripts/check_site.py    # fails if the build crashed or the site is stale
+python scripts/update_site.py
+# same as: ingest_inbox.py, refresh_pz.py, summarize.py, build.py, check_site.py
 ```
 
 Then commit and push. `pdftotext` (poppler) is required. LibreOffice is needed only for Word files.
 
-There is no scheduled update. The workflow in `.github/workflows/daily.yml` has its schedule commented out and runs only when started by hand; it does not contact grayco.org. `scripts/scrape.py` is not part of the update process.
+A GitHub Actions schedule (`.github/workflows/daily.yml`, 12:10 a.m. CST / 1:10 a.m. CDT) rebuilds from **committed data only** so that once a meeting date has passed, it rolls off the schedule page and `check_site.py` stays green. It commits only when files change. It does not contact grayco.org, and `scripts/scrape.py` is not part of the update process. You can still start the same workflow by hand.
 
 ## How the build stays honest
 

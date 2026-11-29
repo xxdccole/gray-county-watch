@@ -1,9 +1,12 @@
 name: Rebuild site
 
 on:
-  # The schedule is intentionally off. Do not enable it without the owner's decision.
-  # schedule:
-  #   - cron: "20 12 * * *"   # 6:20 a.m. CST / 7:20 a.m. CDT
+  # Rebuild-only schedule. This job never contacts grayco.org and must not
+  # call scripts/scrape.py. It exists so that once a meeting date has passed,
+  # the schedule page, calendars and check_site.py stay current.
+  # 12:10 a.m. CST / 1:10 a.m. CDT — always after midnight in America/Chicago.
+  schedule:
+    - cron: "10 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,17 +28,9 @@ jobs:
           sudo apt-get install -y poppler-utils
           pip install -r requirements.txt pytest
 
-      # Builds from committed data only. Nothing here contacts grayco.org.
-      - name: Refresh P&Z dates, summaries and site
-        run: |
-          python scripts/refresh_pz.py
-          python scripts/summarize.py
-          python scripts/build.py
-
-      - name: Check site
-        run: |
-          python scripts/check_site.py
-          python -m pytest -q tests
+      # Builds from committed data (and any tracked inbox drops) only.
+      - name: Ingest, refresh P&Z dates, summaries and site
+        run: python scripts/update_site.py
 
       - name: Commit updates
         run: |
@@ -45,6 +40,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes"
           else
-            git commit -m "Rebuild site"
+            git commit -m "Rebuild site after meetings pass"
             git push
           fi

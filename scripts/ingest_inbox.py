@@ -11,14 +11,14 @@ import re
 import shutil
 import sys
 import tempfile
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (  # noqa: E402
-    ROOT, TZ, convert_docx_to_pdf, find_meeting, load_config, load_meetings,
-    meeting_id, save_meetings, sha256_bytes, store_document, strip_pdf_identity,
-    today_local, upsert_meeting,
+    ROOT, TZ, convert_docx_to_pdf, extract_pdf_text, find_meeting, load_config,
+    load_meetings, meeting_id, save_meetings, sha256_bytes, store_document,
+    strip_pdf_identity, today_local, upsert_meeting,
 )
 
 INCOMING = ROOT / "inbox" / "incoming"
@@ -40,6 +40,91 @@ def normalize_date(raw: str) -> str:
     if "-" in raw:
         return raw
     return f"{raw[:4]}-{raw[4:6]}-{raw[6:8]}"
+
+
+
+MONTHS = {name: i for i, name in enumerate(
+    "January February March April May June July August September October November December".split(), 1)}
+MONTHS.update({name[:3]: i for name, i in list(MONTHS.items())})
+SIDECAR_DATE_KEYS = ("date", "meeting_date", "meetingDate")
+SIDECAR_TYPE_KEYS = ("type", "doc_type", "document_type", "docType")
+
+
+def first_present(meta: dict, keys: tuple[str, ...]):
+    for key in keys:
+        value = meta.get(key)
+        if value:
+            return value
+    return None
+
+
+def dates_in_text(text: str) -> list[str]:
+    """ISO dates mentioned in extracted PDF/agenda text, in first-seen order."""
+    found: list[str] = []
+
+    def add(year, month, day) -> None:
+        try:
+            stamp = date(int(year), int(month), int(day)).isoformat()
+        except ValueError:
+            return
+        if stamp not in found:
+            found.append(stamp)
+
+    for match in re.finditer(r"\b(20\d{2})-(\d{2})-(\d{2})\b", text):
+        add(match.group(1), match.group(2), match.group(3))
+    for match in re.finditer(r"\b([A-Za-z]{3,9})\s+(\d{1,2}),\s+(20\d{2})\b", text):
+        month = MONTHS.get(match.group(1)) or MONTHS.get(match.group(1)[:3].title())
+        if month:
+            add(match.group(3), month, match.group(2))
+    for match in re.finditer(r"\b(\d{1,2})/(\d{1,2})/(20\d{2}|\d{2})\b", text):
+        year = match.group(3)
+        if len(year) == 2:
+            year = "20" + year
+        add(year, match.group(1), match.group(2))
+    return found
+
+
+def preferred_dates_in_text(text: str) -> list[str]:
+    preferred: list[str] = []
+    for match in re.finditer(
+        r"DATE:\s*(?:[A-Za-z]+,\s*)?([A-Za-z]{3,9}\s+\d{1,2},\s+20\d{2}|\d{1,2}/\d{1,2}/(?:20\d{2}|\d{2})|20\d{2}-\d{2}-\d{2})",
+        text,
+        re.I,
+    ):
+        for day in dates_in_text(match.group(1)):
+            if day not in preferred:
+                preferred.append(day)
+    return preferred
+
+
+def document_text(path: Path) -> str:
+    suffix = path.suffix.lower()
+    if suffix == ".pdf" or path.read_bytes()[:4] == b"%PDF":
+        return extract_pdf_text(path)
+    if suffix in {".docx", ".doc"}:
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "peek.pdf"
+            convert_docx_to_pdf(path, pdf)
+            return extract_pdf_text(pdf)
+    return ""
+
+
+def infer_date_from_document(path: Path, bundle: dict, body: str) -> str | None:
+    text = document_text(path)
+    if not text.strip():
+        return None
+    preferred = preferred_dates_in_text(text)
+    if len(preferred) == 1:
+        return preferred[0]
+    found = preferred or dates_in_text(text)
+    if not found:
+        return None
+    known = {m["date"] for m in bundle.get("meetings") or [] if (m.get("body") or "bocc") == body}
+    matches = [day for day in found if day in known]
+    unique = list(dict.fromkeys(matches or found))
+    if len(unique) == 1:
+        return unique[0]
+    return None
 
 
 def infer_from_name(name: str) -> tuple[str | None, str | None]:
@@ -69,11 +154,16 @@ def load_sidecar(path: Path) -> dict:
 def ingest_file(path: Path, bundle: dict) -> dict:
     meta = load_sidecar(path)
     day, dtype = infer_from_name(path.name)
-    day = meta.get("date") or day
-    dtype = meta.get("type") or dtype or "agenda"
+    day = first_present(meta, SIDECAR_DATE_KEYS) or day
+    dtype = first_present(meta, SIDECAR_TYPE_KEYS) or dtype or "agenda"
     body = meta.get("body") or "bocc"
     if not day:
-        raise ValueError(f"Cannot infer meeting date from {path.name}; add a sidecar or rename the file.")
+        day = infer_date_from_document(path, bundle, body)
+    if not day:
+        raise ValueError(
+            f"Cannot infer meeting date from {path.name}; add a sidecar "
+            f"(date or meeting_date) or put the meeting date in the filename or document text."
+        )
     datetime.strptime(day, "%Y-%m-%d")  # reject impossible dates
     if dtype not in {"agenda", "packet", "minutes"} or body not in {"bocc", "pz"}:
         raise ValueError(f"unsupported type {dtype!r} or body {body!r}")

@@ -27,6 +27,32 @@ def make_pdf(text="hello", author=None):
     return out.getvalue()
 
 
+
+def make_text_pdf(text):
+    """A one-page PDF whose visible text pdftotext can read."""
+    content = f"BT /F1 12 Tf 72 720 Td ({text}) Tj ET".encode("latin-1", "replace")
+    objects = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R "
+        b"/Resources << /Font << /F1 5 0 R >> >> >>",
+        b"<< /Length %d >>stream\n" % len(content) + content + b"\nendstream",
+        b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    out = bytearray(b"%PDF-1.4\n")
+    offsets = []
+    for i, obj in enumerate(objects, 1):
+        offsets.append(len(out))
+        out += b"%d 0 obj\n" % i + obj + b"\nendobj\n"
+    xref = len(out)
+    out += b"xref\n0 %d\n" % (len(objects) + 1)
+    out += b"0000000000 65535 f \n"
+    for off in offsets:
+        out += b"%010d 00000 n \n" % off
+    out += b"trailer<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objects) + 1, xref)
+    return bytes(out)
+
+
 @pytest.fixture
 def site(tmp_path):
     root = tmp_path / "site"
@@ -289,3 +315,39 @@ def test_mailto_href(site):
     html = (site / "about/index.html").read_text(encoding="utf-8")
     assert ("mailto:arogers@grayco.org?subject=Please%20add%20me%20to%20the%20Board%20of%20County%20Commissioners"
             "%20agenda%20email%20list&amp;body=Hello%20Ms.%20Rogers%2C%0A%0A") in html
+
+def test_ingest_sidecar_aliases_and_pdf_text_date(site):
+    inc = site / "inbox/incoming"
+    # Sidecar aliases, filename has no date.
+    (inc / "packet.pdf").write_bytes(make_pdf("packet"))
+    (inc / "packet.meta.json").write_text(json.dumps(
+        {"meeting_date": "2026-12-15", "doc_type": "packet", "from": "secret@example.org"}))
+    assert run(site, "ingest_inbox.py").returncode == 0
+    raw = (site / "data/meetings.json").read_text(encoding="utf-8")
+    assert "secret@example.org" not in raw
+    assert (site / "docs/2026/2026-12-15/packet.pdf").exists()
+
+    # Date taken from the printed agenda when filename and sidecar have none.
+    (inc / "agenda.pdf").write_bytes(make_text_pdf("DATE: Monday, November 16, 2026"))
+    r = run(site, "ingest_inbox.py")
+    assert r.returncode == 0, r.stderr
+    assert (site / "docs/2026/2026-11-16/agenda.pdf").exists()
+
+    # Ambiguous dates that match more than one known meeting should fail.
+    (inc / "notes.pdf").write_bytes(make_text_pdf("November 16, 2026 and December 15, 2026"))
+    assert run(site, "ingest_inbox.py").returncode == 1
+    assert (inc / "notes.pdf").exists()
+
+
+def test_update_site_runs_full_chain(site):
+    r = run(site, "update_site.py")
+    assert r.returncode == 0, r.stderr + r.stdout
+    assert run(site, "check_site.py").returncode == 0
+
+
+def test_rebuild_workflow_is_scheduled_and_does_not_scrape():
+    text = (REPO / ".github/workflows/daily.yml").read_text(encoding="utf-8")
+    assert "python scripts/scrape.py" not in text
+    assert "cron:" in text
+    assert "update_site.py" in text
+    assert "never contacts grayco.org" in text or "never contact" in text
