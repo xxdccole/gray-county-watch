@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-04-17@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20260417T090000
 DTEND;TZID=America/Chicago:20260417T120000
 SUMMARY:Gray County Commission — 2026-04-17
@@ -40,7 +40,12 @@ DESCRIPTION:Gray County Commission — 2026-04-17\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/041726-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Friday\, April 17\, 2026\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
- , Troy Buller and Darrel Peterson\, Deputy County Clerk attending.
+ , Troy Buller and Darrel Peterson\, Deputy County Clerk attending. Mark th
+ en called the meeting to order in the courtroom at 9:31 a.m. They will be 
+ discussing the conditional use permit for Cimarron Energy Storage. NextEra
+  representatives did a presentation on the battery storage facility. Mike 
+ Waters said the school board signed the agreement of a one-time payment of
+  2.49 million from NextEra.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-04-17/
 SEQUENCE:0
 STATUS:CONFIRMED

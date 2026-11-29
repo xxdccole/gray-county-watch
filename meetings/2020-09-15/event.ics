@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2020-09-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20200915T090000
 DTEND;TZID=America/Chicago:20200915T120000
 SUMMARY:Gray County Commission — 2020-09-15
@@ -42,7 +42,10 @@ DESCRIPTION:Gray County Commission — 2020-09-15\nhttps://xxdccole.github.
  Tuesday\, September 15\, 2020\, at 9:00 a.m. with Mark Busch\, Glenn Oyler
   and Ashley Rogers\, County Clerk attending. Building permit #2020-042\, S
  cott Vander Hamm for an ag building on a tract in W/2 of Sec 01\, Twp 26S\
- ,
+ , Rng 30S\; was approved. Glenn moved to approve the application for John 
+ & Tiffany McPhail for a residential 50x80 shop. Orville seconded the motio
+ n. The motion carried. Orville moved to sign the agreement and Mark second
+ ed. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2020-09-15/
 SEQUENCE:0
 STATUS:CONFIRMED

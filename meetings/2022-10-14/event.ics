@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2022-10-14@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20221014T090000
 DTEND;TZID=America/Chicago:20221014T120000
 SUMMARY:Gray County Commission — 2022-10-14
@@ -39,9 +39,14 @@ DESCRIPTION:Gray County Commission — 2022-10-14\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2022/2022-10-14/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-129\n\nThe Gray County Board of Commissioners met in regular session on
-  Friday\,\nOctober 14\, 2022\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
- , and Ashley Rogers\,\nCounty Clerk attending. Building permit #2022-026\,
-  Abram Giesbrecht for a garage in the NW1/4 of
+  Friday\, October 14\, 2022\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\,
+  and Ashley Rogers\, County Clerk attending. Building permit #2022-026\, A
+ bram Giesbrecht for a garage in the NW1/4 of Sec 18\, Twp 25S\, Rng 30W\; 
+ was approved. Glenn moved to accept the bid of $5\,040.00 for Freelex chem
+ ical from Van Diest Supply. Mark seconded the motion. The motion carried. 
+ Payment will be from the Noxious Weed Budget. Glenn moved to accept the bi
+ d of $24\,637.60 for Glyphosate\, Esplanade\, and Vista chemical from Van 
+ Diest Supply. Mark seconded. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2022-10-14/
 SEQUENCE:0
 STATUS:CONFIRMED

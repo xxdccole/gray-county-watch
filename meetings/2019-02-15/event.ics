@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2019-02-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20190215T090000
 DTEND;TZID=America/Chicago:20190215T120000
 SUMMARY:Gray County Commission — 2019-02-15
@@ -39,9 +39,11 @@ DESCRIPTION:Gray County Commission — 2019-02-15\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2019/2019-02-15/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-28\n\nThe Gray County Board of Commissioners met in Regular Session on 
- Friday\, February 15\, 2019\, with\nMark Busch\, Glenn Oyler\, Orville Wil
- liams and Ashley Rogers County Clerk\, attending. Abatement #2018-073\, Va
- nessa Perez for $30.84 was approved.
+ Friday\, February 15\, 2019\, with Mark Busch\, Glenn Oyler\, Orville Will
+ iams and Ashley Rogers County Clerk\, attending. Abatement #2018-073\, Van
+ essa Perez for $30.84 was approved. Mark moved to sign the contracts. Orvi
+ lle seconded the motion. The motion carried. Orville moved to allow the be
+ er sales as requested. Glenn seconded the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2019-02-15/
 SEQUENCE:0
 STATUS:CONFIRMED

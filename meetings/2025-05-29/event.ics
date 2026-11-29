@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-05-29@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250529T090000
 DTEND;TZID=America/Chicago:20250529T120000
 SUMMARY:Gray County Commission — 2025-05-29
@@ -42,7 +42,11 @@ DESCRIPTION:Gray County Commission — 2025-05-29\nhttps://xxdccole.github.
   on Thursday\, May 29\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
  , Troy Buller and Ashley Rogers\, County Clerk attending. Abatements #2024
  -158\, Isaac & Renee Shriner for $44.98\; and #2024-160\, Peter Friesen fo
- r $19.04\; were approved.
+ r $19.04\; were approved. Mark moved to adopt Resolution No. 2025-08\, A R
+ esolution lifting the moratorium on suspension of certain types of conditi
+ onal use applications and consideration on any land within the unincorpora
+ ted area of Gray County. Troy seconded the motion. The motion carried. Mar
+ k moved to renew the plan and Glenn seconded. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-05-29/
 SEQUENCE:0
 STATUS:CONFIRMED

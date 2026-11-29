@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-04-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20260430T090000
 DTEND;TZID=America/Chicago:20260430T120000
 SUMMARY:Gray County Commission — 2026-04-30
@@ -40,9 +40,13 @@ DESCRIPTION:Gray County Commission — 2026-04-30\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/043026-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Thursday\, April 30\, 2026\, at 9:00 a.m. with Mark Busch\, Glenn Oyle
- r\, Troy Buller and Darrel Peterson\, Deputy County Clerk attending. He th
- en presented bids on tires. Troy moved to accept the bid of $28\,014.42 fr
- om Smith Oil for
+ r\, Troy Buller and Darrel Peterson\, Deputy County Clerk attending. Brice
+  Campbell from Invenergy was also present. They will also be starting 17% 
+ review out in the field as Eagle View won’t be available to fly for 2026
+ . Once the department head meeting concluded\, Brice with Invenergy presen
+ ted the amended Thresher Wind Agreements for approval. Brice Campbell then
+  informed the commission of a solar project they will be doing a condition
+ al use permit application for.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-04-30/
 SEQUENCE:0
 STATUS:CONFIRMED

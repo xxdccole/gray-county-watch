@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-03-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250331T090000
 DTEND;TZID=America/Chicago:20250331T120000
 SUMMARY:Gray County Commission — 2025-03-31
@@ -42,7 +42,12 @@ DESCRIPTION:Gray County Commission — 2025-03-31\nhttps://xxdccole.github.
  on Thursday\, March 27\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyler
  \, Troy Buller and Ashley Rogers\, County Clerk attending. Abatements #202
  4-073\, Scott Vanderhamm for $671.24\; and #2024-074\, Francisco Escarcega
-  for $153.94\; were approved.
+  for $153.94\; were approved. Mark moved to accept the bid of $3\,166.69 f
+ rom Century Business Technologies for a Ricoh SP 8400DN printer. Troy seco
+ nded the motion. The motion carried. Payment will be from the County Clerk
+ s tech fund. The bid is on file. Mark moved to accept the bid of $1\,250.0
+ 0 from Acid Remap LLC for the PPP Agency Protocol App. Troy seconded the m
+ otion.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-03-31/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2018-12-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20181231T090000
 DTEND;TZID=America/Chicago:20181231T120000
 SUMMARY:Gray County Commission — 2018-12-31
@@ -39,11 +39,14 @@ DESCRIPTION:Gray County Commission — 2018-12-31\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2018/2018-12-31/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-25\n\nThe Gray County Board of Commissioners met in Regular Session on 
- Monday\, December 31\, 2018\, with\nMark Busch\, Glenn Oyler\, Orville Wil
- liams and Ashley Rogers County Clerk\, attending. #2018-061\, Kevin Deaver
-  for $369.86\; #2018-062\, Kevin Deaver for $329.92\; #2018-063\, Kevin De
- aver for $289.70\; and #2018-0064\, Kurly Bird Properties for $366.78\; we
- re approved.
+ Monday\, December 31\, 2018\, with Mark Busch\, Glenn Oyler\, Orville Will
+ iams and Ashley Rogers County Clerk\, attending. Payments by funds were: P
+ ayroll $78\,056.23 County General 14\,476.88 Road & Bridge 36\,922.13 Spec
+ ial Bridge 6\,518.13 Landfill 70.35 Noxious Weed 80.02 County Health 2\,72
+ 8.87 Special Health 96.01 Ambulance 628.19 PSAP 911E 152.57 Appraiser 361.
+ 83 Rural Fire District 7\,697.91 Glenn Oyler moved to adopt Resolution No.
+  2018-15 Transferring any unused funds as per audit from the Road & Bridge
+  Fund to the Special Highway Fund. Orville Williams seconded the motion.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2018-12-31/
 SEQUENCE:0
 STATUS:CONFIRMED

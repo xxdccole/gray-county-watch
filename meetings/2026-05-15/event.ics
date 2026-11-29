@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-05-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20260515T090000
 DTEND;TZID=America/Chicago:20260515T120000
 SUMMARY:Gray County Commission — 2026-05-15
@@ -40,8 +40,13 @@ DESCRIPTION:Gray County Commission — 2026-05-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/051526-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Friday\, May 15\, 2026\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, 
- Troy Buller and Ashley Rogers\, County Clerk attending. & part of 6 in Sec
-  11\, Twp 26S\, Rng 28W\; were approved.
+ Troy Buller and Ashley Rogers\, County Clerk attending. Payments by funds 
+ were: Payroll $99\,077.74 County General 45\,548.49 Road & Bridge 34\,568.
+ 40 Special Bridge 19\,103.60 Landfill 34\,415.71 Noxious Weed 4\,398.07 Co
+ unty Health 495.31 Special Health 753.03 Ambulance 8\,659.03 PSAP 911E 750
+ .91 Appraiser 1\,642.08 Election 35.68 Payroll Holding 104\,295.71 Rural F
+ ire District 4\,495.73 Andi Curtiss made public comment with her concerns 
+ about the proposed solar project.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-05-15/
 SEQUENCE:0
 STATUS:CONFIRMED

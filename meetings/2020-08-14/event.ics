@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2020-08-14@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20200814T090000
 DTEND;TZID=America/Chicago:20200814T120000
 SUMMARY:Gray County Commission — 2020-08-14
@@ -38,13 +38,15 @@ DESCRIPTION:Gray County Commission — 2020-08-14\nhttps://xxdccole.github.
  io/gray-county-watch/meetings/2020-08-14/\nMinutes: https://xxdccole.githu
  b.io/gray-county-watch/docs/2020/2020-08-14/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
- ng-70\n\nThe Abstract of Votes Cast is on file.\n\n_______________________
- __________________\nChairman\n\nAttest: __________________________________
- _\nCounty Clerk\n\nThe Gray County Board of Commissioners met in Regular S
- ession on Friday\, August 14\, 2020\, at 9:00 a.m. with Mark Busch\, Glenn
-  Oyler\, Orville Williams and Ashley Rogers\, County Clerk attending. The 
- Public Hearing for the 2020 Budget was held. There were no comments from t
- he public. The budget was approved as published.
+ ng-70\n\nAttest: ___________________________________ The Gray County Board
+  of Commissioners met in Regular Session on Friday\, August 14\, 2020\, at
+  9:00 a.m. with Mark Busch\, Glenn Oyler\, Orville Williams and Ashley Rog
+ ers\, County Clerk attending. Payments by funds were: Payroll $83\,019.04 
+ County General 35\,072.63 Road & Bridge 59\,390.46 Special Bridge 14\,600.
+ 00 Landfill 38\,766.16 Noxious Weed 8\,482.78 County Health 3\,877.57 Spec
+ ial Health 698.74 Ambulance 4\,000.55 PSAP 911E 455.83 Appraiser 618.44 El
+ ection 2\,715.50 Payroll Holding 498.07 Employee Benefit 70.00 Rural Fire 
+ District 4\,120.86 The Public Hearing for the 2020 Budget was held.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2020-08-14/
 SEQUENCE:0
 STATUS:CONFIRMED

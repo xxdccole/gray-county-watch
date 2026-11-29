@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2021-10-29@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20211029T090000
 DTEND;TZID=America/Chicago:20211029T120000
 SUMMARY:Gray County Commission — 2021-10-29
@@ -42,7 +42,8 @@ DESCRIPTION:Gray County Commission — 2021-10-29\nhttps://xxdccole.github.
   Friday\, October 29\, 2021\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\,
   and Ashley Rogers\, County Clerk attending. Building permit #2021-053\, M
  atthew Stein for storage on a tract in the NE1/4 Sec 22\, Twp 24S\, Rng 29
- W\; was approved.
+ W\; was approved. He presented (1) Road Crossing Permit which was approved
+ .
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2021-10-29/
 SEQUENCE:0
 STATUS:CONFIRMED

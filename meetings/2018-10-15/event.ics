@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2018-10-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20181015T090000
 DTEND;TZID=America/Chicago:20181015T120000
 SUMMARY:Gray County Commission — 2018-10-15
@@ -39,10 +39,12 @@ DESCRIPTION:Gray County Commission — 2018-10-15\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2018/2018-10-15/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-20\n\nThe Gray County Board of Commissioners met in Regular Session on 
- Monday\, October 15\, 2018\, with\nMark Busch\, Glenn Oyler\, Orville Will
- iams and Ashley Rogers County Clerk\, attending. After consideration\, Gle
- nn moved to adopt Resolution No. 2018-13\, a Resolution to approve the Con
- ditional
+ Monday\, October 15\, 2018\, with Mark Busch\, Glenn Oyler\, Orville Willi
+ ams and Ashley Rogers County Clerk\, attending. After consideration\, Glen
+ n moved to adopt Resolution No. 2018-13\, a Resolution to approve the Cond
+ itional Use Permit. Orville seconded the motion. The motion carried. Glenn
+  moved to approve the application. Mark seconded the motion. The motion ca
+ rried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2018-10-15/
 SEQUENCE:0
 STATUS:CONFIRMED

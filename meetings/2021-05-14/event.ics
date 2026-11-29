@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2021-05-14@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20210514T090000
 DTEND;TZID=America/Chicago:20210514T120000
 SUMMARY:Gray County Commission — 2021-05-14
@@ -39,10 +39,13 @@ DESCRIPTION:Gray County Commission — 2021-05-14\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2021/2021-05-14/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-91\n\nThe Gray County Board of Commissioners met in Regular Session on 
- Friday\, May 14\, 2021\, at 9:00 a.m.\nwith Mark Busch\, Glenn Oyler\, and
-  Ashley Rogers\, County Clerk attending. Abatements #2020-117\, Gates Kans
- as Farm for $361.92\; and #2020-118\, American Warrior for $1\,067.96\; we
- re approved.
+ Friday\, May 14\, 2021\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, and 
+ Ashley Rogers\, County Clerk attending. Building permits #2021-031\, Johan
+  Peters for an attached garage on a tract in the SE1/4 of Sec 5\, Twp 27S\
+ , Rng 29W\; #2021-032\, Johan Neudorf for a garage in Lot 1 Blk 1 Teichroe
+ b 2nd Addition\; and #2021-033\, Southern Star Central Gas Pipeline for a 
+ PLC for Cooling Fans Control on the SW1/4 of NW/4 of Sec 25\, Twp 28S\, Rn
+ g 29W\; were approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2021-05-14/
 SEQUENCE:0
 STATUS:CONFIRMED

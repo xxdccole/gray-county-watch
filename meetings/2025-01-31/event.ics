@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-01-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250131T090000
 DTEND;TZID=America/Chicago:20250131T120000
 SUMMARY:Gray County Commission — 2025-01-31
@@ -39,9 +39,12 @@ DESCRIPTION:Gray County Commission — 2025-01-31\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2025/2025-01-31/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/13125-county-commissioners
  -meeting\n\nThe Gray County Board of Commissioners met in regular session 
- on\nFriday\, January 31\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyle
- r\, Troy\nBuller and Ashley Rogers\, County Clerk attending. and #2024-054
- \, Peter Enns for $1\,220.84\; were approved.
+ on Friday\, January 31\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyler
+ \, Troy Buller and Ashley Rogers\, County Clerk attending. Also present we
+ re Brice Campbell and Jana Matthews and legal representation from Invenerg
+ y. Invenergy expressed their concerns about the Moratorium as they have wi
+ nd projects in the works. Commission asked when they plan to start constru
+ ction and Invenergy said approx.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-01-31/
 SEQUENCE:0
 STATUS:CONFIRMED

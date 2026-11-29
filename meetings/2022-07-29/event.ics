@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2022-07-29@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20220729T090000
 DTEND;TZID=America/Chicago:20220729T120000
 SUMMARY:Gray County Commission — 2022-07-29
@@ -39,11 +39,14 @@ DESCRIPTION:Gray County Commission — 2022-07-29\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2022/2022-07-29/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-123\n\nThe Gray County Board of Commissioners met in regular session on
-  Friday\, July 29\, 2022\, at 9:00 a.m.\nwith Mark Busch\, Glenn Oyler\, a
- nd Ashley Rogers\, County Clerk attending. The portable ones they have nee
- d to be replaced. He presented a bid for three new ones. Glenn moved to ac
- cept the bid of $1\,935.37 for (3) portable suction units from Bound Tree 
- Medical. Mark seconded the motion.
+  Friday\, July 29\, 2022\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, an
+ d Ashley Rogers\, County Clerk attending. Glenn moved to accept the bid of
+  $1\,935.37 for (3) portable suction units from Bound Tree Medical. Mark s
+ econded the motion. The motion carried. Payment will be out of the Ambulan
+ ce fund. The bid is on file. Glenn moved to accept the bid of $7\,090.71 f
+ or (29) coats from Bound Tree Medical. Mark seconded the motion. The motio
+ n carried. Payment will be from the special equipment funds. The bid is on
+  file.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2022-07-29/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-01-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20240131T090000
 DTEND;TZID=America/Chicago:20240131T120000
 SUMMARY:Gray County Commission — 2024-01-31
@@ -44,7 +44,9 @@ DESCRIPTION:Gray County Commission — 2024-01-31\nhttps://xxdccole.github.
  s #2023-052\, Andrew Yost for $1\,359.12\; #2023-053\, Christopher Coghill
   for $268.56\; #2023-054\, Richard Flores for $1\,246.84\; #2023-055\, DKC
   Investments for $259.60\; and #2023-056\, Douglas Cofer for $160.54\; wer
- e approved.
+ e approved. He presented (3) road crossing permits which were approved. De
+ cision was made to purchase the rock from Huber Sand for $32.00 per ton fo
+ r $150\,000.00. Mark moved to approve the expense and Glenn seconded.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-01-31/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2021-04-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20210430T090000
 DTEND;TZID=America/Chicago:20210430T120000
 SUMMARY:Gray County Commission — 2021-04-30
@@ -39,9 +39,12 @@ DESCRIPTION:Gray County Commission — 2021-04-30\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2021/2021-04-30/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-90\n\nThe Gray County Board of Commissioners met in Regular Session on 
- Friday\, April 30\, 2021\, at 9:00 a.m.\nwith Mark Busch\, Glenn Oyler\, a
- nd Ashley Rogers\, County Clerk attending. Abatement #2020-115\, Ravl Bail
- on for $193.96\; was approved.
+ Friday\, April 30\, 2021\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, an
+ d Ashley Rogers\, County Clerk attending. Abatement #2020-115\, Ravl Bailo
+ n for $193.96\; was approved. Building permits #2021-029\, Frank Stokes fo
+ r a lean to on a tract in the NW1/4 of Sec 27\, Twp 26S\, Rng 28W\; and #2
+ 021-030\, Carl Leatherwood for a foundation to set a house on a tract in t
+ he N/2 of Sec 14\, Twp 26S\, Rng 27W\; were approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2021-04-30/
 SEQUENCE:0
 STATUS:CONFIRMED

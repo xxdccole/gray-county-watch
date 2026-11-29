@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2020-01-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20200115T090000
 DTEND;TZID=America/Chicago:20200115T120000
 SUMMARY:Gray County Commission — 2020-01-15
@@ -39,8 +39,12 @@ DESCRIPTION:Gray County Commission — 2020-01-15\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2020/2020-01-15/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-51\n\nOn January 15\, 2020\, the Gray County Board of County Commission
- ers met in Cimarron. Building permit #2020-001\, Kenneth Miller for a gara
- ge on the NE/4 of Sec 5\, Twp 28S\, Rng 27W\; was approved.
+ ers met in Cimarron. She also discussed the conditional use permit for Loe
+ wen Farms. After consideration\, Glenn moved to adopt Resolution No. 2020-
+ 03\, a Resolution to approve the Conditional Use Permit. Orville seconded 
+ the motion. The motion carried. Mark moved to adopt Resolution No. 2020-04
+  Authorizing Participation in Rural Opportunity Zone Student Loan Repaymen
+ t Program. Glenn seconded the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2020-01-15/
 SEQUENCE:0
 STATUS:CONFIRMED

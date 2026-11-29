@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-08-29@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250829T090000
 DTEND;TZID=America/Chicago:20250829T120000
 SUMMARY:Gray County Commission — 2025-08-29
@@ -40,9 +40,11 @@ DESCRIPTION:Gray County Commission — 2025-08-29\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/082925-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Friday\, August 29\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyler
- \, Troy Buller and Ashley Rogers\, County Clerk attending. Rng 29W\; and #
- 2025-008\, Helena Agri Enterprises\, LLC for a seed storage warehouse in t
- he SE 40 of the SE of Sec 14\, Twp 26S\, Rng 28W\; were approved.
+ \, Troy Buller and Ashley Rogers\, County Clerk attending. Troy moved to a
+ pprove the budget as published and Glenn seconded. The motion carried. Gle
+ nn moved to approve the budget as published and Troy seconded. The motion 
+ carried. Mark moved to sign the agreement and Troy seconded. The motion ca
+ rried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-08-29/
 SEQUENCE:0
 STATUS:CONFIRMED

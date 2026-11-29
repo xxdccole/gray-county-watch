@@ -23,6 +23,7 @@ from common import (  # noqa: E402
     public_url, rel_posix, today_local, write_if_changed,
 )
 from icsutil import event_summary, google_template_url, utc_stamp, vcalendar, vevent  # noqa: E402
+from index_minutes import build_indexes  # noqa: E402
 
 NOW = datetime.now(TZ)
 TODAY = today_local().isoformat()
@@ -228,6 +229,7 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
       </a>
       <nav>
         <a href="{escape(public_url('', config))}">Meetings</a>
+        <a href="{escape(public_url('topics/', config))}">Index</a>
         <a href="{escape(public_url('schedule/', config))}">Schedule</a>
         <a href="{escape(public_url('about/', config))}">About</a>
         {follow_nav}
@@ -406,13 +408,142 @@ def build_meeting_page(meeting: dict, config: dict) -> None:
     write(ROOT / ics_rel, vcalendar(cal_name, [ev], public_url(ics_rel, config)))
 
 
-def build_index(meetings: list[dict], config: dict) -> None:
-    years = sorted({m["date"][:4] for m in meetings}, reverse=True)
+def is_placeholder_pz(meeting: dict) -> bool:
+    return (
+        meeting.get("body") == "pz"
+        and not any((d or {}).get("sha256") for d in (meeting.get("documents") or {}).values())
+        and not (meeting.get("summary") or {}).get("short")
+    )
+
+
+def held_archive_meetings(meetings: list[dict]) -> list[dict]:
+    """Minutes listing: held meetings with date <= today, no bare P&Z placeholders."""
+    return [m for m in meetings if m["date"] <= TODAY and not is_placeholder_pz(m)]
+
+
+def index_pin(config: dict, years: list[str]) -> str:
+    year_links = "".join(
+        f'<li><a href="{escape(public_url(f"years/{y}/", config))}">{escape(y)}</a></li>'
+        for y in years
+    )
+    return f"""
+      <section id="indexes" class="indexes" aria-labelledby="indexes-heading">
+        <h2 id="indexes-heading">Index</h2>
+        <div class="index-pin">
+          <article class="index-card">
+            <h3>Topic index</h3>
+            <p>Browse the minutes by subject, including energy projects, conditional use permits, roads, budget, and zoning.</p>
+            <p><a href="{escape(public_url('topics/', config))}">Open the topic index</a></p>
+          </article>
+          <article class="index-card">
+            <h3>Resolutions and ordinances</h3>
+            <p>Resolutions and ordinances recorded in the minutes, with votes when those could be extracted.</p>
+            <p><a href="{escape(public_url('resolutions/', config))}">Open the resolutions index</a></p>
+          </article>
+          <article class="index-card">
+            <h3>Year index</h3>
+            <p>Held meetings grouped by year.</p>
+            <ul class="year-links">{year_links}</ul>
+          </article>
+        </div>
+      </section>
+"""
+
+
+def meeting_href(meeting: dict, config: dict) -> str:
+    return public_url(meeting_page_path(meeting).replace("index.html", ""), config)
+
+
+def build_topic_pages(meetings: list[dict], config: dict, index: dict) -> None:
+    toc = []
+    sections = []
+    for topic in index.get("topics") or []:
+        toc.append(
+            f'<li><a href="#{escape(topic["id"])}">{escape(topic["label"])}</a> '
+            f'<span class="muted">({len(topic["meetings"])})</span></li>'
+        )
+        items = []
+        for row in topic["meetings"]:
+            href = public_url(meeting_page_path(row).replace("index.html", ""), config)
+            snippet = (row.get("snippets") or [""])[0]
+            src = " (agenda)" if row.get("source") == "agenda" else ""
+            items.append(
+                f'<li><a href="{escape(href)}">{escape(row["date"])} — {escape(row.get("title") or "Meeting")}</a>'
+                f"{escape(src)}"
+                + (f'<div class="res-meta">{escape(snippet)}</div>' if snippet else "")
+                + "</li>"
+            )
+        sections.append(
+            f'<section id="{escape(topic["id"])}">'
+            f'<h2>{escape(topic["label"])}</h2>'
+            f'<p class="muted">{escape(topic.get("blurb") or "")} {len(topic["meetings"])} meetings.</p>'
+            f'<ul>{"".join(items)}</ul>'
+            "</section>"
+        )
+    body = f"""
+  <main>
+    <div class="wrap">
+      <h1>Topic index</h1>
+      <p>Subjects found in the official Gray County Commission minutes (and agendas when minutes are not yet on file), 2018 to the present. Each date links to the meeting page. This index is generated from the document text; the PDFs remain the official record.</p>
+      <ul class="topic-list">{"".join(toc)}</ul>
+      {"".join(sections)}
+    </div>
+  </main>
+"""
+    write(ROOT / "topics" / "index.html", html_page(
+        config, "Topic index", body,
+        description="Index of topics in Gray County Commission minutes, 2018 to the present.",
+        path="topics/index.html",
+    ))
+
+
+def build_resolutions_page(meetings: list[dict], config: dict, index: dict) -> None:
     rows = []
-    for m in meetings:
-        if m.get("body") == "pz" and not any((d or {}).get("sha256") for d in (m.get("documents") or {}).values()) and not (m.get("summary") or {}).get("short"):
-            # P&Z dates generated from the published rule live on the schedule/calendar, not the document archive
-            continue
+    items = sorted(index.get("resolutions") or [], key=lambda r: (r["date"], r["kind"], r["number"]), reverse=True)
+    for r in items:
+        href = public_url(meeting_page_path(r).replace("index.html", ""), config)
+        vote = r.get("vote") or {}
+        if vote:
+            result = vote.get("result") or ""
+            vote_txt = f'{vote.get("moved_by") or ""} moved; {vote.get("seconded_by") or ""} seconded'
+            if result:
+                vote_txt += f"; {result}"
+            vote_txt = vote_txt.replace("The motion ", "motion ").rstrip(".") + "."
+        else:
+            vote_txt = ""
+        title = r.get("title") or ""
+        meeting_label = r.get("meeting_title") or "Meeting"
+        rows.append(
+            f'<tr><td>{escape(r["date"])}</td>'
+            f'<td>{escape(r["kind"])} {escape(r["number"])}</td>'
+            f'<td>{escape(title)}</td>'
+            f'<td class="res-meta">{escape(vote_txt)}</td>'
+            f'<td><a href="{escape(href)}">{escape(meeting_label)}</a></td></tr>'
+        )
+    body = f"""
+  <main>
+    <div class="wrap">
+      <h1>Resolutions and ordinances</h1>
+      <p>Resolutions and ordinances mentioned in the official minutes, 2018 to the present. Vote language is included when a mover, seconder, and outcome could be extracted from the same meeting text. The PDFs remain the official record.</p>
+      <table class="res-table">
+        <thead><tr><th>Date</th><th>Number</th><th>Title</th><th>Vote</th><th>Meeting</th></tr></thead>
+        <tbody>{"".join(rows) or '<tr><td colspan="5" class="muted">No resolutions were extracted from the minutes on file.</td></tr>'}</tbody>
+      </table>
+    </div>
+  </main>
+"""
+    write(ROOT / "resolutions" / "index.html", html_page(
+        config, "Resolutions and ordinances", body,
+        description="Index of resolutions and ordinances recorded in Gray County Commission minutes.",
+        path="resolutions/index.html",
+    ))
+
+
+def build_index(meetings: list[dict], config: dict) -> None:
+    archive = held_archive_meetings(meetings)
+    years = sorted({m["date"][:4] for m in archive}, reverse=True)
+    rows = []
+    for m in archive:
         href = public_url(meeting_page_path(m).replace("index.html", ""), config)
         search = " ".join(filter(None, [
             m.get("title"), m["date"], m.get("body"),
@@ -453,7 +584,9 @@ def build_index(meetings: list[dict], config: dict) -> None:
   {from_facebook_section(config)}
   <main>
     <div class="wrap">
+      {index_pin(config, years)}
       <h2>Meeting archive</h2>
+      <p class="muted">Held meetings through {escape(long_date(TODAY))}. Upcoming meetings are listed on the <a href="{escape(public_url('schedule/', config))}">schedule page</a> only.</p>
       <div class="filters">
         <input type="search" data-filter-q placeholder="Search titles and summaries" aria-label="Search meetings">
         <select data-filter-year aria-label="Year"><option value="">All years</option>{year_opts}</select>
@@ -565,7 +698,7 @@ def build_about(config: dict) -> None:
 
 def build_year_pages(meetings: list[dict], config: dict) -> None:
     by_year = defaultdict(list)
-    for m in meetings:
+    for m in held_archive_meetings(meetings):
         by_year[m["date"][:4]].append(m)
     for year, items in by_year.items():
         items = sorted(items, key=lambda m: (m["date"], m.get("body") or ""), reverse=True)
@@ -574,7 +707,6 @@ def build_year_pages(meetings: list[dict], config: dict) -> None:
             f'<td><a href="{escape(public_url(meeting_page_path(m).replace("index.html",""), config))}">{escape(m.get("title") or "Meeting")}</a></td>'
             f'<td>{doc_links(m, config)}</td></tr>'
             for m in items
-            if not (m.get("body") == "pz" and not any((d or {}).get("sha256") for d in (m.get("documents") or {}).values()) and not (m.get("summary") or {}).get("short"))
         )
         body = f"""
   <main>
@@ -643,8 +775,8 @@ def build_feed_and_sitemap(meetings: list[dict], config: dict) -> None:
 </feed>
 """
     write(ROOT / "feed.xml", feed)
-    pages = ["index.html", "schedule/index.html", "about/index.html", "calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"]
-    years = {m["date"][:4] for m in meetings}
+    pages = ["index.html", "schedule/index.html", "about/index.html", "topics/index.html", "resolutions/index.html", "calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"]
+    years = {m["date"][:4] for m in held_archive_meetings(meetings)}
     pages += [f"years/{y}/index.html" for y in sorted(years)]
     pages += [meeting_page_path(m) for m in meetings]
     urls = "\n".join(
@@ -670,6 +802,8 @@ Site: {base_url(config)}
 Schedule and calendars: {public_url('schedule/', config)}
 Atom feed: {public_url('feed.xml', config)}
 ICS: {public_url('calendars/bocc.ics', config)}, {public_url('calendars/pz.ics', config)}, {public_url('calendars/all.ics', config)}
+Topic index: {public_url('topics/', config)}
+Resolutions index: {public_url('resolutions/', config)}
 """
     write(ROOT / "llms.txt", llms)
 
@@ -677,7 +811,7 @@ ICS: {public_url('calendars/bocc.ics', config)}, {public_url('calendars/pz.ics',
 def prune() -> int:
     """Delete generated pages whose meeting is no longer published."""
     removed = 0
-    for top in ("meetings", "years"):
+    for top in ("meetings", "years", "topics", "resolutions"):
         for path in sorted((ROOT / top).rglob("*")):
             if path.is_file() and path.name in ("index.html", "event.ics") and rel_posix(path) not in OUTPUTS:
                 path.unlink()
@@ -703,9 +837,12 @@ def main() -> None:
     schedule = load_schedule()
     if STATE_PATH.exists():
         OLD_STATE = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    indexes = build_indexes(meetings, today=TODAY)
     for m in meetings:
         build_meeting_page(m, config)
     build_index(meetings, config)
+    build_topic_pages(meetings, config, indexes)
+    build_resolutions_page(meetings, config, indexes)
     build_schedule(meetings, config, schedule)
     build_about(config)
     build_year_pages(meetings, config)

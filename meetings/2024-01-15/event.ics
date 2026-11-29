@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-01-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20240115T090000
 DTEND;TZID=America/Chicago:20240115T120000
 SUMMARY:Gray County Commission — 2024-01-15
@@ -40,7 +40,10 @@ DESCRIPTION:Gray County Commission — 2024-01-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-161\n\nOn January 15\, 2024\, the Gray County Board of County Commissio
  ners met in Cimarron. Abatement #2023-051\, Miguel Agundis for $527.02\; w
- as approved.
+ as approved. The initial set up will cost $2\,195.00 and will be a yearly 
+ fee of $2\,400.00. Orville moved to approve the expense and Mark seconded.
+  The motion carried. Payment will be out of the Sheriffs Budget. Mark move
+ d to adopt the resolution and Orville seconded. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-01-15/
 SEQUENCE:0
 STATUS:CONFIRMED

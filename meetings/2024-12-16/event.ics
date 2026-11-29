@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-12-16@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20241216T090000
 DTEND;TZID=America/Chicago:20241216T120000
 SUMMARY:Gray County Commission — 2024-12-16
@@ -40,8 +40,13 @@ DESCRIPTION:Gray County Commission — 2024-12-16\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/121624-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Monday\, December 16\, 2024\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
- er\, and Ashley Rogers\, County Clerk attending. Building permit #2024-027
- \, Bobby Becker for a privacy fence on a Tract in the NE1/4 of Sec 14\,
+ er\, and Ashley Rogers\, County Clerk attending. Mark moved to accept the 
+ bid of $3\,799.77 for (2) Motorola Mobile APX6500 700/800 radios from Sunn
+ y Communications LLC. Glenn seconded the motion. The motion carried. Payme
+ nt will be from the Ambulance budget. The bid is on file. Glenn then moved
+  to accept the bid of $66\,835.88 for (1) MTS Power Load Cot from Stryker.
+  Mark seconded the motion. The motion carried. Payment will be from the Am
+ bulance account in the Equipment Reserve fund and the Ambulance budget.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-12-16/
 SEQUENCE:0
 STATUS:CONFIRMED

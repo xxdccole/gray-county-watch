@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-05-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20240515T090000
 DTEND;TZID=America/Chicago:20240515T120000
 SUMMARY:Gray County Commission — 2024-05-15
@@ -40,7 +40,13 @@ DESCRIPTION:Gray County Commission — 2024-05-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-169\n\nThe Gray County Board of Commissioners met in regular session on
   Wednesday\, May 15\, 2024\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, 
- and Ashley Rogers\, County Clerk attending.
+ and Ashley Rogers\, County Clerk attending. Abatements #2023-084\, Brent N
+ ash for $288.24\; and #2023-085\, Brandy Jones for $237.20\; were approved
+ . Mark moved to accept the bid of $23\,692.96 for (2) Q Core IV Pumps and 
+ (2) Automatic Transport Ventilators from QuadMed Inc. Glenn seconded the m
+ otion. The motion carried. Payment will be from the ambulance account in t
+ he Equipment Reserve Fund. The bid is on file. Glenn moved to accept the b
+ id of $1\,485.00 for a GSI 18 hearing machine from E3 Diagnostics.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-05-15/
 SEQUENCE:0
 STATUS:CONFIRMED

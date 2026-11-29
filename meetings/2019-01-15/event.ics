@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2019-01-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20190115T090000
 DTEND;TZID=America/Chicago:20190115T120000
 SUMMARY:Gray County Commission — 2019-01-15
@@ -39,8 +39,13 @@ DESCRIPTION:Gray County Commission — 2019-01-15\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2019/2019-01-15/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-26\n\nOn January 15\, 2019\, the Gray County Board of County Commission
- ers met in Cimarron. Robert Unruh for $291.78\; and #2018-069\, Schmidtber
- ger Family Investments for $209.86\; were approved.
+ ers met in Cimarron. Glenn moved to approve Resolution #’s 2019-03 and 2
+ 019-04 Erecting stop signs at the intersection of GG Rd & 15 Rd and at the
+  intersection of FF Rd & 22 Rd. Mark seconded the motion. The motion carri
+ ed. Sean informed the commissioners that AV Energy got the fuel bid for 20
+ 19. Commissioners signed the agreement with KDOT to treat noxious weeds. T
+ he cost will be $83\,218.80. Mark moved to sign the agreement and Orville 
+ seconded. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2019-01-15/
 SEQUENCE:0
 STATUS:CONFIRMED

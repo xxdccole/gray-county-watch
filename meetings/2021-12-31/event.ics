@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2021-12-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20211231T090000
 DTEND;TZID=America/Chicago:20211231T120000
 SUMMARY:Gray County Commission — 2021-12-31
@@ -40,9 +40,14 @@ DESCRIPTION:Gray County Commission — 2021-12-31\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-107\n\nThe Gray County Board of Commissioners met in Regular Session on
   Friday\, December 31\, 2021\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
- , Orville Williams and Ashley Rogers\, County Clerk attending. Building pe
- rmit #2021-059\, Butch McPhail for a mobile home on a tract in SW1/4 of Se
- c 25\, Twp 26S\,
+ , Orville Williams and Ashley Rogers\, County Clerk attending. Payments by
+  funds were: Payroll $80\,808.22 County General 43\,316.43 Road & Bridge 2
+ 5\,801.05 Special Highway 75\,900.00 Landfill 16\,690.70 Noxious Weed 18\,
+ 903.97 County Health 800.62 Special Health 3\,516.41 Ambulance 3\,344.73 A
+ ppraiser 100.00 Equipment Reserve 3\,955.76 Payroll Holding 333.19 Rural F
+ ire District 1\,550.00 Brian Beavers and Claudette Beavers entered the mee
+ ting at 9:00 a.m. They had public comment on the Huber Sand Conditional Us
+ e Permit.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2021-12-31/
 SEQUENCE:0
 STATUS:CONFIRMED

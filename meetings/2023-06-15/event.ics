@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2023-06-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20230615T090000
 DTEND;TZID=America/Chicago:20230615T120000
 SUMMARY:Gray County Commission — 2023-06-15
@@ -42,7 +42,10 @@ DESCRIPTION:Gray County Commission — 2023-06-15\nhttps://xxdccole.github.
   Thursday\, June 15\, 2023\, at 9:00 a.m. with Mark Busch\, Glenn Oyler an
  d Ashley Rogers\, County Clerk attending. Mark then moved to approve membe
  rship to Great Plains Development. Glenn seconded the motion. The motion c
- arried.
+ arried. Orville then moved to adopt Resolution #2023-07\, A Resolution Est
+ ablishing a Schedule of Landfill Fees. Mark seconded the motion. The motio
+ n carried. Mark moved to adopt Resolution #2023-06\, A Resolution to Waive
+  GAAP Requirements. Glenn seconded the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2023-06-15/
 SEQUENCE:0
 STATUS:CONFIRMED

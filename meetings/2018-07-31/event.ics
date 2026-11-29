@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2018-07-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20180731T090000
 DTEND;TZID=America/Chicago:20180731T120000
 SUMMARY:Gray County Commission — 2018-07-31
@@ -39,8 +39,13 @@ DESCRIPTION:Gray County Commission — 2018-07-31\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2018/2018-07-31/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-14\n\nThe Gray County Board of Commissioners met in Regular Session on 
- Tuesday\, July 31\, 2018\, with Mark\nBusch\, Glenn Oyler\, Orville Willia
- ms and Ashley Rogers County Clerk\, attending.
+ Tuesday\, July 31\, 2018\, with Mark Busch\, Glenn Oyler\, Orville William
+ s and Ashley Rogers County Clerk\, attending. Glenn moved to accept the bi
+ d of $1\,090.00 for the electrical work from Kugler Electric. Mark seconde
+ d the motion. The motion carried. Payment will be from the Appraisers Fund
+ . The bid is on file. The one-time fee will be $1\,000.00. Mark moved to a
+ ccept the bid. Orville seconded the motion. The motion carried. Payment wi
+ ll be from the Appraisers Fund. The bid is on file.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2018-07-31/
 SEQUENCE:0
 STATUS:CONFIRMED

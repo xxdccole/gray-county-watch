@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2022-04-04@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20220404T090000
 DTEND;TZID=America/Chicago:20220404T120000
 SUMMARY:Gray County Commission — 2022-04-04
@@ -39,11 +39,14 @@ DESCRIPTION:Gray County Commission — 2022-04-04\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2022/2022-04-04/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-114\n\nThe Gray County Board of Commissioners met in regular session on
-  Monday\, April 4\, 2022\, at 9:00 a.m.\nwith Mark Busch\, Glenn Oyler\, O
- rville Williams and Ashley Rogers\, County Clerk attending. Abatements #20
- 21-065\, Secretary of Transportation for $886.58\; #2021-066\, Secretary o
- f Transportation for $3.43\; #2021-070\, Chad Moody for $36.00\; and #2021
- -071\, Chad Moody for $36.00\; were approved.
+  Monday\, April 4\, 2022\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, Or
+ ville Williams and Ashley Rogers\, County Clerk attending. Building permit
+ s #2022-06\, David Loepky for a home in the SE1/4 of Sec 30\, Twp 28S\, Rn
+ g 28W\; and #2022-07\, Greg Millershaski for storage in the W/2 of Sec 14\
+ , Twp 26S\, Rng 29W were approved. Orville moved to accept the bid of $974
+ .20 from Davis Salisbury Floorcovering for Karndean Art Select Vinyl Squar
+ es 18x24. Glenn seconded the motion. The motion carried. Payment will be f
+ rom the health department budget.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2022-04-04/
 SEQUENCE:0
 STATUS:CONFIRMED

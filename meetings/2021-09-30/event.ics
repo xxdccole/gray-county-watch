@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2021-09-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20210930T090000
 DTEND;TZID=America/Chicago:20210930T120000
 SUMMARY:Gray County Commission — 2021-09-30
@@ -40,9 +40,13 @@ DESCRIPTION:Gray County Commission — 2021-09-30\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-101\n\nThe Gray County Board of Commissioners met in Regular Session on
   Thursday\, September 30\, 2021\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
- er\, and Ashley Rogers\, County Clerk attending. Discussion then went back
-  to the bridge project. Mark moved to accept and sign the Authority to Awa
- rd
+ er\, and Ashley Rogers\, County Clerk attending. Building permits #2021-05
+ 1\, Elwon Wilson for a garage and addition on a tract in Sec 17\, Twp 29S\
+ , Rng 29W\; and #2021-052\, Wehkamp Family Farms for a garage in the NE1/4
+  NW1/4 Sec 23\, Twp 24S\, Rng 29W\; were approved. Mark moved to accept an
+ d sign the Authority to Award Contract for Project 106 C-5034-01 in the am
+ ount of $3\,890\,000 with the State of Kansas contingent on acceptance fro
+ m Meade & Clark county. Glenn seconded the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2021-09-30/
 SEQUENCE:0
 STATUS:CONFIRMED

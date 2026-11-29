@@ -11,3 +11,5 @@ Site: https://xxdccole.github.io/gray-county-watch/
 Schedule and calendars: https://xxdccole.github.io/gray-county-watch/schedule/
 Atom feed: https://xxdccole.github.io/gray-county-watch/feed.xml
 ICS: https://xxdccole.github.io/gray-county-watch/calendars/bocc.ics, https://xxdccole.github.io/gray-county-watch/calendars/pz.ics, https://xxdccole.github.io/gray-county-watch/calendars/all.ics
+Topic index: https://xxdccole.github.io/gray-county-watch/topics/
+Resolutions index: https://xxdccole.github.io/gray-county-watch/resolutions/

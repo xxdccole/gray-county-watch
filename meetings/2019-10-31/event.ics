@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2019-10-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20191031T090000
 DTEND;TZID=America/Chicago:20191031T120000
 SUMMARY:Gray County Commission — 2019-10-31
@@ -39,11 +39,14 @@ DESCRIPTION:Gray County Commission — 2019-10-31\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2019/2019-10-31/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-46\n\nThe Gray County Board of Commissioners met in Regular Session on 
- Thursday\, October 31\, 2019\, with\nMark Busch\, Glenn Oyler\, Orville Wi
- lliams and Ashley Rogers County Clerk\, attending. Building permits #2019-
- 021\, Kale Beavers for home on a tract in the W/2 of Sec 18\, Twp 25S\, Rn
- g 30W and #2019-022\, Jacob Wiebe for a home on the W/2 of Sec 18\, Twp 25
- S\, Rng 30W\; were approved.
+ Thursday\, October 31\, 2019\, with Mark Busch\, Glenn Oyler\, Orville Wil
+ liams and Ashley Rogers County Clerk\, attending. Building permits #2019-0
+ 21\, Kale Beavers for home on a tract in the W/2 of Sec 18\, Twp 25S\, Rng
+  30W and #2019-022\, Jacob Wiebe for a home on the W/2 of Sec 18\, Twp 25S
+ \, Rng 30W\; were approved. She is seeing a lot of people not getting buil
+ ding permits. Mark moved to approve the bid of $22\,533.65 for 3 Lenovo La
+ ptops\, 10 Lenovo Desktop Computers & 14 Microsoft Office Licenses from Ne
+ x-Tech. Orville seconded the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2019-10-31/
 SEQUENCE:0
 STATUS:CONFIRMED

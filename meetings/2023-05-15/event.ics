@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2023-05-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20230515T090000
 DTEND;TZID=America/Chicago:20230515T120000
 SUMMARY:Gray County Commission — 2023-05-15
@@ -42,7 +42,12 @@ DESCRIPTION:Gray County Commission — 2023-05-15\nhttps://xxdccole.github.
   Monday\, May 15\, 2023\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, Orv
  ille Williams and Ashley Rogers\, County Clerk attending. Building Permit 
  #2023-000\, Julie Bennett & Colby Baker for a shop on a tract in the NE1/4
-  of
+  of Sec 12\, Twp 26S\, Rng 28W\; was approved. Mark moved to accept the bi
+ d of $5\,189.08 for (3) Quadrafog nozzles from Weis Fire. Glenn seconded t
+ he motion. The motion carried. Payment will be from the Rural Fire Account
+  in the Equipment Reserve Fund. The bid is on file. Mark moved to accept t
+ he bid of $1\,960.00 for a 20008 Taser 7 from Axon. Orville seconded the m
+ otion.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2023-05-15/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2018-09-14@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20180914T090000
 DTEND;TZID=America/Chicago:20180914T120000
 SUMMARY:Gray County Commission — 2018-09-14
@@ -39,10 +39,14 @@ DESCRIPTION:Gray County Commission — 2018-09-14\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2018/2018-09-14/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-18\n\nThe Gray County Board of Commissioners met in Regular Session on 
- Friday\, September 14\, 2018\, with\nMark Busch\, Glenn Oyler\, Orville Wi
- lliams and Ashley Rogers County Clerk\, attending. Building Permit #2018-0
- 23\, Heinrich Wall Peters for a storage shed on a tract in the SE1/4 of Se
- c 01\,
+ Friday\, September 14\, 2018\, with Mark Busch\, Glenn Oyler\, Orville Wil
+ liams and Ashley Rogers County Clerk\, attending. Building Permit #2018-02
+ 3\, Heinrich Wall Peters for a storage shed on a tract in the SE1/4 of Sec
+  01\, Twp 25S\, Rng 29W\; was approved. After consideration\, Glenn moved 
+ to adopt Resolution No. 2018-11\, a Resolution to approve the Conditional 
+ Use Permit. Mark seconded the motion. The motion carried. Orville moved to
+  accept the bid of $49\,957.92 for a back-up radio system from Mobile Radi
+ o. Mark seconded the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2018-09-14/
 SEQUENCE:0
 STATUS:CONFIRMED

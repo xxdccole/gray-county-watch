@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2022-06-28@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20220628T090000
 DTEND;TZID=America/Chicago:20220628T120000
 SUMMARY:Gray County Commission — 2022-06-28
@@ -42,7 +42,7 @@ DESCRIPTION:Gray County Commission — 2022-06-28\nhttps://xxdccole.github.
   Tuesday\, June 28\, 2022\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, O
  rville Williams and Ashley Rogers\, County Clerk attending. Sean Wendel en
  tered the meeting at 11:20 p.m. He presented (3) road crossing permits whi
- ch were approved. He then discussed the bridge projects.
+ ch were approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2022-06-28/
 SEQUENCE:0
 STATUS:CONFIRMED

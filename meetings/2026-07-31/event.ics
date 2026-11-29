@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-07-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20260731T090000
 DTEND;TZID=America/Chicago:20260731T120000
 SUMMARY:Gray County Commission — 2026-07-31
@@ -41,7 +41,10 @@ DESCRIPTION:Gray County Commission — 2026-07-31\nhttps://xxdccole.github.
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Friday\, July 31\, 2026\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\,
   Troy Buller and Ashley Rogers\, County Clerk attending. Abatement #2025-1
- 32\, Tina Peters Trust for $600.00\; was approved.
+ 32\, Tina Peters Trust for $600.00\; was approved. Building permit #2026-0
+ 13\, James & Krista Dwyre for a residence in the NW1/4 of Sec 15\, Twp 26S
+ \, Rng 30W\; was approved. A permit has been submitted for the solar proje
+ ct south of Ingalls.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-07-31/
 SEQUENCE:0
 STATUS:CONFIRMED

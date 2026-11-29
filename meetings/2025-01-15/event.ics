@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-01-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250115T090000
 DTEND;TZID=America/Chicago:20250115T120000
 SUMMARY:Gray County Commission — 2025-01-15
@@ -39,9 +39,13 @@ DESCRIPTION:Gray County Commission — 2025-01-15\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2025/2025-01-15/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/11525-county-commissioners
  -meeting\n\nOn January 15\, 2025\, the Gray County Board of County Commiss
- ioners met in Cimarron. Neil Peters for $199.04\; #2024-044\, Loewen Farms
-  for $1\,107.10\; and #2024-045\, David Loewen for $1\,394.58 were approve
- d.
+ ioners met in Cimarron. Building Permit #2025-001\, City of Copeland for a
+  barn on a Tract in the NW1/4 of Sec 17\, Twp 29S\, Rng 30W\; was approved
+ . Sean Wendel and John Riggins entered the meeting at 10:15 a.m. Sean pres
+ ented (2) road crossing permits which were approved. The cost will be $265
+ \,362.00. Glenn moved to approve the expense and Mark seconded. The motion
+  carried. Payment will be from the Road and Bridge Fund. The bid is on fil
+ e.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-01-15/
 SEQUENCE:0
 STATUS:CONFIRMED

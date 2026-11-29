@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-07-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20240730T090000
 DTEND;TZID=America/Chicago:20240730T120000
 SUMMARY:Gray County Commission — 2024-07-30
@@ -40,10 +40,11 @@ DESCRIPTION:Gray County Commission — 2024-07-30\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/73024-county-commissioners
  -meeting\n\nThe Gray County Board of Commissioners met in regular session 
  on Tuesday\, July 30\, 2024\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\,
-  Orville Williams and Ashley Rogers\, County Clerk attending. Midland for 
- $3\,373.10\; #2023-096\, Archer Daniels Midland for $785.62\; #2023-097\, 
- Amber Long for $18.06\; and #2023-098\, City of Cimarron for $4\,304.30\; 
- were approved.
+  Orville Williams and Ashley Rogers\, County Clerk attending. Abatements #
+ 2023-094\, Archer Daniels Midland for $2\,980.78\; #2023-095\, Archer Dani
+ els Midland for $3\,373.10\; #2023-096\, Archer Daniels Midland for $785.6
+ 2\; #2023-097\, Amber Long for $18.06\; and #2023-098\, City of Cimarron f
+ or $4\,304.30\; were approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-07-30/
 SEQUENCE:0
 STATUS:CONFIRMED

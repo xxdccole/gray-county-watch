@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-04-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250430T090000
 DTEND;TZID=America/Chicago:20250430T120000
 SUMMARY:Gray County Commission — 2025-04-30
@@ -40,9 +40,13 @@ DESCRIPTION:Gray County Commission — 2025-04-30\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/43025-county-commissioners
  -meeting\n\nThe Gray County Board of Commissioners met in regular session 
  on Wednesday\, April 30\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyle
- r\, Troy Buller and Darrel Peterson\, Deputy County\nClerk attending. Abat
- ements #2024-155\, Grant Koehn for $703.64\; #2024-156\, Diane Exum for $6
- 1.56\; and #2024-157\, Tim McDowell for $345.68\; were approved.
+ r\, Troy Buller and Darrel Peterson\, Deputy County Clerk attending. Abate
+ ments #2024-155\, Grant Koehn for $703.64\; #2024-156\, Diane Exum for $61
+ .56\; and #2024-157\, Tim McDowell for $345.68\; were approved. Mark moved
+  to accept the bid of $3\,573.27 for an adult and infant training mannequi
+ n from Life Assist. Troy seconded the motion. The motion carried. Payment 
+ will be out of the Ambulance fund. The bid is on file. Glenn moved to acce
+ pt the bid of $1\,399.00 for (4) Goodyear tires from Ark Valley Tire.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-04-30/
 SEQUENCE:0
 STATUS:CONFIRMED

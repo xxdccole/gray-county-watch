@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-10-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20251015T090000
 DTEND;TZID=America/Chicago:20251015T120000
 SUMMARY:Gray County Commission — 2025-10-15
@@ -42,7 +42,9 @@ DESCRIPTION:Gray County Commission — 2025-10-15\nhttps://xxdccole.github.
   on Wednesday\, October 15\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn O
  yler\, Troy Buller and Ashley Rogers\, County Clerk attending. Building Pe
  rmit #2025-010\, John & Stacy Geil for a storage building in the SW1/4 of 
- Sec 28\,
+ Sec 28\, Twp 26S\, Rng 30W\; was approved. He is concerned about the wind 
+ project. Mark moved to sign the agreement and Glenn seconded. The motion c
+ arried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-10-15/
 SEQUENCE:0
 STATUS:CONFIRMED

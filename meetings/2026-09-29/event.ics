@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-09-29@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20260929T090000
 DTEND;TZID=America/Chicago:20260929T120000
 SUMMARY:Gray County Commission — 2026-09-29
@@ -42,8 +42,10 @@ DESCRIPTION:Gray County Commission — 2026-09-29\nhttps://xxdccole.github.
  commissioners-meeting\n\nThe Gray County Board of Commissioners met in reg
  ular session on Tuesday\, September 29\, 2026\, at 9:00 a.m. with Mark Bus
  ch\, Glenn Oyler\, Troy Buller and Ashley Rogers\, County Clerk attending.
-  Building permit #2026-018\, Precision Builders\, Inc for equipment storag
- e on a Tract in the SE1/4 of
+  Ben Grotta\, Invenergy spoke during public comment. He said they are in t
+ he process of working on the agreements for the solar project. He asked if
+  the agreements need to be done before the commissioners will vote on the 
+ conditional use permit.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-09-29/
 SEQUENCE:0
 STATUS:CONFIRMED

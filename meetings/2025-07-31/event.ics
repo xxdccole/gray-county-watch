@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-07-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250731T090000
 DTEND;TZID=America/Chicago:20250731T120000
 SUMMARY:Gray County Commission — 2025-07-31
@@ -40,7 +40,11 @@ DESCRIPTION:Gray County Commission — 2025-07-31\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/073125-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Thursday\, July 31\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyler
- \, Troy Buller and Ashley Rogers\, County Clerk attending.
+ \, Troy Buller and Ashley Rogers\, County Clerk attending. He presented (1
+ ) road crossing permit which was approved. It will be approximately 35\,00
+ 0 tons at $4.25 per ton for $148\,750.00. Glenn moved to approve the expen
+ se and Mark seconded. The motion carried. Payment will be from the road an
+ d bridge fund.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-07-31/
 SEQUENCE:0
 STATUS:CONFIRMED

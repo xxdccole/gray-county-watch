@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2019-09-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20190930T090000
 DTEND;TZID=America/Chicago:20190930T120000
 SUMMARY:Gray County Commission — 2019-09-30
@@ -40,10 +40,12 @@ DESCRIPTION:Gray County Commission — 2019-09-30\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-44\n\nThe Gray County Board of Commissioners met in Regular Session on 
  Monday\, September 30\, 2019\, with Mark Busch\, Glenn Oyler and Ashley Ro
- gers County Clerk\, attending. Ashley discussed the fire alarm at the cour
- thouse. The one we currently have is very old and has been malfunctioning.
-  She presented a bid to replace the system. Mark moved to accept the bid o
- f $45\,815.00 from
+ gers County Clerk\, attending. Building permits #2019-019\, Vaughn Nash fo
+ r a garage on a tract in the NW 1/4 of Sec 01\, Twp 26S\, Rng 28W\; was ap
+ proved. Mark moved to accept the bid of $45\,815.00 from Davis Electric fo
+ r an Intelligent Fire Alarm Control Panel with Integrated Voice. Glenn sec
+ onded the motion. The motion carried. Payment will be from the Courthouse 
+ General Account in the Equipment Reserve Fund. The bid is on file.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2019-09-30/
 SEQUENCE:0
 STATUS:CONFIRMED

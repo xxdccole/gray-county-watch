@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2018-11-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20181115T090000
 DTEND;TZID=America/Chicago:20181115T120000
 SUMMARY:Gray County Commission — 2018-11-15
@@ -42,7 +42,9 @@ DESCRIPTION:Gray County Commission — 2018-11-15\nhttps://xxdccole.github.
  Thursday\, November 15\, 2018\, with Mark Busch\, Glenn Oyler\, Orville Wi
  lliams and Ashley Rogers County Clerk\, attending. Building permit #2018-0
  25\, Elizabeth Jantz Trust for a pool house & storage on a tract in the NE
- /4 of Sec 25\, Twp 28S\, Rng 29W\; was approved.
+ /4 of Sec 25\, Twp 28S\, Rng 29W\; was approved. Orville moved to approve 
+ the application. Glenn seconded the motion. The motion carried. Sean prese
+ nted (1) road crossing permit which was approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2018-11-15/
 SEQUENCE:0
 STATUS:CONFIRMED

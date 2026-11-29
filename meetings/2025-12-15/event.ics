@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-12-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20251215T090000
 DTEND;TZID=America/Chicago:20251215T120000
 SUMMARY:Gray County Commission — 2025-12-15
@@ -40,8 +40,14 @@ DESCRIPTION:Gray County Commission — 2025-12-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/121525-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Monday\, December 15\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
- er\, Troy Buller and Ashley Rogers\, County Clerk attending. Sec 29\, Twp 
- 24S\, Rng 27W\; were approved.
+ er\, Troy Buller and Ashley Rogers\, County Clerk attending. Building Perm
+ its #2025-013\, Hemink Farms Ltd for a home 300’ S from the NW corner of
+  Sec 29\, Twp 24S\, Rng 27W\; #2025-014\, Hemink Farms Ltd for a home 300
+ ’ S from the NW corner of Sec 29\, Twp 24S\, Rng 27W\; and #2025-015\, H
+ emink Farms Ltd for a home 300’ S from the NW corner of Sec 29\, Twp 24S
+ \, Rng 27W\; were approved. Troy moved to approve the bid of $1\,526.00 fr
+ om Phoenix lights for (14) Beacon AM600 strobe lights. Mark seconded the m
+ otion.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-12-15/
 SEQUENCE:0
 STATUS:CONFIRMED

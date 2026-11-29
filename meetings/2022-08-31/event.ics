@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2022-08-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20220831T090000
 DTEND;TZID=America/Chicago:20220831T120000
 SUMMARY:Gray County Commission — 2022-08-31
@@ -39,9 +39,14 @@ DESCRIPTION:Gray County Commission — 2022-08-31\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2022/2022-08-31/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-126\n\nThe Gray County Board of Commissioners met in regular session on
- \nTuesday\, August 31\, 2022\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
- , Orville\nWilliams and Ashley Rogers\, County Clerk attending. Building p
- ermit #2022-021\, Bryce Dirks for a home in the NW1/4 of
+  Tuesday\, August 31\, 2022\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\,
+  Orville Williams and Ashley Rogers\, County Clerk attending. Orville made
+  a motion to adopt Resolution No. 2022-11\, A resolution to exceed the rev
+ enue neutral rate for Gray County. Mark then made a motion to adopt Resolu
+ tion No. 2022-12\, A resolution to exceed the revenue neutral rate for Gra
+ y County Fire District No. 1. Orville seconded the motion. Glenn then made
+  a motion to adopt Resolution No. 2022-13\, A Resolution to exceed the rev
+ enue neutral rate for the Gray County Library District.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2022-08-31/
 SEQUENCE:0
 STATUS:CONFIRMED

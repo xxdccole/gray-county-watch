@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-08-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20260831T090000
 DTEND;TZID=America/Chicago:20260831T120000
 SUMMARY:Gray County Commission — 2026-08-31
@@ -42,7 +42,11 @@ DESCRIPTION:Gray County Commission — 2026-08-31\nhttps://xxdccole.github.
   on Monday\, August 31\, 2026\, at 9:00 a.m. with Mark Busch\, Glenn Oyler
  \, Troy Buller and Darrel Peterson\, Deputy County Clerk attending. Buildi
  ng permit #2026-016\, Tracy & Tristine Metzger for a house with attached s
- hop on a Tract in the
+ hop on a Tract in the SW1/4 of Sec 28\, Twp 27S\, Rng 27W\; was approved. 
+ Troy moved to accept the bid of $56\,998 for (2) CFMOTO U10XLPRO Highland 
+ UTV’s from Biker’s Edge Power Sports as long as the purchase doesn’t
+  pass budget capacity. Glenn seconded the motion. The motion carried. Paym
+ ent will be from the ambulance account in the equipment reserve fund.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-08-31/
 SEQUENCE:0
 STATUS:CONFIRMED

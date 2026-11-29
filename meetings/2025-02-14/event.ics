@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-02-14@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250214T090000
 DTEND;TZID=America/Chicago:20250214T120000
 SUMMARY:Gray County Commission — 2025-02-14
@@ -40,10 +40,12 @@ DESCRIPTION:Gray County Commission — 2025-02-14\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/21425-county-commissioners
  -meeting\n\nThe Gray County Board of Commissioners met in regular session 
  on Friday\, February 14\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyle
- r\, Troy Buller and Ashley Rogers\, County Clerk attending. McPhail for $1
- 37.02\; #2024-057\, Jacob Peters for $1\,060.90\; #2024-058\, Donald & Bar
- bara McPhail for $61.22\; and #2024-062\, Larry Hayes for $503.26\; were a
- pproved.
+ r\, Troy Buller and Ashley Rogers\, County Clerk attending. Mark moved to 
+ adopt Resolution #2025-04\, A resolution erecting a stop sign at 4 road an
+ d BB road stopping north and south bound traffic. Troy seconded the motion
+ . The motion carried. Troy moved to approve the grant application and budg
+ et and Glenn seconded the motion. The motion carried. Mark moved to approv
+ e the grant application and budget and Troy seconded. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-02-14/
 SEQUENCE:0
 STATUS:CONFIRMED

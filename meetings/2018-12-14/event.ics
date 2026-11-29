@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2018-12-14@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20181214T090000
 DTEND;TZID=America/Chicago:20181214T120000
 SUMMARY:Gray County Commission — 2018-12-14
@@ -39,9 +39,13 @@ DESCRIPTION:Gray County Commission — 2018-12-14\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2018/2018-12-14/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-24\n\nThe Gray County Board of Commissioners met in Regular Session on 
- Friday\, December 14\, 2018\, with\nMark Busch\, Glenn Oyler\, Orville Wil
- liams and Ashley Rogers County Clerk\, attending. Abraham Olfert for $191.
- 28\; and #2018-027\, CWL Enterprises for $348.22\; were approved.
+ Friday\, December 14\, 2018\, with Mark Busch\, Glenn Oyler\, Orville Will
+ iams and Ashley Rogers County Clerk\, attending. Abatements #2018-022\, Ke
+ lly Unruh for $16.00\; #2018-025\, David Teichroeb for $222.08\; #2018-026
+ \, Abraham Olfert for $191.28\; and #2018-027\, CWL Enterprises for $348.2
+ 2\; were approved. Building permit #2018-027\, Tori Trahern for a mobile h
+ ome on a tract in the NE/4 of Sec 23\, Twp 26S\, Rng 28W\; was approved. S
+ ean then presented (1) road crossing permit which was approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2018-12-14/
 SEQUENCE:0
 STATUS:CONFIRMED

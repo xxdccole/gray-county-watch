@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-06-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250630T090000
 DTEND;TZID=America/Chicago:20250630T120000
 SUMMARY:Gray County Commission — 2025-06-30
@@ -40,10 +40,14 @@ DESCRIPTION:Gray County Commission — 2025-06-30\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/063025-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Monday\, June 30\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\,
-  Troy Buller and Ashley Rogers\, County Clerk attending. Glenn moved to ad
- opt Resolution No 2025-10\, A Resolution decreasing the speed limit to 35m
- ph on GG Road from Somer Drive to the East city limit of Copeland. Troy se
- conded the motion.
+  Troy Buller and Ashley Rogers\, County Clerk attending. Payments by funds
+  were: Payroll $81\,844.42 County General 22\,353.08 Road & Bridge 63\,711
+ .44 Landfill 1\,831.00 Noxious Weed 1\,705.15 County Health 1\,017.59 Spec
+ ial Health 782.72 Ambulance 2\,057.30 PSAP 911E 56\,806.27 Appraiser 2\,88
+ 3.50 Election 148.00 Payroll Holding 43\,188.66 Rural Fire District 1\,254
+ .14 Glenn moved to adopt Resolution No 2025-10\, A Resolution decreasing t
+ he speed limit to 35mph on GG Road from Somer Drive to the East city limit
+  of Copeland.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-06-30/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2022-02-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20220215T090000
 DTEND;TZID=America/Chicago:20220215T120000
 SUMMARY:Gray County Commission — 2022-02-15
@@ -40,8 +40,12 @@ DESCRIPTION:Gray County Commission — 2022-02-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-111\n\nThe Gray County Board of Commissioners met in regular session on
   Tuesday\, February 15\, 2022\, at 9:00 a.m. with Mark Busch\, Glenn Oyler
- \, and Ashley Rogers\, County Clerk attending. #2021-038\, Dewayne Nickel 
- for $68.62\; were approved.
+ \, and Ashley Rogers\, County Clerk attending. Abatements #2021-023\, Jerr
+ y Wartman for $65.50\; #2021-024\, Santa Fe Feeders LLC for $1\,142.70\; #
+ 2021-025\, Santa Fe Feeders LLC for $108.20\; #2021-029\, Chad & Windy Moo
+ dy for $103.04\; #2021-030\, Nicholas Hibbert for $180.50\; #2021-036\, Co
+ rnelius Fehr for $346.86\; #2021-037\, Kenneth Miller for $11.48\; #2021-0
+ 38\, Dewayne Nickel for $68.62\; were approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2022-02-15/
 SEQUENCE:0
 STATUS:CONFIRMED

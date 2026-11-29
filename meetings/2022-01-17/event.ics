@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2022-01-17@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20220117T090000
 DTEND;TZID=America/Chicago:20220117T120000
 SUMMARY:Gray County Commission — 2022-01-17
@@ -39,10 +39,11 @@ DESCRIPTION:Gray County Commission — 2022-01-17\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2022/2022-01-17/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-108\n\nOn January 17\, 2022\, the Gray County Board of County Commissio
- ners met in Cimarron. Mark Busch moved to adopt Resolution No. 2022-01 Tra
- nsferring any unused funds as per audit from the Road & Bridge Fund to the
-  Special Highway Fund. Orville Williams seconded the motion. The motion ca
- rried.
+ ners met in Cimarron. Mark then discussed the decision for the Huber Sand 
+ Conditional use permit. Orville moved to approve the conditional use permi
+ t and Glenn seconded the motion. The motion carried. Resolution #2022-04\,
+  A Resolution approving an application for a conditional use permit for Hu
+ ber Sand was signed and approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2022-01-17/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-11-27@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20241127T090000
 DTEND;TZID=America/Chicago:20241127T120000
 SUMMARY:Gray County Commission — 2024-11-27
@@ -40,11 +40,13 @@ DESCRIPTION:Gray County Commission — 2024-11-27\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/112724-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Wednesday\, November 27\, 2024\, at 9:00 a.m. with Mark Busch\, Glenn 
- Oyler\, Orville Williams and Ashley Rogers\, County Clerk attending. Jantz
-  Trust for $2\,327.18\; #2024-010\, Flatland Equipment for $406.98\; #2024
- -010\, Clyde Poppe for $257.06\; #2024-011\, Clyde Poppe for $145.70\; #20
- 24-012\, Clyde Poppe for $174.78\; and #2024- 015\, Lee Koehn for $107.40\
- ; were approved.
+ Oyler\, Orville Williams and Ashley Rogers\, County Clerk attending. Abate
+ ments #2024-001\, Harry Peters for $602.22\; #2024-002\, David Schellenber
+ g for $616.72\; #2024-003\, Alan Lundeen for $684.61\; #2024-004\, Alan Lu
+ ndeen for $550.69\; #2024-007\, Richard Jantz Trust for $2\,327.18\; #2024
+ -010\, Flatland Equipment for $406.98\; #2024-010\, Clyde Poppe for $257.0
+ 6\; #2024-011\, Clyde Poppe for $145.70\; #2024-012\, Clyde Poppe for $174
+ .78\; and #2024015\, Lee Koehn for $107.40\; were approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-11-27/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2023-11-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20231115T090000
 DTEND;TZID=America/Chicago:20231115T120000
 SUMMARY:Gray County Commission — 2023-11-15
@@ -40,10 +40,12 @@ DESCRIPTION:Gray County Commission — 2023-11-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-157\n\nThe Gray County Board of Commissioners met in regular session on
   Wednesday\, November 15\, 2023\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
- er\, Orville Williams and Ashley Rogers\, County Clerk attending. Gilbert 
- Barranca for $13.44\; #2023-018\, David Reimer for $103.44\; #2023-020\, J
- erry Kinnamon for $471.48\; and #2023-021\, Jayden Schafer for $186.84 was
-  approved.
+ er\, Orville Williams and Ashley Rogers\, County Clerk attending. Mark mov
+ ed to give all full-time employees that have been here at least a year a 4
+ % increase for 2024. Glenn seconded the motion. The motion carried. Mark m
+ oved to go into executive session for 5 minutes at 11:05 a.m. for non-elec
+ ted personnel. Glenn seconded the motion. The motion carried. Sean present
+ ed (2) road crossing permits which were approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2023-11-15/
 SEQUENCE:0
 STATUS:CONFIRMED

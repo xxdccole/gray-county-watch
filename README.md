@@ -12,6 +12,7 @@ This site is unofficial. The county's copy on [grayco.org/meetings](https://www.
 - Extracted text under `text/`, and draft summaries under `summaries/`
 - Meeting pages, an index you can search and filter, and an Atom feed (newest held meeting first)
 - A [schedule page](schedule/) and subscribable calendars: [BOCC](calendars/bocc.ics), [Planning & Zoning](calendars/pz.ics), [combined](calendars/all.ics)
+- A [topic index](topics/) and [resolutions index](resolutions/) generated from the official minutes text, pinned at the top of the meetings list. The meetings list shows held meetings only; upcoming dates stay on the schedule page.
 
 Event times are in `America/Chicago`. Event UIDs are stable, and changes bump `SEQUENCE` instead of creating duplicates.
 

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-03-14@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250314T090000
 DTEND;TZID=America/Chicago:20250314T120000
 SUMMARY:Gray County Commission — 2025-03-14
@@ -42,7 +42,11 @@ DESCRIPTION:Gray County Commission — 2025-03-14\nhttps://xxdccole.github.
  on Friday\, March 14\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\,
   Troy Buller and Darrel Peterson\, Deputy County Clerk attending. Abatemen
  ts #2024-069\, Greg Millershaski for $677.38\; and #2024-070\, Dustin Kins
- ey for $54.48\; were approved.
+ ey for $54.48\; were approved. Building Permit #2025-03\, Dennis Kraft for
+  a home in the SW1/4 of Sec 35\, Twp 24S\, Rng 30W\; was approved. Glenn m
+ oved to accept the bid and Mark seconded. The motion carried. Payment will
+  be ½ from the Appraisers Budget and ½ from the Appraisers account in th
+ e Equipment Reserve Fund. The bid is on file.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-03-14/
 SEQUENCE:0
 STATUS:CONFIRMED

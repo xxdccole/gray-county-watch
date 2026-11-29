@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-09-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20240930T090000
 DTEND;TZID=America/Chicago:20240930T120000
 SUMMARY:Gray County Commission — 2024-09-30
@@ -40,7 +40,13 @@ DESCRIPTION:Gray County Commission — 2024-09-30\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/93024-county-commissioners
  -meeting\n\nThe Gray County Board of Commissioners met in regular session 
  on Monday\, September 30\, 2024\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
- er\, and Ashley Rogers\, County Clerk attending.
+ er\, and Ashley Rogers\, County Clerk attending. Building permits #2024-02
+ 1\, Franz & Gloria Penner Revocable Trust for a house & shop in the SE1/4 
+ of Sec 35\, Twp 27S\, Rng 29W\; and #2024-022\, Johan Neufeld for a house 
+ in the SE of Sec 28\, Twp 29S\, Rng 23W\; were approved. Mark moved to app
+ rove the expense and Glenn seconded. The motion carried. Payment will be f
+ rom the Ambulance Budget. The bid is on file. He will also be doing a cond
+ itional use for a sand pit in the county.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-09-30/
 SEQUENCE:0
 STATUS:CONFIRMED

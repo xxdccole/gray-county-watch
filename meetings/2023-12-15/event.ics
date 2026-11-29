@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2023-12-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20231215T090000
 DTEND;TZID=America/Chicago:20231215T120000
 SUMMARY:Gray County Commission — 2023-12-15
@@ -40,10 +40,13 @@ DESCRIPTION:Gray County Commission — 2023-12-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-159\n\nThe Gray County Board of Commissioners met in regular session on
   Friday\, December 15\, 2023\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
- , Orville Williams and Ashley Rogers\, County Clerk attending. Kyle Litton
-  for storage on a Tr in the NE1/4 of Sec 36\, Twp 25S\, Rng 29W\; and #202
- 3-040\, Sue Birch for a porch on a Tr in the NE1/4 of Sec 10\, Twp 27S\, R
- ng 29W\; were approved.
+ , Orville Williams and Ashley Rogers\, County Clerk attending. Abatements 
+ #2023-023\, Joe Hibbert for $23.54\; #2023-025\, Arthur Nelson for $37.18\
+ ; #2023026\, Rito Alcala for $299.50\; #2023-027\, Rito Alcala for $23.50\
+ ; #2023-029\, Nick Koehn for $141.80\; #2023-030\, Beavers Game Farm for $
+ 52.86\; #2023-034\, Abram Giesbrecht-Froese for $13.78\; #2023-036\, Larry
+  Meier for $2\,628.18\; #2023-037\, Travis Isaac for $600.00\; and #2023-0
+ 39\, Betty Unruh for $480.00\; were approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2023-12-15/
 SEQUENCE:0
 STATUS:CONFIRMED

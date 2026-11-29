@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-10-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20261015T090000
 DTEND;TZID=America/Chicago:20261015T120000
 SUMMARY:Gray County Commission — 2026-10-15
@@ -42,8 +42,12 @@ DESCRIPTION:Gray County Commission — 2026-10-15\nhttps://xxdccole.github.
  commissioners-meeting\n\nThe Gray County Board of Commissioners met in reg
  ular session on Thursday\, October 15\, 2026\, at 9:00 a.m. with Mark Busc
  h\, Glenn Oyler\, Troy Buller and Ashley Rogers\, County Clerk attending. 
- Abatements #2025-135\, Noemy Ramirez for $3\,599.47 and #2025-136\, Noemy 
- Ramirez for $2\,809.42\; were approved.
+ Tanner Coad\, NextEra presented the bond for the battery storage facility 
+ and provided a project update. Resolution #2026-13\, A resolution for the 
+ issuance of a conditional use permit on behalf of Cimarron Energy Storage\
+ , LLC was presented. No decision was made upon returning to regular sessio
+ n at 10:12 a.m. John Riggins presented the engineering services agreement 
+ with Kirkham Michael for the Thresher solar project.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-10-15/
 SEQUENCE:0
 STATUS:CONFIRMED

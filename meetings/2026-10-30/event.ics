@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-10-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20261030T090000
 DTEND;TZID=America/Chicago:20261030T120000
 SUMMARY:Gray County Commission — 2026-10-30
@@ -44,7 +44,9 @@ DESCRIPTION:Gray County Commission — 2026-10-30\nhttps://xxdccole.github.
  , Glenn Oyler\, Troy Buller and Ashley Rogers\, County Clerk attending. Bu
  ilding permits #2026-019\, Blattner Feedlot for an addition in Sec 23\, Tw
  p 26S\, Rng 28W\; and #2026-020\, Kent Kopper for a battery energy storage
-  facility in the NE1/4 of Sec 24\, Twp 25W\, Rng 28W\; were approved.
+  facility in the NE1/4 of Sec 24\, Twp 25W\, Rng 28W\; were approved. Bryc
+ e Campbell\, Invenergy met with the commission. He presented the operation
+ s and maintenance plan for the solar project.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-10-30/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2020-07-08@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20200708T090000
 DTEND;TZID=America/Chicago:20200708T120000
 SUMMARY:Gray County Commission — 2020-07-08
@@ -40,9 +40,11 @@ DESCRIPTION:Gray County Commission — 2020-07-08\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-65\n\nThe Gray County Board of Commissioners met in Special Session on 
  Wednesday\, July 8\, 2020\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, a
- nd Ashley Rogers\, County Clerk attending. Fire/Emergency Manager position
- . Once the interview concluded\, Orville moved to hire Kyle for the positi
- ons on a part time basis. Glenn seconded the motion. The motion carried.
+ nd Ashley Rogers\, County Clerk attending. Once the interview concluded\, 
+ Orville moved to hire Kyle for the positions on a part time basis. Glenn s
+ econded the motion. The motion carried. Glenn moved to adopt Resolution #2
+ 020-11 Recommending but not requiring face masks. Orville seconded the mot
+ ion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2020-07-08/
 SEQUENCE:0
 STATUS:CONFIRMED

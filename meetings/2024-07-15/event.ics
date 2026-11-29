@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-07-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20240715T090000
 DTEND;TZID=America/Chicago:20240715T120000
 SUMMARY:Gray County Commission — 2024-07-15
@@ -40,8 +40,13 @@ DESCRIPTION:Gray County Commission — 2024-07-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/71524-county-commissioners
  -meeting\n\nThe Gray County Board of Commissioners met in regular session 
  on Monday\, July 15\, 2024\, at 9:00 a.m. with Mark Busch\, Glenn Oyler an
- d Ashley Rogers\, County Clerk attending. #2023-092\, Christopher Schuetze
-  for $324.38\; and #2023-093\, Caleb Ring for $1\,015.48\; were approved.
+ d Ashley Rogers\, County Clerk attending. Payments by funds were: Payroll 
+ $89\,282.70 County General 44\,304.11 Road & Bridge 185\,594.72 Landfill 3
+ 5\,299.69 Noxious Weed 28\,223.82 County Health 1\,355.55 Special Health 2
+ \,400.58 Ambulance 5\,540.22 Ambulance Spec Equip North 45.42 PSAP 911E 49
+ 9.36 Appraiser 428.79 Election 2\,866.24 Payroll Holding 5\,117.09 Employe
+ e Benefit 40.00 Rural Fire District 5\,982.75 The Sante Fe Trail Community
+  Corrections amended budget was approved and signed.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-07-15/
 SEQUENCE:0
 STATUS:CONFIRMED

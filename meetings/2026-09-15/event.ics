@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-09-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20260915T090000
 DTEND;TZID=America/Chicago:20260915T120000
 SUMMARY:Gray County Commission — 2026-09-15
@@ -40,9 +40,11 @@ DESCRIPTION:Gray County Commission — 2026-09-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/091526-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Tuesday\, September 15\, 2026\, at 9:00 a.m. with Mark Busch\, Glenn O
- yler\, Troy Buller and Ashley Rogers\, County Clerk attending. Building pe
- rmit #2026-017\, Regan Lopez for a residence on a Tract in the NE1/4 of Se
- c 17\, Twp 27S\, Rng 28W\; was approved.
+ yler\, Troy Buller and Ashley Rogers\, County Clerk attending. Mark moved 
+ to approve the budget as published and Troy seconded. The motion carried. 
+ Glenn moved to approve the budget as published and Mark seconded. The moti
+ on carried. Troy moved to approve the budget as published and Glenn second
+ ed. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-09-15/
 SEQUENCE:0
 STATUS:CONFIRMED

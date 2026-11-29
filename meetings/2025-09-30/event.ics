@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-09-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250930T090000
 DTEND;TZID=America/Chicago:20250930T120000
 SUMMARY:Gray County Commission — 2025-09-30
@@ -41,7 +41,13 @@ DESCRIPTION:Gray County Commission — 2025-09-30\nhttps://xxdccole.github.
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Tuesday\, September 30\, 2025\, at 9:00 a.m. with Glenn Oyler and Ashl
  ey Rogers\, County Clerk attending. Mark moved to accept the bid of $4\,79
- 1.00 for an election management system computer from
+ 1.00 for an election management system computer from Adkins Election Servi
+ ces. Glenn seconded the motion. The motion carried. Payment will be from t
+ he Election fund. The bid is on file. Glenn moved to go into executive ses
+ sion for 15 minutes at 9:58 a.m. for attorney client privilege with Ashley
+ \, Sunny and Glenn in the room. Mark seconded the motion. The motion carri
+ ed. Mark moved to approve the expense and Glenn seconded. The motion carri
+ ed.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-09-30/
 SEQUENCE:0
 STATUS:CONFIRMED

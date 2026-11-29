@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2022-03-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20220315T090000
 DTEND;TZID=America/Chicago:20220315T120000
 SUMMARY:Gray County Commission — 2022-03-15
@@ -40,9 +40,7 @@ DESCRIPTION:Gray County Commission — 2022-03-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-113\n\nThe Gray County Board of Commissioners met in regular session on
   Tuesday\, March 15\, 2022\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, 
- and Ashley Rogers\, County Clerk attending. Walker for $988.88\; #2021-050
- \, Chad Moody for $121.40\; and #2021-051\, Flatland Hauling for $115.54\;
-  were approved.
+ and Ashley Rogers\, County Clerk attending.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2022-03-15/
 SEQUENCE:0
 STATUS:CONFIRMED

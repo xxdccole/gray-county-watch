@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-07-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20260715T090000
 DTEND;TZID=America/Chicago:20260715T120000
 SUMMARY:Gray County Commission — 2026-07-15
@@ -40,8 +40,10 @@ DESCRIPTION:Gray County Commission — 2026-07-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/071526-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Wednesday\, July 15\, 2026\, at 9:00 a.m. with Mark Busch\, Glenn Oyle
- r\, Troy Buller and Ashley Rogers\, County Clerk attending. Koehn for $480
- .00\; and #2025-131\, Samuel & Sylvia Koehn for $480.00\; were approved.
+ r\, Troy Buller and Ashley Rogers\, County Clerk attending. Abatements #20
+ 25-129\, Samuel & Sylvia Koehn for $480.00\; #2025-130\, Samuel & Sylvia K
+ oehn for $480.00\; and #2025-131\, Samuel & Sylvia Koehn for $480.00\; wer
+ e approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-07-15/
 SEQUENCE:0
 STATUS:CONFIRMED

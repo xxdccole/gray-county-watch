@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2018-01-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20180131T090000
 DTEND;TZID=America/Chicago:20180131T120000
 SUMMARY:Gray County Commission — 2018-01-31
@@ -40,9 +40,10 @@ DESCRIPTION:Gray County Commission — 2018-01-31\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-1\n\nThe Gray County Board of Commissioners met in Regular Session on W
  ednesday\, January 31\, 2018\, with Mark Busch\, Glenn Oyler\, Orville Wil
- liams and Ashley Rogers County Clerk\, attending. #2017-087\, Cimarron Est
- ates for $561.76\; and #2017-088\, Cimarron Estates for $540.50 were appro
- ved.
+ liams and Ashley Rogers County Clerk\, attending. She also discussed build
+ ing permits & conditional use permits. Mark Busch moved to go into executi
+ ve session at 11:20am for 10 minutes. Glenn Oyler seconded the motion. The
+  motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2018-01-31/
 SEQUENCE:0
 STATUS:CONFIRMED

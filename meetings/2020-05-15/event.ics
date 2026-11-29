@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2020-05-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20200515T090000
 DTEND;TZID=America/Chicago:20200515T120000
 SUMMARY:Gray County Commission — 2020-05-15
@@ -39,12 +39,13 @@ DESCRIPTION:Gray County Commission — 2020-05-15\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2020/2020-05-15/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-60\n\nThe Gray County Board of Commissioners met in Regular Session on 
- Friday\, May 15\, 2020\, at 9:00 a.m.\nwith Mark Busch\, Glenn Oyler\, and
-  Ashley Rogers\, County Clerk attending. Curt Campbell entered the meeting
-  at 9:30 am. He requested a 20-minute executive session to discuss non-ele
- cted personnel. Mark moved to go into executive session at 9:30 am for 20 
- minutes. Glenn seconded the motion. The motion carried. No decision was ma
- de after returning to regular session.
+ Friday\, May 15\, 2020\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, and 
+ Ashley Rogers\, County Clerk attending. Building permits #2020-023\, Lando
+ n Lukens for an equipment shed on the SE1/4 of Sec 23\, Twp 24S\, Rng 28W\
+ ; and #2020-024\, Darrell Dupree for a home on a tract in the NE1/4 of Sec
+  8\, Twp 26S\, Rng 27W\; were approved. Mark moved to go into executive se
+ ssion at 9:30 am for 20 minutes. Glenn seconded the motion. The motion car
+ ried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2020-05-15/
 SEQUENCE:0
 STATUS:CONFIRMED

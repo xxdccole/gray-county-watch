@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2023-03-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20230315T090000
 DTEND;TZID=America/Chicago:20230315T120000
 SUMMARY:Gray County Commission — 2023-03-15
@@ -42,7 +42,11 @@ DESCRIPTION:Gray County Commission — 2023-03-15\nhttps://xxdccole.github.
   Wednesday\, March 15\, 2023\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
  , Orville Williams and Ashley Rogers\, County Clerk attending. Building pe
  rmit #2023-024\, Harold Bogart for a Meteorological Tower on the SE1/4 of 
- Sec 09\,
+ Sec 09\, Twp 29S\, Rng 30W\; was approved. Mark moved to accept the bid of
+  $28\,195.00 for a 2023 Dodge Durango R/T with trade in of the Ram from Ma
+ rmie Motors. Orville seconded the motion. The motion carried. Payment will
+  be from the Sheriff’s Account in the Equipment Reserve Fund. The bid is
+  on file.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2023-03-15/
 SEQUENCE:0
 STATUS:CONFIRMED

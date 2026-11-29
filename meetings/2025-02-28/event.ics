@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-02-28@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250228T090000
 DTEND;TZID=America/Chicago:20250228T120000
 SUMMARY:Gray County Commission — 2025-02-28
@@ -41,7 +41,11 @@ DESCRIPTION:Gray County Commission — 2025-02-28\nhttps://xxdccole.github.
  -meeting\n\nThe Gray County Board of Commissioners met in regular session 
  on Friday\, February 28\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyle
  r\, Troy Buller and Ashley Rogers\, County Clerk attending. Abatement #202
- 4-066\, Rod Davis for $32.76\; was approved.
+ 4-066\, Rod Davis for $32.76\; was approved. Troy moved to accept the bid 
+ of $3\,939.54 for fire\, $1\,681.67 for EMS and $1\,378.67 for Sheriff for
+  the yearly cost of Active 911. Glenn seconded the motion. The motion carr
+ ied. Payment will be out the three funds. The bid is on file. He presented
+  (1) road crossing permit which was approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-02-28/
 SEQUENCE:0
 STATUS:CONFIRMED

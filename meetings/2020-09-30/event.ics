@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2020-09-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20200930T090000
 DTEND;TZID=America/Chicago:20200930T120000
 SUMMARY:Gray County Commission — 2020-09-30
@@ -42,7 +42,10 @@ DESCRIPTION:Gray County Commission — 2020-09-30\nhttps://xxdccole.github.
  Wednesday\, September 30\, 2020\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
  er and Ashley Rogers\, County Clerk attending. Building permit #2020-043\,
   Robert Unruh III for an ag building on the N/2 Lot 1 of Sec 03\, Twp 26S\
- , Rng 30S\; was approved.
+ , Rng 30S\; was approved. Glenn moved to extend the declaration. Mark seco
+ nded the motion. The motion carried. Sean Wendel\, Public Works Admin ente
+ red the meeting at 9:40 am. He presented (1) road crossing permit which wa
+ s approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2020-09-30/
 SEQUENCE:0
 STATUS:CONFIRMED

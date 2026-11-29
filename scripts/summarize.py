@@ -15,84 +15,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT, SUMMARIES, load_meetings, long_date, rel_posix, save_meetings, write_if_changed  # noqa: E402
-
-
-def unwrap_pdf(text: str) -> str:
-    lines = [ln.rstrip() for ln in text.replace("\r", "").splitlines()]
-    out: list[str] = []
-    for line in lines:
-        s = re.sub(r"[ \t]+", " ", line).strip()
-        if not s:
-            if out and out[-1] != "":
-                out.append("")
-            continue
-        if out and out[-1]:
-            prev = out[-1]
-            if prev.endswith("-") and s[:1].islower():
-                out[-1] = prev[:-1] + s
-                continue
-            if (not re.search(r"[.!?:;]$", prev)) and (
-                s[:1].islower()
-                or s[:1].isdigit()
-                or s.startswith(("and ", "or ", "the ", "were ", "was ", "to ", "#", "$"))
-            ):
-                out[-1] = prev + " " + s
-                continue
-        out.append(s)
-    return "\n".join(out)
-
-
-def sentences(text: str) -> list[str]:
-    cleaned = re.sub(r"[ \t]+", " ", text)
-    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9#])", cleaned)
-    return [p.strip() for p in parts if p.strip()]
-
-
-def money(text: str) -> list[str]:
-    found = re.findall(r"\$[\d,]+(?:\.\d{2})?", text)
-    uniq = []
-    for a in found:
-        if a not in uniq:
-            uniq.append(a)
-    return uniq
-
-
-def is_fragment(line: str) -> bool:
-    if len(line) < 40:
-        return True
-    if re.match(r"^(#?\d+\w{0,3};|and |or |the motion carried)\b", line, re.I):
-        return True
-    return False
-
-
-def action_lines(text: str) -> list[str]:
-    lines = []
-    for raw in text.splitlines():
-        line = re.sub(r"\s+", " ", raw).strip()
-        if not line:
-            continue
-        if re.search(
-            r"\b(moved to|motion carried|was approved|were approved|accepted the bid|public hearing|building permits?)\b",
-            line,
-            re.I,
-        ):
-            if len(line) > 420:
-                line = line[:417] + "..."
-            if not is_fragment(line):
-                lines.append(line)
-    seen = set()
-    out = []
-    for line in lines:
-        key = line.lower()
-        if key in seen:
-            continue
-        seen.add(key)
-        out.append(line)
-    return out
+from minutes_text import money, sentences, strip_labels, unwrap_pdf  # noqa: E402
 
 
 def pretty_date(day: str) -> str:
     return long_date(day)
+
 
 
 CLOCK = r"(\d{1,2}:\d{2})(?:\s*([ap]\.m\.))?"
@@ -127,58 +55,187 @@ def body_phrase(meeting: dict) -> str:
     return "the Gray County Board of County Commissioners"
 
 
+def is_fragment(line: str) -> bool:
+    s = line.strip()
+    if len(s) < 28:
+        return True
+    if re.match(r"^(#?\d+\w{0,3};|and |or |the motion carried)\b", s, re.I):
+        return True
+    if re.search(r"\b(in the|on a tract in the|for a|of the|from the)$", s, re.I):
+        return True
+    return False
+
+
+def complete(text: str) -> str:
+    text = re.sub(r"\s+", " ", text).strip()
+    if text and text[-1] not in ".!?":
+        text += "."
+    return text
+
+
+def merge_motion_sentences(sents: list[str]) -> list[str]:
+    """Join 'X moved to …' with a following second/carried/payment sentence."""
+    out: list[str] = []
+    i = 0
+    follow = re.compile(r"^(?:[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\s+seconded|The motion carried|Payment will|The bid is on file)", re.I)
+    while i < len(sents):
+        cur = sents[i].rstrip()
+        if re.search(r"\bmoved to\b|\bmoved that\b", cur, re.I):
+            j = i + 1
+            while j < len(sents) and follow.match(sents[j]) and len(cur) < 520:
+                add = sents[j].rstrip()
+                if not cur.endswith("."):
+                    cur += "."
+                cur = cur + " " + add
+                j += 1
+            out.append(complete(cur))
+            i = j
+            continue
+        out.append(sents[i])
+        i += 1
+    return out
+
+
+ACTION_RE = re.compile(
+    r"\b(moved to|moved that|motion carried|was approved|were approved|"
+    r"accepted the bid|public hearing|building permits?|adopt(?:ed)? resolution|"
+    r"adopt(?:ed)? ordinance|signed the agreement|sign the agreement|"
+    r"conditional use|approved the|denied the)\b",
+    re.I,
+)
+NOTABLE_RE = re.compile(
+    r"\b(Invenergy|Thresher Wind|NextEra|solar project|wind farm|wind project|"
+    r"battery energy storage|conditional use permit|\bCUP\b|mill levy|"
+    r"budget hearing|decommissioning|easement)\b",
+    re.I,
+)
+
+
+def action_items(text: str) -> list[str]:
+    items: list[str] = []
+    for sent in merge_motion_sentences(sentences(text)):
+        if ACTION_RE.search(sent) or NOTABLE_RE.search(sent):
+            if is_fragment(sent):
+                continue
+            line = complete(sent)
+            if len(line) > 480:
+                # Prefer a clean cut at a sentence or clause
+                cut = line[:477]
+                if " " in cut:
+                    cut = cut.rsplit(" ", 1)[0]
+                line = cut.rstrip(",;: ") + "…"
+            items.append(line)
+    seen = set()
+    out = []
+    for line in items:
+        key = line.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(line)
+    return out
+
+
+def opening_sentence(meeting: dict, text: str) -> str:
+    body = body_phrase(meeting)
+    for sent in sentences(text):
+        if re.search(r"\bmet in (regular|special|adjourned) session\b", sent, re.I):
+            # Drop a trailing 'X were also present.' clause if it makes this huge,
+            # but keep the commissioners / clerk attendance when it is part of the same sentence.
+            return complete(sent)
+    return f"On {pretty_date(meeting['date'])}, {body} met in Cimarron."
+
+
+def pick_highlights(actions: list[str], limit: int = 3) -> list[str]:
+    ranked = []
+    for item in actions:
+        score = 0
+        if NOTABLE_RE.search(item):
+            score += 5
+        if re.search(r"\b(resolution|ordinance|public hearing|conditional use|budget|agreement)\b", item, re.I):
+            score += 3
+        if re.search(r"\b(moved to|were approved|was approved|accepted the bid)\b", item, re.I):
+            score += 1
+        if re.search(r"\bbuilding permits?\b", item, re.I):
+            score += 1
+        # Routine warrants / payroll are weak highlights
+        if re.search(r"\b(warrants were presented|payroll by direct)\b", item, re.I):
+            score -= 3
+        ranked.append((score, item))
+    ranked.sort(key=lambda x: -x[0])
+    picked = [it for sc, it in ranked if sc > 0][:limit]
+    if not picked:
+        picked = [it for _, it in ranked[:limit]]
+    # Restore chronological order
+    order = {item: i for i, item in enumerate(actions)}
+    picked.sort(key=lambda it: order.get(it, 0))
+    return picked
+
+
 def draft(meeting: dict, text: str) -> tuple[str, str]:
     day = meeting["date"]
     body = body_phrase(meeting)
-    text = re.sub(r"^===\s*[A-Za-z ]+\s*===\s*", "", text, flags=re.M)
+    text = strip_labels(text)
     text_u = unwrap_pdf(text)
-    actions = action_lines(text_u)
+    actions = action_items(text_u)
     amounts = money(text_u)
-    opening = ""
-    for sent in sentences(text_u):
-        if re.search(r"\bmet in (regular|special|adjourned) session\b", sent, re.I):
-            opening = sent
-            if not opening.endswith("."):
-                opening += "."
-            break
-    highlight = ""
-    for item in actions:
-        if re.search(r"\b(building permit|accepted the bid|moved to|public hearing|approved)\b", item, re.I):
-            highlight = item
-            break
+    opening = opening_sentence(meeting, text_u)
+    highlights = pick_highlights(actions, 3)
     slots = agenda_slots(agenda_text(meeting))
     agenda_items = [f"{when} {item}" for when, item in slots if not ROUTINE_RE.match(item)]
     comments = next((when for when, item in slots if item.lower().startswith("public comments")), None)
-    if opening:
-        short = opening
-        if highlight and highlight.lower() not in opening.lower():
-            extra = highlight
-            if len(short) + len(extra) < 480:
-                short = short + " " + extra
-    elif highlight:
-        short = f"On {pretty_date(day)}, {body} met in Cimarron. {highlight}"
+
+    has_minutes = "=== Minutes ===" in (text or "") or bool(((meeting.get("documents") or {}).get("minutes") or {}).get("sha256"))
+    if has_minutes or actions:
+        parts = [opening]
+        for h in highlights:
+            if h.lower() not in opening.lower() and h.lower() not in " ".join(parts).lower():
+                parts.append(h)
+        short = " ".join(parts)
     elif slots:
-        parts = [f"public comments {comments}"] if comments else []
-        parts += agenda_items[:6]
-        short = f"The agenda for the {pretty_date(day)} meeting of {body} lists: {'; '.join(parts)}."
+        bits = [f"public comments {comments}"] if comments else []
+        bits += agenda_items[:6]
+        short = f"The agenda for the {pretty_date(day)} meeting of {body} lists: {'; '.join(bits)}."
     else:
-        short = f"On {pretty_date(day)}, {body} met in Cimarron."
-    if len(short) > 500:
-        short = short[:497] + "..."
+        short = opening
+    if len(short) > 650:
+        # Keep whole sentences rather than cutting a highlight in half.
+        kept = []
+        total = 0
+        for sent in sentences(short):
+            add = (1 if kept else 0) + len(sent)
+            if kept and total + add > 650:
+                break
+            kept.append(sent)
+            total += add
+        short = " ".join(kept) if kept else short[:647].rsplit(" ", 1)[0].rstrip(",;: ") + "…"
 
     long_lines = [
         f"# {meeting.get('title') or 'Meeting'} — {day}",
         "",
-        short,
+        opening,
         "",
     ]
+    if highlights and has_minutes:
+        extra = [h for h in highlights if h.lower() not in opening.lower()]
+        if extra:
+            long_lines.append(" ".join(extra))
+            long_lines.append("")
     if actions:
         long_lines.append("## Actions recorded")
         long_lines.append("")
-        for item in actions[:20]:
+        for item in actions[:24]:
             long_lines.append(f"- {item}")
         long_lines.append("")
-    if amounts:
+    elif agenda_items and not has_minutes:
+        long_lines.append("## On the agenda")
+        long_lines.append("")
+        if comments:
+            long_lines.append(f"- Public comments {comments}")
+        for item in agenda_items[:16]:
+            long_lines.append(f"- {item}")
+        long_lines.append("")
+    if amounts and has_minutes:
         long_lines.append("## Amounts mentioned")
         long_lines.append("")
         long_lines.append(", ".join(amounts[:25]))
@@ -186,6 +243,8 @@ def draft(meeting: dict, text: str) -> tuple[str, str]:
     long_lines.append("_Drafted from the official document text. Read the source PDF for the official record._")
     long_lines.append("")
     return short, "\n".join(long_lines)
+
+
 
 
 def agenda_text(meeting: dict) -> str:

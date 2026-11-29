@@ -73,6 +73,8 @@ def main() -> None:
         "img/logo-96.jpg",
         "img/banner.jpg",
         "js/share.js",
+        "topics/index.html",
+        "resolutions/index.html",
     ):
         need(rel)
     for rel in ("calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"):
@@ -111,6 +113,36 @@ def main() -> None:
             errors.append(f"{where} missing {token}")
     if "BALSTER" in index or "Llewellyn" in index:
         errors.append("home page must not publish the skipped easement-map graphic")
+
+    # Minutes listing must not include future dates; indexes must be pinned.
+    import re as _re
+    from datetime import date as _date
+    import sys as _sys
+    from pathlib import Path as _P
+    _sys.path.insert(0, str(_P(__file__).resolve().parent))
+    from common import today_local as _today_local  # noqa: E402
+    today = _today_local().isoformat()
+    table_dates = _re.findall(r"<tr data-meeting-row[^>]*>\s*<td>(\d{4}-\d{2}-\d{2})</td>", index)
+    if not table_dates:
+        errors.append("home listing has no meeting rows")
+    future = [d for d in table_dates if d > today]
+    if future:
+        errors.append(f"home listing includes future dates {future[:5]}")
+    if "id=\"indexes\"" not in index and "id='indexes'" not in index:
+        errors.append("home page missing pinned Index block")
+    if "topics/" not in index or "resolutions/" not in index:
+        errors.append("home Index pin missing topic or resolutions link")
+    topics = (ROOT / "topics/index.html").read_text(encoding="utf-8") if (ROOT / "topics/index.html").exists() else ""
+    resolutions = (ROOT / "resolutions/index.html").read_text(encoding="utf-8") if (ROOT / "resolutions/index.html").exists() else ""
+    if "Invenergy" not in topics and "wind-energy" not in topics:
+        errors.append("topic index missing wind/energy entries")
+    if "Resolution" not in resolutions:
+        errors.append("resolutions index missing Resolution entries")
+    css = (ROOT / "css/style.css").read_text(encoding="utf-8") if (ROOT / "css/style.css").exists() else ""
+    if "max-height: 360px" in css and "hero-media" in css[css.find("hero-media"):css.find("hero-media")+200]:
+        errors.append("hero banner still uses a max-height crop")
+    if "aspect-ratio: 2033 / 774" not in css and "aspect-ratio:2033/774" not in css.replace(" ", ""):
+        errors.append("hero banner missing cover aspect-ratio")
     if errors:
         print("FAIL")
         for e in errors[:25]:

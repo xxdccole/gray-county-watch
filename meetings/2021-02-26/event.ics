@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2021-02-26@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20210226T090000
 DTEND;TZID=America/Chicago:20210226T120000
 SUMMARY:Gray County Commission — 2021-02-26
@@ -40,8 +40,12 @@ DESCRIPTION:Gray County Commission — 2021-02-26\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-86\n\nThe Gray County Board of Commissioners met in Regular Session on 
  Friday\, February 26\, 2021\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\,
-  and Ashley Rogers\, County Clerk attending. Abatement #2020-085\, Lionel 
- Loewen for $480.00\; was approved.
+  and Ashley Rogers\, County Clerk attending. Glenn moved to approve the ag
+ reement between Gray County and Kimble Mapping\, Inc. for the 2021 GIS Map
+  Maintenance for $6\,900.00. Mark seconded the motion. The motion carried.
+  Payment will be from the Appraisers Fund. NextEra Energy called in to dis
+ cuss the re-powering of the Ensign Wind Project. Mark Brady\, Attorney for
+  NextEra discussed the current donation agreement that is in place.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2021-02-26/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-11-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20241115T090000
 DTEND;TZID=America/Chicago:20241115T120000
 SUMMARY:Gray County Commission — 2024-11-15
@@ -38,13 +38,11 @@ DESCRIPTION:Gray County Commission — 2024-11-15\nhttps://xxdccole.github.
  io/gray-county-watch/meetings/2024-11-15/\nMinutes: https://xxdccole.githu
  b.io/gray-county-watch/docs/2024/2024-11-15/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/111524-county-commissioner
- s-meeting\n\nThe Abstract of Votes Cast is on file.\n\n___________________
- ______________________\nChairman\n\nAttest: ______________________________
- _____\nCounty Clerk\n\nThe Gray County Board of Commissioners met in regul
- ar session on Friday\, November 15\, 2024\, at 9:00 a.m. with Mark Busch\,
-  Glenn Oyler\, Orville Williams and Ashley Rogers\, County Clerk attending
- . Building Permit #2024-026\, Carlin & Milcah Koehn for a garage in Sec 7\
- , Twp 29S\, Rng 30W\;
+ s-meeting\n\nAttest: ___________________________________ The Gray County B
+ oard of Commissioners met in regular session on Friday\, November 15\, 202
+ 4\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, Orville Williams and Ashl
+ ey Rogers\, County Clerk attending. Building Permit #2024-026\, Carlin & M
+ ilcah Koehn for a garage in Sec 7\, Twp 29S\, Rng 30W\; was approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-11-15/
 SEQUENCE:0
 STATUS:CONFIRMED

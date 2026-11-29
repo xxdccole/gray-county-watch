@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2020-11-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20201130T090000
 DTEND;TZID=America/Chicago:20201130T120000
 SUMMARY:Gray County Commission — 2020-11-30
@@ -42,7 +42,10 @@ DESCRIPTION:Gray County Commission — 2020-11-30\nhttps://xxdccole.github.
  Monday\, November 30\, 2020\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\,
   and Ashley Rogers\, County Clerk attending. Building permit #2020-046\, C
  attle Country Feeders\, Inc for a commodity barn on a tract in the SW1/4 o
- f
+ f Sec 31\, Twp 24S\, Rng 28W\; was approved. Mark moved to accept the bid 
+ of $25\,500.00 for a Nucor 30’x30’x20’ building from Stanley Constru
+ ction. Orville seconded the motion. The motion carried. Payment will be fr
+ om the Landfill budget. The bid is on file.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2020-11-30/
 SEQUENCE:0
 STATUS:CONFIRMED

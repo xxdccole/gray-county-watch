@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2019-09-16@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20190916T090000
 DTEND;TZID=America/Chicago:20190916T120000
 SUMMARY:Gray County Commission — 2019-09-16
@@ -42,7 +42,7 @@ DESCRIPTION:Gray County Commission — 2019-09-16\nhttps://xxdccole.github.
  Monday\, September 16\, 2019\, with Mark Busch\, Glenn Oyler\, Orville Wil
  liams and Ashley Rogers County Clerk\, attending. Building permits #2019-0
  18\, Jeremy & Stacy Salem for a home on Lot 2\, Blk 1\, M Road was approve
- d.
+ d. Sean presented (1) road crossing permit\, which was approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2019-09-16/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -385,3 +385,61 @@ def test_social_links_and_og_image(site):
     assert run(site, "build.py").returncode == 0
     about2 = (site / "about/index.html").read_text(encoding="utf-8")
     assert "Renamed Related Page" in about2 and "Kingman Accountability Project" not in about2
+
+
+def test_minutes_listing_hides_future_and_pins_index(site):
+    from datetime import date as _date
+    import sys
+    sys.path.insert(0, str(site / "scripts"))
+    from common import today_local
+    today = today_local().isoformat()
+    home = (site / "index.html").read_text(encoding="utf-8")
+    years_2027 = site / "years/2027/index.html"
+    dates = re.findall(r"<tr data-meeting-row[^>]*>\s*<td>(\d{4}-\d{2}-\d{2})</td>", home)
+    assert dates, "expected meeting rows on the home listing"
+    assert all(d <= today for d in dates)
+    assert "2026-11-30" not in dates if today < "2026-11-30" else True
+    assert 'id="indexes"' in home
+    assert "Open the topic index" in home and "Open the resolutions index" in home
+    assert "Held meetings through" in home
+    topics = (site / "topics/index.html").read_text(encoding="utf-8")
+    resolutions = (site / "resolutions/index.html").read_text(encoding="utf-8")
+    assert "Invenergy" in topics or "wind-energy" in topics
+    assert "id=\"wind-energy\"" in topics or 'id="wind-energy"' in topics
+    assert "meetings/2026-10-30" in topics
+    assert "Resolution" in resolutions and "2023-03" in resolutions
+    # Year pages also hide future dates
+    y2026 = (site / "years/2026/index.html").read_text(encoding="utf-8")
+    ydates = re.findall(r"<td>(\d{4}-\d{2}-\d{2})</td>", y2026)
+    assert ydates and all(d <= today for d in ydates)
+    if today < "2027-01-01":
+        assert not years_2027.exists()
+
+
+def test_hero_banner_shows_full_cover(site):
+    css = (site / "css/style.css").read_text(encoding="utf-8")
+    # The live crop was max-height + object-fit:cover; the full 2033x774 cover must show.
+    hero = css[css.find(".hero-media"):css.find(".hero-media") + 400]
+    assert "aspect-ratio: 2033 / 774" in hero or "aspect-ratio:2033/774" in hero.replace(" ", "")
+    assert "max-height: 360px" not in hero
+    assert "object-fit: contain" in hero or "object-fit:contain" in hero.replace(" ", "")
+
+
+def test_summaries_are_complete_sentences():
+    """Spot-check improved summaries, prioritizing 2023-2026."""
+    path = REPO / "summaries/2023/2023-02-15.md"
+    text = path.read_text(encoding="utf-8")
+    assert "Manure Screw Press Building on a tract in the NW1/4" in text
+    assert not text.split("## Actions recorded", 1)[1].splitlines()[2].endswith("on a tract in the")
+    short_files = []
+    for p in sorted((REPO / "summaries").glob("202[3-6]/*.md")):
+        if p.name.endswith("-v1.md") or "-v" in p.stem:
+            continue
+        body = p.read_text(encoding="utf-8")
+        # The short lede is the first paragraph after the heading
+        paras = [ln.strip() for ln in body.splitlines() if ln.strip() and not ln.startswith("#") and not ln.startswith("_")]
+        if not paras:
+            short_files.append(p.name)
+            continue
+        lede = paras[0]
+        assert not lede.endswith((" in the", " on a tract in the", " for a", " of the")), f"{p.name}: truncated lede: {lede[-80:]}"

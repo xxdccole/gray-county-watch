@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-12-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20251231T090000
 DTEND;TZID=America/Chicago:20251231T120000
 SUMMARY:Gray County Commission — 2025-12-31
@@ -40,9 +40,12 @@ DESCRIPTION:Gray County Commission — 2025-12-31\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/123125-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Wednesday\, December 31\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn 
- Oyler\, Troy Buller and Ashley Rogers\, County Clerk attending. #2025-086\
- , Sharon Deaver for $38.08\; and #2025-087\, M-6 Farm Inc for $480.00 were
-  approved.
+ Oyler\, Troy Buller and Ashley Rogers\, County Clerk attending. JT Croft\,
+  Blake Bryant and Chad Stapleton entered the meeting at 10:00 a.m. Sunny S
+ chroeder entered the meeting at 10:15 a.m. She discussed the agreements fo
+ r the windfarm that are needed to approve the conditional use permit. Troy
+  moved to approve and sign the contribution agreement with Thresher Wind E
+ nergy LLC. Mark seconded the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-12-31/
 SEQUENCE:0
 STATUS:CONFIRMED

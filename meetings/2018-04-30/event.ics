@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2018-04-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20180430T090000
 DTEND;TZID=America/Chicago:20180430T120000
 SUMMARY:Gray County Commission — 2018-04-30
@@ -39,10 +39,13 @@ DESCRIPTION:Gray County Commission — 2018-04-30\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2018/2018-04-30/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-7\n\nThe Gray County Board of Commissioners met in Regular Session on M
- onday\, April 30\, 2018\, with Mark\nBusch\, Glenn Oyler\, Orville William
- s and Ashley Rogers County Clerk\, attending. Rng 28W\; and 2018-008\, Don
- ald Markel for a shop and (2) garages in the SW1/4 of Sec 8\, Twp 24S\, Rn
- g 29W were approved.
+ onday\, April 30\, 2018\, with Mark Busch\, Glenn Oyler\, Orville Williams
+  and Ashley Rogers County Clerk\, attending. Building Permits #2018-007\, 
+ Sanford Koehn for a Garage & addition in the NW1/4 of Sec 1\, Twp 26S\, Rn
+ g 28W\; and 2018-008\, Donald Markel for a shop and (2) garages in the SW1
+ /4 of Sec 8\, Twp 24S\, Rng 29W were approved. Abatements #2017-099\, Firs
+ t National Bank of Liberal for $4\,965.42\; #2017-108\, Carl Leatherwood f
+ or $72.92\; and #2017-109\, Carl Leatherwood for $21.76 were approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2018-04-30/
 SEQUENCE:0
 STATUS:CONFIRMED

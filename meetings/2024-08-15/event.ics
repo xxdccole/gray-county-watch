@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-08-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20240815T090000
 DTEND;TZID=America/Chicago:20240815T120000
 SUMMARY:Gray County Commission — 2024-08-15
@@ -42,9 +42,11 @@ DESCRIPTION:Gray County Commission — 2024-08-15\nhttps://xxdccole.github.
  on Thursday\, August 15\, 2024\, at 9:00 a.m. with Mark Busch\, Glenn Oyle
  r\, Orville Williams and Ashley Rogers\, County Clerk attending. The publi
  c hearing for the 2025 Gray County budget\, Library District budget\, and 
- Fire District budget was held. There were no comments from the public. Gle
- nn moved to approve the budgets as published and Mark seconded. The motion
-  carried.
+ Fire District budget was held. Glenn moved to approve the budgets as publi
+ shed and Mark seconded. The motion carried. Jim presented the audit report
+  for 2023. He also presented the Letter of Understanding for the 2024 Audi
+ t and 2026 Budget not to exceed $30\,050. Commissioners signed and approve
+ d the letter.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-08-15/
 SEQUENCE:0
 STATUS:CONFIRMED

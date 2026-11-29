@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2020-01-31@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20200131T090000
 DTEND;TZID=America/Chicago:20200131T120000
 SUMMARY:Gray County Commission — 2020-01-31
@@ -40,7 +40,10 @@ DESCRIPTION:Gray County Commission — 2020-01-31\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-52\n\nThe Gray County Board of Commissioners met in Regular Session on 
  Friday\, January 31\, 2020\, at 9:00 am with Glenn Oyler\, and Ashley Roge
- rs\, County Clerk attending.
+ rs\, County Clerk attending. They have found a lot of things that have bee
+ n built without a building permit. She would like to write penalties into 
+ the zoning for building permits. Ashley then presented (1) Road Crossing p
+ ermit\, which was approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2020-01-31/
 SEQUENCE:0
 STATUS:CONFIRMED

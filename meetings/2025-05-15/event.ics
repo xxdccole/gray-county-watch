@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-05-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250515T090000
 DTEND;TZID=America/Chicago:20250515T120000
 SUMMARY:Gray County Commission — 2025-05-15
@@ -40,10 +40,11 @@ DESCRIPTION:Gray County Commission — 2025-05-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/051525-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Thursday\, May 15\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
- , Troy Buller and Ashley Rogers\, County Clerk attending. Resolution No. 2
- 025-06 A Resolution to Waive GAAP Requirements was discussed. Mark moved t
- o adopt the resolution and Troy seconded. The motion carried. The resoluti
- on is on file.
+ , Troy Buller and Ashley Rogers\, County Clerk attending. Mark moved to ad
+ opt the resolution and Troy seconded. The motion carried. Mark moved to si
+ gn the agreement and Glenn seconded. The motion carried. Alan Anderson\, L
+ egal Council for Invenergy said in the studies he has done there is nothin
+ g to show that wind towers impact property values.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-05-15/
 SEQUENCE:0
 STATUS:CONFIRMED

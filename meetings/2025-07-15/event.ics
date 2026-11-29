@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-07-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250715T090000
 DTEND;TZID=America/Chicago:20250715T120000
 SUMMARY:Gray County Commission — 2025-07-15
@@ -40,8 +40,12 @@ DESCRIPTION:Gray County Commission — 2025-07-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/071525-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Tuesday\, July 15\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
- , Troy Buller and Ashley Rogers\, County Clerk attending. Abatement #2024-
- 161\, Kevin Jantzen for $69.90\; was approved.
+ , Troy Buller and Ashley Rogers\, County Clerk attending. Building Permits
+  #2025-005\, Cimarron Township for a pavilion in the SW corner of Cimarron
+  Cemetery\; and #2025-006\, Marci Schafer for a carport in the NE1/4 of Se
+ c 9\, Twp 27S\, Rng 30W\; were approved. Troy moved to sign the agreement 
+ and Mark seconded. The motion carried. Mark moved to sign the agreement an
+ d Troy seconded. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-07-15/
 SEQUENCE:0
 STATUS:CONFIRMED

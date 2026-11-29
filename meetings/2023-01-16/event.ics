@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2023-01-16@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20230116T090000
 DTEND;TZID=America/Chicago:20230116T120000
 SUMMARY:Gray County Commission — 2023-01-16
@@ -40,7 +40,10 @@ DESCRIPTION:Gray County Commission — 2023-01-16\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-135\n\nOn January 16\, 2023\, the Gray County Board of County Commissio
  ners met in Cimarron. Abatements #2022-040\, Dan & Alice Thomas for $440.3
- 0\; and #2022- 041\, Heinrich Wall for $21.94\; were approved.
+ 0\; and #2022041\, Heinrich Wall for $21.94\; were approved. Sean then pre
+ sented (3) road crossing permits which were approved. The amount will not 
+ exceed $34\,268.40. Mark moved to sign the agreement and Glenn seconded. T
+ he motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2023-01-16/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2023-10-17@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20231017T090000
 DTEND;TZID=America/Chicago:20231017T120000
 SUMMARY:Gray County Commission — 2023-10-17
@@ -43,7 +43,10 @@ DESCRIPTION:Gray County Commission — 2023-10-17\nhttps://xxdccole.github.
  and Ashley Rogers\, County Clerk attending. Building Permits #2023-035\, D
  ouglas Classen for a home and shop in the NW1/4 of Sec 7\, Twp 28S\, Rng 2
  8W\; and #2023-036\, Montezuma Mennonite Church for a school gym in the SW
- 1/4 of Sec 11\, Twp 28S\, Rng 29W\; were approved.
+ 1/4 of Sec 11\, Twp 28S\, Rng 29W\; were approved. Orville then moved to a
+ dopt Resolution No. 2023-13\, A Resolution Relating to the Intent to Issue
+  Revenue Bonds not to Exceed $45\,000\,000 for RDF Gray\, LLC. Mark second
+ ed the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2023-10-17/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-02-13@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20260213T090000
 DTEND;TZID=America/Chicago:20260213T120000
 SUMMARY:Gray County Commission — 2026-02-13
@@ -40,9 +40,9 @@ DESCRIPTION:Gray County Commission — 2026-02-13\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/021326-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Friday\, February 13\, 2026\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
- er\, Troy Buller and Ashley Rogers\, County Clerk attending. Adult budgets
-  and grant applications for approval. Troy moved to approve and sign the F
- Y27
+ er\, Troy Buller and Ashley Rogers\, County Clerk attending. Troy moved to
+  approve and sign the FY27 Juvenile budget and grant application. Glenn se
+ conded the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-02-13/
 SEQUENCE:0
 STATUS:CONFIRMED

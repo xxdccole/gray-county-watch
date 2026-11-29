@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-11-14@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20251114T090000
 DTEND;TZID=America/Chicago:20251114T120000
 SUMMARY:Gray County Commission — 2025-11-14
@@ -40,10 +40,11 @@ DESCRIPTION:Gray County Commission — 2025-11-14\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/111425-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Friday\, November 14\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
- er\, Troy Buller and Darrel Peterson\, Deputy County\nClerk attending. Mar
- k moved to accept the bid of $8\,152.00 from Weber Refrigeration for an Am
- ana air handler with an Amana 13.4 SEER2 air conditioner condenser. Troy s
- econded the motion. The motion carried.
+ er\, Troy Buller and Darrel Peterson\, Deputy County Clerk attending. Next
+ Era Energy entered the meeting at 10:00 a.m. They discussed upcoming proje
+ cts in the county. They discussed battery energy storage systems. Commissi
+ oners told them to get in contact with Invenergy as they would be who to a
+ sk about any available funding.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-11-14/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2023-02-28@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20230228T090000
 DTEND;TZID=America/Chicago:20230228T120000
 SUMMARY:Gray County Commission — 2023-02-28
@@ -40,7 +40,12 @@ DESCRIPTION:Gray County Commission — 2023-02-28\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-139\n\nThe Gray County Board of Commissioners met in regular session on
   Wednesday\, February 28\, 2023\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
- er\, Orville Williams and Ashley Rogers\, County Clerk attending.
+ er\, Orville Williams and Ashley Rogers\, County Clerk attending. Mark mov
+ ed to accept the bid of $51\,057.85 from Nex-Tech for a new server\, insta
+ llation\, testing and configuration. Orville seconded the motion. The moti
+ on carried. Payment will be as follows: $24\,500.00 out of the Sheriff’s
+  Account in the Equipment Reserve Fund and $26\,557.85 out of the PSAP 911
+ E Fund. The bid is on file.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2023-02-28/
 SEQUENCE:0
 STATUS:CONFIRMED

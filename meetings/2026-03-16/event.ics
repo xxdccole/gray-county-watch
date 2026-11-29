@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-03-16@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20260316T090000
 DTEND;TZID=America/Chicago:20260316T120000
 SUMMARY:Gray County Commission — 2026-03-16
@@ -40,10 +40,13 @@ DESCRIPTION:Gray County Commission — 2026-03-16\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/031626-county-commissioner
  s-meeting\n\nThe Gray County Board of Commissioners met in regular session
   on Monday\, March 16\, 2026\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
- , Troy Buller and Ashley Rogers\, County Clerk attending. Najera for $319.
- 68\; #2025-120\, Jesus Urrutia-Najera for $747.20\; #2025-121\, RDF Gray L
- LC for $23.20\; and #2025-122\, Church of God in Christ (Mennonite) for $2
- \,492.88\; were approved.
+ , Troy Buller and Ashley Rogers\, County Clerk attending. Tanner from Next
+ Era was also present. Mark moved to adopt Resolution No. 2025-05\, A resol
+ ution to impose a temporary moratorium on the permitting of data centers o
+ r facilities to be used for the purpose of crypto currency mining. Glenn s
+ econded the motion. The motion carried. No decision was made upon returnin
+ g to regular session at 10:14 a.m. Tanner\, NextEra met with the commissio
+ ners.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-03-16/
 SEQUENCE:0
 STATUS:CONFIRMED

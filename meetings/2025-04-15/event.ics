@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2025-04-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20250415T090000
 DTEND;TZID=America/Chicago:20250415T120000
 SUMMARY:Gray County Commission — 2025-04-15
@@ -40,10 +40,13 @@ DESCRIPTION:Gray County Commission — 2025-04-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/41525-county-commissioners
  -meeting\n\nThe Gray County Board of Commissioners met in regular session 
  on Tuesday\, April 15\, 2025\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
- , Troy Buller and Ashley Rogers\, County Clerk attending. Stapleton for $1
- 05.50\; #2024-149\, Carl Leatherwood for $143.10\; #2024-150\, Carl Leathe
- rwood for $113.90\; #2024-153\, Heinrich Friesen for $1\,870.18 and #2024-
- 154\, Lary O’Grady for $17.94\; were approved.
+ , Troy Buller and Ashley Rogers\, County Clerk attending. Abatements #2024
+ -075 thru #2024-113\, United Telephone Association for a total of $52\,780
+ .04\; #2024-114 thru #2024-147\, Victory Electric Coop Assoc for a total o
+ f $8\,847.67\; #2024-148\, Chad Stapleton for $105.50\; #2024-149\, Carl L
+ eatherwood for $143.10\; #2024-150\, Carl Leatherwood for $113.90\; #2024-
+ 153\, Heinrich Friesen for $1\,870.18 and #2024-154\, Lary O’Grady for $
+ 17.94\; were approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2025-04-15/
 SEQUENCE:0
 STATUS:CONFIRMED

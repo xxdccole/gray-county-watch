@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-01-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20260115T090000
 DTEND;TZID=America/Chicago:20260115T120000
 SUMMARY:Gray County Commission — 2026-01-15
@@ -39,8 +39,8 @@ DESCRIPTION:Gray County Commission — 2026-01-15\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2026/2026-01-15/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/011526-county-commissioner
  s-meeting\n\nOn January 15\, 2026\, the Gray County Board of County Commis
- sioners met in Cimarron. Prater Oil & Gas Operations for $3\,505.28 were a
- pproved.
+ sioners met in Cimarron. Sean presented the recommendation from the planni
+ ng commission on the conditional use permit for Thresher Wind.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-01-15/
 SEQUENCE:0
 STATUS:CONFIRMED

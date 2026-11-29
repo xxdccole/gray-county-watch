@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2022-04-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20220415T090000
 DTEND;TZID=America/Chicago:20220415T120000
 SUMMARY:Gray County Commission — 2022-04-15
@@ -39,10 +39,14 @@ DESCRIPTION:Gray County Commission — 2022-04-15\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2022/2022-04-15/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-115\n\nThe Gray County Board of Commissioners met in regular session on
-  Friday\, April 15\, 2022\, at 9:00 a.m.\nwith Mark Busch\, Glenn Oyler an
- d Ashley Rogers\, County Clerk attending. Abatements #2021-072\, Marcos To
- rres for $401.31\; and #2021-073\, Secretary of Transportation for $480.00
- \; were approved.
+  Friday\, April 15\, 2022\, at 9:00 a.m. with Mark Busch\, Glenn Oyler and
+  Ashley Rogers\, County Clerk attending. Abatements #2021-072\, Marcos Tor
+ res for $401.31\; and #2021-073\, Secretary of Transportation for $480.00\
+ ; were approved. Building permit #2022-08\, Laurie Wright for a home on a 
+ tract in the SE1/4 of Sec 9\, Twp 26S\, Rng 30W\; was approved. Mark moved
+  to accept the bid of $12\,175.00 from Mobile Radio for 25 Motorola XTS250
+ 0 II 800 radios. Glenn seconded the motion. The motion carried. Payment wi
+ ll be 25% from the Ambulance Budget and 75% from the Rural Fire budget.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2022-04-15/
 SEQUENCE:0
 STATUS:CONFIRMED

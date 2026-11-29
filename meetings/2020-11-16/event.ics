@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2020-11-16@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20201116T090000
 DTEND;TZID=America/Chicago:20201116T120000
 SUMMARY:Gray County Commission — 2020-11-16
@@ -38,11 +38,15 @@ DESCRIPTION:Gray County Commission — 2020-11-16\nhttps://xxdccole.github.
  io/gray-county-watch/meetings/2020-11-16/\nMinutes: https://xxdccole.githu
  b.io/gray-county-watch/docs/2020/2020-11-16/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
- ng-77\n\nThe Abstract of Votes Cast is on file.\n\n_______________________
- __________________\nChairman\n\nAttest: __________________________________
- _\nCounty Clerk\n\nThe Gray County Board of Commissioners met in Regular S
- ession on Monday\, November 16\, 2020\, at 9:00 a.m. with Mark Busch\, Gle
- nn Oyler\, Orville Williams and Ashley Rogers\, County Clerk attending.
+ ng-77\n\nAttest: ___________________________________ The Gray County Board
+  of Commissioners met in Regular Session on Monday\, November 16\, 2020\, 
+ at 9:00 a.m. with Mark Busch\, Glenn Oyler\, Orville Williams and Ashley R
+ ogers\, County Clerk attending. Orville then moved to revise the mandate t
+ o include exclusions for those exempt for medical reasons and to revise th
+ e age limit to 4 and up. Glenn seconded the motion. The motion carried. Jo
+ hn then presented the Agreement for Engineering Services for the Biennial 
+ Bridge Inventory & Appraisal for $4\,945.00. Orville moved to sign the agr
+ eement. Glenn seconded the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2020-11-16/
 SEQUENCE:0
 STATUS:CONFIRMED

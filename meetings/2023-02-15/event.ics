@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2023-02-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20230215T090000
 DTEND;TZID=America/Chicago:20230215T120000
 SUMMARY:Gray County Commission — 2023-02-15
@@ -40,9 +40,13 @@ DESCRIPTION:Gray County Commission — 2023-02-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-137\n\nThe Gray County Board of Commissioners met in regular session on
   Wednesday\, February 15\, 2023\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
- er\, Orville Williams and Ashley Rogers\, County Clerk attending. Building
-  permit #2023-023\, Hemink Farms for a Manure Screw Press Building on a tr
- act in the
+ er\, Orville Williams and Ashley Rogers\, County Clerk attending. Once Sea
+ n concluded\, Glenn moved to adopt Resolution No. 2023-03\, A Resolution t
+ o Approve a Conditional Use Permit “CU14” for Harold & Deloris Bogart 
+ for a Temporary Meteorological Tower. Mark seconded the motion. The motion
+  carried. Glenn then moved to adopt Resolution No. 2023-04\, A Resolution 
+ to Approve a Conditional Use Permit “CU57” for Hemink Farms for a Dair
+ y Manure Digester. Orville seconded the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2023-02-15/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2020-07-15@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20200715T090000
 DTEND;TZID=America/Chicago:20200715T120000
 SUMMARY:Gray County Commission — 2020-07-15
@@ -40,7 +40,13 @@ DESCRIPTION:Gray County Commission — 2020-07-15\nhttps://xxdccole.github.
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-67\n\nThe Gray County Board of Commissioners met in Regular Session on 
  Wednesday\, July 15\, 2020\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\, 
- and Ashley Rogers\, County Clerk attending.
+ and Ashley Rogers\, County Clerk attending. Spencer Jenkins\, Jeff Boyd\, 
+ and Conlin Kennedy\, Nextera Energy called in by speaker phone at 11:00 am
+ . They discussed the Gray County windfarm maintenance that they are in the
+  process of doing. Mark moved to adopt resolution #2020-13\, Erecting a st
+ op sign on 10 road where it intersects with V road. Glenn seconded the mot
+ ion. The motion carried. Orville moved to sign the agreement. Glenn second
+ ed the motion. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2020-07-15/
 SEQUENCE:0
 STATUS:CONFIRMED

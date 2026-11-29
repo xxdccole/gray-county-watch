@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2019-02-28@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20190228T090000
 DTEND;TZID=America/Chicago:20190228T120000
 SUMMARY:Gray County Commission — 2019-02-28
@@ -39,9 +39,13 @@ DESCRIPTION:Gray County Commission — 2019-02-28\nhttps://xxdccole.github.
  b.io/gray-county-watch/docs/2019/2019-02-28/minutes.pdf\nCounty page: http
  s://www.grayco.org/county-commissioners/meeting/county-commissioners-meeti
  ng-29\n\nThe Gray County Board of Commissioners met in Regular Session on 
- Thursday\, February 28\, 2019\, with\nMark Busch\, Glenn Oyler\, Orville W
- illiams and Ashley Rogers County Clerk\, attending. Abatement #2018-076\, 
- Gray County Conservation District for $352.42 was approved.
+ Thursday\, February 28\, 2019\, with Mark Busch\, Glenn Oyler\, Orville Wi
+ lliams and Ashley Rogers County Clerk\, attending. Abatement #2018-076\, G
+ ray County Conservation District for $352.42 was approved. Building permit
+ s #2019-004\, Rosa Rojas for a garage on a tract in the SW1/4 of Sec 2\, T
+ wp 26S\, Rng 29W\; and #2019-005\, Trisha Nichols for a home addition on a
+  tract in the NW1/4 of Sec 30\, Twp 28S\, Rng 28W\; were approved. Orville
+  moved to accept the bid of $16.75 per plate from The Smokehouse.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2019-02-28/
 SEQUENCE:0
 STATUS:CONFIRMED

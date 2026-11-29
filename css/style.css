@@ -115,7 +115,7 @@ footer a { color: var(--wheat); }
 .brand span { display: block; }
 nav a.follow { font-weight: 600; }
 .hero-banner { padding: 0 0 2.2rem; }
-.hero-media { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; object-position: center left; border-bottom: 4px solid var(--wheat); }
+.hero-media { display: block; width: 100%; height: auto; aspect-ratio: 2033 / 774; object-fit: contain; object-position: top center; border-bottom: 4px solid var(--wheat); }
 .hero-banner .wrap { padding-top: 1.6rem; }
 .from-facebook { padding: 0 0 0.5rem; }
 .from-facebook .wrap { padding: 1.6rem 0 0.4rem; }
@@ -142,6 +142,20 @@ nav a.follow { font-weight: 600; }
 .plain-list li { margin: 0.25rem 0; }
 @media (max-width: 700px) {
   .brand-logo { width: 44px; height: 44px; }
-  .hero-media { max-height: 200px; }
   .fb-card img { height: 180px; }
+}
+
+.index-pin { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 0 0 1.6rem; }
+.index-card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem 1.1rem; }
+.index-card h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 0.45rem; }
+.index-card p { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.95rem; }
+.index-card ul { margin: 0; padding-left: 1.1rem; }
+.index-card li { margin: 0.2rem 0; }
+.index-card .year-links { display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; padding-left: 0; list-style: none; }
+.topic-list { columns: 2; column-gap: 2rem; }
+.topic-list li { break-inside: avoid; margin: 0.25rem 0; }
+.res-table td:nth-child(1) { white-space: nowrap; }
+.res-meta { color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 700px) {
+  .topic-list { columns: 1; }
 }

@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2021-09-14@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261129T201135Z
 DTSTART;TZID=America/Chicago:20210914T090000
 DTEND;TZID=America/Chicago:20210914T120000
 SUMMARY:Gray County Commission — 2021-09-14
@@ -42,7 +42,8 @@ DESCRIPTION:Gray County Commission — 2021-09-14\nhttps://xxdccole.github.
   Tuesday\, September 14\, 2021\, at 9:00 a.m. with Mark Busch\, Glenn Oyle
  r\, and Ashley Rogers\, County Clerk attending. Building permit #2021-050\
  , Wilford Schmidt for a garage and storage shed on a tract in the NE1/4 of
-  Sec 26\, Twp 26S\, Rng 28W\; was approved.
+  Sec 26\, Twp 26S\, Rng 28W\; was approved. Sean Wendel entered the meetin
+ g at 10:15 a.m. He presented (1) road crossing permit which was approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2021-09-14/
 SEQUENCE:0
 STATUS:CONFIRMED
