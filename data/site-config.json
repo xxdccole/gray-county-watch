@@ -54,12 +54,14 @@
     {
       "id": "kingman-accountability-project",
       "label": "Kingman Accountability Project",
-      "url": "https://www.facebook.com/profile.php?id=61569175354213"
+      "url": "https://www.facebook.com/profile.php?id=61569175354213",
+      "blurb": "Government accountability in Kingman County, Kansas."
     },
     {
       "id": "limestone-post",
       "label": "The Limestone Post (Facebook)",
-      "url": "https://www.facebook.com/profile.php?id=61593694715891"
+      "url": "https://www.facebook.com/profile.php?id=61593694715891",
+      "blurb": "Community news and commentary on Facebook."
     }
   ],
   "facebookHighlights": [
@@ -75,5 +77,36 @@
       "alt": "Graphic from the Gray County Watch Facebook page: a public-record excerpt of a memorandum filed with the Gray County Register of Deeds.",
       "url": "https://www.facebook.com/profile.php?id=61594586913880"
     }
-  ]
+  ],
+  "sidebar": {
+    "relatedTitle": "Related pages",
+    "followTitle": "Gray County Watch",
+    "quickTitle": "Quick links",
+    "quickLinks": [
+      {
+        "label": "The Minutes Book",
+        "path": "book/"
+      },
+      {
+        "label": "Meeting schedule & calendars",
+        "path": "schedule/"
+      },
+      {
+        "label": "KORA request generator",
+        "path": "kora/"
+      },
+      {
+        "label": "County directory",
+        "path": "directory/"
+      },
+      {
+        "label": "Topic index",
+        "path": "topics/"
+      },
+      {
+        "label": "Resolutions index",
+        "path": "resolutions/"
+      }
+    ]
+  }
 }

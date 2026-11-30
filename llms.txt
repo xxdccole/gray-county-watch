@@ -15,3 +15,5 @@ Topic index: https://xxdccole.github.io/gray-county-watch/topics/
 Resolutions index: https://xxdccole.github.io/gray-county-watch/resolutions/
 Minutes Book (every meeting summarized, by year): https://xxdccole.github.io/gray-county-watch/book/
 Minutes Book PDF: https://xxdccole.github.io/gray-county-watch/book/gray-county-minutes-book.pdf
+KORA request generator: https://xxdccole.github.io/gray-county-watch/kora/
+County directory (official contacts): https://xxdccole.github.io/gray-county-watch/directory/

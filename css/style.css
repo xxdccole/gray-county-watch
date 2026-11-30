@@ -206,9 +206,10 @@ nav a.follow { font-weight: 600; }
 @media print {
   @page { size: letter; margin: 0.8in 0.75in; }
   body { background: #fff; font-size: 10.5pt; line-height: 1.45; }
-  .site-header, footer, .share, .actions, .book-pager, .book-mini-toc, .no-print, .book-chapter-nav, .book-links a[href="#top"] { display: none !important; }
+  .site-header, footer, .sidebar, .share, .actions, .book-pager, .book-mini-toc, .no-print, .book-chapter-nav, .book-links a[href="#top"] { display: none !important; }
   main { padding: 0; }
   .wrap, .book { width: 100%; max-width: none; }
+  .layout { display: block; width: 100%; }
   a { color: inherit; text-decoration: none; }
   .book-about, .book-overview, .book-keys { background: #fff; border-color: #bbb; }
   .book-cover { page-break-after: always; break-after: page; border: none; padding-top: 2.5in; text-align: center; }
@@ -221,3 +222,54 @@ nav a.follow { font-weight: 600; }
 }
 .book-pager a, .book-chapter-nav a { color: var(--pine-2); margin-left: 0; }
 .book-pager a:hover, .book-chapter-nav a:hover { color: var(--brick); }
+
+/* ---- Layout with sidebar ---- */
+.layout { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 2rem; align-items: start; }
+.layout-main { min-width: 0; }
+.layout-main .wrap { width: 100%; }
+.sidebar { padding: 2rem 0 2rem; }
+.side-block { background: #fbf7ee; border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; margin-bottom: 1rem; }
+.side-block h2 { font-family: var(--serif); font-size: 1.05rem; margin: 0 0 0.5rem; }
+.side-block ul { list-style: none; margin: 0; padding: 0; }
+.side-block li { margin: 0.35rem 0; line-height: 1.35; }
+.side-block li span { display: block; font-size: 0.85rem; color: var(--muted); }
+.side-related { border-left: 4px solid var(--wheat); }
+.side-related a { font-weight: 700; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 0; }
+  .sidebar { position: static; padding: 0 0 2rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+}
+
+/* ---- Directory ---- */
+.table-scroll { overflow-x: auto; }
+.dir-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.dir-table th, .dir-table td { text-align: left; vertical-align: top; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--line); }
+.dir-table th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.dir-table td:nth-child(2) { white-space: nowrap; }
+.dir-table td:nth-child(1) { min-width: 11rem; }
+.dir-src, .dir-note { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+.badge { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 999px; background: #e7e0d2; color: #4a4336; }
+.badge.ok { background: #dcebd8; color: #24502a; }
+.badge.warn { background: #f4e3c2; color: #6a4b12; }
+.callout { background: #fbf7ee; border: 1px solid var(--line); border-left: 4px solid var(--wheat); padding: 0.8rem 1rem; border-radius: 8px; margin-top: 1.5rem; }
+@media (max-width: 700px) {
+  .dir-table thead { display: none; }
+  .dir-table, .dir-table tbody, .dir-table tr, .dir-table td { display: block; width: 100%; }
+  .dir-table tr { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 0.9rem; padding: 0.3rem 0; }
+  .dir-table td { border-bottom: none; padding: 0.35rem 0.8rem; white-space: normal !important; }
+}
+
+/* ---- KORA generator ---- */
+.kora-explainer { margin: 1.5rem 0; }
+.kora-explainer li { margin: 0.45rem 0; }
+.kora-form-wrap { background: #fbf7ee; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem 1.4rem; margin-top: 1.5rem; }
+.kora-form label { display: block; font-weight: 600; margin: 0.8rem 0 0.2rem; }
+.kora-form label .muted, .kora-form label .req { font-weight: 400; font-size: 0.88rem; }
+.kora-form label .req { color: #8a3b12; }
+.kora-form input, .kora-form select, .kora-form textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 0.25rem; font: inherit; padding: 0.45rem 0.55rem; border: 1px solid #c9bea8; border-radius: 6px; background: #fff; }
+.kora-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.kora-row .muted { display: block; font-weight: 400; font-size: 0.82rem; }
+.kora-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 1.1rem; }
+.kora-actions .btn { cursor: pointer; font: inherit; }
+.kora-output { width: 100%; box-sizing: border-box; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88rem; line-height: 1.45; padding: 0.8rem; border: 1px solid #c9bea8; border-radius: 6px; background: #fff; white-space: pre-wrap; }
+@media (max-width: 600px) { .kora-row { grid-template-columns: 1fr; } }

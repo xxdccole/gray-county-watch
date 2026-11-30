@@ -25,6 +25,7 @@ from common import (  # noqa: E402
 from icsutil import event_summary, google_template_url, utc_stamp, vcalendar, vevent  # noqa: E402
 from index_minutes import build_indexes  # noqa: E402
 from book import PDF_NAME, build_book  # noqa: E402
+from civic import build_directory, build_kora, sidebar_html  # noqa: E402
 
 NOW = datetime.now(TZ)
 TODAY = today_local().isoformat()
@@ -191,6 +192,10 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
     )
     footer_links = footer_socials(config)
     me_tags = rel_me_links(config)
+    cut = body.find("<main")
+    lead, content = (body[:cut], body[cut:]) if cut != -1 else ("", body)
+    body = (f'{lead}<div class="layout"><div class="layout-main">{content}</div>'
+            f'{sidebar_html(config)}\n  </div>')
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -234,6 +239,8 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
         <a href="{escape(public_url('book/', config))}">Book</a>
         <a href="{escape(public_url('topics/', config))}">Index</a>
         <a href="{escape(public_url('schedule/', config))}">Schedule</a>
+        <a href="{escape(public_url('kora/', config))}">KORA</a>
+        <a href="{escape(public_url('directory/', config))}">Directory</a>
         <a href="{escape(public_url('about/', config))}">About</a>
         {follow_nav}
         <a class="btn wheat" href="{escape(mailto_href(config))}">Get on the agenda email list</a>
@@ -447,6 +454,16 @@ def index_pin(config: dict, years: list[str]) -> str:
             <h3>Resolutions and ordinances</h3>
             <p>Resolutions and ordinances recorded in the minutes, with votes when those could be extracted.</p>
             <p><a href="{escape(public_url('resolutions/', config))}">Open the resolutions index</a></p>
+          </article>
+          <article class="index-card">
+            <h3>KORA request generator</h3>
+            <p>Write a Kansas Open Records Act request to a Gray County office in your browser. Nothing is stored or sent.</p>
+            <p><a href="{escape(public_url('kora/', config))}">Build a request</a></p>
+          </article>
+          <article class="index-card">
+            <h3>County directory</h3>
+            <p>Official county offices and their published email addresses, including who receives open records requests.</p>
+            <p><a href="{escape(public_url('directory/', config))}">Open the directory</a></p>
           </article>
           <article class="index-card">
             <h3>Year index</h3>
@@ -784,7 +801,7 @@ def build_feed_and_sitemap(meetings: list[dict], config: dict) -> None:
 """
     write(ROOT / "feed.xml", feed)
     pages = ["index.html", "schedule/index.html", "about/index.html", "topics/index.html", "resolutions/index.html",
-             "book/index.html", "book/all/index.html", *BOOK_PAGES, "calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"]
+             "book/index.html", "book/all/index.html", *BOOK_PAGES, "kora/index.html", "directory/index.html", "calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"]
     years = {m["date"][:4] for m in held_archive_meetings(meetings)}
     pages += [f"years/{y}/index.html" for y in sorted(years)]
     pages += [meeting_page_path(m) for m in meetings]
@@ -815,6 +832,8 @@ Topic index: {public_url('topics/', config)}
 Resolutions index: {public_url('resolutions/', config)}
 Minutes Book (every meeting summarized, by year): {public_url('book/', config)}
 Minutes Book PDF: {public_url('book/' + PDF_NAME, config)}
+KORA request generator: {public_url('kora/', config)}
+County directory (official contacts): {public_url('directory/', config)}
 """
     write(ROOT / "llms.txt", llms)
 
@@ -822,7 +841,7 @@ Minutes Book PDF: {public_url('book/' + PDF_NAME, config)}
 def prune() -> int:
     """Delete generated pages whose meeting is no longer published."""
     removed = 0
-    for top in ("meetings", "years", "topics", "resolutions", "book"):
+    for top in ("meetings", "years", "topics", "resolutions", "book", "directory", "kora"):
         for path in sorted((ROOT / top).rglob("*")):
             if path.is_file() and path.name in ("index.html", "event.ics") and rel_posix(path) not in OUTPUTS:
                 path.unlink()
@@ -859,6 +878,8 @@ def main() -> None:
     build_year_pages(meetings, config)
     BOOK_PAGES[:] = [p for p in build_book(meetings, config, TODAY, indexes, write, html_page)
                      if p not in ("book/index.html", "book/all/index.html")]
+    build_directory(config, write, html_page)
+    build_kora(config, write, html_page)
     build_calendars(meetings, config)
     build_feed_and_sitemap(meetings, config)
     removed = prune()

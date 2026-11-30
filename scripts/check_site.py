@@ -154,6 +154,39 @@ def main() -> None:
             errors.append(f"{path.relative_to(ROOT).as_posix()} includes future meetings {later[:3]}")
         if "BALSTER" in page or "Llewellyn" in page:
             errors.append(f"{path.relative_to(ROOT).as_posix()} must not publish the skipped easement-map names")
+    # Sidebar (related pages), county directory and the KORA request generator.
+    for rel, page in (("home page", index), ("about page", about)):
+        side = page[page.find('<aside class="sidebar"'):]
+        for token in ("Related pages", "Kingman Accountability Project", "The Limestone Post", "61569175354213",
+                      "61593694715891", "61594586913880", "kora/", "directory/", "book/", "schedule/"):
+            if token not in side:
+                errors.append(f"{rel} sidebar missing {token}")
+    for rel in ("directory/index.html", "kora/index.html", "js/kora.js"):
+        need(rel)
+    directory = (ROOT / "directory/index.html").read_text(encoding="utf-8") if (ROOT / "directory/index.html").exists() else ""
+    kora = (ROOT / "kora/index.html").read_text(encoding="utf-8") if (ROOT / "kora/index.html").exists() else ""
+    kora_js = (ROOT / "js/kora.js").read_text(encoding="utf-8") if (ROOT / "js/kora.js").exists() else ""
+    for token in ("arogers@grayco.org", "Freedom of Information Officer", "Last verified", "Verified", "KORA requests"):
+        if token not in directory:
+            errors.append(f"directory missing {token}")
+    for token in ("What is KORA?", "How a request is put together", "Not legal advice", "45-218", "45-215",
+                  "Nothing you type is stored or sent", "kora-data", "js/kora.js"):
+        if token not in kora:
+            errors.append(f"kora page missing {token}")
+    for token in ("45-215 et seq.", "45-218(d)", "third business day", "45-219", "45-221(d)", "specific provision of law",
+                  "electronic", "encodeURIComponent", "mailto:", ".txt"):
+        if token not in kora_js and token not in kora:
+            errors.append(f"kora generator missing {token}")
+    for rel, page in (("directory", directory), ("kora", kora), ("kora.js", kora_js)):
+        low = page.lower()
+        for bad in ("mgiardine", "gmail.com", "chrisc@", "7802 z", "thresher", "invenergy", "parcel id"):
+            if bad in low:
+                errors.append(f"{rel} must not publish {bad!r}")
+    if "fetch(" in kora_js or "XMLHttpRequest" in kora_js or "localStorage" in kora_js:
+        errors.append("kora.js must stay client-side: no network calls or storage")
+    for token in ("kora/", "directory/"):
+        if token not in index[:index.find("</nav>")] or token not in index[index.find('id="indexes"'):]:
+            errors.append(f"home page missing {token} in nav or Index")
     css = (ROOT / "css/style.css").read_text(encoding="utf-8") if (ROOT / "css/style.css").exists() else ""
     if "max-height: 360px" in css and "hero-media" in css[css.find("hero-media"):css.find("hero-media")+200]:
         errors.append("hero banner still uses a max-height crop")

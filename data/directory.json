@@ -1,0 +1,177 @@
+{
+  "lastVerified": "2026-11-29",
+  "note": "Official Gray County offices that keep public records. Email addresses are listed only where an official address appears on a public page; offices without a published address link to the county's contact form instead.",
+  "contacts": [
+    {
+      "id": "county-clerk",
+      "office": "County Clerk",
+      "mailOffice": "Office of the County Clerk",
+      "name": "Ashley Rogers",
+      "title": "County Clerk / Election Officer; Freedom of Information Officer",
+      "email": "arogers@grayco.org",
+      "phone": "(620) 855-3618",
+      "verified": true,
+      "sources": [
+        {
+          "label": "grayco.org Elections page",
+          "url": "https://www.grayco.org/county-clerk/page/elections"
+        },
+        {
+          "label": "Kansas Secretary of State county election officers",
+          "url": "https://www.kssos.org/elections/county_election_officers_all.aspx"
+        }
+      ],
+      "kora": "custodian",
+      "koraNote": "Default recipient. The County Clerk is Gray County's Freedom of Information Officer (K.S.A. 45-226) and keeps the Board of County Commissioners' records: minutes, agendas, resolutions, agreements and correspondence.",
+      "koraSource": {
+        "label": "grayco.org Open Records page",
+        "url": "https://www.grayco.org/county-clerk/page/open-records"
+      }
+    },
+    {
+      "id": "zoning",
+      "office": "Planning & Zoning / Public Works / Emergency Preparedness",
+      "mailOffice": "Planning & Zoning / Public Works",
+      "name": "Sean Wendel",
+      "title": "Zoning Administrator; Public Works Administrator; Emergency Preparedness Director",
+      "email": "swendel@grayco.org",
+      "phone": "(620) 855-7701",
+      "verified": true,
+      "sources": [
+        {
+          "label": "Kansas Division of Emergency Management directory",
+          "url": "https://www.kansastag.gov/m/directory/department?did=58"
+        },
+        {
+          "label": "grayco.org Contact Us (titles)",
+          "url": "https://www.grayco.org/contact-us"
+        }
+      ],
+      "kora": "office",
+      "koraNote": "Zoning and conditional use permit files, Planning Commission records, road and bridge records, road crossing and road use permits."
+    },
+    {
+      "id": "register-of-deeds",
+      "office": "Register of Deeds",
+      "mailOffice": "Office of the Register of Deeds",
+      "name": "Renee L. Shriner",
+      "title": "Register of Deeds",
+      "email": "rshriner@grayco.org",
+      "phone": "(620) 855-3835",
+      "verified": true,
+      "sources": [
+        {
+          "label": "Kansas Register of Deeds Association",
+          "url": "https://ksrods.com/contact-information/gray-county-gy-sw-district/"
+        },
+        {
+          "label": "grayco.org Contact Us (title)",
+          "url": "https://www.grayco.org/contact-us"
+        }
+      ],
+      "kora": "office",
+      "koraNote": "Recorded instruments: deeds, easements, leases or memoranda of lease, and other recorded documents."
+    },
+    {
+      "id": "treasurer",
+      "office": "Treasurer",
+      "mailOffice": "Office of the County Treasurer",
+      "name": "Kerry Schmidt",
+      "title": "County Treasurer",
+      "email": "kschmidt@grayco.org",
+      "phone": "(620) 855-3861",
+      "verified": true,
+      "sources": [
+        {
+          "label": "Kansas County Treasurers Association",
+          "url": "https://kansastreasurers.org/index.php/directory/gray-county/"
+        },
+        {
+          "label": "grayco.org Contact Us (title)",
+          "url": "https://www.grayco.org/contact-us"
+        }
+      ],
+      "kora": "office",
+      "koraNote": "Tax rolls, tax payments and distributions, and other Treasurer's records."
+    },
+    {
+      "id": "appraiser",
+      "office": "Appraiser",
+      "mailOffice": "Office of the County Appraiser",
+      "name": "Maria Castillo",
+      "title": "County Appraiser",
+      "email": "mcastillo@grayco.org",
+      "phone": "(620) 855-3858",
+      "verified": true,
+      "sources": [
+        {
+          "label": "Kansas County Appraisers Association newsletter (Spring 2026)",
+          "url": "https://www.kscaa.net/newsletter/July2026.pdf"
+        },
+        {
+          "label": "grayco.org Appraiser listing (title)",
+          "url": "https://www.grayco.org/appraiser/directory-listing/maria-castillo"
+        }
+      ],
+      "kora": "office",
+      "koraNote": "Parcel valuation and classification records. Some appraisal records are confidential by law."
+    },
+    {
+      "id": "county-attorney",
+      "office": "County Attorney",
+      "mailOffice": "Office of the County Attorney",
+      "name": "Michael Giardine",
+      "title": "County Attorney",
+      "email": "",
+      "contactForm": "https://www.grayco.org/email-contact/node/171/field_email",
+      "phone": "(620) 855-3645",
+      "verified": false,
+      "sources": [
+        {
+          "label": "grayco.org County Attorney page",
+          "url": "https://www.grayco.org/county-attorney"
+        }
+      ],
+      "kora": "office",
+      "koraNote": "No official email address is published, so use the county's contact form or send a request through the County Clerk."
+    },
+    {
+      "id": "sheriff",
+      "office": "Sheriff's Office",
+      "mailOffice": "Sheriff's Office",
+      "name": "Jeff Sharp",
+      "title": "Sheriff",
+      "email": "",
+      "contactForm": "https://www.grayco.org/sheriff",
+      "phone": "(620) 855-3916",
+      "verified": false,
+      "sources": [
+        {
+          "label": "Gray County Sheriff's Office",
+          "url": "https://www.grayco.org/sheriff"
+        }
+      ],
+      "kora": "office",
+      "koraNote": "No official email address is published. For Sheriff's Office records, call or write the office, or send a request through the County Clerk."
+    },
+    {
+      "id": "commissioners",
+      "office": "Board of County Commissioners",
+      "mailOffice": "Board of County Commissioners",
+      "name": "Mark Busch, Glenn Oyler, Troy Buller",
+      "title": "County Commissioners (as recorded in the 2026 minutes)",
+      "email": "",
+      "contactForm": "https://www.grayco.org/county-clerk",
+      "phone": "(620) 855-3618",
+      "verified": false,
+      "sources": [
+        {
+          "label": "Board minutes on this site",
+          "url": "book/2026/"
+        }
+      ],
+      "kora": "via-clerk",
+      "koraNote": "The County Clerk keeps the Board's records, so send requests for commission records to the Clerk."
+    }
+  ]
+}

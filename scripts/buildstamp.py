@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "build-manifest.json"
 MARKER = ROOT / "_cache" / "build-in-progress"
 CODE = ("scripts/build.py", "scripts/buildstamp.py", "scripts/common.py", "scripts/icsutil.py",
-        "scripts/book.py", "scripts/index_minutes.py", "scripts/minutes_text.py")
+        "scripts/book.py", "scripts/civic.py", "scripts/index_minutes.py", "scripts/minutes_text.py")
 
 
 def begin() -> None:
@@ -34,7 +34,7 @@ def inputs_hash(upcoming_ids: list[str]) -> str:
     """Hash of everything a build reads, plus which meetings are still upcoming."""
     h = hashlib.sha256()
     paths = [ROOT / p for p in CODE]
-    paths += [ROOT / "data" / n for n in ("meetings.json", "schedule.json", "site-config.json")]
+    paths += [ROOT / "data" / n for n in ("meetings.json", "schedule.json", "site-config.json", "directory.json")]
     paths += sorted((ROOT / "summaries").rglob("*.md"), key=lambda p: p.as_posix())
     for p in paths:
         # inputs are text: ignore line-ending differences between checkouts

@@ -364,8 +364,13 @@ def test_social_links_and_og_image(site):
     assert "Follow on Facebook" in home
     # Primary follow CTA is the Watch page, not a related page
     assert home.count("61594586913880") >= 1
-    header = home.split("<footer>", 1)[0]
+    header = home.split("</header>", 1)[0]
     assert "61569175354213" not in header and "61593694715891" not in header
+    # Related pages live in the sidebar on every page
+    sidebar = home.split('<aside class="sidebar"', 1)[1].split("</aside>", 1)[0]
+    assert "Related pages" in sidebar and "61569175354213" in sidebar and "61593694715891" in sidebar
+    assert "Follow on Facebook" in sidebar and "kora/" in sidebar and "directory/" in sidebar
+    assert '<aside class="sidebar"' in meeting
     assert "rel=\"me\"" not in footer.split("Related", 1)[1]
     assert "Kingman Accountability Project" in about and "Kingman Accountability Project" in footer
     assert "The Limestone Post (Facebook)" in about and "The Limestone Post (Facebook)" in footer
@@ -443,3 +448,21 @@ def test_summaries_are_complete_sentences():
             continue
         lede = paras[0]
         assert not lede.endswith((" in the", " on a tract in the", " for a", " of the")), f"{p.name}: truncated lede: {lede[-80:]}"
+
+
+def test_directory_and_kora(site):
+    directory = (site / "directory/index.html").read_text(encoding="utf-8")
+    kora = (site / "kora/index.html").read_text(encoding="utf-8")
+    for email in ("arogers@grayco.org", "swendel@grayco.org", "rshriner@grayco.org",
+                  "kschmidt@grayco.org", "mcastillo@grayco.org"):
+        assert f'mailto:{email}' in directory and email in kora
+    assert "mgiardine" not in directory + kora and "gmail.com" not in directory + kora
+    assert "Last verified" in directory and "Freedom of Information Officer" in directory
+    # the custodian is the default recipient
+    assert '<option value="county-clerk" selected>' in kora
+    assert "Not legal advice" in kora and "What is KORA?" in kora and "How a request is put together" in kora
+    js = (site / "js/kora.js").read_text(encoding="utf-8")
+    assert "encodeURIComponent" in js and "45-218(d)" in js and "fetch(" not in js
+    home = (site / "index.html").read_text(encoding="utf-8")
+    pin = home.split('id="indexes"', 1)[1]
+    assert "kora/" in pin and "directory/" in pin
