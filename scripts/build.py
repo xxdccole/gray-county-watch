@@ -18,6 +18,7 @@ if __name__ == "__main__":
     buildstamp.begin()  # before anything that could fail; cleared when the build completes
 
 from common import (  # noqa: E402
+    asset_url,
     DATA, ROOT, TZ, base_url, is_published, is_tentative, load_config, load_meetings,
     load_schedule, long_date, meeting_bounds, meeting_page_path, meeting_page_url,
     public_url, rel_posix, today_local, write_if_changed,
@@ -25,7 +26,7 @@ from common import (  # noqa: E402
 from icsutil import event_summary, google_template_url, utc_stamp, vcalendar, vevent  # noqa: E402
 from index_minutes import build_indexes  # noqa: E402
 from book import PDF_NAME, build_book  # noqa: E402
-from civic import build_directory, build_kora, sidebar_html  # noqa: E402
+from civic import STRIP_MARKER, build_directory, build_kora, related_strip_html, sidebar_html  # noqa: E402
 
 NOW = datetime.now(TZ)
 TODAY = today_local().isoformat()
@@ -194,7 +195,13 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
     me_tags = rel_me_links(config)
     cut = body.find("<main")
     lead, content = (body[:cut], body[cut:]) if cut != -1 else ("", body)
-    body = (f'{lead}<div class="layout"><div class="layout-main">{content}</div>'
+    strip = related_strip_html(config)
+    if STRIP_MARKER in content:
+        content = content.replace(STRIP_MARKER, strip, 1)
+    else:
+        content = strip + content
+    body = (f'{lead}<div class="layout"><a class="skip-link" href="#related-pages">Skip to related pages and quick links</a>'
+            f'<div class="layout-main" id="content">{content}</div>'
             f'{sidebar_html(config)}\n  </div>')
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -221,7 +228,7 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
   <meta name="twitter:image" content="{escape(image)}">
 {me_tags}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="{escape(public_url('css/style.css', config))}">
+  <link rel="stylesheet" href="{escape(asset_url('css/style.css', config))}">
   <link rel="alternate" type="application/atom+xml" href="{escape(public_url('feed.xml', config))}">
 </head>
 <body>
@@ -255,7 +262,7 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
       <p><a href="{escape(public_url('feed.xml', config))}">Atom feed</a> · <a href="{escape(public_url('calendars/all.ics', config))}">Calendar</a></p>
     </div>
   </footer>
-  <script src="{escape(public_url('js/share.js', config))}"></script>
+  <script src="{escape(asset_url('js/share.js', config))}"></script>
 </body>
 </html>
 """
@@ -437,6 +444,7 @@ def index_pin(config: dict, years: list[str]) -> str:
         for y in years
     )
     return f"""
+      {STRIP_MARKER}
       <section id="indexes" class="indexes" aria-labelledby="indexes-heading">
         <h2 id="indexes-heading">Index</h2>
         <div class="index-pin">
@@ -626,7 +634,7 @@ def build_index(meetings: list[dict], config: dict) -> None:
       </table>
     </div>
   </main>
-  <script src="{escape(public_url('js/search.js', config))}"></script>
+  <script src="{escape(asset_url('js/search.js', config))}"></script>
 """
     write(ROOT / "index.html", html_page(config, "Meetings", body, description=config.get("description") or config["tagline"], path="index.html"))
 

@@ -466,3 +466,19 @@ def test_directory_and_kora(site):
     home = (site / "index.html").read_text(encoding="utf-8")
     pin = home.split('id="indexes"', 1)[1]
     assert "kora/" in pin and "directory/" in pin
+
+
+def test_asset_versions_and_related_strip(site):
+    import hashlib
+    home = (site / "index.html").read_text(encoding="utf-8")
+    ver = hashlib.sha256((site / "css/style.css").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10]
+    assert f"css/style.css?v={ver}" in home
+    # changing the stylesheet changes the version on the next build
+    with open(site / "css/style.css", "a", encoding="utf-8") as fh:
+        fh.write("\n/* test */\n")
+    assert run(site, "build.py").returncode == 0
+    home2 = (site / "index.html").read_text(encoding="utf-8")
+    assert f"css/style.css?v={ver}" not in home2 and "css/style.css?v=" in home2
+    strip = home2.split('class="related-strip"', 1)[1].split("</div>", 1)[0]
+    assert "61569175354213" in strip and "61593694715891" in strip and "Related pages" in strip
+    assert home2.index('class="related-strip"') < home2.index('id="indexes"') < home2.index("<aside")

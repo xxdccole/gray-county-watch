@@ -192,6 +192,21 @@ def main() -> None:
         errors.append("hero banner still uses a max-height crop")
     if "aspect-ratio: 2033 / 774" not in css and "aspect-ratio:2033/774" not in css.replace(" ", ""):
         errors.append("hero banner missing cover aspect-ratio")
+    # Static assets carry a content-hash query so browsers pick up new CSS/JS right away.
+    import hashlib as _hl
+    for asset in ("css/style.css", "js/share.js"):
+        ver = _hl.sha256((ROOT / asset).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10]
+        for rel, page in (("home page", index), ("about page", about)):
+            if f"{asset}?v={ver}" not in page:
+                errors.append(f"{rel} does not link {asset}?v={ver} (stale or unversioned asset link)")
+    if "kora.js?v=" not in kora:
+        errors.append("kora page links js/kora.js without a version query")
+    strip = index[index.find('class="related-strip"'):]
+    if 'class="related-strip"' not in index or index.find('class="related-strip"') > index.find('id="indexes"') \
+            or "61569175354213" not in strip[:1500] or "61593694715891" not in strip[:1500]:
+        errors.append("home page missing the Related pages strip just above the pinned Index")
+    if "max-width: 760px" not in css or "related-strip" not in css:
+        errors.append("css missing the 760px sidebar breakpoint or related strip styles")
     if errors:
         print("FAIL")
         for e in errors[:25]:

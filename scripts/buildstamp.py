@@ -35,6 +35,7 @@ def inputs_hash(upcoming_ids: list[str]) -> str:
     h = hashlib.sha256()
     paths = [ROOT / p for p in CODE]
     paths += [ROOT / "data" / n for n in ("meetings.json", "schedule.json", "site-config.json", "directory.json")]
+    paths += [ROOT / p for p in ("css/style.css", "js/share.js", "js/search.js", "js/kora.js")]  # versioned asset links
     paths += sorted((ROOT / "summaries").rglob("*.md"), key=lambda p: p.as_posix())
     for p in paths:
         # inputs are text: ignore line-ending differences between checkouts

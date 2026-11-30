@@ -10,7 +10,7 @@ import json
 from html import escape
 from typing import Callable
 
-from common import DATA, long_date, public_url
+from common import DATA, asset_url, long_date, public_url
 
 STATUTE = "https://ksrevisor.gov/statutes/chapters/ch45/045_002_{:04d}.html"
 
@@ -23,13 +23,34 @@ def load_directory() -> dict:
     return json.loads((DATA / "directory.json").read_text(encoding="utf-8"))
 
 
+FB_ICON = ('<svg class="fb-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
+           '<path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41'
+           'c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24'
+           'C19.61 23.1 24 18.1 24 12.07z"/></svg>')
+STRIP_MARKER = "<!--related-strip-->"
+
+
+def _related(config: dict) -> list[dict]:
+    return [r for r in (config.get("related") or []) if r.get("url")]
+
+
+def related_strip_html(config: dict) -> str:
+    """Compact Related pages strip, shown near the top of the content on narrow screens."""
+    links = "".join(
+        f'<a href="{escape(r["url"])}" rel="external">{FB_ICON}<span>{escape(r["label"])}</span></a>'
+        for r in _related(config)
+    )
+    title = escape((config.get("sidebar") or {}).get("relatedTitle") or "Related pages")
+    return f'<div class="related-strip" role="navigation" aria-label="{title}"><strong>{title}</strong>{links}</div>'
+
+
 def sidebar_html(config: dict) -> str:
     side = config.get("sidebar") or {}
     u = lambda rel: escape(public_url(rel, config))  # noqa: E731
     related = "".join(
-        f'<li><a href="{escape(r["url"])}" rel="external">{escape(r["label"])}</a>'
-        + (f'<span>{escape(r["blurb"])}</span>' if r.get("blurb") else "") + "</li>"
-        for r in (config.get("related") or []) if r.get("url")
+        f'<li><a href="{escape(r["url"])}" rel="external">{FB_ICON}<span>{escape(r["label"])}</span></a>'
+        + (f'<small>{escape(r["blurb"])}</small>' if r.get("blurb") else "") + "</li>"
+        for r in _related(config)
     )
     socials = "".join(
         f'<li><a href="{escape(s["url"])}" rel="me external">{escape(s.get("followLabel") or s.get("label") or "Follow")}</a></li>'
@@ -44,8 +65,8 @@ def sidebar_html(config: dict) -> str:
     )
     return f"""
     <aside class="sidebar" aria-label="Related pages and quick links">
-      <section class="side-block side-related">
-        <h2>{escape(side.get("relatedTitle") or "Related pages")}</h2>
+      <section class="side-block side-related" id="related-pages">
+        <h2>{FB_ICON}{escape(side.get("relatedTitle") or "Related pages")}</h2>
         <ul>{related}</ul>
       </section>
       <section class="side-block">
@@ -212,7 +233,7 @@ def build_kora(config: dict, write: Callable, html_page: Callable) -> None:
     </div>
   </main>
   <script type="application/json" id="kora-data">{data}</script>
-  <script src="{u('js/kora.js')}"></script>
+  <script src="{escape(asset_url('js/kora.js', config))}"></script>
 """
     write(DATA.parent / "kora" / "index.html", html_page(
         config, "KORA request generator", body,

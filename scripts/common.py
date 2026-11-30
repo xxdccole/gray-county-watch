@@ -393,3 +393,16 @@ def meeting_page_path(meeting: dict) -> str:
 
 def public_url(rel: str, config: dict | None = None) -> str:
     return base_url(config) + rel.lstrip("/")
+
+
+ASSETS = ("css/style.css", "js/share.js", "js/search.js", "js/kora.js")
+
+
+def asset_version(rel: str) -> str:
+    """Short content hash of a static asset, used as a cache-busting query."""
+    data = (ROOT / rel).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()[:10]
+
+
+def asset_url(rel: str, config: dict | None = None) -> str:
+    return f"{public_url(rel, config)}?v={asset_version(rel)}"

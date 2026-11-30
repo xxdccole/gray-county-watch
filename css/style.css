@@ -206,7 +206,7 @@ nav a.follow { font-weight: 600; }
 @media print {
   @page { size: letter; margin: 0.8in 0.75in; }
   body { background: #fff; font-size: 10.5pt; line-height: 1.45; }
-  .site-header, footer, .sidebar, .share, .actions, .book-pager, .book-mini-toc, .no-print, .book-chapter-nav, .book-links a[href="#top"] { display: none !important; }
+  .site-header, footer, .sidebar, .related-strip, .share, .actions, .book-pager, .book-mini-toc, .no-print, .book-chapter-nav, .book-links a[href="#top"] { display: none !important; }
   main { padding: 0; }
   .wrap, .book { width: 100%; max-width: none; }
   .layout { display: block; width: 100%; }
@@ -224,20 +224,36 @@ nav a.follow { font-weight: 600; }
 .book-pager a:hover, .book-chapter-nav a:hover { color: var(--brick); }
 
 /* ---- Layout with sidebar ---- */
-.layout { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 2rem; align-items: start; }
+.layout { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 2rem; align-items: start; }
+/* Sidebar sits on the left on wide screens; the main content stays first in the HTML so
+   screen readers and keyboard users reach the page content before the sidebar links. */
+.layout > .layout-main { grid-column: 2; grid-row: 1; }
+.layout > .sidebar { grid-column: 1; grid-row: 1; }
 .layout-main { min-width: 0; }
 .layout-main .wrap { width: 100%; }
 .sidebar { padding: 2rem 0 2rem; }
 .side-block { background: #fbf7ee; border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; margin-bottom: 1rem; }
 .side-block h2 { font-family: var(--serif); font-size: 1.05rem; margin: 0 0 0.5rem; }
 .side-block ul { list-style: none; margin: 0; padding: 0; }
-.side-block li { margin: 0.35rem 0; line-height: 1.35; }
-.side-block li span { display: block; font-size: 0.85rem; color: var(--muted); }
-.side-related { border-left: 4px solid var(--wheat); }
-.side-related a { font-weight: 700; }
-@media (max-width: 900px) {
+.side-block li { margin: 0.35rem 0; line-height: 1.35; overflow-wrap: anywhere; }
+.side-block li small { display: block; font-size: 0.85rem; color: var(--muted); }
+.side-related { border: 2px solid var(--wheat); border-left-width: 6px; background: #fff8e6; padding: 1rem 1.1rem; }
+.side-related h2 { display: flex; align-items: center; gap: 0.45rem; font-size: 1.2rem; color: var(--pine); }
+.side-related li { margin: 0.6rem 0; }
+.side-related a { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; font-size: 1.02rem; color: var(--pine); }
+.side-related small { display: block; font-size: 0.85rem; color: var(--muted); margin-left: 1.65rem; }
+.fb-icon { flex: none; color: #1877f2; }
+.related-strip { display: none; }
+.skip-link { position: absolute; left: -9999px; top: auto; }
+.skip-link:focus { position: fixed; left: 1rem; top: 1rem; z-index: 50; background: var(--paper); color: var(--pine); padding: 0.5rem 0.8rem; border: 2px solid var(--wheat); border-radius: 6px; font-weight: 700; }
+@media (max-width: 1000px) { .layout { grid-template-columns: 230px minmax(0, 1fr); gap: 1.25rem; } }
+@media (max-width: 760px) {
   .layout { grid-template-columns: 1fr; gap: 0; }
-  .sidebar { position: static; padding: 0 0 2rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+  .layout > .layout-main, .layout > .sidebar { grid-column: 1; grid-row: auto; }
+  .sidebar { padding: 1.2rem 0 2rem; border-top: 1px solid var(--line); }
+  .related-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 1.2rem 0; padding: 0.75rem 0.9rem; background: #fff8e6; border: 2px solid var(--wheat); border-left-width: 6px; border-radius: 10px; }
+  .related-strip strong { flex-basis: 100%; font-family: var(--serif); font-size: 1.05rem; color: var(--pine); }
+  .related-strip a { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; color: var(--pine); }
 }
 
 /* ---- Directory ---- */

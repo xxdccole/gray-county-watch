@@ -9,6 +9,7 @@ Site URLs are mapped to this checkout, so the PDF uses local CSS, not the live s
 from __future__ import annotations
 
 import hashlib
+import re
 import sys
 from pathlib import Path
 
@@ -57,8 +58,11 @@ def main() -> int:
     if not SRC.exists():
         print("book/all/index.html missing; run build.py first")
         return 0
-    html = SRC.read_text(encoding="utf-8")
-    digest = hashlib.sha256((html + PRINT_CSS).encode("utf-8")).hexdigest()
+    # Drop the cache-busting ?v= queries: the PDF loads assets from this checkout, and
+    # only the page text and the stylesheet decide whether it needs re-rendering.
+    html = re.sub(r'(\.(?:css|js))\?v=[0-9a-f]+', r'\1', SRC.read_text(encoding="utf-8"))
+    css = (ROOT / "css" / "style.css").read_text(encoding="utf-8")
+    digest = hashlib.sha256((html + PRINT_CSS + css).encode("utf-8")).hexdigest()
     if not force and OUT.exists() and STAMP.exists() and STAMP.read_text().strip() == digest:
         print("book PDF up to date")
         return 0
