@@ -206,7 +206,7 @@ nav a.follow { font-weight: 600; }
 @media print {
   @page { size: letter; margin: 0.8in 0.75in; }
   body { background: #fff; font-size: 10.5pt; line-height: 1.45; }
-  .site-header, footer, .sidebar, .related-strip, .share, .actions, .book-pager, .book-mini-toc, .no-print, .book-chapter-nav, .book-links a[href="#top"] { display: none !important; }
+  .site-header, footer, .sidebar, .related-strip, .skip-link, .share, .actions, .book-pager, .book-mini-toc, .no-print, .book-chapter-nav, .book-links a[href="#top"] { display: none !important; }
   main { padding: 0; }
   .wrap, .book { width: 100%; max-width: none; }
   .layout { display: block; width: 100%; }
