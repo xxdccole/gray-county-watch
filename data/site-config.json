@@ -119,6 +119,10 @@
         "path": "book/"
       },
       {
+        "label": "Budget tracker",
+        "path": "budget/"
+      },
+      {
         "label": "Meeting schedule & calendars",
         "path": "schedule/"
       },

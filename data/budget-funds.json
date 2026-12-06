@@ -1,0 +1,36 @@
+{
+ "_about": "Fund names for scripts/budget.py. minutesAliases: spelling variants in the minutes that are one fund. budgetFunds: fund names on the adopted budget certificate page. budgetMap: which minutes line is shown beside which budget fund (basis 'same name' or 'assumed').",
+ "payrollLines": ["Payroll", "Payroll Holding"],
+ "minutesAliases": {
+  "Regional Bio-Terrorism": ["Regional Bio Terrorism", "Reginal Bio-Terrorism", "Reginal Bio Terrorism"],
+  "Equipment Reserve": ["Equipment Reserve Fund"],
+  "Local Drug Seizure": ["Local Drug Seizure Fund"],
+  "Employee Benefit": ["Employee Benefits"],
+  "Capital Improvements": ["Capital Improvement"],
+  "Ambulance Special Equipment North": ["Ambulance Special Equip North", "Ambulance SP Equip North", "Ambulance Spec Equip North", "Ambulance Sp Equipment North"],
+  "Ambulance Special Equipment South": ["Ambulance Special Equip South", "Ambulance SP Equip South", "Ambulance Spec Equip South", "Ambulance Sp Equipment South"],
+  "Gray County Veterans Memorial": ["Veterans Memorial"]
+ },
+ "budgetFunds": [
+  "General", "Debt Service", "Road & Bridge", "Special Bridge", "Waste Disposal", "Noxious Weed", "County Health",
+  "Mental Health", "Intellectual Disability", "Conservation District", "Extension Council", "Historical Society",
+  "Free Fair", "Council on Aging", "Ambulance", "Appraiser's Cost", "Direct Election Expense", "Tort Liability",
+  "Employee Benefits", "PSAP 911E", "Alcohol Programs", "Parks & Recreation"
+ ],
+ "budgetMap": {
+  "General": {"minutes": "County General", "basis": "same name"},
+  "Road & Bridge": {"minutes": "Road & Bridge", "basis": "same name"},
+  "Special Bridge": {"minutes": "Special Bridge", "basis": "same name"},
+  "Waste Disposal": {"minutes": "Landfill", "basis": "assumed"},
+  "Noxious Weed": {"minutes": "Noxious Weed", "basis": "same name"},
+  "County Health": {"minutes": "County Health", "basis": "same name"},
+  "Mental Health": {"minutes": "Mental Health", "basis": "same name"},
+  "Intellectual Disability": {"minutes": "Intellectual Disability", "basis": "same name"},
+  "Historical Society": {"minutes": "Historical Society", "basis": "same name"},
+  "Ambulance": {"minutes": "Ambulance", "basis": "same name"},
+  "Appraiser's Cost": {"minutes": "Appraiser", "basis": "same name"},
+  "Direct Election Expense": {"minutes": "Election", "basis": "same name"},
+  "Employee Benefits": {"minutes": "Employee Benefit", "basis": "same name"},
+  "PSAP 911E": {"minutes": "PSAP 911E", "basis": "same name"}
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "items": [
+  {
+   "detail": "could not be read reliably from the 2024 budget (row check failed)",
+   "kind": "budget",
+   "where": "2022 actual, Alcohol Programs"
+  },
+  {
+   "detail": "certificate reads 2,144; fund page reads 0 (certificate kept: it passed the column checksum)",
+   "kind": "budget",
+   "where": "2024 Alcohol Programs"
+  },
+  {
+   "detail": "the minutes list 'County General' with no amount (line 15); the table total leaves it out",
+   "kind": "warrants",
+   "where": "2019-05-15"
+  }
+ ],
+ "schema": 1
+}

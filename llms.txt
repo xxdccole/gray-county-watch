@@ -12,6 +12,8 @@ Schedule and calendars: https://xxdccole.github.io/gray-county-watch/schedule/
 Atom feed: https://xxdccole.github.io/gray-county-watch/feed.xml
 ICS: https://xxdccole.github.io/gray-county-watch/calendars/bocc.ics, https://xxdccole.github.io/gray-county-watch/calendars/pz.ics, https://xxdccole.github.io/gray-county-watch/calendars/all.ics
 Topic index: https://xxdccole.github.io/gray-county-watch/topics/
+Budget tracker (adopted budgets, payments approved in minutes, dollar actions): https://xxdccole.github.io/gray-county-watch/budget/
+Budget data (JSON): https://xxdccole.github.io/gray-county-watch/data/budget.json
 Resolutions index: https://xxdccole.github.io/gray-county-watch/resolutions/
 Minutes Book (every meeting summarized, by year): https://xxdccole.github.io/gray-county-watch/book/
 Minutes Book PDF: https://xxdccole.github.io/gray-county-watch/book/gray-county-minutes-book.pdf

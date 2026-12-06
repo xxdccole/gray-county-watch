@@ -75,6 +75,9 @@ def main() -> None:
         "js/share.js",
         "topics/index.html",
         "resolutions/index.html",
+        "budget/index.html",
+        "budget/actions/index.html",
+        "data/budget.json",
     ):
         need(rel)
     for rel in ("calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"):
@@ -87,6 +90,15 @@ def main() -> None:
                 errors.append(f"{rel} missing {token}")
     check_ics()
     check_build()
+    import budget as _budget  # noqa: E402
+    _budget_data, _ = _budget.extract()
+    _budget_path = ROOT / "data" / "budget.json"
+    if _budget_path.exists() and _budget_path.read_bytes() != _budget.dump(_budget_data):
+        errors.append("data/budget.json does not match the minutes and budget text: run scripts/budget.py, then build.py")
+    _budget_page = (ROOT / "budget" / "index.html").read_text(encoding="utf-8") if (ROOT / "budget" / "index.html").exists() else ""
+    for token in ("Adopted budget by fund", "Payments approved in minutes", "payroll not included"):
+        if token not in _budget_page:
+            errors.append(f"budget page missing '{token}'")
     sched = (ROOT / "schedule" / "index.html").read_text(encoding="utf-8") if (ROOT / "schedule" / "index.html").exists() else ""
     for token in ("calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics", "Add to calendar", "Get on the agenda email list", "arogers@grayco.org"):
         if token not in sched and token != "arogers@grayco.org":

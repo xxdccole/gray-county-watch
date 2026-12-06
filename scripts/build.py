@@ -26,12 +26,14 @@ from common import (  # noqa: E402
 from icsutil import event_summary, google_template_url, utc_stamp, vcalendar, vevent  # noqa: E402
 from index_minutes import build_indexes  # noqa: E402
 from book import PDF_NAME, build_book  # noqa: E402
+from budget import build_budget  # noqa: E402
 from civic import STRIP_MARKER, build_directory, build_kora, related_strip_html, sidebar_html  # noqa: E402
 
 NOW = datetime.now(TZ)
 TODAY = today_local().isoformat()
 OUTPUTS: dict[str, str] = {}
 BOOK_PAGES: list[str] = []
+BUDGET_PAGES: list[str] = []
 CHANGED: list[str] = []
 
 # data/build-state.json remembers when each event and feed entry last really
@@ -256,6 +258,7 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
         <a href="{escape(public_url('', config))}">Meetings</a>
         <a href="{escape(public_url('book/', config))}">Book</a>
         <a href="{escape(public_url('topics/', config))}">Index</a>
+        <a href="{escape(public_url('budget/', config))}">Budget</a>
         <a href="{escape(public_url('schedule/', config))}">Schedule</a>
         <a href="{escape(public_url('kora/', config))}">KORA</a>
         <a href="{escape(public_url('directory/', config))}">Directory</a>
@@ -820,7 +823,7 @@ def build_feed_and_sitemap(meetings: list[dict], config: dict) -> None:
 """
     write(ROOT / "feed.xml", feed)
     pages = ["index.html", "schedule/index.html", "about/index.html", "topics/index.html", "resolutions/index.html",
-             "book/index.html", "book/all/index.html", *BOOK_PAGES, "kora/index.html", "directory/index.html", "calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"]
+             "book/index.html", "book/all/index.html", *BOOK_PAGES, "kora/index.html", "directory/index.html", *BUDGET_PAGES, "calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"]
     years = {m["date"][:4] for m in held_archive_meetings(meetings)}
     pages += [f"years/{y}/index.html" for y in sorted(years)]
     pages += [meeting_page_path(m) for m in meetings]
@@ -848,6 +851,8 @@ Schedule and calendars: {public_url('schedule/', config)}
 Atom feed: {public_url('feed.xml', config)}
 ICS: {public_url('calendars/bocc.ics', config)}, {public_url('calendars/pz.ics', config)}, {public_url('calendars/all.ics', config)}
 Topic index: {public_url('topics/', config)}
+Budget tracker (adopted budgets, payments approved in minutes, dollar actions): {public_url('budget/', config)}
+Budget data (JSON): {public_url('data/budget.json', config)}
 Resolutions index: {public_url('resolutions/', config)}
 Minutes Book (every meeting summarized, by year): {public_url('book/', config)}
 Minutes Book PDF: {public_url('book/' + PDF_NAME, config)}
@@ -860,7 +865,7 @@ County directory (official contacts): {public_url('directory/', config)}
 def prune() -> int:
     """Delete generated pages whose meeting is no longer published."""
     removed = 0
-    for top in ("meetings", "years", "topics", "resolutions", "book", "directory", "kora"):
+    for top in ("meetings", "years", "topics", "resolutions", "book", "directory", "kora", "budget"):
         for path in sorted((ROOT / top).rglob("*")):
             if path.is_file() and path.name in ("index.html", "event.ics") and rel_posix(path) not in OUTPUTS:
                 path.unlink()
@@ -899,6 +904,7 @@ def main() -> None:
                      if p not in ("book/index.html", "book/all/index.html")]
     build_directory(config, write, html_page)
     build_kora(config, write, html_page)
+    BUDGET_PAGES[:] = build_budget(config, write, html_page)
     build_calendars(meetings, config)
     build_feed_and_sitemap(meetings, config)
     removed = prune()
