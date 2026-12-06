@@ -120,3 +120,13 @@ def test_extract_is_deterministic_and_matches_committed_data():
 def test_budget_runs_before_build_in_update_chain():
     src = (REPO / "scripts/update_site.py").read_text(encoding="utf-8")
     assert src.index('"budget.py"') < src.index('"build.py"')
+
+
+def test_unchecked_actuals_are_published_only_when_confirmed():
+    data = json.loads((REPO / "data/budget.json").read_text(encoding="utf-8"))
+    for year, b in data["budgets"].items():
+        for fund, f in b["funds"].items():
+            if "actual" in f and f["actual_check"] == "page image":
+                assert CFG["confirmedActuals"][year][fund]["value"] == f["actual"], (year, fund)
+    # the scan's text layer misreads this one; the confirmed figure wins
+    assert data["budgets"]["2022"]["funds"]["Direct Election Expense"]["actual"] == 38984

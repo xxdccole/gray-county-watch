@@ -9,7 +9,7 @@
     },
     "Appraiser's Cost": {
      "actual": 140643,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "ad_valorem": 103469,
      "authority": 164302,
@@ -17,7 +17,7 @@
     },
     "Conservation District": {
      "actual": 25000,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "ad_valorem": 22544,
      "authority": 25000,
@@ -25,7 +25,7 @@
     },
     "Council on Aging": {
      "actual": 125000,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "ad_valorem": 113313,
      "authority": 125000,
@@ -33,15 +33,15 @@
     },
     "County Health": {
      "actual": 214020,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "ad_valorem": 6088,
      "authority": 227621,
      "second_read": true
     },
     "Direct Election Expense": {
-     "actual": 38964,
-     "actual_second_read": false,
+     "actual": 38984,
+     "actual_check": "page image",
      "actual_source_year": 2024,
      "ad_valorem": 43064,
      "authority": 45000,
@@ -49,7 +49,7 @@
     },
     "Employee Benefits": {
      "actual": 2015467,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2024,
      "ad_valorem": 1507210,
      "authority": 2015467,
@@ -57,7 +57,7 @@
     },
     "Extension Council": {
      "actual": 183756,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2024,
      "ad_valorem": 166483,
      "authority": 183756,
@@ -65,7 +65,7 @@
     },
     "Free Fair": {
      "actual": 171430,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "ad_valorem": 156371,
      "authority": 171430,
@@ -73,7 +73,7 @@
     },
     "General": {
      "actual": 2888705,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "ad_valorem": 938624,
      "authority": 2888705,
@@ -81,7 +81,7 @@
     },
     "Historical Society": {
      "actual": 15675,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "ad_valorem": 14169,
      "authority": 15675,
@@ -89,7 +89,7 @@
     },
     "Intellectual Disability": {
      "actual": 32329,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "ad_valorem": 29089,
      "authority": 32329,
@@ -97,7 +97,7 @@
     },
     "Mental Health": {
      "actual": 46643,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "ad_valorem": 41988,
      "authority": 46643,
@@ -105,7 +105,7 @@
     },
     "Noxious Weed": {
      "actual": 130676,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "ad_valorem": 68547,
      "authority": 170000,
@@ -113,19 +113,19 @@
     },
     "PSAP 911E": {
      "actual": 89670,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "authority": 150000,
      "second_read": true
     },
     "Parks & Recreation": {
      "actual": 0,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024
     },
     "Road & Bridge": {
      "actual": 4143470,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2024,
      "ad_valorem": 3075431,
      "authority": 4055000,
@@ -138,7 +138,7 @@
     },
     "Tort Liability": {
      "actual": 0,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2024,
      "authority": 108492,
      "second_read": false
@@ -159,12 +159,12 @@
    "funds": {
     "Alcohol Programs": {
      "actual": 0,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025
     },
     "Ambulance": {
      "actual": 454701,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 560000,
      "second_read": true
@@ -175,21 +175,21 @@
     },
     "Conservation District": {
      "actual": 25000,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 25000,
      "second_read": true
     },
     "Council on Aging": {
      "actual": 129000,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2025,
      "authority": 129000,
      "second_read": false
     },
     "County Health": {
      "actual": 225373,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 227621,
      "second_read": true
@@ -200,28 +200,28 @@
     },
     "Employee Benefits": {
      "actual": 2046803,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 2488500,
      "second_read": true
     },
     "Extension Council": {
      "actual": 189269,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 189269,
      "second_read": true
     },
     "Free Fair": {
      "actual": 171430,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 171430,
      "second_read": true
     },
     "General": {
      "actual": 3296094,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 3010645,
      "authority_restated": 3660645,
@@ -229,68 +229,68 @@
     },
     "Historical Society": {
      "actual": 15675,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 15675,
      "second_read": true
     },
     "Intellectual Disability": {
      "actual": 33000,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2025,
      "authority": 33000,
      "second_read": true
     },
     "Mental Health": {
      "actual": 46643,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2025,
      "authority": 46643,
      "second_read": true
     },
     "Noxious Weed": {
      "actual": 118713,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 170000,
      "second_read": false
     },
     "PSAP 911E": {
      "actual": 68814,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 153814,
      "second_read": true
     },
     "Parks & Recreation": {
      "actual": 0,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025
     },
     "Road & Bridge": {
      "actual": 4205000,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 4205000,
      "second_read": false
     },
     "Special Bridge": {
      "actual": 92958,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 775000,
      "second_read": true
     },
     "Tort Liability": {
      "actual": 0,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2025,
      "authority": 108492,
      "second_read": false
     },
     "Waste Disposal": {
      "actual": 701474,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2025,
      "authority": 706000,
      "second_read": true
@@ -308,7 +308,7 @@
    "funds": {
     "Alcohol Programs": {
      "actual": 0,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 2144,
      "authority_restated": 1956,
@@ -316,7 +316,7 @@
     },
     "Ambulance": {
      "actual": 542233,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 560000,
      "second_read": false
@@ -327,98 +327,98 @@
     },
     "Conservation District": {
      "actual": 25000,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 25000,
      "second_read": true
     },
     "Council on Aging": {
      "actual": 135000,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 135000,
      "second_read": true
     },
     "County Health": {
      "actual": 230500,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 230500,
      "second_read": true
     },
     "Direct Election Expense": {
      "actual": 43351,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 52000,
      "second_read": true
     },
     "Employee Benefits": {
      "actual": 2116434,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 2523500,
      "second_read": true
     },
     "Extension Council": {
      "actual": 194947,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2026,
      "authority": 194947,
      "second_read": true
     },
     "Free Fair": {
      "actual": 186179,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2026,
      "authority": 186179,
      "second_read": true
     },
     "General": {
      "actual": 2908826,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 2908824,
      "second_read": true
     },
     "Historical Society": {
      "actual": 18930,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2026,
      "authority": 18930,
      "second_read": true
     },
     "Intellectual Disability": {
      "actual": 33000,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 33000,
      "second_read": true
     },
     "Mental Health": {
      "actual": 46643,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 46643,
      "second_read": true
     },
     "Noxious Weed": {
      "actual": 127451,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 170000,
      "second_read": true
     },
     "PSAP 911E": {
      "actual": 68957,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 160518,
      "second_read": true
     },
     "Parks & Recreation": {
      "actual": 0,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 1956,
      "authority_restated": 0,
@@ -426,28 +426,28 @@
     },
     "Road & Bridge": {
      "actual": 4329999,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2026,
      "authority": 4330000,
      "second_read": true
     },
     "Special Bridge": {
      "actual": 14430,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 850000,
      "second_read": false
     },
     "Tort Liability": {
      "actual": 0,
-     "actual_second_read": true,
+     "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 108492,
      "second_read": true
     },
     "Waste Disposal": {
      "actual": 597475,
-     "actual_second_read": false,
+     "actual_check": "page image",
      "actual_source_year": 2026,
      "authority": 712000,
      "second_read": false

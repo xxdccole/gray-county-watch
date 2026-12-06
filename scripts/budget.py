@@ -534,10 +534,18 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
                 review.append({"kind": "budget", "where": f"{fp['actual_year']} actual, {fund}",
                                "detail": f"could not be read reliably from the {year} budget (row check failed)"})
                 continue
+            checked = bool(fp["actual_balances"] or (fp["subtotal"] and fp["subtotal"][0] == actual))
+            confirmed = (cfg.get("confirmedActuals", {}).get(str(fp["actual_year"])) or {}).get(fund)
+            if not checked and confirmed is None:
+                # One OCR read with no arithmetic check is not good enough to publish.
+                review.append({"kind": "budget", "where": f"{fp['actual_year']} actual, {fund}",
+                               "detail": f"the {year} budget scan reads {actual:,} but the cash-balance check did not pass; "
+                                         "confirm against the page image and add it to confirmedActuals in data/budget-funds.json"})
+                continue
             dest = target["funds"].setdefault(fund, {})
-            dest["actual"] = actual
+            dest["actual"] = actual if checked else confirmed["value"]
             dest["actual_source_year"] = year
-            dest["actual_second_read"] = bool(fp["actual_balances"] or (fp["subtotal"] and fp["subtotal"][0] == actual))
+            dest["actual_check"] = "arithmetic" if checked else "page image"
             restated = (fp["budget_authority_line"] or [None])[0]
             if restated is not None and dest.get("authority") is not None and restated != dest["authority"]:
                 dest["authority_restated"] = restated
@@ -687,7 +695,7 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
                 have_actual = True
                 n_actual += 1
                 sum_actual += actual
-            mark = "" if f.get("actual_second_read", True) or actual is None else ' <abbr title="Read once from the scanned budget; check the PDF before relying on it.">*</abbr>'
+            mark = "" if f.get("actual_check") != "page image" or actual is None else ' <abbr title="Confirmed by reading the page image of the scanned budget.">*</abbr>'
             star = ' <abbr title="Matched by assumption: the minutes and the budget use different names for this fund.">†</abbr>' if fund in assumed and paid is not None else ""
             rows.append(
                 f"<tr><th scope=\"row\">{escape(fund)}</th>"
@@ -786,7 +794,7 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
       <h2 id="method">How to read this</h2>
       <ul>
         <li><strong>Minutes.</strong> The warrant table and every sentence that states a dollar amount are copied by fixed rules from the text of the official minutes. Nothing is estimated or summarized by AI.</li>
-        <li><strong>Adopted budgets.</strong> The state copies are scans. A year is published only when the fund column read from the certificate page adds up exactly to the Totals row printed on the same page. Official actuals marked * were read once; all others were read twice from different lines and agreed.</li>
+        <li><strong>Adopted budgets.</strong> The state copies are scans. A year is published only when the fund column read from the certificate page adds up exactly to the Totals row printed on the same page. An official actual is published when it passes an arithmetic check on its own page (resources available minus expenditures equals year-end cash). Those marked * could not be checked that way in the scan and were confirmed by reading the page image.</li>
         <li><strong>† Assumed match.</strong> The minutes say "Landfill" where the budget says "Waste Disposal". They are shown on one row on that assumption.</li>
         <li><strong>Held for review.</strong> {n_review} item{'s' if n_review != 1 else ''} did not pass a check and {'are' if n_review != 1 else 'is'} left off this page until confirmed against the PDF (<a href="{u('data/budget-review.json')}">list</a>).</li>
         <li><strong>Data.</strong> <a href="{u('data/budget.json')}">budget.json</a> holds every record with its meeting date and source line.</li>

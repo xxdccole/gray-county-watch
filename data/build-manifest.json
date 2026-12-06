@@ -1,5 +1,5 @@
 {
- "inputs": "27a7241c5eaf38d5d0dac09b7fab9055aaa86d589d6520ffa8a4075dabb6df32",
+ "inputs": "6fe8cce83c7b89b7fc0a2b821311975ccbed20ab6ecf680e145efc7949413800",
  "outputs": {
   "about/index.html": "22acdc1c5a108f9002e9d0bf10862309e49e4ec43058084951aa2d4ac31308fd",
   "book/2018/index.html": "cad2079f790ebbbcf374b144682c24d6fc4d2ee1df890b1598c61f72ed91366c",
@@ -14,7 +14,7 @@
   "book/all/index.html": "7ef9d1bee1816754477b1814a4d59fb7b97aad865b08b321e8f8a022e30b4b7a",
   "book/index.html": "502c589f6f7e4d2939b9402dbb82bb846e523b64d553938efc121aa1df14eb1c",
   "budget/actions/index.html": "b7c575cc321b22069ad2ba827b1e19b8861c3f9e277f02e425404778c655fce8",
-  "budget/index.html": "0f4588712b88dcf45f69821700a11da937f6dcb9b261907afbcdac9312c49488",
+  "budget/index.html": "de07f3bf1d998d99fdd51a6097cbfb5c30beee5739ddfbc5263306ecba6558cf",
   "calendars/all.ics": "ad89b4113ff0a584e57cd41b7aac0c1b94214973cab868514d86596a4f9e0bdf",
   "calendars/bocc.ics": "cd9fae85b240c8ec0832c55906da372a0f564adf9b7fce17dffcc95b64431a79",
   "calendars/pz.ics": "200a83b0be946cadca3223b3c5e60aab084c69166b0e42cd6f093b5e29569aaf",
