@@ -132,8 +132,12 @@ def collect(token):
     posts = []
     for candidate in newest:
         post = graph(token, candidate["id"], fields=f"{FIELDS},message")
-        if not eligible(post) or post["id"] != candidate["id"] or timestamp(post) != timestamp(candidate):
-            raise ValueError("A selected post changed during collection. Retry the refresh.")
+        if not eligible(post):
+            raise ValueError("Post details failed the public original-post check.")
+        if post["id"] != candidate["id"]:
+            raise ValueError("Post ID differs between listing and details.")
+        if timestamp(post) != timestamp(candidate):
+            raise ValueError("Post timestamps differ between listing and details.")
         posts.append(card(post))
     return posts
 
