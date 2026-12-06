@@ -136,9 +136,8 @@ def collect(token):
             raise ValueError("Post details failed the public original-post check.")
         if post["id"] != candidate["id"]:
             raise ValueError("Post ID differs between listing and details.")
-        if timestamp(post) != timestamp(candidate):
-            raise ValueError("Post timestamps differ between listing and details.")
-        posts.append(card(post))
+        # Keep the displayed date consistent with the published feed's ordering.
+        posts.append(card({**post, "created_time": candidate["created_time"]}))
     return posts
 
 
