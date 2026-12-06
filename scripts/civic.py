@@ -37,7 +37,7 @@ def _related(config: dict) -> list[dict]:
 def related_strip_html(config: dict) -> str:
     """Compact Related pages strip, shown near the top of the content on narrow screens."""
     links = "".join(
-        f'<a href="{escape(r["url"])}" rel="external">{FB_ICON}<span>{escape(r["label"])}</span></a>'
+        f'<a href="{escape(r["url"])}" rel="external">{FB_ICON if r["url"].startswith("https://www.facebook.com/") else ""}<span>{escape(r["label"])}</span></a>'
         for r in _related(config)
     )
     title = escape((config.get("sidebar") or {}).get("relatedTitle") or "Related pages")
@@ -48,7 +48,7 @@ def sidebar_html(config: dict) -> str:
     side = config.get("sidebar") or {}
     u = lambda rel: escape(public_url(rel, config))  # noqa: E731
     related = "".join(
-        f'<li><a href="{escape(r["url"])}" rel="external">{FB_ICON}<span>{escape(r["label"])}</span></a>'
+        f'<li><a href="{escape(r["url"])}" rel="external">{FB_ICON if r["url"].startswith("https://www.facebook.com/") else ""}<span>{escape(r["label"])}</span></a>'
         + (f'<small>{escape(r["blurb"])}</small>' if r.get("blurb") else "") + "</li>"
         for r in _related(config)
     )

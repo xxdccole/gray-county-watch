@@ -118,6 +118,12 @@ nav a.follow { font-weight: 600; }
 .hero-media { display: block; width: 100%; height: auto; aspect-ratio: 2033 / 774; object-fit: contain; object-position: top center; border-bottom: 4px solid var(--wheat); }
 .hero-banner .wrap { padding-top: 1.6rem; }
 .from-facebook { padding: 0 0 0.5rem; }
+.fb-updates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 1rem; margin: 1rem 0; }
+.fb-update { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--pine); border-radius: 6px; padding: 1rem 1.2rem; }
+.fb-update time { color: var(--brick); font-size: .88rem; font-weight: 700; }
+.fb-update h3 { margin: .35rem 0; line-height: 1.25; }
+.fb-update p { margin: 0; }
+.from-facebook summary { cursor: pointer; font-weight: 600; color: var(--pine); }
 .from-facebook .wrap { padding: 1.6rem 0 0.4rem; }
 .fb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
 .fb-card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }

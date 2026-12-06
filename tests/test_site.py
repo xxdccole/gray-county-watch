@@ -378,6 +378,12 @@ def test_social_links_and_og_image(site):
     assert "graycountywatch@protonmail.com" in about
     assert "People, Land, Facts, Accountability" in home
     assert "from-facebook/post-who-we-inherit" in home
+    registry = 'href="https://gray-county-road-register.github.io/GRRR/"'
+    assert all(registry in part for part in (sidebar, footer, meeting, about))
+    assert registry in home.split('class="related-strip"', 1)[1].split("</div>", 1)[0]
+    posts = json.loads((site / "data/site-config.json").read_text(encoding="utf-8"))["facebookPosts"]
+    assert home.count('class="fb-update"') == min(4, len(posts))
+    assert posts[0]["url"].replace("&", "&amp;") in home
     assert "BALSTER" not in home and "Llewellyn" not in home
     assert "sharer/sharer.php" in meeting and "twitter.com/intent/tweet" in meeting
     assert "data-copy-link" in meeting and "js/share.js" in meeting

@@ -62,6 +62,37 @@
       "label": "The Limestone Post (Facebook)",
       "url": "https://www.facebook.com/profile.php?id=61593694715891",
       "blurb": "Community news and commentary on Facebook."
+    },
+    {
+      "label": "Gray County Road Registry (GRRR)",
+      "url": "https://gray-county-road-register.github.io/GRRR/",
+      "blurb": "Explore the road map and report road conditions anonymously."
+    }
+  ],
+  "facebookPosts": [
+    {
+      "date": "2026-12-05",
+      "title": "How are the roads in your part of Gray County?",
+      "summary": "Use the new Gray County Road Registry to report rough spots, drainage issues, recent grading or improvements. You can add a photo and submit anonymously.",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02u7BMkTuqvGc19zoQ5WtS8fau5A94cusFnt5Fud5scHhT2zdmevTYgxt38K4J7Hrnl&id=61594586913880"
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Find Gray County meeting records",
+      "summary": "Gray County Watch shared its meeting archive, where you can look up meeting dates, agendas and minutes.",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02Qc4ofv8R2hTQTCKzCosPYBG5Hod3LT36avCPtsbMjBa3baPJg5xiKZGZ2mJRkvgcl&id=61594586913880"
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Kansas landowners, what was your experience?",
+      "summary": "Gray County Watch is asking landowners to share firsthand experiences with wind and solar energy agreements.",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02Hgpyp5bLMkVPN2R7DyUYHzJggSH3FQfRXNgUmwe9erFZfJcFY5oahdf5JU4GHc6El&id=61594586913880"
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Kansas property rights, 22 years later",
+      "summary": "A look back at a 2004 Kansas law and a question for readers. Is it protecting property owners as lawmakers intended?",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02X4YhsdUWZy8W6fT447DrcURfPfeEGd4Xm5jzPuQhFRm6ZrFgUKp8G4QCy7SpqfvSl&id=61594586913880"
     }
   ],
   "facebookHighlights": [

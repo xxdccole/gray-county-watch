@@ -140,7 +140,8 @@ def share_bar(config: dict, url: str, title: str) -> str:
 
 def from_facebook_section(config: dict) -> str:
     items = [h for h in (config.get("facebookHighlights") or []) if h.get("image")]
-    if not items:
+    posts = config.get("facebookPosts") or []
+    if not items and not posts:
         return ""
     follow = follow_link(config)
     dest = (follow or {}).get("url") or ""
@@ -158,6 +159,17 @@ def from_facebook_section(config: dict) -> str:
             f'<img src="{escape(src)}" alt="{escape(alt)}" loading="lazy" width="1200"></picture>'
             f'<p>{escape(title)}</p></a></article>'
         )
+    recent = []
+    for post in sorted(posts, key=lambda p: p["date"], reverse=True)[:4]:
+        date = datetime.strptime(post["date"], "%Y-%m-%d")
+        if not post["url"].startswith("https://www.facebook.com/"):
+            raise ValueError("Expected a public Facebook post URL")
+        recent.append(
+            f'<article class="fb-update"><time datetime="{date.date()}">{date:%b} {date.day}, {date.year}</time>'
+            f'<h3><a href="{escape(post["url"])}" rel="external">{escape(post["title"])}</a></h3>'
+            f'<p>{escape(post["summary"])}</p></article>'
+        )
+    updates = '<div class="fb-updates">' + "".join(recent) + '</div>' if recent else ""
     follow_html = (
         f'<p><a class="btn secondary" href="{escape(dest)}" rel="me external">'
         f'{escape((follow or {}).get("followLabel") or "Follow on Facebook")}</a></p>'
@@ -166,11 +178,10 @@ def from_facebook_section(config: dict) -> str:
     return (
         '<section class="from-facebook" aria-labelledby="from-facebook-heading">'
         '<div class="wrap">'
-        '<h2 id="from-facebook-heading">From the Facebook page</h2>'
-        '<p class="muted">Graphics shared on the Gray County Watch Facebook page. '
-        + (f'<a href="{escape(dest)}" rel="me external">See more on Facebook</a>.' if dest else "")
-        + "</p>"
-        f'<div class="fb-grid">{"".join(cards)}</div>{follow_html}'
+        '<h2 id="from-facebook-heading">Latest from Gray County Watch on Facebook</h2>'
+        f'{updates}{follow_html}'
+        '<details><summary>Earlier Facebook graphics</summary>'
+        f'<div class="fb-grid">{"".join(cards)}</div></details>'
         "</div></section>"
     )
 
