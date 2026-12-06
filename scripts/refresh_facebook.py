@@ -12,7 +12,8 @@ from textwrap import shorten
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
-PAGE = "61594586913880"
+PAGE = "1256398677565776"
+PUBLIC_PROFILE = "61594586913880"
 API_VERSION = "v27.0"
 CONFIG = Path(__file__).resolve().parents[1] / "data/site-config.json"
 FIELDS = "id,from,created_time,is_published,is_hidden,privacy,targeting,parent_id,status_type,permalink_url"
@@ -72,9 +73,10 @@ def clean_link(raw):
     if url.path == "/permalink.php":
         query = parse_qs(url.query)
         ids = query.get("story_fbid", [])
-        if query.get("id") != [PAGE] or len(ids) != 1 or not re.fullmatch(r"[a-zA-Z0-9]+", ids[0]):
+        owners = query.get("id", [])
+        if len(owners) != 1 or owners[0] not in {PAGE, PUBLIC_PROFILE} or len(ids) != 1 or not re.fullmatch(r"[a-zA-Z0-9]+", ids[0]):
             raise ValueError("Graph API returned an invalid Facebook permalink.")
-        clean_query = urlencode({"story_fbid": ids[0], "id": PAGE})
+        clean_query = urlencode({"story_fbid": ids[0], "id": owners[0]})
     elif re.fullmatch(r"/[a-zA-Z0-9.]+/posts/[a-zA-Z0-9]+/?", url.path):
         clean_query = ""
     else:
