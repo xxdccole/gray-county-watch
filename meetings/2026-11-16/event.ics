@@ -29,20 +29,24 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-11-16@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261206T040614Z
 DTSTART;TZID=America/Chicago:20261116T090000
 DTEND;TZID=America/Chicago:20261116T120000
 SUMMARY:Gray County Commission — 2026-11-16
 LOCATION:300 S. Main Street\, Cimarron\, KS 67835
 DESCRIPTION:Gray County Commission — 2026-11-16\nhttps://xxdccole.github.
  io/gray-county-watch/meetings/2026-11-16/\nAgenda: https://xxdccole.github
- .io/gray-county-watch/docs/2026/2026-11-16/agenda.pdf\nCounty page: https:
- //www.grayco.org/county-commissioners/meeting/111626-county-commissioners-
- meeting\n\nThe agenda for the November 16\, 2026 meeting of the Gray Count
- y Board of County Commissioners lists: public comments 9:00–9:15 a.m.\; 
- 9:30 Mike Giardine – attorney client solar agreements\; 10:00 Derek Dick
-  – health insurance\; 10:30 Ross Addison – Thrasher Foundation rec cen
- ter repairs\; 10:45 Public Works.
+ .io/gray-county-watch/docs/2026/2026-11-16/agenda.pdf\nMinutes: https://xx
+ dccole.github.io/gray-county-watch/docs/2026/2026-11-16/minutes.pdf\nCount
+ y page: https://www.grayco.org/county-commissioners/meeting/111626-county-
+ commissioners-meeting\n\nThe Gray County Board of Commissioners met in reg
+ ular session on Monday\, November 16\, 2026\, at 9:00 a.m. with Mark Busch
+ \, Glenn Oyler\, Troy Buller and Ashley Rogers\, County Clerk attending. C
+ hris Cole said he looked at the maintenance and operation plan for the sol
+ ar project. He presented the Engineering Services agreement with Kirkham M
+ ichael for the 2027 Chip Seal for $7\,500.00. Troy moved to approve and si
+ gn the agreement and Glenn seconded. The motion carried. Mark moved to app
+ rove and sign the agreement and Glenn seconded. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-11-16/
 SEQUENCE:0
 STATUS:CONFIRMED

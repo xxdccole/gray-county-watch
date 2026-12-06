@@ -36692,6 +36692,97 @@
      "warrant_numbers": "#67828-#67888"
     }
    ]
+  },
+  {
+   "actions": [
+    {
+     "amounts_cents": [
+      4080000
+     ],
+     "funds_named": [],
+     "has_motion": true,
+     "kind": "Bid or quote",
+     "largest_cents": 4080000,
+     "text": "Mark moved to accept the bid of $40,800.00 from J & J Drainage Products for the culverts."
+    },
+    {
+     "amounts_cents": [
+      29805378
+     ],
+     "funds_named": [],
+     "has_motion": true,
+     "kind": "Bid or quote",
+     "largest_cents": 29805378,
+     "text": "Troy moved to accept the bid of $298,053.78 to rebuild #101 the 2013 12M2 grader from Foley Equipment."
+    },
+    {
+     "amounts_cents": [
+      9950000
+     ],
+     "funds_named": [],
+     "has_motion": true,
+     "kind": "Bid or quote",
+     "largest_cents": 9950000,
+     "text": "Glenn moved to accept the bid of $99,500.00 for a 2009 Cat 816F2 compactor from Foley Equipment."
+    },
+    {
+     "amounts_cents": [
+      750000
+     ],
+     "funds_named": [],
+     "has_motion": true,
+     "kind": "Contract or agreement",
+     "largest_cents": 750000,
+     "text": "He presented the Engineering Services agreement with Kirkham Michael for the 2027 Chip Seal for $7,500.00. Troy moved to approve and sign the agreement and Glenn seconded."
+    },
+    {
+     "amounts_cents": [
+      65000000
+     ],
+     "funds_named": [],
+     "has_motion": true,
+     "kind": "Reimbursement or payment",
+     "largest_cents": 65000000,
+     "text": "John Riggins then presented the Engineering Services agreement with Kirkham Michael for the haul route for the Cimarron Energy Storage facility not to exceed $650,000.00. The cost will be reimbursed to the county by the developer. Mark moved to approve and sign the agreement and Glenn seconded."
+    },
+    {
+     "amounts_cents": [
+      933959
+     ],
+     "funds_named": [],
+     "has_motion": true,
+     "kind": "Bid or quote",
+     "largest_cents": 933959,
+     "text": "He then presented a bid from Bound Tree for (2) 3M Bear Hugger warming units and (2) Sapphire Multi-Therapy Infusion pump kits for $9,339.59. Troy moved to accept the bid and Mark seconded."
+    }
+   ],
+   "date": "2026-11-16",
+   "events": [],
+   "id": "bocc-2026-11-16",
+   "text_sha": "f7128e9445ebcd06",
+   "title": "County Commissioners Meeting",
+   "warrants": [
+    {
+     "complete": true,
+     "lead": "Warrants were presented and allowed as follows: Accounts Payable #67889-#68000 and Payroll by direct deposit. Payments by funds were:",
+     "rows": [
+      {
+       "as_written": "Payroll",
+       "cents": 9637363,
+       "fund": "Payroll",
+       "line": 14
+      },
+      {
+       "as_written": "County General",
+       "cents": 8924137,
+       "fund": "County General",
+       "line": 15
+      }
+     ],
+     "total_cents": 18561500,
+     "warrant_numbers": "#67889-#68000"
+    }
+   ]
   }
  ],
  "schema": 1

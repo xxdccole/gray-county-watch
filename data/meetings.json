@@ -495,6 +495,19 @@
       "documents": {}
     },
     {
+      "id": "bocc-2026-12-01",
+      "body": "bocc",
+      "date": "2026-12-01",
+      "title": "County Commissioners Meeting",
+      "time": "09:00",
+      "end_time": null,
+      "source_url": "https://www.grayco.org/county-commissioners/meeting/120126-county-commissioners-meeting",
+      "source_path": "/county-commissioners/meeting/120126-county-commissioners-meeting",
+      "location": "300 S. Main Street, Cimarron, KS 67835",
+      "status": "held",
+      "documents": {}
+    },
+    {
       "id": "bocc-2026-11-30",
       "body": "bocc",
       "date": "2026-11-30",
@@ -531,17 +544,31 @@
           "imported_from": "manual",
           "imported_at": "2026-11-29T09:56:06-06:00",
           "versions": []
+        },
+        "minutes": {
+          "path": "docs/2026/2026-11-16/minutes.pdf",
+          "text_path": "text/2026/2026-11-16/minutes.txt",
+          "media_id": "1851",
+          "source_url": "https://www.grayco.org/media/1851",
+          "original_filename": "PDF Minutes for 11/16/26 County Commissioners Meeting - Nov 16, 2026 | 9am | File ID: 1851",
+          "sha256": "d2451c25657d96852ca08d66a0b503b9c60da97ad1b1ee4148da6c3770072b66",
+          "bytes": 16498,
+          "mime": "application/pdf",
+          "imported_from": "grayco.org",
+          "imported_at": "2026-12-05T22:05:40-06:00",
+          "versions": []
         }
       },
       "summary": {
-        "short": "The agenda for the November 16, 2026 meeting of the Gray County Board of County Commissioners lists: public comments 9:00–9:15 a.m.; 9:30 Mike Giardine – attorney client solar agreements; 10:00 Derek Dick – health insurance; 10:30 Ross Addison – Thrasher Foundation rec center repairs; 10:45 Public Works.",
+        "short": "The Gray County Board of Commissioners met in regular session on Monday, November 16, 2026, at 9:00 a.m. with Mark Busch, Glenn Oyler, Troy Buller and Ashley Rogers, County Clerk attending. Chris Cole said he looked at the maintenance and operation plan for the solar project. He presented the Engineering Services agreement with Kirkham Michael for the 2027 Chip Seal for $7,500.00. Troy moved to approve and sign the agreement and Glenn seconded. The motion carried. Mark moved to approve and sign the agreement and Glenn seconded. The motion carried.",
         "long_path": "summaries/2026/2026-11-16.md",
         "path": "summaries/2026/2026-11-16.md",
         "generated": true,
         "sources": {
-          "agenda": "eeb4837a6fd63ec7e69e60d423ca952ebf9a1f92e6f89e1039523345cc03200c"
+          "agenda": "eeb4837a6fd63ec7e69e60d423ca952ebf9a1f92e6f89e1039523345cc03200c",
+          "minutes": "d2451c25657d96852ca08d66a0b503b9c60da97ad1b1ee4148da6c3770072b66"
         },
-        "file_sha256": "8078d05f15aec5d3103dbba2167248e30c1383de5645640d160bda70dd125777"
+        "file_sha256": "572909da5391dca1d59024d5629442a74ddd8332cb70a562faa6445bb0727d06"
       }
     },
     {
@@ -9171,5 +9198,5 @@
       }
     }
   ],
-  "updated": "2026-11-29T14:11:29-06:00"
+  "updated": "2026-12-05T22:06:10-06:00"
 }

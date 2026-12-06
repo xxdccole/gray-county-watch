@@ -1,12 +1,6 @@
 {
   "bocc_upcoming": [
     {
-      "date": "2026-11-30",
-      "time": "09:00",
-      "end_time": null,
-      "source_url": "https://www.grayco.org/county-commissioners/meeting/113026-county-commissioners-meeting"
-    },
-    {
       "date": "2026-12-15",
       "time": "09:00",
       "end_time": null,
@@ -191,5 +185,11 @@
     "planningZoning": "https://www.grayco.org/planning-zoning",
     "county": "https://www.grayco.org/"
   },
-  "updated": "2026-11-29T12:28:00-06:00"
+  "fingerprint": {
+    "upcoming": "5f03df353e889df1ff196c321644caa6834ee8b611e55ce24f5668e5dcf59765",
+    "recent": "12075cbf0aa021523fcf87edcdf8bc38c4ddc9740006cdcf51eb45eecdaaa600",
+    "pz": "2ef5242870a934199090d7af38023f38e36278b70369cf3cdec891f6240d1a10",
+    "checked_at": "2026-12-05T22:05:39-06:00"
+  },
+  "updated": "2026-12-05T22:06:09-06:00"
 }
