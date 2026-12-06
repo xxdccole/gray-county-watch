@@ -193,7 +193,7 @@ async def open_browser():
 
 
 async def goto(page, url: str) -> str:
-    await page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    response = await page.goto(url, wait_until="domcontentloaded", timeout=60000)
     try:
         await page.wait_for_load_state("networkidle", timeout=15000)
     except Exception:
@@ -202,6 +202,9 @@ async def goto(page, url: str) -> str:
     title = await page.title()
     if is_challenge(title, html):
         raise CloudflareBlocked(f"{CLOUDFLARE_TOKEN} on {url}")
+    if response is None or not response.ok:
+        status = response.status if response else "no response"
+        raise RuntimeError(f"County listing could not be loaded: {url} ({status})")
     return html
 
 
@@ -263,6 +266,8 @@ async def main_async(args) -> int:
         recent_rows = []
         for n in sorted(recents):
             recent_rows.extend(parse_listing(recents[n], f"recent-p{n}"))
+        if not recent_rows:
+            raise RuntimeError("No meeting rows could be parsed from the county's recent listings.")
         # de-dupe recent by date+path
         seen = set()
         recent = []

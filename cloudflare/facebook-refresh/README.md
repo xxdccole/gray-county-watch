@@ -1,23 +1,50 @@
-# Gray County Watch Facebook refresh
+# Gray County Watch cloud jobs
 
-Cloudflare Workers dispatches the GitHub Actions workflow at 8 a.m. and 8 p.m. America/Chicago. GitHub runs the Python refresh and verifies the Facebook section on the live GitHub Pages site. The Worker has no public HTTP route.
+One Cloudflare Worker schedules two GitHub Actions workflows. All times below are in America/Chicago, including daylight saving time.
 
-Configure a Healthchecks.io check with cron schedule `0 8,20 * * *`, time zone America/Chicago, and a 30-minute grace period. Enable an email or other notification integration. A dispatch or workflow failure sends an immediate failure signal. A missed run or missing completion signals after the grace period.
+| GitHub Actions workflow | Schedule | What it does |
+| --- | --- | --- |
+| Scrape county meetings | 6 a.m. daily | Downloads public county meeting listings and PDFs, rebuilds and checks the archive, then verifies the live homepage and schedule. |
+| Refresh Facebook posts | 8 a.m. and 8 p.m. daily | Verifies the four newest eligible Page posts through Meta, publishes changes, and checks the live Facebook section. |
 
-Add these GitHub Actions repository secrets:
+Both jobs use the existing GitHub Pages site and send completion or failure signals to Healthchecks. The separate overnight rebuild already in GitHub Actions still runs from existing data.
 
-- `GCW_FACEBOOK_PAGE_TOKEN` — Meta Page access token with read access for Gray County Watch.
-- `GCW_PUBLISH_TOKEN` — fine-grained GitHub token restricted to this repository with Contents read/write. It must belong to a user who can publish to the Pages source branch. GitHub's built-in workflow token does not trigger a branch-source Pages deployment.
-- `GCW_HEALTHCHECK_URL` — the check's private Healthchecks ping URL.
+## 1. Create the two Healthchecks monitors
 
-From this directory, with Wrangler authenticated to the intended Cloudflare account:
+Create two checks in [Healthchecks.io](https://healthchecks.io/) and attach your email or other notification integration to both. Choose cron scheduling and the America/Chicago time zone.
+
+| Check | Cron | Grace period |
+| --- | --- | --- |
+| County meeting scraper | `0 6 * * *` | 60 minutes |
+| Facebook refresh | `0 8,20 * * *` | 30 minutes |
+
+Keep both ping URLs private. A workflow failure or rejected dispatch sends a failure signal. If a job never starts or never reports a result, the missing success ping triggers the alert after the grace period.
+
+## 2. Add the GitHub Actions secrets
+
+In the [repository's Actions secrets](https://github.com/xxdccole/gray-county-watch/settings/secrets/actions), add:
+
+| Secret | Value |
+| --- | --- |
+| `GCW_PUBLISH_TOKEN` | Fine-grained GitHub token scoped to this repository with **Contents: Read and write**, owned by an account that can push to `main` and trigger GitHub Pages. The built-in Actions token does not trigger a branch-source Pages deployment. |
+| `GCW_FACEBOOK_PAGE_TOKEN` | Read-capable [Meta Page access token](https://developers.facebook.com/docs/graph-api/reference/page/) for Gray County Watch, with `pages_read_engagement` and any Page access Meta requires for your app. |
+| `GCW_COUNTY_HEALTHCHECK_URL` | The county meeting scraper check's ping URL. |
+| `GCW_HEALTHCHECK_URL` | The Facebook refresh check's ping URL. |
+
+## 3. Test both workflows and deploy the scheduler
+
+From [GitHub Actions](https://github.com/xxdccole/gray-county-watch/actions), run **Scrape county meetings** and **Refresh Facebook posts** on `main`, one at a time. Confirm the live verification step and the corresponding Healthchecks success ping. If the county site presents a Cloudflare challenge, the scraper stops before publication and the workflow alerts. Verify that the GitHub-hosted runner can reach the public county site before retiring the existing intake task.
+
+From this directory in your local checkout, sign in to the intended Cloudflare account and deploy the same Worker for both jobs:
 
 ```sh
+npx wrangler login
 npx wrangler deploy
 npx wrangler secret put GITHUB_DISPATCH_TOKEN
+npx wrangler secret put COUNTY_HEALTHCHECK_URL
 npx wrangler secret put HEALTHCHECK_URL
 ```
 
-Use a repository-scoped GitHub token with Actions write for `GITHUB_DISPATCH_TOKEN`. Use the same check's private ping URL for `HEALTHCHECK_URL`.
+Use a separate fine-grained GitHub token scoped to this repository with **Actions: Read and write** for `GITHUB_DISPATCH_TOKEN`. Enter the county and Facebook ping URLs at their respective prompts. The Worker has no public HTTP route.
 
-Run **Refresh Facebook posts** manually on GitHub Actions to verify Meta access, live site verification, and the success ping. For a Cloudflare end-to-end test, run the scheduled handler with a Chicago 8 a.m. or 8 p.m. timestamp using Wrangler's local scheduled-event test. Confirm the workflow is dispatched and the check records a success. Then turn off the legacy Codex schedule to avoid overlapping refreshes.
+After the first Cloudflare-triggered run of each job succeeds, verify both Healthchecks monitors are receiving pings. Disable the old Windows county intake task if it is still active. The Codex Facebook schedule is already paused.

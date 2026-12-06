@@ -5,8 +5,8 @@ workers_dev = false
 preview_urls = false
 
 [triggers]
-# Check both UTC offsets and dispatch only at 8 a.m. and 8 p.m. Chicago time.
-crons = ["0 1,2,13,14 * * *"]
+# Include both UTC offsets for the 6 a.m., 8 a.m. and 8 p.m. Chicago jobs.
+crons = ["0 1,2,11,12,13,14 * * *"]
 
 [observability]
 enabled = true

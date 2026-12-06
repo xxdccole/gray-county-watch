@@ -1,0 +1,77 @@
+name: Scrape county meetings
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gcw-site-publish
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GCW_PUBLISH_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install scraper and build dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y poppler-utils libpango-1.0-0 libpangoft2-1.0-0
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Scrape public county listings and documents
+        run: python scripts/scrape.py
+      - name: Rebuild and check the site
+        run: python scripts/update_site.py
+      - name: Publish checked changes
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Gray County meeting records"
+          git push origin HEAD:main
+      - name: Verify the live meeting archive and schedule
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from time import monotonic, sleep, time_ns
+          from urllib.error import URLError
+          from urllib.request import urlopen
+
+          base = "https://xxdccole.github.io/gray-county-watch/"
+          expected = {path: Path(path).read_bytes()
+                      for path in ("index.html", "schedule/index.html", "data/build-manifest.json")}
+          deadline = monotonic() + 600
+          pending = dict(expected)
+          while pending and monotonic() < deadline:
+              for path in list(pending):
+                  try:
+                      with urlopen(f"{base}{path}?county-check={time_ns()}", timeout=10) as response:
+                          if response.read() == expected[path]:
+                              del pending[path]
+                  except (URLError, TimeoutError):
+                      pass
+              if pending:
+                  sleep(15)
+          if pending:
+              raise SystemExit("GitHub Pages did not serve the expected files: " + ", ".join(pending))
+          print("Verified the live meeting archive, schedule and build manifest.")
+          PY
+      - name: Report result to Healthchecks
+        if: always()
+        env:
+          HEALTHCHECK_URL: ${{ secrets.GCW_COUNTY_HEALTHCHECK_URL }}
+          RESULT: ${{ job.status }}
+        run: python3 scripts/report_refresh_status.py

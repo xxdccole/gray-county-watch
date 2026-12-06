@@ -54,7 +54,7 @@ python scripts/update_site.py
 
 Then commit and push. `pdftotext` (poppler) is required. LibreOffice is needed only for Word files.
 
-A GitHub Actions schedule (`.github/workflows/daily.yml`, 12:10 a.m. CST / 1:10 a.m. CDT) rebuilds from **committed data only** so that once a meeting date has passed, it rolls off the schedule page and `check_site.py` stays green. It commits only when files change. It does not contact grayco.org, and `scripts/scrape.py` is not part of the update process. You can still start the same workflow by hand.
+A GitHub Actions schedule (`.github/workflows/daily.yml`, 12:10 a.m. CST / 1:10 a.m. CDT) rebuilds from committed data and any inbox drops. The separate [Cloudflare scheduler](cloudflare/facebook-refresh/README.md) triggers the county meeting scraper and Facebook refresh in GitHub Actions.
 
 ## Budget tracker
 
