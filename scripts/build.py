@@ -26,7 +26,7 @@ from common import (  # noqa: E402
 from icsutil import event_summary, google_template_url, utc_stamp, vcalendar, vevent  # noqa: E402
 from index_minutes import build_indexes  # noqa: E402
 from book import PDF_NAME, build_book  # noqa: E402
-from budget import build_budget  # noqa: E402
+from budget import budget_home_section, build_budget  # noqa: E402
 from civic import STRIP_MARKER, build_directory, build_kora, related_strip_html, sidebar_html  # noqa: E402
 
 NOW = datetime.now(TZ)
@@ -632,6 +632,7 @@ def build_index(meetings: list[dict], config: dict) -> None:
   <main>
     <div class="wrap">
       {index_pin(config, years)}
+      {budget_home_section(config)}
       <h2>Meeting archive</h2>
       <p class="muted">Held meetings through {escape(long_date(TODAY))}. Upcoming meetings are listed on the <a href="{escape(public_url('schedule/', config))}">schedule page</a> only.</p>
       <div class="filters">

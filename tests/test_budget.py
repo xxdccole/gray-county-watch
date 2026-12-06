@@ -184,4 +184,18 @@ def test_published_lines_add_up_and_page_has_both_trees():
                         assert sum(z["amount"] for z in x["breakdown"]) == x["amount"]
     assert n > 60
     page = (REPO / "budget/index.html").read_text(encoding="utf-8")
-    assert "Line detail by fund" in page and 'id="by-month"' in page and "October 2026" in page
+    assert "with prior-year comparisons" in page and 'id="by-month"' in page and "October 2026" in page
+
+
+def test_home_page_has_whole_budget_tree_with_comparisons():
+    home = (REPO / "index.html").read_text(encoding="utf-8")
+    assert 'id="county-budget"' in home and "2026 county budget, all budgeted funds" in home
+    assert "2025 adopted" in home and "2024 actual" in home and "Change from 2025" in home
+    assert "Sheriff" in home and "Personal Services" in home and "Receipts" in home
+
+
+def test_receipt_lines_need_the_column_to_add_up_and_delta_format():
+    text = FUND_PAGE.replace("Resources Available:", "Receipts:\nLocal Sales Tax                                    2,000              2,000               2,000\nInterest on Idle Funds                             1,000              1,000                 900\nTotal Receipts                                     3,000              3,000               3,000\nResources Available:")
+    rec = budget.parse_fund_detail(text, CFG)["General"]["receipts"]
+    assert rec["ok"] == [True, True, False]
+    assert budget._delta(110, 100) == "+$10 (+10.0%)" and budget._delta(90, 100) == "-$10 (-10.0%)" and budget._delta(5, 5) == "no change"

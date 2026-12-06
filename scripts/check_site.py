@@ -96,6 +96,8 @@ def main() -> None:
     if _budget_path.exists() and _budget_path.read_bytes() != _budget.dump(_budget_data):
         errors.append("data/budget.json does not match the minutes and budget text: run scripts/budget.py, then build.py")
     _budget_page = (ROOT / "budget" / "index.html").read_text(encoding="utf-8") if (ROOT / "budget" / "index.html").exists() else ""
+    if 'id="county-budget"' not in (ROOT / "index.html").read_text(encoding="utf-8"):
+        errors.append("home page missing the County budget section")
     for token in ("Adopted budget by fund", "Payments approved in minutes", "payroll not included"):
         if token not in _budget_page:
             errors.append(f"budget page missing '{token}'")

@@ -1,8 +1,1175 @@
 {
  "budgets": {
+  "2020": {
+   "detail": {
+    "Ambulance": {
+     "actual": [
+      {
+       "amount": 219007,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 18165,
+       "label": "Commodities"
+      },
+      {
+       "amount": 45547,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": -236,
+       "label": "Reimbursed Expense"
+      },
+      {
+       "amount": 120000,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2022
+    },
+    "Appraiser's Cost": {
+     "actual": [
+      {
+       "amount": 108404,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 6656,
+       "label": "Commodities"
+      },
+      {
+       "amount": 6325,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 2500,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2022
+    },
+    "Conservation District": {
+     "actual": [
+      {
+       "amount": 25000,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2022
+    },
+    "Direct Election Expense": {
+     "actual": [
+      {
+       "amount": 10096,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 5210,
+       "label": "Commodities"
+      },
+      {
+       "amount": 19994,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 14434,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": -5000,
+       "label": "Reimbursed Expense"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 33688,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 124,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 1280,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 27,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 44,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": -279,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 70,
+       "label": "Miscellaneous"
+      }
+     ],
+     "actual_source_year": 2022
+    },
+    "Extension Council": {
+     "actual": [
+      {
+       "amount": 171542,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 160823,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 871,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 13135,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 274,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 467,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": -1329,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
+     "actual_source_year": 2022
+    },
+    "Mental Health": {
+     "actual": [
+      {
+       "amount": 46643,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2022
+    },
+    "Noxious Weed": {
+     "actual": [
+      {
+       "amount": 192957,
+       "label": "Highways & Streets"
+      },
+      {
+       "amount": -107442,
+       "label": "Reimbursed Expenditures"
+      },
+      {
+       "amount": 5000,
+       "label": "Transfer out to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2022
+    },
+    "PSAP 911E": {
+     "actual": [
+      {
+       "amount": 28664,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 3050,
+       "label": "Capital Outlay"
+      }
+     ],
+     "actual_source_year": 2022
+    },
+    "Road & Bridge": {
+     "actual": [
+      {
+       "amount": 778159,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 1300000,
+       "label": "Contractual"
+      },
+      {
+       "amount": 1507391,
+       "label": "Commodities"
+      },
+      {
+       "amount": 343067,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": -66266,
+       "label": "Reimbursed Expense"
+      },
+      {
+       "amount": 25412,
+       "label": "Transfer to Special Highway Fund"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 3084505,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 16648,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 264143,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 5498,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 9409,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 488237,
+       "label": "Gasoline Tax"
+      },
+      {
+       "amount": 16463,
+       "label": "FEMA"
+      },
+      {
+       "amount": -25488,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 62603,
+       "label": "Miscellaneous"
+      }
+     ],
+     "actual_source_year": 2022
+    },
+    "Special Bridge": {
+     "actual": [
+      {
+       "amount": 165137,
+       "label": "Highways and Streets"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 457688,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 2031,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 41005,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 850,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 1487,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": -3782,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
+     "actual_source_year": 2022
+    }
+   },
+   "funds": {
+    "Ambulance": {
+     "actual": 402483,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "Appraiser's Cost": {
+     "actual": 123885,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "Conservation District": {
+     "actual": 25000,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "Council on Aging": {
+     "actual": 117000,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "Direct Election Expense": {
+     "actual": 44734,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "Extension Council": {
+     "actual": 171542,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "General": {
+     "actual": 2867692,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "Historical Society": {
+     "actual": 17375,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "Mental Health": {
+     "actual": 46643,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "Noxious Weed": {
+     "actual": 90515,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "PSAP 911E": {
+     "actual": 31714,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "Road & Bridge": {
+     "actual": 3887763,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    },
+    "Special Bridge": {
+     "actual": 165137,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2022
+    }
+   },
+   "notes": [],
+   "pdf": null,
+   "published": false,
+   "stub": true,
+   "total_ad_valorem": null,
+   "total_authority": null
+  },
+  "2021": {
+   "detail": {
+    "Ambulance": {
+     "actual_receipts": [
+      {
+       "amount": 376065,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 3555,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 32643,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 769,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 710,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 4399,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 126992,
+       "label": "Fees Collected"
+      },
+      {
+       "amount": 1540,
+       "label": "State Aid"
+      },
+      {
+       "amount": -4793,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 22558,
+       "label": "Miscellaneous"
+      }
+     ]
+    },
+    "Appraiser's Cost": {
+     "actual": [
+      {
+       "amount": 107577,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 6245,
+       "label": "Commodities"
+      },
+      {
+       "amount": 22825,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 0,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": 2500,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2023
+    },
+    "Conservation District": {
+     "actual": [
+      {
+       "amount": 25000,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2023
+    },
+    "County Health": {
+     "actual": [
+      {
+       "amount": 192450,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 11850,
+       "label": "Contractual"
+      },
+      {
+       "amount": 63132,
+       "label": "Commodities"
+      },
+      {
+       "amount": -51954,
+       "label": "Reimbursed Expenditures"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 6231,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 1232,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 3692,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 67,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 672,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 54,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 125000,
+       "label": "Operating Transfer Out"
+      },
+      {
+       "amount": -79,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 588,
+       "label": "Miscellaneous"
+      }
+     ],
+     "actual_source_year": 2023
+    },
+    "Direct Election Expense": {
+     "actual": [
+      {
+       "amount": 11125,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 1211,
+       "label": "Commodities"
+      },
+      {
+       "amount": 14071,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 0,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": -3163,
+       "label": "Reimbursed Expenditures"
+      },
+      {
+       "amount": 1000,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 19777,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 294,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 2810,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 67,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 45,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 391,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -252,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 45,
+       "label": "Miscellaneous"
+      }
+     ],
+     "actual_source_year": 2023
+    },
+    "Extension Council": {
+     "actual": [
+      {
+       "amount": 176688,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 158160,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 1751,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 14846,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 344,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 474,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1887,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -2016,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
+     "actual_source_year": 2023
+    },
+    "General": {
+     "actual": [
+      {
+       "amount": 45175,
+       "breakdown": [
+        {
+         "amount": 43983,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 1125,
+         "label": "Contractual"
+        },
+        {
+         "amount": 67,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Commissioners"
+      },
+      {
+       "amount": 101605,
+       "breakdown": [
+        {
+         "amount": 91664,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 5035,
+         "label": "Contractual"
+        },
+        {
+         "amount": 4906,
+         "label": "Commodities"
+        },
+        {
+         "amount": 0,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "County Clerk"
+      },
+      {
+       "amount": 187527,
+       "breakdown": [
+        {
+         "amount": 168362,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 11905,
+         "label": "Contractual"
+        },
+        {
+         "amount": 7260,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Treasurer"
+      },
+      {
+       "amount": 179464,
+       "breakdown": [
+        {
+         "amount": 96167,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 81079,
+         "label": "Contractual"
+        },
+        {
+         "amount": 2218,
+         "label": "Commodities"
+        },
+        {
+         "amount": 0,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "County Attorney"
+      },
+      {
+       "amount": 86502,
+       "breakdown": [
+        {
+         "amount": 81156,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 3940,
+         "label": "Contractual"
+        },
+        {
+         "amount": 1406,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Register of Deeds"
+      },
+      {
+       "amount": 86192,
+       "breakdown": [
+        {
+         "amount": 74358,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 2689,
+         "label": "Contractual"
+        },
+        {
+         "amount": 9145,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Custodian"
+      },
+      {
+       "amount": 80947,
+       "breakdown": [
+        {
+         "amount": 69006,
+         "label": "Contractual"
+        },
+        {
+         "amount": 11941,
+         "label": "Commodities"
+        },
+        {
+         "amount": 0,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "District Court"
+      },
+      {
+       "amount": 420558,
+       "breakdown": [
+        {
+         "amount": 151868,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 262173,
+         "label": "Contractual"
+        },
+        {
+         "amount": 6517,
+         "label": "Commodities"
+        },
+        {
+         "amount": 0,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Courthouse General"
+      },
+      {
+       "amount": 1149376,
+       "label": "Sheriff"
+      },
+      {
+       "amount": 4016,
+       "breakdown": [
+        {
+         "amount": 2951,
+         "label": "Contractual"
+        },
+        {
+         "amount": 1065,
+         "label": "Commodities"
+        },
+        {
+         "amount": 0,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Civil Defense"
+      },
+      {
+       "amount": 10574,
+       "breakdown": [
+        {
+         "amount": 5504,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 450,
+         "label": "Contractual"
+        },
+        {
+         "amount": 4620,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 704296,
+       "breakdown": [
+        {
+         "amount": 607283,
+         "label": "Transfer to Capital Improvements Fund"
+        },
+        {
+         "amount": 97013,
+         "label": "Transfer to Equipment Reserve"
+        }
+       ],
+       "label": "Operating Transfer Out"
+      },
+      {
+       "amount": -192707,
+       "breakdown": [
+        {
+         "amount": -192707,
+         "label": "Reimbursed Expenditures"
+        }
+       ],
+       "label": "Reimbursements"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 610279,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 7073,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 62041,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 1418,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 2592,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 7424,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 2939,
+       "label": "Mineral Production Tax"
+      },
+      {
+       "amount": 665282,
+       "label": "Local Sales Tax"
+      },
+      {
+       "amount": 59365,
+       "label": "Interest on Delinquent Tax"
+      },
+      {
+       "amount": 24165,
+       "label": "Federal Aid"
+      },
+      {
+       "amount": 100281,
+       "label": "County Officers Fees"
+      },
+      {
+       "amount": 52542,
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 34922,
+       "label": "Other Fees"
+      },
+      {
+       "amount": 170418,
+       "label": "Law Enforcement"
+      },
+      {
+       "amount": 761160,
+       "label": "Gifts from wind energy companies"
+      },
+      {
+       "amount": 14596,
+       "label": "Transfer from Motor Vehicle Fund"
+      },
+      {
+       "amount": 11193,
+       "label": "Interest on Idle Funds"
+      },
+      {
+       "amount": -7778,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 26411,
+       "label": "Miscellaneous"
+      }
+     ],
+     "actual_source_year": 2023
+    },
+    "Historical Society": {
+     "actual": [
+      {
+       "amount": 16068,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 14010,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 179,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 1508,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 35,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 52,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 188,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -179,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
+     "actual_source_year": 2023
+    },
+    "Intellectual Disability": {
+     "actual": [
+      {
+       "amount": 32325,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 28695,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 336,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 2798,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 65,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 89,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 356,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -366,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
+     "actual_source_year": 2023
+    },
+    "Mental Health": {
+     "actual": [
+      {
+       "amount": 46638,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2023
+    },
+    "PSAP 911E": {
+     "actual": [
+      {
+       "amount": 27608,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 26445,
+       "label": "Capital Outlay"
+      }
+     ],
+     "actual_source_year": 2023
+    },
+    "Special Bridge": {
+     "actual": [
+      {
+       "amount": 1576269,
+       "label": "Highways and Streets"
+      }
+     ],
+     "actual_source_year": 2023
+    },
+    "Waste Disposal": {
+     "actual": [
+      {
+       "amount": 56021,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 489834,
+       "label": "Contractual"
+      },
+      {
+       "amount": 24155,
+       "label": "Commodities"
+      },
+      {
+       "amount": 0,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": 60000,
+       "label": "Operating Transfer Out"
+      },
+      {
+       "amount": -9420,
+       "label": "Reimbursed Expense"
+      }
+     ],
+     "actual_source_year": 2023
+    }
+   },
+   "funds": {
+    "Ambulance": {
+     "actual": 515474,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "Appraiser's Cost": {
+     "actual": 139147,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "Conservation District": {
+     "actual": 25000,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "County Health": {
+     "actual": 215478,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "Direct Election Expense": {
+     "actual": 24244,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "Employee Benefits": {
+     "actual": 1441302,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "Extension Council": {
+     "actual": 176688,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "General": {
+     "actual": 2863525,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "Historical Society": {
+     "actual": 16068,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "Intellectual Disability": {
+     "actual": 32325,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "Mental Health": {
+     "actual": 46638,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "PSAP 911E": {
+     "actual": 54053,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "Special Bridge": {
+     "actual": 1576269,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    },
+    "Waste Disposal": {
+     "actual": 620590,
+     "actual_check": "arithmetic",
+     "actual_source_year": 2023
+    }
+   },
+   "notes": [],
+   "pdf": null,
+   "published": false,
+   "stub": true,
+   "total_ad_valorem": null,
+   "total_authority": null
+  },
   "2022": {
    "detail": {
     "Ambulance": {
+     "actual_receipts": [
+      {
+       "amount": 310001,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 2686,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 32806,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 723,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 1269,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 4461,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 135897,
+       "label": "Fees Collected"
+      },
+      {
+       "amount": 1410,
+       "label": "State Aid"
+      },
+      {
+       "amount": -3321,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 781,
+       "label": "Miscellaneous"
+      }
+     ],
      "adopted": [
       {
        "amount": 350000,
@@ -83,6 +1250,36 @@
        "label": "Appropriation"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 112524,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 851,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 9421,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 208,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 370,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1279,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -1205,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "actual_source_year": 2024
     },
     "County Health": {
@@ -102,6 +1299,40 @@
       {
        "amount": -35000,
        "label": "Reimbursed Expenditures"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 6004,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 322,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 441,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 10,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 13,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 72,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 195000,
+       "label": "Operating Transfen; In"
+      },
+      {
+       "amount": -64,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ],
      "actual_source_year": 2024,
@@ -126,6 +1357,40 @@
        "amount": -25000,
        "label": "Reimbursed Expenditures"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 31,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 530,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 12,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 19,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 64,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 3,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 195000,
+       "label": "Transfer from Special Health Fund"
+      },
+      {
+       "amount": -67,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Direct Election Expense": {
@@ -146,6 +1411,36 @@
        "amount": 1000,
        "label": "Capital Outlay"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 100,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 1684,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 37,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 61,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 202,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 9,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -471,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Employee Benefits": {
@@ -155,7 +1450,67 @@
        "label": "Personal Services"
       }
      ],
-     "actual_source_year": 2024
+     "actual_receipts": [
+      {
+       "amount": 1497829,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 10313,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 105767,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 2333,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 3763,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 14643,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -16045,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
+     "actual_source_year": 2024,
+     "adopted_receipts": [
+      {
+       "amount": 6221,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 104836,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 2302,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 3809,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 12576,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 537,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -16479,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ]
     },
     "Extension Council": {
      "actual": [
@@ -164,23 +1519,229 @@
        "label": "Appropriation"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 165382,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 1261,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 13829,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 305,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 544,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1877,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -1772,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "actual_source_year": 2024,
      "adopted": [
       {
        "amount": 183756,
        "label": "Appropriation"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 796,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 13407,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 294,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 487,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1608,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 69,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -1820,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Free Fair": {
+     "actual_receipts": [
+      {
+       "amount": 155339,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 1154,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 12346,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 272,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 500,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1665,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -1664,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "adopted": [
       {
        "amount": 171430,
        "label": "Appropriation"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 705,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 11888,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 261,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 432,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1426,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 61,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -1710,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "General": {
+     "actual_receipts": [
+      {
+       "amount": 932423,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 5445,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 53474,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 1178,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 2136,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 7242,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 5515,
+       "label": "Mineral Production Tax"
+      },
+      {
+       "amount": 4728,
+       "label": "Local Alcoholic Liquor"
+      },
+      {
+       "amount": 174819,
+       "label": "Compensating Use Tax"
+      },
+      {
+       "amount": 577541,
+       "label": "Local Sales Tax"
+      },
+      {
+       "amount": 17348,
+       "label": "Interest on Delinquent Tax"
+      },
+      {
+       "amount": 71419,
+       "label": "County Officers Fees"
+      },
+      {
+       "amount": 35269,
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 23257,
+       "label": "Other Fees"
+      },
+      {
+       "amount": 51165,
+       "label": "Fines and Forfeitures- City of Cimarron"
+      },
+      {
+       "amount": 186340,
+       "label": "Law Enforcement Contract"
+      },
+      {
+       "amount": 786384,
+       "label": "Gifts from wind energy companies"
+      },
+      {
+       "amount": 26871,
+       "label": "Transfer from Motor Vehicle Fund"
+      },
+      {
+       "amount": 18986,
+       "label": "Interest on Idle Funds"
+      },
+      {
+       "amount": -9992,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 58178,
+       "label": "Miscellaneous"
+      }
+     ],
      "adopted": [
       {
        "amount": 47500,
@@ -403,6 +1964,92 @@
        "breakdown": [],
        "label": "Reimbursements"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 3070,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 51732,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 1137,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 1880,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 6206,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 264,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Gross Earnings (Intangible) Tax"
+      },
+      {
+       "amount": 0,
+       "label": "LAVTR"
+      },
+      {
+       "amount": 0,
+       "label": "City and County Revenue Sharing"
+      },
+      {
+       "amount": 2500,
+       "label": "Mineral Production Tax"
+      },
+      {
+       "amount": 400000,
+       "label": "Local Sales Tax"
+      },
+      {
+       "amount": 25000,
+       "label": "Interest on Delinquent Tax"
+      },
+      {
+       "amount": 50000,
+       "label": "County Officers Fees"
+      },
+      {
+       "amount": 20000,
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 15000,
+       "label": "Other Fees"
+      },
+      {
+       "amount": 186340,
+       "label": "Law Enforcement"
+      },
+      {
+       "amount": 761160,
+       "label": "Gifts from wind energy companies"
+      },
+      {
+       "amount": 30000,
+       "label": "Transfer from Motor Vehicle Fund"
+      },
+      {
+       "amount": 15000,
+       "label": "Interest on Idle Funds"
+      },
+      {
+       "amount": -10263,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 10000,
+       "label": "Miscellaneous"
+      }
      ]
     },
     "Historical Society": {
@@ -430,6 +2077,36 @@
        "label": "Appropriation"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 41663,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 334,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 3650,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 80,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 148,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 492,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -446,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "actual_source_year": 2024,
      "adopted": [
       {
@@ -451,6 +2128,40 @@
       {
        "amount": 7000,
        "label": "Transfer out to Equipment Reserve"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 68080,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 674,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 6862,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 150,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 369,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 862,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -729,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 900,
+       "label": "Miscellaneous"
       }
      ],
      "actual_source_year": 2024,
@@ -476,6 +2187,16 @@
        "label": "Capital Outlay"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 59976,
+       "label": "Licenses, Permits & Fees"
+      },
+      {
+       "amount": 212,
+       "label": "Interest on Idle Funds"
+      }
+     ],
      "actual_source_year": 2024,
      "adopted": [
       {
@@ -486,7 +2207,16 @@
        "amount": 50000,
        "label": "Capital Outlay"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 50000,
+       "label": "Licenses, Permits & Fees"
+      }
      ]
+    },
+    "Parks & Recreation": {
+     "actual_receipts": []
     },
     "Road & Bridge": {
      "actual": [
@@ -533,6 +2263,40 @@
        "amount": 350000,
        "label": "Capital Outlay"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 16180,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 272639,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 5986,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 9905,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 32705,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 1396,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 479970,
+       "label": "Gasoline Tax"
+      },
+      {
+       "amount": -33626,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Special Bridge": {
@@ -541,15 +2305,52 @@
        "amount": 2085000,
        "label": "Highways and Streets"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 3131,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 52753,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 1158,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 1917,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 6328,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 270,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -4775,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Tort Liability": {
      "actual": [],
+     "actual_receipts": [],
      "actual_source_year": 2024,
      "adopted": [
       {
        "amount": 108492,
        "label": "Contractual Services"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 0,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     }
@@ -712,6 +2513,12 @@
    "detail": {
     "Alcohol Programs": {
      "actual": [],
+     "actual_receipts": [
+      {
+       "amount": 1482,
+       "label": "State of Kansas"
+      }
+     ],
      "actual_source_year": 2025
     },
     "Ambulance": {
@@ -741,7 +2548,75 @@
        "label": "Transfer to Equipment Reserve"
       }
      ],
-     "actual_source_year": 2025
+     "actual_receipts": [
+      {
+       "amount": 293994,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 1648,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 30391,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 572,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 1314,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 3306,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 184940,
+       "label": "Fees Collected"
+      },
+      {
+       "amount": -2960,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
+     "actual_source_year": 2025,
+     "adopted_receipts": [
+      {
+       "amount": 1560,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 26762,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 611,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 963,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 3776,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 172,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 110000,
+       "label": "Fees Collected"
+      },
+      {
+       "amount": -2929,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ]
     },
     "Appraiser's Cost": {
      "adopted": [
@@ -784,6 +2659,72 @@
        "amount": 129000,
        "label": "Appropriation"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 567,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 9721,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 222,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 350,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1372,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 63,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -1173,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ]
+    },
+    "County Health": {
+     "adopted_receipts": [
+      {
+       "amount": 30,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 522,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 12,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 19,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 74,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 3,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 200000,
+       "label": "Operating Transfer Out"
+      },
+      {
+       "amount": -91,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Direct Election Expense": {
@@ -804,6 +2745,36 @@
        "amount": 1000,
        "label": "Capital Outlay"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 215,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 3694,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 84,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 133,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 521,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 24,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -195,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Employee Benefits": {
@@ -813,11 +2784,71 @@
        "label": "Personal Services"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 1987454,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 8764,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 135237,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 2571,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 4323,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 15788,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -20014,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "actual_source_year": 2025,
      "adopted": [
       {
        "amount": 2488500,
        "label": "Personal Services"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 7536,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 129299,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 2952,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 4653,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 18245,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 833,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -19802,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -827,13 +2858,103 @@
        "amount": 189269,
        "label": "Appropriation"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 832,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 14282,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 326,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 514,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 2015,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 92,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -1721,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Free Fair": {
+     "actual_receipts": [
+      {
+       "amount": 155655,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 810,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 14264,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 271,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 490,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1641,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -1567,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "adopted": [
       {
        "amount": 171430,
        "label": "Appropriation"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 782,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 13415,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 306,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 483,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1893,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 86,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -1551,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -1064,7 +3185,93 @@
        "label": "Property Tax Refund"
       }
      ],
-     "actual_source_year": 2025
+     "actual_source_year": 2025,
+     "adopted_receipts": [
+      {
+       "amount": 4693,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 80522,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 1838,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 2897,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 11361,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 519,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Gross Earnings (Intangible) Tax"
+      },
+      {
+       "amount": 0,
+       "label": "LAVTR"
+      },
+      {
+       "amount": 0,
+       "label": "City and County Revenue Sharing"
+      },
+      {
+       "amount": 4000,
+       "label": "Mineral Production Tax"
+      },
+      {
+       "amount": 400000,
+       "label": "Local Sales Tax"
+      },
+      {
+       "amount": 35000,
+       "label": "Interest on Delinquent Tax"
+      },
+      {
+       "amount": 75000,
+       "label": "County Officers Fees"
+      },
+      {
+       "amount": 20000,
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 15000,
+       "label": "Other Fees"
+      },
+      {
+       "amount": 204864,
+       "label": "Law Enforcement"
+      },
+      {
+       "amount": 786384,
+       "label": "Gifts from wind energy companies"
+      },
+      {
+       "amount": 25000,
+       "label": "Transfer from Motor Vehicle Fund"
+      },
+      {
+       "amount": 20000,
+       "label": "Interest on Idle Funds"
+      },
+      {
+       "amount": -9377,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 10000,
+       "label": "Miscellaneous"
+      }
+     ]
     },
     "Historical Society": {
      "actual": [
@@ -1073,11 +3280,71 @@
        "label": "Appropriation"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 14151,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 76,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 1319,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 25,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 49,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 149,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -142,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "actual_source_year": 2025,
      "adopted": [
       {
        "amount": 15675,
        "label": "Appropriation"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 71,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 1216,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 28,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 44,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 172,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 8,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -142,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -1093,6 +3360,36 @@
       {
        "amount": 33000,
        "label": "Appropriation"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 145,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 2495,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 57,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 90,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 352,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 16,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -300,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -1142,6 +3439,16 @@
        "label": "Capital Outlay"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 59996,
+       "label": "Licenses, Permits & Fees"
+      },
+      {
+       "amount": 412,
+       "label": "Interest on Idle Funds"
+      }
+     ],
      "actual_source_year": 2025,
      "adopted": [
       {
@@ -1156,6 +3463,12 @@
     },
     "Parks & Recreation": {
      "actual": [],
+     "actual_receipts": [
+      {
+       "amount": 1482,
+       "label": "State of Kansas"
+      }
+     ],
      "actual_source_year": 2025
     },
     "Road & Bridge": {
@@ -1189,6 +3502,48 @@
        "label": "Connecting Links - budget credit"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 3219953,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 16602,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 289819,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 5478,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 11243,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 32439,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 529183,
+       "label": "Gasoline Tax"
+      },
+      {
+       "amount": 716,
+       "label": "Intangibles"
+      },
+      {
+       "amount": -32425,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 7812,
+       "label": "Miscellaneous"
+      }
+     ],
      "actual_source_year": 2025,
      "adopted": [
       {
@@ -1219,11 +3574,18 @@
     },
     "Tort Liability": {
      "actual": [],
+     "actual_receipts": [],
      "actual_source_year": 2025,
      "adopted": [
       {
        "amount": 108492,
        "label": "Contractual Services"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 0,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -1248,6 +3610,44 @@
       {
        "amount": 60000,
        "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 151998,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 825,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 14969,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 285,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 439,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1775,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 431028,
+       "label": "Special Assessments"
+      },
+      {
+       "amount": -1531,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 26184,
+       "label": "Miscellaneous"
       }
      ],
      "actual_source_year": 2025,
@@ -1423,7 +3823,19 @@
    "detail": {
     "Alcohol Programs": {
      "actual": [],
-     "actual_source_year": 2026
+     "actual_receipts": [
+      {
+       "amount": 1217,
+       "label": "State of Kansas"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 2144,
+       "label": "Contractual Services"
+      }
+     ]
     },
     "Ambulance": {
      "actual": [
@@ -1448,7 +3860,79 @@
        "label": "Transfer to Equipment Reserve"
       }
      ],
-     "actual_source_year": 2026
+     "actual_receipts": [
+      {
+       "amount": 288490,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 2268,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 25214,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 517,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 1638,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 3182,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 136489,
+       "label": "Fees Collected"
+      },
+      {
+       "amount": -2426,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 645,
+       "label": "Miscellaneous"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted_receipts": [
+      {
+       "amount": 1480,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 24281,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 509,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 963,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 3865,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 110000,
+       "label": "Fees Collected"
+      },
+      {
+       "amount": -2405,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ]
     },
     "Appraiser's Cost": {
      "adopted": [
@@ -1491,6 +3975,36 @@
        "amount": 135000,
        "label": "Appropriation"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 593,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 9726,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 204,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 386,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1548,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -1025,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "County Health": {
@@ -1506,6 +4020,44 @@
       {
        "amount": 50844,
        "label": "Commodities"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 16239,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 198,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 700,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 15,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 27,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 96,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 200000,
+       "label": "Opernring Transfers In"
+      },
+      {
+       "amount": -137,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 34,
+       "label": "Miscellaneous"
       }
      ],
      "actual_source_year": 2026,
@@ -1530,6 +4082,40 @@
        "amount": -25000,
        "label": "Reimbursed Expenditures"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 46,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 750,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 16,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 30,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 119,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 200000,
+       "label": "Operating Transfen; In"
+      },
+      {
+       "amount": -135,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Direct Election Expense": {
@@ -1553,6 +4139,40 @@
       {
        "amount": 1000,
        "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 44310,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 250,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 2143,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 42,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 86,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 222,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -373,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 60,
+       "label": "Miscellaneous"
       }
      ],
      "actual_source_year": 2026,
@@ -1582,11 +4202,71 @@
        "label": "Personal Services"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 2339614,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 15102,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 157776,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 3282,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 5387,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 21207,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -19675,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "actual_source_year": 2026,
      "adopted": [
       {
        "amount": 2523500,
        "label": "Personal Services"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 10002,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 164156,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 3439,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 6511,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 26132,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -19514,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -1597,11 +4277,71 @@
        "label": "Appropriation"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 176916,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 1305,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 14452,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 298,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 689,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1860,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -1488,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "actual_source_year": 2026,
      "adopted": [
       {
        "amount": 194947,
        "label": "Appropriation"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 869,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 14263,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 299,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 566,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 2271,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -1476,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -1617,6 +4357,36 @@
       {
        "amount": 186179,
        "label": "Appropriation"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 784,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 12859,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 269,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 510,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 2047,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -1419,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -1833,6 +4603,84 @@
        "label": "Reimbursements"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 338302,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 4967,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 79453,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 1633,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 2658,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 10156,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 2847,
+       "label": "Mineral Production Tax"
+      },
+      {
+       "amount": 1217,
+       "label": "Local Alcoholic Liquor"
+      },
+      {
+       "amount": 198563,
+       "label": "Compensating Use Tax"
+      },
+      {
+       "amount": 606273,
+       "label": "Local Sales Tax"
+      },
+      {
+       "amount": 29714,
+       "label": "Interest on Delinquent Tax"
+      },
+      {
+       "amount": 71185,
+       "label": "County Officers Fees"
+      },
+      {
+       "amount": 71754,
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 37179,
+       "label": "Other Fees"
+      },
+      {
+       "amount": 808752,
+       "label": "Gifts from wind energy companies"
+      },
+      {
+       "amount": 10997,
+       "label": "Transfer from Motor Vehicle Fund"
+      },
+      {
+       "amount": 97004,
+       "label": "Interest on Idle Funds"
+      },
+      {
+       "amount": -2844,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 52168,
+       "label": "Miscellaneous"
+      }
+     ],
      "actual_source_year": 2026,
      "adopted": [
       {
@@ -2007,6 +4855,104 @@
        "amount": 0,
        "label": "Reimbursements"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 4736,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 77733,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 1628,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 3079,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 12375,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Gross Earnings (Intangible) Tax"
+      },
+      {
+       "amount": 0,
+       "label": "LAVTR"
+      },
+      {
+       "amount": 0,
+       "label": "City and County Revenue Sharing"
+      },
+      {
+       "amount": 4000,
+       "label": "Mineral Production Tax"
+      },
+      {
+       "amount": 1621,
+       "label": "Local Alcoholic Liquor"
+      },
+      {
+       "amount": 120000,
+       "label": "Compensating Use Tax"
+      },
+      {
+       "amount": 450000,
+       "label": "Local Sales Tax"
+      },
+      {
+       "amount": 15000,
+       "label": "Interest on Delinquent Tax"
+      },
+      {
+       "amount": 70000,
+       "label": "County Officers Fees"
+      },
+      {
+       "amount": 20000,
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 15000,
+       "label": "Other Fees"
+      },
+      {
+       "amount": 35000,
+       "label": "Fines and Forfeitures- City of Cimarron"
+      },
+      {
+       "amount": 204864,
+       "label": "Law Enforcement Contract"
+      },
+      {
+       "amount": 806695,
+       "label": "Gifts from wind energy companies"
+      },
+      {
+       "amount": 25000,
+       "label": "Transfer from Motor Vehicle Fund"
+      },
+      {
+       "amount": 20000,
+       "label": "Interest on Idle Funds"
+      },
+      {
+       "amount": -2814,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 10000,
+       "label": "Miscellaneous"
+      }
      ]
     },
     "Historical Society": {
@@ -2031,6 +4977,36 @@
        "label": "Appropriation"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 29843,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 227,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 2515,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 52,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 125,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 323,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -251,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "actual_source_year": 2026,
      "adopted": [
       {
@@ -2040,10 +5016,70 @@
      ]
     },
     "Mental Health": {
+     "actual_receipts": [
+      {
+       "amount": 42184,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 322,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 3567,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 73,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 181,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 457,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -355,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "adopted": [
       {
        "amount": 46643,
        "label": "Appropriation"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 213,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 3503,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 73,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 139,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 558,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -352,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -2072,6 +5108,36 @@
        "amount": -25000,
        "label": "Reimbursed Expenditures"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 852,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 13990,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 293,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 555,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 2227,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 0,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -993,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "PSAP 911E": {
@@ -2085,6 +5151,16 @@
        "label": "Capital Outlay"
       }
      ],
+     "actual_receipts": [
+      {
+       "amount": 64721,
+       "label": "Licenses, Permits & Fees"
+      },
+      {
+       "amount": 432,
+       "label": "Interest on Idle Funds"
+      }
+     ],
      "actual_source_year": 2026,
      "adopted": [
       {
@@ -2095,11 +5171,29 @@
        "amount": 60518,
        "label": "Capital Outlay"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 50000,
+       "label": "Licenses, Permits & Fees"
+      }
      ]
     },
     "Parks & Recreation": {
      "actual": [],
-     "actual_source_year": 2026
+     "actual_receipts": [
+      {
+       "amount": 1217,
+       "label": "State of Kansas"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted_receipts": [
+      {
+       "amount": 1621,
+       "label": "State of Kansas"
+      }
+     ]
     },
     "Road & Bridge": {
      "actual": [
@@ -2137,6 +5231,36 @@
      ]
     },
     "Special Bridge": {
+     "actual_receipts": [
+      {
+       "amount": 92379,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 1640,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 21604,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 424,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 2710,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 2232,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": -776,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ],
      "adopted": [
       {
        "amount": 850000,
@@ -2145,10 +5269,17 @@
      ]
     },
     "Tort Liability": {
+     "actual_receipts": [],
      "adopted": [
       {
        "amount": 108492,
        "label": "Contractual Services"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 0,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -2169,6 +5300,44 @@
       {
        "amount": 60000,
        "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 82523,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 934,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 13218,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 270,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 547,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1649,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 428040,
+       "label": "Special Assessments"
+      },
+      {
+       "amount": -694,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 19847,
+       "label": "Miscellaneous"
       }
      ],
      "actual_source_year": 2026
@@ -2336,6 +5505,12 @@
        "amount": 5121,
        "label": "Contractual Services"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 1495,
+       "label": "State of Kansas"
+      }
      ]
     },
     "Ambulance": {
@@ -2355,6 +5530,40 @@
       {
        "amount": 60000,
        "label": "Capital Outlay"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 1454,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 24672,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 464,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 1043,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 2760,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 199,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 110000,
+       "label": "Fees Collected"
+      },
+      {
+       "amount": -1933,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -2383,6 +5592,38 @@
       {
        "amount": 500,
        "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Direct Election Expense": {
+     "adopted_receipts": [
+      {
+       "amount": 223,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 3789,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 71,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 160,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 424,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 31,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -258,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -2621,6 +5862,36 @@
        "amount": 22560,
        "label": "Appropriation"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 88,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 1497,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 28,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 63,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 168,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 12,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -172,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Intellectual Disability": {
@@ -2653,6 +5924,12 @@
        "amount": 55408,
        "label": "Capital Outlay"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 50000,
+       "label": "Licenses, Permits & Fees"
+      }
      ]
     },
     "Parks & Recreation": {
@@ -2660,6 +5937,12 @@
       {
        "amount": 4933,
        "label": "Capital Outlay"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 1495,
+       "label": "State of Kansas"
       }
      ]
     },
@@ -2681,6 +5964,44 @@
        "amount": 400000,
        "label": "Capital Outlay"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 18226,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 309285,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 5820,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 13070,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 34605,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 2490,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 523387,
+       "label": "Gasoline Tax"
+      },
+      {
+       "amount": 85000,
+       "label": "Connecting Links"
+      },
+      {
+       "amount": -25174,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Tort Liability": {
@@ -2688,6 +6009,12 @@
       {
        "amount": 108492,
        "label": "Contractual Services"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 0,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -2708,6 +6035,40 @@
       {
        "amount": 60000,
        "label": "Capital Outlay"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 416,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 7059,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 133,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 298,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 790,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 57,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 425520,
+       "label": "Special Assessments"
+      },
+      {
+       "amount": -2075,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     }
@@ -2812,6 +6173,12 @@
        "amount": 4425,
        "label": "Contractual Services"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 1190,
+       "label": "State of Kansas"
+      }
      ]
     },
     "Ambulance": {
@@ -2831,6 +6198,40 @@
       {
        "amount": 60000,
        "label": "Capital Outlay"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 1187,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 20690,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 397,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 866,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 2373,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 153,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 110000,
+       "label": "Fees Collected"
+      },
+      {
+       "amount": -3166,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -2860,6 +6261,40 @@
        "amount": 500,
        "label": "Capital Outlay"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 289,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 5033,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 96,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 211,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 577,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 37,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 195000,
+       "label": "Opernring Transfers In"
+      },
+      {
+       "amount": -394,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Direct Election Expense": {
@@ -2888,6 +6323,36 @@
        "amount": 2562500,
        "label": "Personal Services"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 9383,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 163483,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 3134,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 6845,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 18754,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 1210,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -13148,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Extension Council": {
@@ -2895,6 +6360,36 @@
       {
        "amount": 212883,
        "label": "Appropriation"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 942,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 16411,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 315,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 687,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 1883,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 121,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -1293,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -3136,6 +6631,68 @@
        "amount": 34000,
        "label": "Appropriation"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 151,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 2632,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 50,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 110,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 302,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 19,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -206,
+       "label": "Neighborhood Revitalization Rebate"
+      }
+     ]
+    },
+    "Mental Health": {
+     "adopted_receipts": [
+      {
+       "amount": 213,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 3715,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 71,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 156,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 426,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 27,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": -281,
+       "label": "Neighborhood Revitalization Rebate"
+      }
      ]
     },
     "Noxious Weed": {
@@ -3160,6 +6717,12 @@
        "amount": 66713,
        "label": "Capital Outlay"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 70000,
+       "label": "Licenses, Permits & Fees"
+      }
      ]
     },
     "Parks & Recreation": {
@@ -3168,6 +6731,12 @@
        "amount": 4237,
        "label": "Capital Outlay"
       }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 1190,
+       "label": "State of Kansas"
+      }
      ]
     },
     "Road & Bridge": {
@@ -3175,6 +6744,17 @@
       {
        "amount": 4366000,
        "label": "Highways and Streets"
+      }
+     ]
+    },
+    "Special Bridge": {
+     "adopted_receipts": []
+    },
+    "Tort Liability": {
+     "adopted_receipts": [
+      {
+       "amount": 0,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     },
@@ -3195,6 +6775,40 @@
       {
        "amount": 60000,
        "label": "Capital Outlay"
+      }
+     ],
+     "adopted_receipts": [
+      {
+       "amount": 1275,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 22213,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 426,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 930,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 2548,
+       "label": "Commercial Vehicle Tax"
+      },
+      {
+       "amount": 164,
+       "label": "Watercraft Tax"
+      },
+      {
+       "amount": 425520,
+       "label": "Special Assessments"
+      },
+      {
+       "amount": -918,
+       "label": "Neighborhood Revitalization Rebate"
       }
      ]
     }

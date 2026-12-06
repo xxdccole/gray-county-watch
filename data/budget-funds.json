@@ -210,6 +210,27 @@
   "Transfer to Special Highway Fund",
   "Transfer to Capital Improvements Fund",
   "Property Tax Refund",
-  "Connecting Links - budget credit"
+  "Connecting Links - budget credit",
+  "Ad Valorem Tax",
+  "Delinquent Tax",
+  "Motor Vehicle Tax",
+  "Recreational Vehicle Tax",
+  "16/20M Vehicle Tax",
+  "Commercial Vehicle Tax",
+  "Watercraft Tax",
+  "Gross Earnings (Intangible) Tax",
+  "Mineral Production Tax",
+  "Local Alcoholic Liquor",
+  "Compensating Use Tax",
+  "Local Sales Tax",
+  "Interest on Delinquent Tax",
+  "County Officers Fees",
+  "Other Fees",
+  "Gifts from wind energy companies",
+  "Transfer from Motor Vehicle Fund",
+  "In Lieu of Taxes (IRB)",
+  "Interest on Idle Funds",
+  "Neighborhood Revitalization Rebate",
+  "Miscellaneous"
  ]
 }

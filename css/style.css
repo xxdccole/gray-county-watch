@@ -337,3 +337,7 @@ details[open] > summary.tree-row .tree-label::before { content: "▾"; }
   .tree-row { grid-template-columns: minmax(0, 1fr) 6.2rem 6.2rem; gap: 0.4rem; }
   .tree-row.two { grid-template-columns: minmax(0, 1fr) 7.5rem; }
 }
+.tree.wide { min-width: 52rem; }
+.tree-row.five { grid-template-columns: minmax(12rem, 1fr) 7.2rem 7.2rem 7.2rem 10.5rem; }
+.tree-row .delta { color: var(--muted); font-size: 0.95rem; }
+.home-budget { margin-bottom: 2rem; }
