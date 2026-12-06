@@ -1,0 +1,12 @@
+name = "gcw-facebook-refresh"
+main = "worker.mjs"
+compatibility_date = "2026-12-06"
+workers_dev = false
+preview_urls = false
+
+[triggers]
+# Check both UTC offsets and dispatch only at 8 a.m. and 8 p.m. Chicago time.
+crons = ["0 1,2,13,14 * * *"]
+
+[observability]
+enabled = true

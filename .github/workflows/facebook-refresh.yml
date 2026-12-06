@@ -1,0 +1,106 @@
+name: Refresh Facebook posts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: facebook-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GCW_PUBLISH_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify Facebook posts
+        env:
+          GCW_FACEBOOK_PAGE_TOKEN: ${{ secrets.GCW_FACEBOOK_PAGE_TOKEN }}
+        run: python scripts/refresh_facebook.py --write
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y poppler-utils libpango-1.0-0 libpangoft2-1.0-0
+          pip install -r requirements.txt
+      - name: Build and publish changed cards
+        run: |
+          if git diff --quiet -- data/site-config.json; then
+            exit 0
+          fi
+          python scripts/build.py
+          git diff --check -- data/site-config.json index.html data/build-manifest.json
+          PYTHONPATH=scripts python - <<'PY'
+          from pathlib import Path
+          from build import from_facebook_section
+          from common import load_config
+
+          section = from_facebook_section(load_config()).strip()
+          assert section and section in Path("index.html").read_text(encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/site-config.json index.html data/build-manifest.json
+          git commit -m "Refresh Gray County Watch Facebook posts"
+          git push origin HEAD:main
+      - name: Verify live Facebook cards
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python - <<'PY'
+          from time import sleep, time_ns
+          from urllib.error import URLError
+          from urllib.request import urlopen
+          from build import from_facebook_section
+          from common import load_config
+
+          expected = from_facebook_section(load_config()).strip()
+          if not expected:
+              raise SystemExit("Expected Facebook section is empty.")
+          for attempt in range(25):
+              try:
+                  url = f"https://xxdccole.github.io/gray-county-watch/?facebook-check={time_ns()}"
+                  with urlopen(url, timeout=10) as response:
+                      if expected in response.read().decode("utf-8"):
+                          print("Verified the Facebook section on GitHub Pages.")
+                          break
+              except (URLError, TimeoutError):
+                  pass
+              if attempt < 24:
+                  sleep(15)
+          else:
+              raise SystemExit("GitHub Pages did not serve the expected Facebook section.")
+          PY
+      - name: Report result to Healthchecks
+        if: always()
+        env:
+          HEALTHCHECK_URL: ${{ secrets.GCW_HEALTHCHECK_URL }}
+          RESULT: ${{ job.status }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from urllib.parse import urlsplit
+          from urllib.request import Request, urlopen
+
+          url = os.environ["HEALTHCHECK_URL"].rstrip("/")
+          parsed = urlsplit(url)
+          if parsed.scheme != "https" or parsed.netloc != "hc-ping.com" or not parsed.path or parsed.query or parsed.fragment:
+              raise SystemExit("Configure the Healthchecks ping URL secret.")
+          if os.environ["RESULT"] != "success":
+              url += "/fail"
+          run = f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}'
+          try:
+              with urlopen(Request(url, data=run.encode(), method="POST"), timeout=15) as response:
+                  if response.read().strip() != b"OK":
+                      raise ValueError()
+          except Exception:
+              raise SystemExit("Healthchecks did not acknowledge the result.") from None
+          PY
