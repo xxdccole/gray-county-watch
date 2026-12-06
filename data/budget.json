@@ -1,6 +1,559 @@
 {
  "budgets": {
   "2022": {
+   "detail": {
+    "Ambulance": {
+     "adopted": [
+      {
+       "amount": 350000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 80000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 50000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 120000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Appraiser's Cost": {
+     "actual": [
+      {
+       "amount": 112426,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 7116,
+       "label": "Commodities"
+      },
+      {
+       "amount": 18601,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 2500,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2024,
+     "adopted": [
+      {
+       "amount": 126402,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 10100,
+       "label": "Commodities"
+      },
+      {
+       "amount": 25300,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 2500,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Conservation District": {
+     "actual": [
+      {
+       "amount": 25000,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2024,
+     "adopted": [
+      {
+       "amount": 25000,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Council on Aging": {
+     "actual": [
+      {
+       "amount": 125000,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2024
+    },
+    "County Health": {
+     "actual": [
+      {
+       "amount": 167180,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 14172,
+       "label": "Contractual"
+      },
+      {
+       "amount": 67668,
+       "label": "Commodities"
+      },
+      {
+       "amount": -35000,
+       "label": "Reimbursed Expenditures"
+      }
+     ],
+     "actual_source_year": 2024,
+     "adopted": [
+      {
+       "amount": 188031,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 54135,
+       "label": "Commodities"
+      },
+      {
+       "amount": 9955,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 500,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": -25000,
+       "label": "Reimbursed Expenditures"
+      }
+     ]
+    },
+    "Direct Election Expense": {
+     "adopted": [
+      {
+       "amount": 13000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 6000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 25000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 1000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Employee Benefits": {
+     "actual": [
+      {
+       "amount": 2015467,
+       "label": "Personal Services"
+      }
+     ],
+     "actual_source_year": 2024
+    },
+    "Extension Council": {
+     "actual": [
+      {
+       "amount": 183756,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2024,
+     "adopted": [
+      {
+       "amount": 183756,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Free Fair": {
+     "adopted": [
+      {
+       "amount": 171430,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "General": {
+     "adopted": [
+      {
+       "amount": 47500,
+       "breakdown": [
+        {
+         "amount": 44000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 3000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 500,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Commissioners"
+      },
+      {
+       "amount": 108000,
+       "breakdown": [
+        {
+         "amount": 96000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 6000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 5000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 1000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "County Clerk"
+      },
+      {
+       "amount": 186375,
+       "breakdown": [
+        {
+         "amount": 165000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 15375,
+         "label": "Contractual"
+        },
+        {
+         "amount": 6000,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Treasurer"
+      },
+      {
+       "amount": 178500,
+       "breakdown": [
+        {
+         "amount": 95000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 72000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 4000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 7500,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "County Attorney"
+      },
+      {
+       "amount": 93400,
+       "breakdown": [
+        {
+         "amount": 82000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 5600,
+         "label": "Contractual"
+        },
+        {
+         "amount": 5800,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Register of Deeds"
+      },
+      {
+       "amount": 85500,
+       "breakdown": [
+        {
+         "amount": 74500,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 3000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 8000,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Custodian"
+      },
+      {
+       "amount": 90460,
+       "breakdown": [
+        {
+         "amount": 77945,
+         "label": "Contractual"
+        },
+        {
+         "amount": 7000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 5515,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "District Court"
+      },
+      {
+       "amount": 529000,
+       "breakdown": [
+        {
+         "amount": 184000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 305000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 40000,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Courthouse General"
+      },
+      {
+       "amount": 1250000,
+       "breakdown": [
+        {
+         "amount": 800000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 190000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 175000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 85000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Sheriff"
+      },
+      {
+       "amount": 47070,
+       "breakdown": [
+        {
+         "amount": 22030,
+         "label": "Contractual"
+        },
+        {
+         "amount": 13040,
+         "label": "Commodities"
+        },
+        {
+         "amount": 12000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Civil Defense"
+      },
+      {
+       "amount": 22900,
+       "breakdown": [
+        {
+         "amount": 5400,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 17500,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 250000,
+       "breakdown": [
+        {
+         "amount": 250000,
+         "label": "Transfer to Capital Improvements Fund"
+        }
+       ],
+       "label": "Operating Transfer Out"
+      },
+      {
+       "amount": 0,
+       "breakdown": [],
+       "label": "Reimbursements"
+      }
+     ]
+    },
+    "Historical Society": {
+     "actual": [
+      {
+       "amount": 15675,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2024
+    },
+    "Intellectual Disability": {
+     "actual": [
+      {
+       "amount": 32329,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2024
+    },
+    "Mental Health": {
+     "actual": [
+      {
+       "amount": 46643,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2024,
+     "adopted": [
+      {
+       "amount": 46643,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Noxious Weed": {
+     "actual": [
+      {
+       "amount": 198788,
+       "label": "Highways & Streets"
+      },
+      {
+       "amount": -75112,
+       "label": "Reimbursed Expenditures"
+      },
+      {
+       "amount": 7000,
+       "label": "Transfer out to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2024,
+     "adopted": [
+      {
+       "amount": 195000,
+       "label": "Highways & Streets"
+      },
+      {
+       "amount": -25000,
+       "label": "Reimbursed Expenditures"
+      }
+     ]
+    },
+    "PSAP 911E": {
+     "actual": [
+      {
+       "amount": 36072,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 53598,
+       "label": "Capital Outlay"
+      }
+     ],
+     "actual_source_year": 2024,
+     "adopted": [
+      {
+       "amount": 100000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 50000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Road & Bridge": {
+     "actual": [
+      {
+       "amount": 805618,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 889211,
+       "label": "Contractual"
+      },
+      {
+       "amount": 1585821,
+       "label": "Commodities"
+      },
+      {
+       "amount": 781540,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": -79677,
+       "label": "Reimbursements"
+      },
+      {
+       "amount": 160957,
+       "label": "Operating Transfer Out"
+      }
+     ],
+     "actual_source_year": 2024,
+     "adopted": [
+      {
+       "amount": 825000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 1380000,
+       "label": "Contractual"
+      },
+      {
+       "amount": 1500000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 350000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Special Bridge": {
+     "adopted": [
+      {
+       "amount": 2085000,
+       "label": "Highways and Streets"
+      }
+     ]
+    },
+    "Tort Liability": {
+     "actual": [],
+     "actual_source_year": 2024,
+     "adopted": [
+      {
+       "amount": 108492,
+       "label": "Contractual Services"
+      }
+     ]
+    }
+   },
    "funds": {
     "Ambulance": {
      "ad_valorem": 311960,
@@ -156,6 +709,568 @@
    "total_authority": 13815420
   },
   "2023": {
+   "detail": {
+    "Alcohol Programs": {
+     "actual": [],
+     "actual_source_year": 2025
+    },
+    "Ambulance": {
+     "actual": [
+      {
+       "amount": 257528,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 51373,
+       "label": "Commodities"
+      },
+      {
+       "amount": 85982,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 6182,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": -6364,
+       "label": "Reimbursed Expense"
+      },
+      {
+       "amount": 60000,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2025
+    },
+    "Appraiser's Cost": {
+     "adopted": [
+      {
+       "amount": 126402,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 10100,
+       "label": "Commodities"
+      },
+      {
+       "amount": 25300,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 2500,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Conservation District": {
+     "adopted": [
+      {
+       "amount": 25000,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Council on Aging": {
+     "actual": [
+      {
+       "amount": 129000,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2025,
+     "adopted": [
+      {
+       "amount": 129000,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Direct Election Expense": {
+     "adopted": [
+      {
+       "amount": 13000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 6000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 25000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 1000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Employee Benefits": {
+     "actual": [
+      {
+       "amount": 2046803,
+       "label": "Personal Services"
+      }
+     ],
+     "actual_source_year": 2025,
+     "adopted": [
+      {
+       "amount": 2488500,
+       "label": "Personal Services"
+      }
+     ]
+    },
+    "Extension Council": {
+     "adopted": [
+      {
+       "amount": 189269,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Free Fair": {
+     "adopted": [
+      {
+       "amount": 171430,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "General": {
+     "actual": [
+      {
+       "amount": 45918,
+       "breakdown": [
+        {
+         "amount": 43257,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 2648,
+         "label": "Contractual"
+        },
+        {
+         "amount": 13,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Commissioners"
+      },
+      {
+       "amount": 147437,
+       "breakdown": [
+        {
+         "amount": 134078,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 6094,
+         "label": "Contractual"
+        },
+        {
+         "amount": 7265,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Clerk"
+      },
+      {
+       "amount": 191626,
+       "breakdown": [
+        {
+         "amount": 170870,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 16320,
+         "label": "Contractual"
+        },
+        {
+         "amount": 4436,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Treasurer"
+      },
+      {
+       "amount": 154872,
+       "breakdown": [
+        {
+         "amount": 95925,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 56697,
+         "label": "Contractual"
+        },
+        {
+         "amount": 2250,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Attorney"
+      },
+      {
+       "amount": 95105,
+       "breakdown": [
+        {
+         "amount": 88848,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 4036,
+         "label": "Contractual"
+        },
+        {
+         "amount": 2221,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Register of Deeds"
+      },
+      {
+       "amount": 86039,
+       "breakdown": [
+        {
+         "amount": 73801,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 3046,
+         "label": "Contractual"
+        },
+        {
+         "amount": 9192,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Custodian"
+      },
+      {
+       "amount": 90286,
+       "breakdown": [
+        {
+         "amount": 81641,
+         "label": "Contractual"
+        },
+        {
+         "amount": 8645,
+         "label": "Commodities"
+        }
+       ],
+       "label": "District Court"
+      },
+      {
+       "amount": 511556,
+       "breakdown": [
+        {
+         "amount": 159045,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 334820,
+         "label": "Contractual"
+        },
+        {
+         "amount": 17691,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Courthouse General"
+      },
+      {
+       "amount": 1251233,
+       "breakdown": [
+        {
+         "amount": 872218,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 239812,
+         "label": "Contractual"
+        },
+        {
+         "amount": 95934,
+         "label": "Commodities"
+        },
+        {
+         "amount": 43269,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Sheriff"
+      },
+      {
+       "amount": 5348,
+       "breakdown": [
+        {
+         "amount": 3887,
+         "label": "Contractual"
+        },
+        {
+         "amount": 1461,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Civil Defense"
+      },
+      {
+       "amount": 8775,
+       "breakdown": [
+        {
+         "amount": 935,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 7840,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 229296,
+       "breakdown": [
+        {
+         "amount": 134281,
+         "label": "Transfer to Capital Improvements Fund"
+        },
+        {
+         "amount": 95015,
+         "label": "Transfer to Equipment Reserve"
+        }
+       ],
+       "label": "Operating Transfer Out"
+      },
+      {
+       "amount": -134369,
+       "breakdown": [
+        {
+         "amount": -134369,
+         "label": "Reimbursed Expenditures"
+        }
+       ],
+       "label": "Reimbursements"
+      },
+      {
+       "amount": 612972,
+       "breakdown": [
+        {
+         "amount": 612972,
+         "label": "Property Tax Refund"
+        }
+       ],
+       "label": "Property Tax Refund"
+      }
+     ],
+     "actual_source_year": 2025
+    },
+    "Historical Society": {
+     "actual": [
+      {
+       "amount": 15675,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2025,
+     "adopted": [
+      {
+       "amount": 15675,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Intellectual Disability": {
+     "actual": [
+      {
+       "amount": 33000,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2025,
+     "adopted": [
+      {
+       "amount": 33000,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Mental Health": {
+     "adopted": [
+      {
+       "amount": 46643,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Noxious Weed": {
+     "actual": [
+      {
+       "amount": 213836,
+       "label": "Highways & Streets"
+      },
+      {
+       "amount": -102123,
+       "label": "Reimbursed Expenditures"
+      },
+      {
+       "amount": 7000,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2025,
+     "adopted": [
+      {
+       "amount": 195000,
+       "label": "Highways & Streets"
+      },
+      {
+       "amount": -25000,
+       "label": "Reimbursed Expenditures"
+      }
+     ]
+    },
+    "PSAP 911E": {
+     "actual": [
+      {
+       "amount": 32083,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 36731,
+       "label": "Capital Outlay"
+      }
+     ],
+     "actual_source_year": 2025,
+     "adopted": [
+      {
+       "amount": 100000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 53814,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Parks & Recreation": {
+     "actual": [],
+     "actual_source_year": 2025
+    },
+    "Road & Bridge": {
+     "actual": [
+      {
+       "amount": 696575,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 1520907,
+       "label": "Contractual"
+      },
+      {
+       "amount": 1862125,
+       "label": "Commodities"
+      },
+      {
+       "amount": 16788,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": -94522,
+       "label": "Reimbursements"
+      },
+      {
+       "amount": 289004,
+       "label": "Transfer to Special Highway"
+      },
+      {
+       "amount": -85877,
+       "label": "Connecting Links - budget credit"
+      }
+     ],
+     "actual_source_year": 2025,
+     "adopted": [
+      {
+       "amount": 825000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 1380000,
+       "label": "Contractual"
+      },
+      {
+       "amount": 1650000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 350000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Special Bridge": {
+     "adopted": [
+      {
+       "amount": 775000,
+       "label": "Highways and Streets"
+      }
+     ]
+    },
+    "Tort Liability": {
+     "actual": [],
+     "actual_source_year": 2025,
+     "adopted": [
+      {
+       "amount": 108492,
+       "label": "Contractual Services"
+      }
+     ]
+    },
+    "Waste Disposal": {
+     "actual": [
+      {
+       "amount": 40292,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 518132,
+       "label": "Contractual"
+      },
+      {
+       "amount": 65550,
+       "label": "Commodities"
+      },
+      {
+       "amount": 17500,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": 60000,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2025,
+     "adopted": [
+      {
+       "amount": 45000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 551000,
+       "label": "Contractual"
+      },
+      {
+       "amount": 50000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 60000,
+       "label": "Capital Outlay"
+      }
+     ]
+    }
+   },
    "funds": {
     "Alcohol Programs": {
      "actual": 0,
@@ -305,6 +1420,760 @@
    "total_authority": 13224391
   },
   "2024": {
+   "detail": {
+    "Alcohol Programs": {
+     "actual": [],
+     "actual_source_year": 2026
+    },
+    "Ambulance": {
+     "actual": [
+      {
+       "amount": 262332,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 80543,
+       "label": "Conunodities"
+      },
+      {
+       "amount": 97451,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 41907,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": 60000,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2026
+    },
+    "Appraiser's Cost": {
+     "adopted": [
+      {
+       "amount": 130000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 10000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 25000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 3000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Conservation District": {
+     "adopted": [
+      {
+       "amount": 25000,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Council on Aging": {
+     "actual": [
+      {
+       "amount": 135000,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 135000,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "County Health": {
+     "actual": [
+      {
+       "amount": 167581,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 12075,
+       "label": "Contractual"
+      },
+      {
+       "amount": 50844,
+       "label": "Commodities"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 190000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 10000,
+       "label": "Contractual"
+      },
+      {
+       "amount": 55000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 500,
+       "label": "Capital Outlay"
+      },
+      {
+       "amount": -25000,
+       "label": "Reimbursed Expenditures"
+      }
+     ]
+    },
+    "Direct Election Expense": {
+     "actual": [
+      {
+       "amount": 12071,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 4768,
+       "label": "Commodities"
+      },
+      {
+       "amount": 30766,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": -5254,
+       "label": "Reimbursed Expense"
+      },
+      {
+       "amount": 1000,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 13000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 7000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 31000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 1000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Employee Benefits": {
+     "actual": [
+      {
+       "amount": 2116434,
+       "label": "Personal Services"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 2523500,
+       "label": "Personal Services"
+      }
+     ]
+    },
+    "Extension Council": {
+     "actual": [
+      {
+       "amount": 194947,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 194947,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Free Fair": {
+     "actual": [
+      {
+       "amount": 186179,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 186179,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "General": {
+     "actual": [
+      {
+       "amount": 49183,
+       "breakdown": [
+        {
+         "amount": 45226,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 3780,
+         "label": "Contractual"
+        },
+        {
+         "amount": 177,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Commissioners"
+      },
+      {
+       "amount": 132351,
+       "breakdown": [
+        {
+         "amount": 120164,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 5995,
+         "label": "Contractual"
+        },
+        {
+         "amount": 6192,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Clerk"
+      },
+      {
+       "amount": 212705,
+       "breakdown": [
+        {
+         "amount": 191849,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 15130,
+         "label": "Contractual"
+        },
+        {
+         "amount": 5726,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Treasurer"
+      },
+      {
+       "amount": 158313,
+       "breakdown": [
+        {
+         "amount": 100382,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 52245,
+         "label": "Contractual"
+        },
+        {
+         "amount": 5686,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Attorney"
+      },
+      {
+       "amount": 102253,
+       "breakdown": [
+        {
+         "amount": 95846,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 5265,
+         "label": "Contractual"
+        },
+        {
+         "amount": 1142,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Register of Deeds"
+      },
+      {
+       "amount": 97224,
+       "breakdown": [
+        {
+         "amount": 83315,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 1115,
+         "label": "Contractual"
+        },
+        {
+         "amount": 12794,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Custodian"
+      },
+      {
+       "amount": 108754,
+       "breakdown": [
+        {
+         "amount": 100530,
+         "label": "Contractual"
+        },
+        {
+         "amount": 8224,
+         "label": "Commodities"
+        }
+       ],
+       "label": "District Court"
+      },
+      {
+       "amount": 529954,
+       "breakdown": [
+        {
+         "amount": 157979,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 356071,
+         "label": "Contractual"
+        },
+        {
+         "amount": 15904,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Courthouse General"
+      },
+      {
+       "amount": 1346805,
+       "breakdown": [
+        {
+         "amount": 893142,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 338393,
+         "label": "Contractual"
+        },
+        {
+         "amount": 89706,
+         "label": "Commodities"
+        },
+        {
+         "amount": 25564,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Sheriff"
+      },
+      {
+       "amount": 4039,
+       "breakdown": [
+        {
+         "amount": 3710,
+         "label": "Contractual"
+        },
+        {
+         "amount": 329,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Civil Defense"
+      },
+      {
+       "amount": 6620,
+       "breakdown": [
+        {
+         "amount": 6620,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 292640,
+       "breakdown": [
+        {
+         "amount": 124140,
+         "label": "Transfer to Capital Improvements Fund"
+        },
+        {
+         "amount": 168500,
+         "label": "Transfer to Equipment Reserve"
+        }
+       ],
+       "label": "Operating Transfer Out"
+      },
+      {
+       "amount": -132015,
+       "breakdown": [
+        {
+         "amount": -132015,
+         "label": "Reimbursed Expenditures"
+        }
+       ],
+       "label": "Reimbursements"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 47479,
+       "breakdown": [
+        {
+         "amount": 44879,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 2100,
+         "label": "Contractual"
+        },
+        {
+         "amount": 500,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Commissioners"
+      },
+      {
+       "amount": 172000,
+       "breakdown": [
+        {
+         "amount": 155000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 8000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 8000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 1000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "County Clerk"
+      },
+      {
+       "amount": 217875,
+       "breakdown": [
+        {
+         "amount": 195000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 15375,
+         "label": "Contractual"
+        },
+        {
+         "amount": 7500,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Treasurer"
+      },
+      {
+       "amount": 178500,
+       "breakdown": [
+        {
+         "amount": 95000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 72000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 4000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 7500,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "County Attorney"
+      },
+      {
+       "amount": 101400,
+       "breakdown": [
+        {
+         "amount": 90000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 5600,
+         "label": "Contractual"
+        },
+        {
+         "amount": 5800,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Register of Deeds"
+      },
+      {
+       "amount": 94000,
+       "breakdown": [
+        {
+         "amount": 83000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 3000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 8000,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Custodian"
+      },
+      {
+       "amount": 118000,
+       "breakdown": [
+        {
+         "amount": 100000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 10000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 8000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "District Court"
+      },
+      {
+       "amount": 515000,
+       "breakdown": [
+        {
+         "amount": 170000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 305000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 40000,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Courthouse General"
+      },
+      {
+       "amount": 1400000,
+       "label": "Sheriff"
+      },
+      {
+       "amount": 47070,
+       "label": "Civil Defense"
+      },
+      {
+       "amount": 17500,
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 0,
+       "label": "Operating Transfer Out"
+      },
+      {
+       "amount": 0,
+       "label": "Reimbursements"
+      }
+     ]
+    },
+    "Historical Society": {
+     "actual": [
+      {
+       "amount": 18930,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 18930,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Intellectual Disability": {
+     "actual": [
+      {
+       "amount": 33000,
+       "label": "Appropriation"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 33000,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Mental Health": {
+     "adopted": [
+      {
+       "amount": 46643,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Noxious Weed": {
+     "actual": [
+      {
+       "amount": 208098,
+       "label": "Highways & Streets"
+      },
+      {
+       "amount": -87647,
+       "label": "Reimbursed Expenditures"
+      },
+      {
+       "amount": 7000,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 195000,
+       "label": "Highways & Streets"
+      },
+      {
+       "amount": -25000,
+       "label": "Reimbursed Expenditures"
+      }
+     ]
+    },
+    "PSAP 911E": {
+     "actual": [
+      {
+       "amount": 43634,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 25323,
+       "label": "Capital Outlay"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 100000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 60518,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Parks & Recreation": {
+     "actual": [],
+     "actual_source_year": 2026
+    },
+    "Road & Bridge": {
+     "actual": [
+      {
+       "amount": 4300699,
+       "label": "Highways and Streets"
+      },
+      {
+       "amount": 111481,
+       "label": "Transfer to Special Highway"
+      },
+      {
+       "amount": -82181,
+       "label": "Reimbursed Expense"
+      }
+     ],
+     "actual_source_year": 2026,
+     "adopted": [
+      {
+       "amount": 830000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 1400000,
+       "label": "Contractual"
+      },
+      {
+       "amount": 1700000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 400000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Special Bridge": {
+     "adopted": [
+      {
+       "amount": 850000,
+       "label": "H i2hways and SlreeiS"
+      }
+     ]
+    },
+    "Tort Liability": {
+     "adopted": [
+      {
+       "amount": 108492,
+       "label": "Contractual Services"
+      }
+     ]
+    },
+    "Waste Disposal": {
+     "actual": [
+      {
+       "amount": 45628,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 483043,
+       "label": "Contractual"
+      },
+      {
+       "amount": 8804,
+       "label": "Conunodities"
+      },
+      {
+       "amount": 60000,
+       "label": "Transfer to Equipment Reserve"
+      }
+     ],
+     "actual_source_year": 2026
+    }
+   },
    "funds": {
     "Alcohol Programs": {
      "actual": 0,
@@ -460,6 +2329,389 @@
    "total_authority": 13417633
   },
   "2025": {
+   "detail": {
+    "Alcohol Programs": {
+     "adopted": [
+      {
+       "amount": 5121,
+       "label": "Contractual Services"
+      }
+     ]
+    },
+    "Ambulance": {
+     "adopted": [
+      {
+       "amount": 370000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 60000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 70000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 60000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Council on Aging": {
+     "adopted": [
+      {
+       "amount": 135000,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "County Health": {
+     "adopted": [
+      {
+       "amount": 190000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 15000,
+       "label": "Contractual"
+      },
+      {
+       "amount": 54000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 500,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Employee Benefits": {
+     "adopted": [
+      {
+       "amount": 2552500,
+       "label": "Personal Services"
+      }
+     ]
+    },
+    "General": {
+     "adopted": [
+      {
+       "amount": 47479,
+       "breakdown": [
+        {
+         "amount": 44879,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 2100,
+         "label": "Contractual"
+        },
+        {
+         "amount": 500,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Commissioners"
+      },
+      {
+       "amount": 177000,
+       "breakdown": [
+        {
+         "amount": 160000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 8000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 8000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 1000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "County Clerk"
+      },
+      {
+       "amount": 217875,
+       "breakdown": [
+        {
+         "amount": 195000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 15375,
+         "label": "Contractual"
+        },
+        {
+         "amount": 7500,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Treasurer"
+      },
+      {
+       "amount": 198500,
+       "breakdown": [
+        {
+         "amount": 103000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 84000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 4000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 7500,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "County Attorney"
+      },
+      {
+       "amount": 106400,
+       "breakdown": [
+        {
+         "amount": 95000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 5600,
+         "label": "Contractual"
+        },
+        {
+         "amount": 5800,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Register of Deeds"
+      },
+      {
+       "amount": 98000,
+       "breakdown": [
+        {
+         "amount": 85000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 3000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 10000,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Custodian"
+      },
+      {
+       "amount": 125000,
+       "breakdown": [
+        {
+         "amount": 107000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 10000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 8000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "District Court"
+      },
+      {
+       "amount": 515000,
+       "breakdown": [
+        {
+         "amount": 170000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 305000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 40000,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Courthouse General"
+      },
+      {
+       "amount": 1400000,
+       "breakdown": [
+        {
+         "amount": 850000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 225000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 185000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 140000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Sheriff"
+      },
+      {
+       "amount": 47000,
+       "breakdown": [
+        {
+         "amount": 22000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 13000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 12000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Civil Defense"
+      },
+      {
+       "amount": 17500,
+       "breakdown": [
+        {
+         "amount": 17500,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 0,
+       "breakdown": [],
+       "label": "Operating Transfer Out"
+      },
+      {
+       "amount": 0,
+       "breakdown": [],
+       "label": "Reimbursements"
+      },
+      {
+       "amount": 0,
+       "breakdown": [],
+       "label": "Property Tax Refund"
+      }
+     ]
+    },
+    "Historical Society": {
+     "adopted": [
+      {
+       "amount": 22560,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Intellectual Disability": {
+     "adopted": [
+      {
+       "amount": 33000,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Noxious Weed": {
+     "adopted": [
+      {
+       "amount": 195000,
+       "label": "Highways & Streets"
+      },
+      {
+       "amount": -25000,
+       "label": "Reimbursed Expenditures"
+      }
+     ]
+    },
+    "PSAP 911E": {
+     "adopted": [
+      {
+       "amount": 100000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 55408,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Parks & Recreation": {
+     "adopted": [
+      {
+       "amount": 4933,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Road & Bridge": {
+     "adopted": [
+      {
+       "amount": 900000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 1400000,
+       "label": "Contractual"
+      },
+      {
+       "amount": 1630000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 400000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Tort Liability": {
+     "adopted": [
+      {
+       "amount": 108492,
+       "label": "Contractual Services"
+      }
+     ]
+    },
+    "Waste Disposal": {
+     "adopted": [
+      {
+       "amount": 50000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 555000,
+       "label": "Contractual"
+      },
+      {
+       "amount": 52000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 60000,
+       "label": "Capital Outlay"
+      }
+     ]
+    }
+   },
    "funds": {
     "Alcohol Programs": {
      "authority": 5121,
@@ -553,6 +2805,400 @@
    "total_authority": 13523640
   },
   "2026": {
+   "detail": {
+    "Alcohol Programs": {
+     "adopted": [
+      {
+       "amount": 4425,
+       "label": "Contractual Services"
+      }
+     ]
+    },
+    "Ambulance": {
+     "adopted": [
+      {
+       "amount": 455000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 60000,
+       "label": "Conunodities"
+      },
+      {
+       "amount": 70000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 60000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Council on Aging": {
+     "adopted": [
+      {
+       "amount": 139000,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "County Health": {
+     "adopted": [
+      {
+       "amount": 195000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 10065,
+       "label": "Contractual"
+      },
+      {
+       "amount": 54000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 500,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Direct Election Expense": {
+     "adopted": [
+      {
+       "amount": 13000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 7000,
+       "label": "Commodities"
+      },
+      {
+       "amount": 31000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 1000,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Employee Benefits": {
+     "adopted": [
+      {
+       "amount": 2562500,
+       "label": "Personal Services"
+      }
+     ]
+    },
+    "Extension Council": {
+     "adopted": [
+      {
+       "amount": 212883,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Free Fair": {
+     "adopted": [
+      {
+       "amount": 195309,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "General": {
+     "adopted": [
+      {
+       "amount": 53000,
+       "breakdown": [
+        {
+         "amount": 49500,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 3000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 500,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Commissioners"
+      },
+      {
+       "amount": 177000,
+       "breakdown": [
+        {
+         "amount": 160000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 8000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 8000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 1000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "County Clerk"
+      },
+      {
+       "amount": 217875,
+       "breakdown": [
+        {
+         "amount": 195000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 15375,
+         "label": "Contractual"
+        },
+        {
+         "amount": 7500,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Treasurer"
+      },
+      {
+       "amount": 200500,
+       "breakdown": [
+        {
+         "amount": 104000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 84000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 5000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 7500,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "County Attorney"
+      },
+      {
+       "amount": 111400,
+       "breakdown": [
+        {
+         "amount": 100000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 5600,
+         "label": "Contractual"
+        },
+        {
+         "amount": 5800,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Register of Deeds"
+      },
+      {
+       "amount": 103000,
+       "breakdown": [
+        {
+         "amount": 90000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 3000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 10000,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Custodian"
+      },
+      {
+       "amount": 130000,
+       "breakdown": [
+        {
+         "amount": 112000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 10000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 8000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "District Court"
+      },
+      {
+       "amount": 525000,
+       "breakdown": [
+        {
+         "amount": 170000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 315000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 40000,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Courthouse General"
+      },
+      {
+       "amount": 1605000,
+       "breakdown": [
+        {
+         "amount": 900000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 325000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 200000,
+         "label": "Commodities"
+        },
+        {
+         "amount": 180000,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Sheriff"
+      },
+      {
+       "amount": 47000,
+       "breakdown": [
+        {
+         "amount": 13000,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 22000,
+         "label": "Contractual"
+        },
+        {
+         "amount": 12000,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Civil Defense"
+      },
+      {
+       "amount": 17500,
+       "breakdown": [
+        {
+         "amount": 17500,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 0,
+       "breakdown": [],
+       "label": "Operating Transfer Out"
+      },
+      {
+       "amount": 0,
+       "breakdown": [],
+       "label": "Reimbursements"
+      }
+     ]
+    },
+    "Historical Society": {
+     "adopted": [
+      {
+       "amount": 24860,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Intellectual Disability": {
+     "adopted": [
+      {
+       "amount": 34000,
+       "label": "Appropriation"
+      }
+     ]
+    },
+    "Noxious Weed": {
+     "adopted": [
+      {
+       "amount": 210000,
+       "label": "Highways & Streets"
+      },
+      {
+       "amount": -40000,
+       "label": "Reimbursed Expenditures"
+      }
+     ]
+    },
+    "PSAP 911E": {
+     "adopted": [
+      {
+       "amount": 90000,
+       "label": "Contractual Services"
+      },
+      {
+       "amount": 66713,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Parks & Recreation": {
+     "adopted": [
+      {
+       "amount": 4237,
+       "label": "Capital Outlay"
+      }
+     ]
+    },
+    "Road & Bridge": {
+     "adopted": [
+      {
+       "amount": 4366000,
+       "label": "Highways and Streets"
+      }
+     ]
+    },
+    "Waste Disposal": {
+     "adopted": [
+      {
+       "amount": 55000,
+       "label": "Personal Services"
+      },
+      {
+       "amount": 560000,
+       "label": "Contractual"
+      },
+      {
+       "amount": 55000,
+       "label": "Conunodities"
+      },
+      {
+       "amount": 60000,
+       "label": "Capital Outlay"
+      }
+     ]
+    }
+   },
    "funds": {
     "Alcohol Programs": {
      "authority": 4425,

@@ -1,5 +1,5 @@
 {
- "_about": "Fund names for scripts/budget.py. minutesAliases: spelling variants in the minutes that are one fund. budgetFunds: fund names on the adopted budget certificate page. budgetMap: which minutes line is shown beside which budget fund (basis 'same name' or 'assumed'). confirmedActuals: official actuals the scan could not prove by arithmetic, read from the page image by a reviewer; the value here is what is published.",
+ "_about": "Fund names for scripts/budget.py. minutesAliases: spelling variants in the minutes that are one fund. budgetFunds: fund names on the adopted budget certificate page. budgetMap: which minutes line is shown beside which budget fund (basis 'same name' or 'assumed'). confirmedActuals: official actuals the scan could not prove by arithmetic, read from the page image by a reviewer; the value here is what is published. lineLabels: clean spellings of expenditure line names, used to repair OCR spelling in the budget scans (figures are never repaired, only checked).",
  "payrollLines": [
   "Payroll",
   "Payroll Holding"
@@ -179,5 +179,37 @@
     "basis": "read from the page image of the source budget PDF, 2026-12-05"
    }
   }
- }
+ },
+ "lineLabels": [
+  "County Commissioners",
+  "County Clerk",
+  "County Treasurer",
+  "County Attorney",
+  "Register of Deeds",
+  "Custodian",
+  "District Court",
+  "Courthouse General",
+  "Sheriff",
+  "Civil Defense",
+  "Diversion Fees",
+  "Operating Transfer Out",
+  "Reimbursements",
+  "Personal Services",
+  "Contractual",
+  "Contractual Services",
+  "Commodities",
+  "Capital Outlay",
+  "Appropriation",
+  "Highways and Streets",
+  "Highways & Streets",
+  "Reimbursed Expenditures",
+  "Reimbursed Expense",
+  "Transfer to Equipment Reserve",
+  "Transfer out to Equipment Reserve",
+  "Transfer to Special Highway",
+  "Transfer to Special Highway Fund",
+  "Transfer to Capital Improvements Fund",
+  "Property Tax Refund",
+  "Connecting Links - budget credit"
+ ]
 }

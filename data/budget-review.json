@@ -11,6 +11,91 @@
    "where": "2024 Alcohol Programs"
   },
   {
+   "detail": "expenditure lines in the 2024 budget scan do not add up to the fund total 38,964; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 actual, Direct Election Expense"
+  },
+  {
+   "detail": "expenditure lines in the 2024 budget scan do not add up to the fund total 171,430; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 actual, Free Fair"
+  },
+  {
+   "detail": "expenditure lines in the 2022 budget scan do not add up to the fund total 125,000; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 adopted, Council on Aging"
+  },
+  {
+   "detail": "expenditure lines in the 2022 budget scan do not add up to the fund total 15,675; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 adopted, Historical Society"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 25,000; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual, Conservation District"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 225,373; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual, County Health"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 189,269; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual, Extension Council"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 171,430; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual, Free Fair"
+  },
+  {
+   "detail": "expenditure lines in the 2024 budget scan do not add up to the fund total 2,888,705; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual, General"
+  },
+  {
+   "detail": "expenditure lines in the 2023 budget scan do not add up to the fund total 560,000; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 adopted, Ambulance"
+  },
+  {
+   "detail": "expenditure lines in the 2023 budget scan do not add up to the fund total 227,621; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 adopted, County Health"
+  },
+  {
+   "detail": "expenditure lines in the 2023 budget scan do not add up to the fund total 3,010,645; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 adopted, General"
+  },
+  {
+   "detail": "expenditure lines in the 2024 budget scan do not add up to the fund total 1,956; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 adopted, Parks & Recreation"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 30,000; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted, Conservation District"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 204,695; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted, Extension Council"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 191,703; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted, Free Fair"
+  },
+  {
+   "detail": "expenditure lines in the 2026 budget scan do not add up to the fund total 108,492; lines not published",
+   "kind": "budget-lines",
+   "where": "2026 adopted, Tort Liability"
+  },
+  {
    "detail": "the minutes list 'County General' with no amount (line 15); the table total leaves it out",
    "kind": "warrants",
    "where": "2019-05-15"

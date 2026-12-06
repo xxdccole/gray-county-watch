@@ -130,3 +130,58 @@ def test_unchecked_actuals_are_published_only_when_confirmed():
                 assert CFG["confirmedActuals"][year][fund]["value"] == f["actual"], (year, fund)
     # the scan's text layer misreads this one; the confirmed figure wins
     assert data["budgets"]["2022"]["funds"]["Direct Election Expense"]["actual"] == 38984
+
+
+FUND_PAGE = """
+Adopted Budget                               PriorYear           Current Year           Proposed Budget
+General                                    Actual for 2024     Estimate for 2025         Year for 2026
+Resources Available:                               3,000              3,000               3,000
+Expenditures:
+County Conunissioners                              1,000              1,100               1,200
+Sheriff                                            2,000              2,000               2,100
+Reimbursements                                      -500
+ Subtotal                                          2,500              3,100               3,300
+Total Expenditures                                 2,500              3,100               3,300
+Unencumbered Cash Balance Dec 31                     500
+Adopted Budget                       Prior Year Actual     Current Year        Proposed Budget
+General Fund - Detail Expenditures        for2024        Estimate for 2025      Year for 2026
+Expenditures:
+County Commissioners
+ Personal Services                                   900              1,000               1,100
+ Contractual                                         100                100                 100
+ Capital Outlay
+Total                                              1,000              1,100               1,200
+Sheriff
+ Personal Services                                 1,500              1,500               1,500
+ Commodities                                         400                500                 600
+Total                                              2,000              2,000               2,100
+"""
+
+
+def test_expenditure_lines_need_the_column_to_add_up():
+    d = budget.parse_fund_detail(FUND_PAGE, CFG)["General"]
+    assert d["ok"] == [True, True, True]
+    rows = {r["label"]: r for r in d["rows"]}
+    assert rows["Reimbursements"]["cols"] == [-500, None, None]            # placed by column position
+    assert "County Commissioners" in rows                                   # OCR spelling repaired, figure untouched
+    assert rows["County Commissioners"]["breakdown_ok"] == [True, True, True]
+    assert rows["Sheriff"]["breakdown_ok"] == [False, True, True]           # 1,500 + 400 != 2,000: not published
+    bad = budget.parse_fund_detail(FUND_PAGE.replace("2,100\nReimb", "2,700\nReimb"), CFG)["General"]
+    assert bad["ok"] == [True, True, False]
+
+
+def test_published_lines_add_up_and_page_has_both_trees():
+    data = json.loads((REPO / "data/budget.json").read_text(encoding="utf-8"))
+    n = 0
+    for b in data["budgets"].values():
+        for fund, v in b["detail"].items():
+            for key, total in (("adopted", b["funds"][fund].get("authority")), ("actual", b["funds"][fund].get("actual"))):
+                if key in v:
+                    assert sum(x["amount"] for x in v[key]) == total
+                    n += 1
+                for x in v.get(key, []):
+                    if "breakdown" in x:
+                        assert sum(z["amount"] for z in x["breakdown"]) == x["amount"]
+    assert n > 60
+    page = (REPO / "budget/index.html").read_text(encoding="utf-8")
+    assert "Line detail by fund" in page and 'id="by-month"' in page and "October 2026" in page

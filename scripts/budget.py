@@ -25,6 +25,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import calendar
 import difflib
 import hashlib
 import json
@@ -469,6 +470,153 @@ def parse_fund_pages(text: str, cfg: dict) -> dict:
     return out
 
 
+# --------------------------------------------------------------------------- adopted budgets: expenditure lines
+
+CHUNK = re.compile(r"\S+(?: {1,2}\S+)*")
+SKIP_LINE = re.compile(r"^(?:subtotal|totalexpenditures|doesmisc|seetab|expenditures?$|adoptedbudget|fundpage|page\d|totalpage)", re.I)
+CATEGORIES = ["Personal Services", "Contractual", "Commodities", "Capital Outlay"]
+
+
+def ocr_num(field: str) -> int | None:
+    """Like ocr_int but tolerant of stray punctuation around and between digits. Never accepts a letter;
+    callers must still prove the result with a column checksum."""
+    f = field.strip()
+    neg = f.startswith("-") or (f.startswith("(") and f.endswith(")"))
+    f = f.strip("-()'.,;:`~ ")
+    if not f or not re.fullmatch(r"\d[\d ,.;:']*", f):
+        return None
+    return -int(re.sub(r"\D", "", f)) if neg else int(re.sub(r"\D", "", f))
+
+
+def line_cells(line: str) -> tuple[str, list[tuple[int, int]]]:
+    """(label, [(right_edge, value), ...]) for one layout-mode line."""
+    chunks = [(m.group(0), m.end()) for m in CHUNK.finditer(line)]
+    if not chunks:
+        return "", []
+    label = chunks[0][0] if re.search(r"[A-Za-z]{3}", chunks[0][0]) and ocr_num(chunks[0][0]) is None else ""
+    cells = []
+    for text, end in (chunks[1:] if label else chunks):
+        n = ocr_num(text)
+        if n is not None:
+            cells.append((end, n))
+    return label, cells
+
+
+def to_columns(cells: list[tuple[int, int]], edges: list[int]) -> list[int | None] | None:
+    """Place each figure under the nearest of the three column edges; None if it fits no column."""
+    out: list[int | None] = [None, None, None]
+    for end, value in cells:
+        col = min(range(3), key=lambda c: abs(edges[c] - end))
+        if abs(edges[col] - end) > 9 or out[col] is not None:
+            return None
+        out[col] = value
+    return out
+
+
+def clean_label(label: str, known: list[str]) -> str:
+    label = re.sub(r"\s+", " ", label).strip(" .:'`~-")
+    return match_fund(label, known, 0.84) or label
+
+
+def parse_fund_detail(text: str, cfg: dict) -> dict:
+    """Fund -> expenditure lines by column, each column kept only if its lines add up to Total Expenditures.
+
+    For the General fund, each department line also carries its category breakdown from the
+    'General Fund - Detail Expenditures' pages when that breakdown adds up to the department total.
+    """
+    names = cfg["budgetFunds"]
+    known = cfg.get("lineLabels", [])
+    lines = text.replace("\x0c", "\n").splitlines()
+    heads = []
+    for i, line in enumerate(lines):
+        m = re.search(r"(?:Actual\s+for|\bfor)\s*[.,']?\s*((?:\d\s?){4})", line)
+        if m and re.search(r"Estimate|Current Year|Year\s+f\w+\s+\d", line):
+            label = re.split(r"\s{3,}", line.strip())[0]
+            is_detail = bool(re.search(r"Detail\s+Expend", line, re.I))
+            heads.append((i, "General-detail" if is_detail else match_fund(label, names), int(re.sub(r"\s", "", m.group(1)))))
+    out: dict[str, dict] = {}
+    depts: dict[str, dict] = {}
+    for n, (i, fund, actual_year) in enumerate(heads):
+        end = heads[n + 1][0] if n + 1 < len(heads) else len(lines)
+        block = lines[i + 1:end]
+        if fund == "General-detail":
+            edges = None
+            for line in block:
+                label, cells = line_cells(line)
+                if norm_key(label).startswith("total") and len(cells) == 3:
+                    edges = [c[0] for c in cells]
+                    break
+            if not edges:
+                continue
+            current = None
+            for line in block:
+                label, cells = line_cells(line)
+                key = norm_key(label)
+                if not label or SKIP_LINE.match(key) or key.startswith("graycounty"):
+                    continue
+                if key == "total":
+                    if current:
+                        current["total"] = to_columns(cells, edges)
+                        depts[current["label"]] = current
+                    current = None
+                elif key.startswith("total"):
+                    continue
+                elif current is None:
+                    if not cells:
+                        current = {"label": clean_label(label, known), "lines": [], "total": None}
+                else:
+                    cols = to_columns(cells, edges)
+                    current["lines"].append({"label": clean_label(label, CATEGORIES + known), "cols": cols})
+            continue
+        if not fund or fund in out:
+            continue
+        total = None
+        start = None
+        for k, line in enumerate(block):
+            label, cells = line_cells(line)
+            key = norm_key(label)
+            if key.startswith("expenditures") and start is None:
+                start = k + 1
+            if key.startswith("totalexpenditures") and len(cells) == 3:
+                total = (k, cells)
+                break
+        if total is None or start is None:
+            continue
+        edges = [c[0] for c in total[1]]
+        rows = []
+        bad = False
+        for line in block[start:total[0]]:
+            label, cells = line_cells(line)
+            if not label or not cells or SKIP_LINE.match(norm_key(label)):
+                continue
+            cols = to_columns(cells, edges)
+            if cols is None:
+                bad = True
+                continue
+            rows.append({"label": clean_label(label, known), "cols": cols})
+        sums = [sum(r["cols"][c] or 0 for r in rows) for c in range(3)]
+        out[fund] = {
+            "actual_year": actual_year,
+            "rows": rows,
+            "ok": [(not bad) and bool(rows) and sums[c] == total[1][c][1] for c in range(3)],
+            "total": [c[1] for c in total[1]],
+        }
+    # attach department breakdowns to General lines when both checks pass
+    gen = out.get("General")
+    if gen:
+        for row in gen["rows"]:
+            d = depts.get(row["label"]) or next((v for k, v in depts.items() if match_fund(row["label"], [k], 0.84)), None)
+            if not d or d["total"] is None or any(l["cols"] is None for l in d["lines"]):
+                continue
+            row["breakdown_ok"] = [
+                d["total"][c] is not None and d["total"][c] == row["cols"][c]
+                and sum(l["cols"][c] or 0 for l in d["lines"]) == d["total"][c]
+                for c in range(3)
+            ]
+            row["breakdown"] = [l for l in d["lines"] if any(v is not None for v in l["cols"])]
+    return out
+
+
 def budget_text(year_dir: Path) -> str | None:
     """Committed text of a budget PDF; (re)extracted when the PDF is present and the text is missing."""
     txt = BUDGET_TEXT / year_dir.name / "adopted-budget.txt"
@@ -485,6 +633,7 @@ def budget_text(year_dir: Path) -> str | None:
 def extract_budgets(cfg: dict, review: list[dict]) -> dict:
     years: dict[str, dict] = {}
     pages: dict[int, dict] = {}
+    details: dict[int, dict] = {}
     year_names = sorted({p.name for base in (BUDGET_TEXT, BUDGET_DOCS) if base.exists()
                          for p in base.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}", p.name)})
     for name in year_names:
@@ -494,6 +643,7 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             continue
         year = int(name)
         fund_pages = parse_fund_pages(text, cfg)
+        details[int(name)] = parse_fund_detail(text, cfg)
         cert = parse_certificate(text.split("\x0c")[0], cfg, fund_pages)
         pages[year] = fund_pages
         funds: dict[str, dict] = {}
@@ -520,6 +670,7 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             "total_ad_valorem": cert["total_ad_valorem"] if cert["ad_valorem_checksum"] else None,
             "notes": cert["notes"],
             "funds": dict(sorted(funds.items())),
+            "detail": {},
         }
     # Official prior-year actuals: the budget for year Y+2 reports "Actual for Y".
     for year, fund_pages in sorted(pages.items()):
@@ -549,6 +700,36 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             restated = (fp["budget_authority_line"] or [None])[0]
             if restated is not None and dest.get("authority") is not None and restated != dest["authority"]:
                 dest["authority_restated"] = restated
+    # Expenditure lines: column 3 of the year-Y budget is the adopted line; column 1 is the actual for Y-2.
+    def lines_for(rows: list[dict], col: int) -> list[dict]:
+        out = []
+        for r in rows:
+            if r["cols"][col] is None:
+                continue
+            item = {"label": r["label"], "amount": r["cols"][col]}
+            if r.get("breakdown") and r["breakdown_ok"][col]:
+                item["breakdown"] = [{"label": l["label"], "amount": l["cols"][col]} for l in r["breakdown"] if l["cols"][col] is not None]
+            out.append(item)
+        return out
+
+    for year, detail in sorted(details.items()):
+        for fund, d in detail.items():
+            for col, target_year, key in ((2, year, "adopted"), (0, d["actual_year"], "actual")):
+                target = years.get(str(target_year))
+                if target is None or not target["published"] or fund not in target["funds"]:
+                    continue
+                if not d["ok"][col]:
+                    if d["total"][col]:
+                        review.append({"kind": "budget-lines", "where": f"{target_year} {key}, {fund}",
+                                       "detail": f"expenditure lines in the {year} budget scan do not add up to the fund total {d['total'][col]:,}; lines not published"})
+                    continue
+                known_total = target["funds"][fund].get("authority" if key == "adopted" else "actual")
+                if known_total is not None and known_total != d["total"][col]:
+                    continue
+                entry = target["detail"].setdefault(fund, {})
+                entry[key] = lines_for(d["rows"], col)
+                if key == "actual":
+                    entry["actual_source_year"] = year
     return years
 
 
@@ -657,6 +838,47 @@ def _year_totals(data: dict) -> dict[str, dict]:
     return years
 
 
+def _whole(n: int | None) -> str:
+    return dollars(n * 100, whole=True) if n is not None else ""
+
+
+def _detail_tree(b: dict, order: list[str]) -> str:
+    """Collapsible tree: fund -> expenditure line -> category, adopted beside official actual."""
+    funds = []
+    for fund in order:
+        d = (b.get("detail") or {}).get(fund)
+        if not d:
+            continue
+        adopted = {r["label"]: r for r in d.get("adopted", [])}
+        actual = {r["label"]: r for r in d.get("actual", [])}
+        labels = list(adopted) + [k for k in actual if k not in adopted]
+        rows = []
+        for label in labels:
+            a, x = adopted.get(label), actual.get(label)
+            head = (f'<span class="tree-label">{escape(label)}</span><span class="num">{_whole(a["amount"]) if a else ""}</span>'
+                    f'<span class="num">{_whole(x["amount"]) if x else ""}</span>')
+            sub_a = {r["label"]: r["amount"] for r in (a or {}).get("breakdown", [])}
+            sub_x = {r["label"]: r["amount"] for r in (x or {}).get("breakdown", [])}
+            subs = list(sub_a) + [k for k in sub_x if k not in sub_a]
+            if subs:
+                inner = "".join(
+                    f'<div class="tree-row"><span class="tree-label">{escape(k)}</span><span class="num">{_whole(sub_a.get(k))}</span>'
+                    f'<span class="num">{_whole(sub_x.get(k))}</span></div>' for k in subs)
+                rows.append(f'<details><summary class="tree-row">{head}</summary>{inner}</details>')
+            else:
+                rows.append(f'<div class="tree-row leaf">{head}</div>')
+        f = b["funds"].get(fund, {})
+        funds.append(
+            f'<details><summary class="tree-row"><span class="tree-label">{escape(fund)}</span>'
+            f'<span class="num">{_whole(f.get("authority")) if "adopted" in d else ""}</span>'
+            f'<span class="num">{_whole(f.get("actual")) if "actual" in d else ""}</span></summary>{"".join(rows)}</details>')
+    if not funds:
+        return ""
+    return (f'<details class="tree"><summary>Line detail by fund ({len(funds)} funds)</summary>'
+            '<div class="tree-row tree-head"><span class="tree-label">Fund, then line</span><span class="num">Adopted budget</span><span class="num">Official actual</span></div>'
+            f'{"".join(funds)}</details>')
+
+
 def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str]:
     """Write budget/index.html and budget/actions/index.html. Returns the page paths written."""
     data = load_budget()
@@ -716,6 +938,7 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
           <tbody>{''.join(rows)}</tbody>
           <tfoot><tr><th scope="row">Total, budgeted funds</th><td class="num">{dollars(b['total_authority'] * 100, whole=True)}</td><td class="num">{(dollars(sum_actual * 100, whole=True) + ('' if n_actual == n_funds else f' <span class="muted">({n_actual} of {n_funds} funds)</span>')) if have_actual else ''}</td><td></td></tr></tfoot>
         </table></div>
+        {_detail_tree(b, cfg["budgetFunds"])}
       </section>""")
 
     # ---- 2. payments approved in minutes, by year and fund
@@ -732,21 +955,38 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
             f'<td class="num">{dollars(other)}</td><td class="num">{dollars(payroll)}</td></tr>'
         )
         fund_rows = "".join(
-            f'<tr><th scope="row">{escape(k)}{" (" + escape(minutes_to_budget[k]) + " in the budget)" if k in minutes_to_budget and minutes_to_budget[k] != k else ""}</th><td class="num">{dollars(v)}</td></tr>'
+            f'<div class="tree-row leaf two"><span class="tree-label">{escape(k)}{" (" + escape(minutes_to_budget[k]) + " in the budget)" if k in minutes_to_budget and minutes_to_budget[k] != k else ""}</span><span class="num">{dollars(v)}</span></div>'
             for k, v in sorted(y["funds"].items(), key=lambda kv: (-kv[1], kv[0]))
         )
-        meet_items = "".join(
-            f'<li><a href="{u(meeting_page_path(m).replace("index.html", ""))}">{escape(long_date(m["date"]))}</a>: '
-            f'{dollars(sum(t["total_cents"] for t in m["warrants"]))}'
-            f'{" · warrants " + escape(m["warrants"][0]["warrant_numbers"]) if m["warrants"][0]["warrant_numbers"] else ""}</li>'
-            for m in reversed(meetings) if m["date"][:4] == year and m["warrants"]
-        )
+        months = []
+        by_month: dict[str, list[dict]] = defaultdict(list)
+        for m in meetings:
+            if m["date"][:4] == year and m["warrants"]:
+                by_month[m["date"][5:7]].append(m)
+        for mm in sorted(by_month, reverse=True):
+            month_total = 0
+            meets = []
+            for m in sorted(by_month[mm], key=lambda x: x["date"], reverse=True):
+                total = sum(t["total_cents"] for t in m["warrants"])
+                month_total += total
+                rows = "".join(
+                    f'<div class="tree-row leaf two"><span class="tree-label">{escape(r["fund"])}</span>'
+                    f'<span class="num">{dollars(r["cents"]) if r["cents"] is not None else "no amount in the minutes"}</span></div>'
+                    for t in m["warrants"] for r in t["rows"])
+                numbers = m["warrants"][0]["warrant_numbers"]
+                meets.append(
+                    f'<details><summary class="tree-row two"><span class="tree-label">{escape(long_date(m["date"]))}'
+                    f'{" · warrants " + escape(numbers) if numbers else ""}</span><span class="num">{dollars(total)}</span></summary>'
+                    f'{rows}<p class="tree-note"><a href="{u(meeting_page_path(m).replace("index.html", ""))}">Meeting page and minutes</a></p></details>')
+            months.append(
+                f'<details><summary class="tree-row two"><span class="tree-label">{calendar.month_name[int(mm)]} {year} '
+                f'<span class="muted">({len(by_month[mm])} meeting{"s" if len(by_month[mm]) != 1 else ""})</span></span>'
+                f'<span class="num">{dollars(month_total)}</span></summary>{"".join(meets)}</details>')
         year_details.append(f"""
-      <details id="paid-{year}">
-        <summary>{year}: {dollars(y['total'])} listed in {y['meetings']} meetings</summary>
-        <div class="table-scroll"><table class="budget-table narrow"><thead><tr><th scope="col">Line in the minutes</th><th scope="col" class="num">Total listed in {year}</th></tr></thead><tbody>{fund_rows}</tbody></table></div>
-        <p class="muted">By meeting:</p>
-        <ul class="budget-meetings">{meet_items}</ul>
+      <details class="tree" id="paid-{year}">
+        <summary class="tree-row two"><span class="tree-label">{year} <span class="muted">({y['meetings']} meetings)</span></span><span class="num">{dollars(y['total'])}</span></summary>
+        {''.join(months)}
+        <details><summary class="tree-row two"><span class="tree-label">{year} total by line</span><span class="num">{dollars(y['total'])}</span></summary>{fund_rows}</details>
       </details>""")
 
     # ---- 3. budget events
@@ -785,6 +1025,8 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
         <thead><tr><th scope="col">Year</th><th scope="col" class="num">Meetings with a warrant table</th><th scope="col" class="num">Accounts payable, all funds</th><th scope="col" class="num">Payroll and Payroll Holding</th></tr></thead>
         <tbody>{''.join(year_rows)}</tbody>
       </table></div>
+      <h3 id="by-month">By month</h3>
+      <p>Open a year, then a month, then a meeting to see the amount listed for each fund.</p>
       {''.join(year_details)}
 
       <h2 id="events">Budget events in the minutes</h2>
@@ -794,6 +1036,7 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
       <h2 id="method">How to read this</h2>
       <ul>
         <li><strong>Minutes.</strong> The warrant table and every sentence that states a dollar amount are copied by fixed rules from the text of the official minutes. Nothing is estimated or summarized by AI.</li>
+        <li><strong>Line detail.</strong> Under each adopted budget, "Line detail by fund" opens the expenditure lines printed on the fund pages, and for the General Fund each department's personal services, contractual, commodities and capital outlay. A set of lines is shown only when it adds up exactly to the fund or department total; the budget is yearly, so this detail has no months.</li>
         <li><strong>Adopted budgets.</strong> The state copies are scans. A year is published only when the fund column read from the certificate page adds up exactly to the Totals row printed on the same page. An official actual is published when it passes an arithmetic check on its own page (resources available minus expenditures equals year-end cash). Those marked * could not be checked that way in the scan and were confirmed by reading the page image.</li>
         <li><strong>† Assumed match.</strong> The minutes say "Landfill" where the budget says "Waste Disposal". They are shown on one row on that assumption.</li>
         <li><strong>Held for review.</strong> {n_review} item{'s' if n_review != 1 else ''} did not pass a check and {'are' if n_review != 1 else 'is'} left off this page until confirmed against the PDF (<a href="{u('data/budget-review.json')}">list</a>).</li>
