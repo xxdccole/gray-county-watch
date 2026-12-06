@@ -188,7 +188,10 @@ def from_facebook_section(config: dict) -> str:
     )
 
 
-def html_page(config: dict, title: str, body: str, *, description: str, path: str, og_type: str = "website", og_image: str | None = None) -> str:
+def html_page(
+    config: dict, title: str, body: str, *, description: str, path: str,
+    og_type: str = "website", og_image: str | None = None, banner: str = "",
+) -> str:
     url = public_url(path, config)
     image = public_url(og_image or "img/og-default.jpg", config)
     follow = follow_link(config)
@@ -244,7 +247,7 @@ def html_page(config: dict, title: str, body: str, *, description: str, path: st
   <link rel="stylesheet" href="{escape(asset_url('css/style.css', config))}">
   <link rel="alternate" type="application/atom+xml" href="{escape(public_url('feed.xml', config))}">
 </head>
-<body>
+<body>{banner}
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="{escape(public_url('', config))}">
@@ -610,13 +613,14 @@ def build_index(meetings: list[dict], config: dict) -> None:
         if follow else ""
     )
     intro = config.get("description") or config.get("tagline") or ""
+    banner = f"""
+  <picture>
+    <source type="image/webp" srcset="{escape(public_url('img/banner-960.webp', config))} 960w, {escape(public_url('img/banner.webp', config))} 1600w" sizes="100vw">
+    <source type="image/jpeg" srcset="{escape(public_url('img/banner-960.jpg', config))} 960w, {escape(public_url('img/banner.jpg', config))} 1600w" sizes="100vw">
+    <img class="hero-media" src="{escape(public_url('img/banner-960.jpg', config))}" width="1600" height="609" alt="Gray County Watch cover: a county road at sunrise, with the words People, Land, Facts, Accountability.">
+  </picture>"""
     body = f"""
   <section class="hero hero-banner">
-    <picture>
-      <source type="image/webp" srcset="{escape(public_url('img/banner-960.webp', config))} 960w, {escape(public_url('img/banner.webp', config))} 1600w" sizes="100vw">
-      <source type="image/jpeg" srcset="{escape(public_url('img/banner-960.jpg', config))} 960w, {escape(public_url('img/banner.jpg', config))} 1600w" sizes="100vw">
-      <img class="hero-media" src="{escape(public_url('img/banner-960.jpg', config))}" width="1600" height="609" alt="Gray County Watch cover: a county road at sunrise, with the words People, Land, Facts, Accountability.">
-    </picture>
     <div class="wrap">
       <p class="kicker">{escape(config.get("tagline") or "")}</p>
       <h1>Gray County Watch</h1>
@@ -651,7 +655,7 @@ def build_index(meetings: list[dict], config: dict) -> None:
   </main>
   <script src="{escape(asset_url('js/search.js', config))}"></script>
 """
-    write(ROOT / "index.html", html_page(config, "Meetings", body, description=config.get("description") or config["tagline"], path="index.html"))
+    write(ROOT / "index.html", html_page(config, "Meetings", body, description=config.get("description") or config["tagline"], path="index.html", banner=banner))
 
 
 def build_schedule(meetings: list[dict], config: dict, schedule: dict) -> None:
