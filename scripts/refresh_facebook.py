@@ -27,7 +27,17 @@ def graph(token, path, **parameters):
                            headers={"Authorization": f"Bearer {token}"})
         response = connection.getresponse()
         if response.status != 200:
-            raise ValueError(f"Graph API returned HTTP {response.status}. Check the Page token and permissions.")
+            stage = "published posts" if path.endswith("/published_posts") else "Page" if path == PAGE else "post details"
+            codes = [f"HTTP {response.status}"]
+            try:
+                error = json.loads(response.read(65536)).get("error", {})
+                for field in ("code", "error_subcode"):
+                    value = error.get(field)
+                    if type(value) is int:
+                        codes.append(f"{field} {value}")
+            except (ValueError, AttributeError):
+                pass
+            raise ValueError(f"Graph API {stage} request failed ({', '.join(codes)}).")
         result = json.loads(response.read())
         if not isinstance(result, dict) or "error" in result:
             raise ValueError("Graph API returned an invalid response.")
