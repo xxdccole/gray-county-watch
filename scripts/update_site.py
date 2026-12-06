@@ -19,6 +19,7 @@ SCRIPTS = (
     "ingest_inbox.py",
     "refresh_pz.py",
     "summarize.py",
+    "budget.py",
     "build.py",
     "book_pdf.py",
     "check_site.py",

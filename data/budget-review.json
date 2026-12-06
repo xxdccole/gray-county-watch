@@ -1,0 +1,445 @@
+{
+ "items": [
+  {
+   "detail": "the 2022 budget scan reads 175,712 but the cash-balance check did not pass; confirm against the page image and add it to confirmedActuals in data/budget-funds.json",
+   "kind": "budget",
+   "where": "2020 actual, County Health"
+  },
+  {
+   "detail": "could not be read reliably from the 2022 budget (row check failed)",
+   "kind": "budget",
+   "where": "2020 actual, Employee Benefits"
+  },
+  {
+   "detail": "the 2023 budget scan reads 157,680 but the cash-balance check did not pass; confirm against the page image and add it to confirmedActuals in data/budget-funds.json",
+   "kind": "budget",
+   "where": "2021 actual, Free Fair"
+  },
+  {
+   "detail": "could not be read reliably from the 2024 budget (row check failed)",
+   "kind": "budget",
+   "where": "2022 actual, Alcohol Programs"
+  },
+  {
+   "detail": "certificate reads 2,144; fund page reads 0 (certificate kept: it passed the column checksum)",
+   "kind": "budget",
+   "where": "2024 Alcohol Programs"
+  },
+  {
+   "detail": "receipt lines in the 2022 budget scan do not add up to total receipts 25,353; lines not published",
+   "kind": "budget-lines",
+   "where": "2020 actual receipts, Conservation District"
+  },
+  {
+   "detail": "receipt lines in the 2022 budget scan do not add up to total receipts 17,527; lines not published",
+   "kind": "budget-lines",
+   "where": "2020 actual receipts, Historical Society"
+  },
+  {
+   "detail": "receipt lines in the 2022 budget scan do not add up to total receipts 47,348; lines not published",
+   "kind": "budget-lines",
+   "where": "2020 actual receipts, Mental Health"
+  },
+  {
+   "detail": "receipt lines in the 2022 budget scan do not add up to total receipts 125,570; lines not published",
+   "kind": "budget-lines",
+   "where": "2020 actual receipts, Noxious Weed"
+  },
+  {
+   "detail": "receipt lines in the 2022 budget scan do not add up to total receipts 55,431; lines not published",
+   "kind": "budget-lines",
+   "where": "2020 actual receipts, PSAP 911E"
+  },
+  {
+   "detail": "expenditure lines in the 2022 budget scan do not add up to the fund total 117,000; lines not published",
+   "kind": "budget-lines",
+   "where": "2020 actual, Council on Aging"
+  },
+  {
+   "detail": "expenditure lines in the 2022 budget scan do not add up to the fund total 17,375; lines not published",
+   "kind": "budget-lines",
+   "where": "2020 actual, Historical Society"
+  },
+  {
+   "detail": "receipt lines in the 2023 budget scan do not add up to total receipts 128,525; lines not published",
+   "kind": "budget-lines",
+   "where": "2021 actual receipts, Appraiser's Cost"
+  },
+  {
+   "detail": "receipt lines in the 2023 budget scan do not add up to total receipts 24,675; lines not published",
+   "kind": "budget-lines",
+   "where": "2021 actual receipts, Conservation District"
+  },
+  {
+   "detail": "receipt lines in the 2023 budget scan do not add up to total receipts 1,359,559; lines not published",
+   "kind": "budget-lines",
+   "where": "2021 actual receipts, Employee Benefits"
+  },
+  {
+   "detail": "receipt lines in the 2023 budget scan do not add up to total receipts 46,188; lines not published",
+   "kind": "budget-lines",
+   "where": "2021 actual receipts, Mental Health"
+  },
+  {
+   "detail": "receipt lines in the 2023 budget scan do not add up to total receipts 669,408; lines not published",
+   "kind": "budget-lines",
+   "where": "2021 actual receipts, Special Bridge"
+  },
+  {
+   "detail": "receipt lines in the 2023 budget scan do not add up to total receipts 635,056; lines not published",
+   "kind": "budget-lines",
+   "where": "2021 actual receipts, Waste Disposal"
+  },
+  {
+   "detail": "expenditure lines in the 2023 budget scan do not add up to the fund total 515,474; lines not published",
+   "kind": "budget-lines",
+   "where": "2021 actual, Ambulance"
+  },
+  {
+   "detail": "expenditure lines in the 2023 budget scan do not add up to the fund total 1,441,302; lines not published",
+   "kind": "budget-lines",
+   "where": "2021 actual, Employee Benefits"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 114,768; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 actual receipts, Appraiser's Cost"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 24,663; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 actual receipts, Conservation District"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 15,549; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 actual receipts, Historical Society"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 31,800; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 actual receipts, Intellectual Disability"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 4,004,061; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 actual receipts, Road & Bridge"
+  },
+  {
+   "detail": "expenditure lines in the 2024 budget scan do not add up to the fund total 38,964; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 actual, Direct Election Expense"
+  },
+  {
+   "detail": "expenditure lines in the 2024 budget scan do not add up to the fund total 171,430; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 actual, Free Fair"
+  },
+  {
+   "detail": "expenditure lines in the 2024 budget scan do not add up to the fund total 2,888,705; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 actual, General"
+  },
+  {
+   "detail": "receipt lines in the 2022 budget scan do not add up to total receipts 2,094; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 adopted receipts, Conservation District"
+  },
+  {
+   "detail": "receipt lines in the 2022 budget scan do not add up to total receipts 1,327; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 adopted receipts, Historical Society"
+  },
+  {
+   "detail": "receipt lines in the 2022 budget scan do not add up to total receipts 3,915; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 adopted receipts, Mental Health"
+  },
+  {
+   "detail": "receipt lines in the 2022 budget scan do not add up to total receipts 6,838; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 adopted receipts, Noxious Weed"
+  },
+  {
+   "detail": "expenditure lines in the 2022 budget scan do not add up to the fund total 125,000; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 adopted, Council on Aging"
+  },
+  {
+   "detail": "expenditure lines in the 2022 budget scan do not add up to the fund total 15,675; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 adopted, Historical Society"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 134,956; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual receipts, Appraiser's Cost"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 25,030; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual receipts, Conservation District"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 129,356; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual receipts, Council on Aging"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 23,610; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual receipts, Direct Election Expense"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 189,715; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual receipts, Extension Council"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 3,185,867; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual receipts, General"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 175,748; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual receipts, Noxious Weed"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 494,756; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual receipts, Special Bridge"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 247,638; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual receipts, Special Bridge"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 25,000; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual, Conservation District"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 225,373; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual, County Health"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 189,269; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual, Extension Council"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 171,430; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 actual, Free Fair"
+  },
+  {
+   "detail": "receipt lines in the 2023 budget scan do not add up to total receipts 10,019; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 adopted receipts, Appraiser's Cost"
+  },
+  {
+   "detail": "receipt lines in the 2023 budget scan do not add up to total receipts 2,219; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 adopted receipts, Conservation District"
+  },
+  {
+   "detail": "receipt lines in the 2023 budget scan do not add up to total receipts 4,132; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 adopted receipts, Mental Health"
+  },
+  {
+   "detail": "receipt lines in the 2023 budget scan do not add up to total receipts 45,426; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 adopted receipts, Special Bridge"
+  },
+  {
+   "detail": "receipt lines in the 2023 budget scan do not add up to total receipts 442,441; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 adopted receipts, Waste Disposal"
+  },
+  {
+   "detail": "expenditure lines in the 2023 budget scan do not add up to the fund total 560,000; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 adopted, Ambulance"
+  },
+  {
+   "detail": "expenditure lines in the 2023 budget scan do not add up to the fund total 227,621; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 adopted, County Health"
+  },
+  {
+   "detail": "expenditure lines in the 2023 budget scan do not add up to the fund total 3,010,645; lines not published",
+   "kind": "budget-lines",
+   "where": "2023 adopted, General"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 143,769; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 actual receipts, Appraiser's Cost"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 24,815; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 actual receipts, Conservation District"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 134,547; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 actual receipts, Council on Aging"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 18,909; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 actual receipts, Historical Society"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 4,641,553; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 actual receipts, Road & Bridge"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 11,706; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 adopted receipts, Appraiser's Cost"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 2,221; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 adopted receipts, Conservation District"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 1,361; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 adopted receipts, Historical Society"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 2,935; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 adopted receipts, Intellectual Disability"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 630,939; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 adopted receipts, Road & Bridge"
+  },
+  {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 19,914; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 adopted receipts, Special Bridge"
+  },
+  {
+   "detail": "expenditure lines in the 2024 budget scan do not add up to the fund total 1,956; lines not published",
+   "kind": "budget-lines",
+   "where": "2024 adopted, Parks & Recreation"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 12,844; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted receipts, Appraiser's Cost"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 2,166; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted receipts, Conservation District"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 12,027; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted receipts, Council on Aging"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 232,894; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted receipts, Employee Benefits"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 17,234; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted receipts, Extension Council"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 16,613; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted receipts, Free Fair"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 1,698,580; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted receipts, General"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 11,772; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted receipts, Noxious Weed"
+  },
+  {
+   "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 9,793; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted receipts, Special Bridge"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 30,000; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted, Conservation District"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 204,695; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted, Extension Council"
+  },
+  {
+   "detail": "expenditure lines in the 2025 budget scan do not add up to the fund total 191,703; lines not published",
+   "kind": "budget-lines",
+   "where": "2025 adopted, Free Fair"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 14,440; lines not published",
+   "kind": "budget-lines",
+   "where": "2026 adopted receipts, Appraiser's Cost"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 2,861; lines not published",
+   "kind": "budget-lines",
+   "where": "2026 adopted receipts, Conservation District"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 12,489; lines not published",
+   "kind": "budget-lines",
+   "where": "2026 adopted receipts, Council on Aging"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 3,161; lines not published",
+   "kind": "budget-lines",
+   "where": "2026 adopted receipts, Direct Election Expense"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 1,940,472; lines not published",
+   "kind": "budget-lines",
+   "where": "2026 adopted receipts, General"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 2,137; lines not published",
+   "kind": "budget-lines",
+   "where": "2026 adopted receipts, Historical Society"
+  },
+  {
+   "detail": "receipt lines in the 2026 budget scan do not add up to total receipts 911,979; lines not published",
+   "kind": "budget-lines",
+   "where": "2026 adopted receipts, Road & Bridge"
+  },
+  {
+   "detail": "expenditure lines in the 2026 budget scan do not add up to the fund total 108,492; lines not published",
+   "kind": "budget-lines",
+   "where": "2026 adopted, Tort Liability"
+  },
+  {
+   "detail": "the minutes list 'County General' with no amount (line 15); the table total leaves it out",
+   "kind": "warrants",
+   "where": "2019-05-15"
+  }
+ ],
+ "schema": 1
+}

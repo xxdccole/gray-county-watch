@@ -1,0 +1,236 @@
+{
+ "_about": "Fund names for scripts/budget.py. minutesAliases: spelling variants in the minutes that are one fund. budgetFunds: fund names on the adopted budget certificate page. budgetMap: which minutes line is shown beside which budget fund (basis 'same name' or 'assumed'). confirmedActuals: official actuals the scan could not prove by arithmetic, read from the page image by a reviewer; the value here is what is published. lineLabels: clean spellings of expenditure line names, used to repair OCR spelling in the budget scans (figures are never repaired, only checked).",
+ "payrollLines": [
+  "Payroll",
+  "Payroll Holding"
+ ],
+ "minutesAliases": {
+  "Regional Bio-Terrorism": [
+   "Regional Bio Terrorism",
+   "Reginal Bio-Terrorism",
+   "Reginal Bio Terrorism"
+  ],
+  "Equipment Reserve": [
+   "Equipment Reserve Fund"
+  ],
+  "Local Drug Seizure": [
+   "Local Drug Seizure Fund"
+  ],
+  "Employee Benefit": [
+   "Employee Benefits"
+  ],
+  "Capital Improvements": [
+   "Capital Improvement"
+  ],
+  "Ambulance Special Equipment North": [
+   "Ambulance Special Equip North",
+   "Ambulance SP Equip North",
+   "Ambulance Spec Equip North",
+   "Ambulance Sp Equipment North"
+  ],
+  "Ambulance Special Equipment South": [
+   "Ambulance Special Equip South",
+   "Ambulance SP Equip South",
+   "Ambulance Spec Equip South",
+   "Ambulance Sp Equipment South"
+  ],
+  "Gray County Veterans Memorial": [
+   "Veterans Memorial"
+  ]
+ },
+ "budgetFunds": [
+  "General",
+  "Debt Service",
+  "Road & Bridge",
+  "Special Bridge",
+  "Waste Disposal",
+  "Noxious Weed",
+  "County Health",
+  "Mental Health",
+  "Intellectual Disability",
+  "Conservation District",
+  "Extension Council",
+  "Historical Society",
+  "Free Fair",
+  "Council on Aging",
+  "Ambulance",
+  "Appraiser's Cost",
+  "Direct Election Expense",
+  "Tort Liability",
+  "Employee Benefits",
+  "PSAP 911E",
+  "Alcohol Programs",
+  "Parks & Recreation"
+ ],
+ "budgetMap": {
+  "General": {
+   "minutes": "County General",
+   "basis": "same name"
+  },
+  "Road & Bridge": {
+   "minutes": "Road & Bridge",
+   "basis": "same name"
+  },
+  "Special Bridge": {
+   "minutes": "Special Bridge",
+   "basis": "same name"
+  },
+  "Waste Disposal": {
+   "minutes": "Landfill",
+   "basis": "assumed"
+  },
+  "Noxious Weed": {
+   "minutes": "Noxious Weed",
+   "basis": "same name"
+  },
+  "County Health": {
+   "minutes": "County Health",
+   "basis": "same name"
+  },
+  "Mental Health": {
+   "minutes": "Mental Health",
+   "basis": "same name"
+  },
+  "Intellectual Disability": {
+   "minutes": "Intellectual Disability",
+   "basis": "same name"
+  },
+  "Historical Society": {
+   "minutes": "Historical Society",
+   "basis": "same name"
+  },
+  "Ambulance": {
+   "minutes": "Ambulance",
+   "basis": "same name"
+  },
+  "Appraiser's Cost": {
+   "minutes": "Appraiser",
+   "basis": "same name"
+  },
+  "Direct Election Expense": {
+   "minutes": "Election",
+   "basis": "same name"
+  },
+  "Employee Benefits": {
+   "minutes": "Employee Benefit",
+   "basis": "same name"
+  },
+  "PSAP 911E": {
+   "minutes": "PSAP 911E",
+   "basis": "same name"
+  }
+ },
+ "confirmedActuals": {
+  "2022": {
+   "Direct Election Expense": {
+    "value": 38984,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05; the scan's text layer misreads it as 38,964; lines 11,574 + 2,633 + 23,777 + 1,000 = 38,984 and 67,572 - 38,984 = 28,588 year-end cash"
+   },
+   "Employee Benefits": {
+    "value": 2015467,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Extension Council": {
+    "value": 183756,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Tort Liability": {
+    "value": 0,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   }
+  },
+  "2023": {
+   "Council on Aging": {
+    "value": 129000,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Intellectual Disability": {
+    "value": 33000,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Mental Health": {
+    "value": 46643,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Waste Disposal": {
+    "value": 701474,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   }
+  },
+  "2024": {
+   "Extension Council": {
+    "value": 194947,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Free Fair": {
+    "value": 186179,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Historical Society": {
+    "value": 18930,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Road & Bridge": {
+    "value": 4329999,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Waste Disposal": {
+    "value": 597475,
+    "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   }
+  }
+ },
+ "lineLabels": [
+  "County Commissioners",
+  "County Clerk",
+  "County Treasurer",
+  "County Attorney",
+  "Register of Deeds",
+  "Custodian",
+  "District Court",
+  "Courthouse General",
+  "Sheriff",
+  "Civil Defense",
+  "Diversion Fees",
+  "Operating Transfer Out",
+  "Reimbursements",
+  "Personal Services",
+  "Contractual",
+  "Contractual Services",
+  "Commodities",
+  "Capital Outlay",
+  "Appropriation",
+  "Highways and Streets",
+  "Highways & Streets",
+  "Reimbursed Expenditures",
+  "Reimbursed Expense",
+  "Transfer to Equipment Reserve",
+  "Transfer out to Equipment Reserve",
+  "Transfer to Special Highway",
+  "Transfer to Special Highway Fund",
+  "Transfer to Capital Improvements Fund",
+  "Property Tax Refund",
+  "Connecting Links - budget credit",
+  "Ad Valorem Tax",
+  "Delinquent Tax",
+  "Motor Vehicle Tax",
+  "Recreational Vehicle Tax",
+  "16/20M Vehicle Tax",
+  "Commercial Vehicle Tax",
+  "Watercraft Tax",
+  "Gross Earnings (Intangible) Tax",
+  "Mineral Production Tax",
+  "Local Alcoholic Liquor",
+  "Compensating Use Tax",
+  "Local Sales Tax",
+  "Interest on Delinquent Tax",
+  "County Officers Fees",
+  "Other Fees",
+  "Gifts from wind energy companies",
+  "Transfer from Motor Vehicle Fund",
+  "In Lieu of Taxes (IRB)",
+  "Interest on Idle Funds",
+  "Neighborhood Revitalization Rebate",
+  "Miscellaneous"
+ ]
+}

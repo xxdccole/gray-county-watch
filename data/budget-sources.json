@@ -1,0 +1,42 @@
+{
+ "2022": {
+  "bytes": 2601846,
+  "label": "1 Gray County 2022",
+  "page": "https://admin.ks.gov/offices/accounts-reports/local-government/municipal-services/municipal-budgets/categories/4d597580d253459f8d3712b56c92179e",
+  "retrieved": "2026-12-05",
+  "sha256": "c2d6ca33a915e3afa3918b92a1b3a85a68af2be41d95b9fada19a64ef99b22ba",
+  "url": "https://admin.ks.gov/browse/files/3cc3d16e877b4f0791c46f852ee4429d/download"
+ },
+ "2023": {
+  "bytes": 1895215,
+  "label": "1 Gray County 2023",
+  "page": "https://admin.ks.gov/offices/accounts-reports/local-government/municipal-services/municipal-budgets/categories/68913b69d4af439396cb38cad41e995b",
+  "retrieved": "2026-12-05",
+  "sha256": "efa57c744d23b786f7c53367c873f7d1c874758d60eb8fc7a445e0eede599a75",
+  "url": "https://admin.ks.gov/browse/files/07010480217448aba320dd87bc314c62/download"
+ },
+ "2024": {
+  "bytes": 2409548,
+  "label": "1 gray county 2024",
+  "page": "https://admin.ks.gov/offices/accounts-reports/local-government/municipal-services/municipal-budgets/categories/904b7503e2a440f1a074d9ca1dd93947",
+  "retrieved": "2026-12-05",
+  "sha256": "0b2a32ea297ab0e677f9acf150ba91c88e4ccbdabac8f6afd7be80f53ea51ae0",
+  "url": "https://admin.ks.gov/browse/files/7772abc7f08f445bbaf66b797821b324/download"
+ },
+ "2025": {
+  "bytes": 2478347,
+  "label": "1 Gray County 2025",
+  "page": "https://admin.ks.gov/offices/accounts-reports/local-government/municipal-services/municipal-budgets/categories/b084ca7a4a614a41a88e0efda8b9432c",
+  "retrieved": "2026-12-05",
+  "sha256": "1d314802dcf6b8c63639cba277efed27ee7a7c41d98cd32aca7f87a3bd92cfe6",
+  "url": "https://admin.ks.gov/browse/files/424dc99bfef54e9881988aedb57a5755/download"
+ },
+ "2026": {
+  "bytes": 824695,
+  "label": "1 Gray County 2026",
+  "page": "https://admin.ks.gov/offices/accounts-reports/local-government/municipal-services/municipal-budgets/categories/4f1721f5c2704ccda9fc73953176a4c4",
+  "retrieved": "2026-12-05",
+  "sha256": "5250b6012d61abeab1b64800cc116fd295eac11c4a5da22d3436da02fd242a00",
+  "url": "https://admin.ks.gov/browse/files/c4ef63ed7e93430c9f7c1101d997437a/download"
+ }
+}
