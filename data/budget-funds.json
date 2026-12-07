@@ -137,6 +137,21 @@
    "Tort Liability": {
     "value": 0,
     "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Special Bridge": {
+    "value": 79068,
+    "page": 12,
+    "basis": "Total Expenditures, prior-year actual column, PDF image reviewed 2026-12-06"
+   },
+   "Waste Disposal": {
+    "value": 546980,
+    "page": 12,
+    "basis": "Total Expenditures, prior-year actual column, PDF image reviewed 2026-12-06"
+   },
+   "Ambulance": {
+    "value": 498532,
+    "page": 17,
+    "basis": "Total Expenditures, prior-year actual column, PDF image reviewed 2026-12-06"
    }
   },
   "2023": {
@@ -155,6 +170,16 @@
    "Waste Disposal": {
     "value": 701474,
     "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Appraiser's Cost": {
+    "value": 144270,
+    "page": 18,
+    "basis": "Total Expenditures, prior-year actual column, PDF image reviewed 2026-12-06"
+   },
+   "Direct Election Expense": {
+    "value": 28575,
+    "page": 18,
+    "basis": "Total Expenditures, prior-year actual column, PDF image reviewed 2026-12-06"
    }
   },
   "2024": {
@@ -177,6 +202,11 @@
    "Waste Disposal": {
     "value": 597475,
     "basis": "read from the page image of the source budget PDF, 2026-12-05"
+   },
+   "Appraiser's Cost": {
+    "value": 158794,
+    "page": 18,
+    "basis": "Total Expenditures, prior-year actual column, PDF image reviewed 2026-12-06"
    }
   }
  },
@@ -232,5 +262,12 @@
   "Interest on Idle Funds",
   "Neighborhood Revitalization Rebate",
   "Miscellaneous"
- ]
+ ],
+ "reviewedDocuments": {
+  "2022": "c2d6ca33a915e3afa3918b92a1b3a85a68af2be41d95b9fada19a64ef99b22ba",
+  "2023": "efa57c744d23b786f7c53367c873f7d1c874758d60eb8fc7a445e0eede599a75",
+  "2024": "0b2a32ea297ab0e677f9acf150ba91c88e4ccbdabac8f6afd7be80f53ea51ae0",
+  "2025": "1d314802dcf6b8c63639cba277efed27ee7a7c41d98cd32aca7f87a3bd92cfe6",
+  "2026": "5250b6012d61abeab1b64800cc116fd295eac11c4a5da22d3436da02fd242a00"
+ }
 }

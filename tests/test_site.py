@@ -58,6 +58,9 @@ def site(tmp_path):
     root = tmp_path / "site"
     for name in PARTS:
         shutil.copytree(REPO / name, root / name, ignore=shutil.ignore_patterns("__pycache__"))
+    # Reconciliation now validates the original PDFs. Copy only the source
+    # documents, leaving generated site artifacts out of this fixture.
+    shutil.copytree(REPO / "docs", root / "docs")
     for name in FILES:
         shutil.copy2(REPO / name, root / name)
     assert run(root, "build.py").returncode == 0  # normalize to today's date

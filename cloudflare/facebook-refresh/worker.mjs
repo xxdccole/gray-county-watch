@@ -30,7 +30,10 @@ async function reportDispatchFailure(pingUrl, label) {
 export default {
   async scheduled(event, env) {
     const hour = Number(chicagoHour.format(new Date(event.scheduledTime)));
-    const job = workflows[hour];
+    const minute = new Date(event.scheduledTime).getUTCMinutes();
+    const job = minute === 30 && hour === 6
+      ? { file: "budget-monitor.yml", check: "BUDGET_HEALTHCHECK_URL", label: "budget monitor" }
+      : minute === 0 ? workflows[hour] : undefined;
     if (!job) return;
 
     try {

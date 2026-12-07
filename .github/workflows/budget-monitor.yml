@@ -1,0 +1,57 @@
+name: Check county budget filings
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gcw-budget-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install verification tools
+        run: pip install -r requirements.txt pytest
+      - name: Compare every warrant table with PDF rows
+        run: python scripts/budget.py --verify --check
+      - name: Run financial regression tests
+        run: python -m pytest tests/test_budget*.py -q
+      - name: Check public Kansas filings
+        if: ${{ !cancelled() }}
+        run: python scripts/monitor_budgets.py
+      - name: Retain new documents for review
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: county-budget-candidates
+          path: _cache/budget-candidates/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Verify published data and tracker
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          from time import time_ns
+          for path in ("budget/index.html", "data/budget.json", "data/budget-review.json"):
+              with urlopen(f"https://xxdccole.github.io/gray-county-watch/{path}?check={time_ns()}", timeout=30) as response:
+                  if response.read() != Path(path).read_bytes():
+                      raise SystemExit(f"Published {path} differs from this revision")
+          PY
+      - name: Signal budget monitor result
+        if: always()
+        env:
+          HEALTHCHECK_URL: ${{ secrets.GCW_BUDGET_HEALTHCHECK_URL }}
+          RESULT: ${{ job.status }}
+        run: python scripts/report_refresh_status.py

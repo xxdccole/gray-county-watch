@@ -32,6 +32,8 @@ jobs:
         run: python scripts/scrape.py
       - name: Rebuild and check the site
         run: python scripts/update_site.py
+      - name: Require full financial reconciliation before publication
+        run: python scripts/budget.py --verify --check
       - name: Publish checked changes
         env:
           GH_TOKEN: ${{ secrets.GCW_PUBLISH_TOKEN }}
@@ -59,7 +61,7 @@ jobs:
 
           base = "https://xxdccole.github.io/gray-county-watch/"
           expected = {path: Path(path).read_bytes()
-                      for path in ("index.html", "schedule/index.html", "data/build-manifest.json")}
+                      for path in ("index.html", "schedule/index.html", "budget/index.html", "data/budget.json", "data/build-manifest.json")}
           deadline = monotonic() + 600
           pending = dict(expected)
           while pending and monotonic() < deadline:

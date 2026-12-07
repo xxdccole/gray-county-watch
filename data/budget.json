@@ -489,7 +489,7 @@
       },
       {
        "amount": 125000,
-       "label": "Operating Transfer Out"
+       "label": "Operating Transfers In"
       },
       {
        "amount": -79,
@@ -1328,7 +1328,7 @@
       },
       {
        "amount": 195000,
-       "label": "Operating Transfen; In"
+       "label": "Operating Transfers In"
       },
       {
        "amount": -64,
@@ -2357,6 +2357,10 @@
    },
    "funds": {
     "Ambulance": {
+     "actual": 498532,
+     "actual_check": "page image",
+     "actual_page": 17,
+     "actual_source_year": 2024,
      "ad_valorem": 311960,
      "authority": 600000,
      "second_read": true
@@ -2486,6 +2490,10 @@
      "second_read": true
     },
     "Special Bridge": {
+     "actual": 79068,
+     "actual_check": "page image",
+     "actual_page": 12,
+     "actual_source_year": 2024,
      "ad_valorem": 436681,
      "authority": 2085000,
      "second_read": true
@@ -2498,6 +2506,10 @@
      "second_read": false
     },
     "Waste Disposal": {
+     "actual": 546980,
+     "actual_check": "page image",
+     "actual_page": 12,
+     "actual_source_year": 2024,
      "ad_valorem": 169920,
      "authority": 706000,
      "second_read": false
@@ -2719,7 +2731,7 @@
       },
       {
        "amount": 200000,
-       "label": "Operating Transfer Out"
+       "label": "Operating Transfers In"
       },
       {
        "amount": -91,
@@ -3685,6 +3697,10 @@
      "second_read": true
     },
     "Appraiser's Cost": {
+     "actual": 144270,
+     "actual_check": "page image",
+     "actual_page": 18,
+     "actual_source_year": 2025,
      "authority": 164302,
      "second_read": true
     },
@@ -3710,6 +3726,10 @@
      "second_read": true
     },
     "Direct Election Expense": {
+     "actual": 28575,
+     "actual_check": "page image",
+     "actual_page": 18,
+     "actual_source_year": 2025,
      "authority": 45000,
      "second_read": true
     },
@@ -3816,7 +3836,7 @@
    ],
    "pdf": "docs/budgets/2023/adopted-budget.pdf",
    "published": true,
-   "total_ad_valorem": null,
+   "total_ad_valorem": 7714906,
    "total_authority": 13224391
   },
   "2024": {
@@ -3845,7 +3865,7 @@
       },
       {
        "amount": 80543,
-       "label": "Conunodities"
+       "label": "Commodities"
       },
       {
        "amount": 97451,
@@ -4049,7 +4069,7 @@
       },
       {
        "amount": 200000,
-       "label": "Opernring Transfers In"
+       "label": "Operating Transfers In"
       },
       {
        "amount": -137,
@@ -4110,7 +4130,7 @@
       },
       {
        "amount": 200000,
-       "label": "Operating Transfen; In"
+       "label": "Operating Transfers In"
       },
       {
        "amount": -135,
@@ -5264,7 +5284,7 @@
      "adopted": [
       {
        "amount": 850000,
-       "label": "H i2hways and SlreeiS"
+       "label": "Highways and Streets"
       }
      ]
     },
@@ -5295,7 +5315,7 @@
       },
       {
        "amount": 8804,
-       "label": "Conunodities"
+       "label": "Commodities"
       },
       {
        "amount": 60000,
@@ -5360,6 +5380,10 @@
      "second_read": false
     },
     "Appraiser's Cost": {
+     "actual": 158794,
+     "actual_check": "page image",
+     "actual_page": 18,
+     "actual_source_year": 2026,
      "authority": 168000,
      "second_read": true
     },
@@ -5494,7 +5518,7 @@
    "notes": [],
    "pdf": "docs/budgets/2024/adopted-budget.pdf",
    "published": true,
-   "total_ad_valorem": null,
+   "total_ad_valorem": 7713027,
    "total_authority": 13417633
   },
   "2025": {
@@ -6162,7 +6186,7 @@
    "notes": [],
    "pdf": "docs/budgets/2025/adopted-budget.pdf",
    "published": true,
-   "total_ad_valorem": null,
+   "total_ad_valorem": 7706357,
    "total_authority": 13523640
   },
   "2026": {
@@ -6189,7 +6213,7 @@
       },
       {
        "amount": 60000,
-       "label": "Conunodities"
+       "label": "Commodities"
       },
       {
        "amount": 70000,
@@ -6289,7 +6313,7 @@
       },
       {
        "amount": 195000,
-       "label": "Opernring Transfers In"
+       "label": "Operating Transfers In"
       },
       {
        "amount": -394,
@@ -6770,7 +6794,7 @@
       },
       {
        "amount": 55000,
-       "label": "Conunodities"
+       "label": "Commodities"
       },
       {
        "amount": 60000,
@@ -6813,6 +6837,7 @@
      ]
     }
    },
+   "final_mills": "60.095",
    "funds": {
     "Alcohol Programs": {
      "authority": 4425,
@@ -6899,12 +6924,13 @@
      "second_read": true
     }
    },
+   "neutral_mills": "60.101",
    "notes": [
     "figures for Mental Health, Intellectual Disability were on separate lines in the scan and were placed in order"
    ],
    "pdf": "docs/budgets/2026/adopted-budget.pdf",
    "published": true,
-   "total_ad_valorem": null,
+   "total_ad_valorem": 7705762,
    "total_authority": 13907446
   }
  },
@@ -36139,15 +36165,15 @@
    "date": "2026-09-15",
    "events": [
     {
-     "kind": "Budget approved, adopted or published",
+     "kind": "2027 Gray County Budget",
      "text": "Mark moved to approve the budget as published and Troy seconded."
     },
     {
-     "kind": "Budget approved, adopted or published",
+     "kind": "2027 Gray County Library District Budget",
      "text": "Glenn moved to approve the budget as published and Mark seconded."
     },
     {
-     "kind": "Budget approved, adopted or published",
+     "kind": "2027 Gray County Fire District No.1",
      "text": "Troy moved to approve the budget as published and Glenn seconded."
     }
    ],
@@ -36292,7 +36318,7 @@
    "date": "2026-09-29",
    "events": [
     {
-     "kind": "Budget approved, adopted or published",
+     "kind": "Santa Fe Trail Community Corrections · FY27 revisions",
      "text": "Mark made a motion to approve both of the FY27 budget revisions."
     }
    ],
@@ -36770,16 +36796,101 @@
        "as_written": "Payroll",
        "cents": 9637363,
        "fund": "Payroll",
-       "line": 14
+       "line": 10
       },
       {
        "as_written": "County General",
        "cents": 8924137,
        "fund": "County General",
+       "line": 11
+      },
+      {
+       "as_written": "Road & Bridge",
+       "cents": 13110878,
+       "fund": "Road & Bridge",
+       "line": 12
+      },
+      {
+       "as_written": "Landfill",
+       "cents": 3625638,
+       "fund": "Landfill",
+       "line": 13
+      },
+      {
+       "as_written": "Noxious Weed",
+       "cents": 81120,
+       "fund": "Noxious Weed",
+       "line": 14
+      },
+      {
+       "as_written": "County Health",
+       "cents": 155665,
+       "fund": "County Health",
        "line": 15
+      },
+      {
+       "as_written": "Special Health",
+       "cents": 27816,
+       "fund": "Special Health",
+       "line": 16
+      },
+      {
+       "as_written": "Ambulance",
+       "cents": 538867,
+       "fund": "Ambulance",
+       "line": 17
+      },
+      {
+       "as_written": "PSAP 911E",
+       "cents": 71342,
+       "fund": "PSAP 911E",
+       "line": 18
+      },
+      {
+       "as_written": "Appraiser",
+       "cents": 160550,
+       "fund": "Appraiser",
+       "line": 19
+      },
+      {
+       "as_written": "Election",
+       "cents": 351038,
+       "fund": "Election",
+       "line": 20
+      },
+      {
+       "as_written": "Capital Improvements",
+       "cents": 1685900,
+       "fund": "Capital Improvements",
+       "line": 21
+      },
+      {
+       "as_written": "Equipment Reserve",
+       "cents": 7301290,
+       "fund": "Equipment Reserve",
+       "line": 22
+      },
+      {
+       "as_written": "Payroll Holding",
+       "cents": 551048,
+       "fund": "Payroll Holding",
+       "line": 23
+      },
+      {
+       "as_written": "Sheriffs Grant Funds",
+       "cents": 11826192,
+       "fund": "Sheriffs Grant Funds",
+       "line": 24
+      },
+      {
+       "as_written": "Rural Fire",
+       "cents": 226865,
+       "fund": "Rural Fire",
+       "line": 25
       }
      ],
-     "total_cents": 18561500,
+     "source": "PDF physical rows, page 1",
+     "total_cents": 58275709,
      "warrant_numbers": "#67889-#68000"
     }
    ]

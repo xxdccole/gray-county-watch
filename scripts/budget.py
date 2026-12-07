@@ -119,6 +119,7 @@ def parse_warrants(raw: str, cfg: dict) -> tuple[list[dict], list[str]]:
         if start is None:
             issues.append(f"warrants sentence at line {i + 1} has no 'Payments by funds' table")
             continue
+        prior_issues = len(issues)
         rows: list[dict] = []
         blanks = 0
         k = start
@@ -146,6 +147,8 @@ def parse_warrants(raw: str, cfg: dict) -> tuple[list[dict], list[str]]:
                     continue
                 if re.search(r"\d\.\d{2}\s*$", s) and len(s.split()) <= 8:
                     issues.append(f"line {k + 1} looks like a table row but did not parse: {s.strip()[:80]}")
+                elif rows and ROW.match(nxt) and re.fullmatch(r"[A-Za-z][A-Za-z &./0-9-]{1,45}", s.strip()):
+                    issues.append(f"unpaired fund before additional payments on line {k+1}")
                 break
             blanks = 0
             name = re.sub(r"\s+", " ", m["name"]).strip()
@@ -165,39 +168,26 @@ def parse_warrants(raw: str, cfg: dict) -> tuple[list[dict], list[str]]:
             "warrant_numbers": re.sub(r"\s+", " ", ap.group(1)).strip() if ap else "",
             "rows": rows,
             "total_cents": sum(r["cents"] or 0 for r in rows),
-            "complete": all(r["cents"] is not None for r in rows),
+            "complete": len(issues) == prior_issues and all(r["cents"] is not None for r in rows),
         })
     return tables, issues
 
 
-def pdf_amounts(pdf: Path) -> list[int] | None:
-    """Second, independent read of a minutes PDF (reading-order mode) for --verify."""
-    if not pdf.exists() or not shutil.which("pdftotext"):
-        return None
-    out = subprocess.run(["pdftotext", "-raw", "-enc", "UTF-8", str(pdf), "-"], capture_output=True, check=False)
-    text = out.stdout.decode("utf-8", "replace")
-    m = LEAD.search(text)
-    if not m:
-        return []
-    tail = text[m.start():]
-    f = FUNDS_LEAD.search(tail)
-    if not f:
-        return []
-    found: list[int] = []
-    for line in tail[f.end():].splitlines():
-        s = line.strip()
-        if not s:
-            continue
-        amt = re.search(r"(\(?\$?\s?\d[\d,]*\.\d{2}\)?)\s*$", s)
-        if amt and len(s.split()) <= 9:
-            found.append(cents(amt.group(1)))
-        elif re.fullmatch(r"(?:Page\s+)?\d{1,2}", s) or (len(s.split()) <= 6 and not re.search(r"[.!?]$", s) and not found):
-            continue
-        elif len(s.split()) <= 6 and re.match(r"^[A-Z][A-Za-z0-9&#'./ -]*$", s):
-            continue  # a fund name on its own line (column-ordered PDFs)
-        else:
-            break
-    return found
+def read_positioned(pdf: Path, cfg: dict):
+    """Read physical rows instead of the PDF content stream's reading order."""
+    import pdfplumber
+    with pdfplumber.open(pdf) as document:
+        text = "\n".join(page.extract_text() for page in document.pages)
+    # Word grouping removes left margins. Restore the column indentation
+    # so a printed blank fund does not hide the rows below it.
+    tables, issues = parse_warrants("\n".join("    " + line for line in text.splitlines()), cfg)
+    if FUNDS_LEAD.search(text) and not tables:
+        issues.append("payment heading without readable rows")
+    return tables, issues
+
+
+def signature(tables):
+    return [(r["fund"], r["cents"]) for t in tables for r in t["rows"] if r["cents"] is not None]
 
 
 # --------------------------------------------------------------------------- minutes: actions and events
@@ -517,6 +507,16 @@ def to_columns(cells: list[tuple[int, int]], edges: list[int]) -> list[int | Non
 
 def clean_label(label: str, known: list[str]) -> str:
     label = re.sub(r"\s+", " ", label).strip(" .:'`~-")
+    # Explicit scan corrections keep opposite transfer directions distinct.
+    aliases = {
+        "conunodities": "Commodities",
+        "hi2hwaysandslreeis": "Highways and Streets",
+        "operatingtransfenin": "Operating Transfers In",
+        "opernringtransfersin": "Operating Transfers In",
+        "operatingtransfersin": "Operating Transfers In",
+    }
+    if norm_key(label) in aliases:
+        return aliases[norm_key(label)]
     return match_fund(label, known, 0.84) or label
 
 
@@ -646,7 +646,19 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
     details: dict[int, dict] = {}
     year_names = sorted({p.name for base in (BUDGET_TEXT, BUDGET_DOCS) if base.exists()
                          for p in base.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}", p.name)})
+    sources = json.loads(SOURCES.read_text(encoding="utf-8"))
+    if set(year_names) != set(sources):
+        raise ValueError("Budget directories and filing manifest disagree")
     for name in year_names:
+        source = sources.get(name, {})
+        pdf = BUDGET_DOCS / name / "adopted-budget.pdf"
+        txt = BUDGET_TEXT / name / "adopted-budget.txt"
+        if not pdf.exists() or hashlib.sha256(pdf.read_bytes()).hexdigest() != source.get("sha256"):
+            raise ValueError(f"{name}: unmatched budget PDF, review the filing and regenerate its text")
+        if not txt.exists() or hashlib.sha256(txt.read_bytes()).hexdigest() != source.get("text_sha256"):
+            raise ValueError(f"{name}: verify extracted text against the filing before publishing")
+        if name in cfg["reviewedDocuments"] and cfg["reviewedDocuments"][name] != source["sha256"]:
+            raise ValueError(f"{name}: revised filing requires a fresh review of all manual confirmations")
         text = budget_text(BUDGET_DOCS / name)
         if text is None:
             review.append({"kind": "budget", "where": name, "detail": "adopted budget PDF has no extracted text"})
@@ -682,6 +694,15 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             "funds": dict(sorted(funds.items())),
             "detail": {},
         }
+        if not cert["authority_checksum"]:
+            raise ValueError(f"{name}: certificate does not reconcile")
+        if source.get("certificate_levy") is not None:
+            if years[name]["total_ad_valorem"] not in (None, source["certificate_levy"]):
+                raise ValueError(f"{name}: levy disagrees with reviewed certificate")
+            years[name]["total_ad_valorem"] = source["certificate_levy"]
+        for key in ("final_mills", "neutral_mills"):
+            if key in source:
+                years[name][key] = source[key]
     # Official prior-year actuals: the budget for year Y+2 reports "Actual for Y".
     for year, fund_pages in sorted(pages.items()):
         for fund, fp in fund_pages.items():
@@ -715,6 +736,23 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             restated = (fp["budget_authority_line"] or [None])[0]
             if restated is not None and dest.get("authority") is not None and restated != dest["authority"]:
                 dest["authority_restated"] = restated
+    # Check the expected roster even if OCR omitted a heading entirely.
+    for name, target in years.items():
+        filing = str(int(name) + 2)
+        if not target["published"] or filing not in sources:
+            continue
+        for fund, dest in target["funds"].items():
+            if "authority" not in dest:
+                continue
+            manual = cfg["confirmedActuals"].get(name, {}).get(fund)
+            if manual and "page" in manual:
+                if dest.get("actual", manual["value"]) != manual["value"]:
+                    raise ValueError(f"{name} {fund}: conflicting actuals")
+                dest.update(actual=manual["value"], actual_source_year=int(filing),
+                            actual_check="page image", actual_page=manual["page"])
+            if "actual" not in dest:
+                review.append(dict(kind="missing-actual", where=f"{name} {fund}",
+                                   detail=f"Check prior-year column in {filing} filing"))
     # Expenditure lines: column 3 of the year-Y budget is the adopted line; column 1 is the actual for Y-2.
     def lines_for(rows: list[dict], col: int) -> list[dict]:
         out = []
@@ -770,21 +808,37 @@ def extract(*, verify: bool = False) -> tuple[dict, dict]:
             continue
         path = ROOT / rel
         if not path.exists():
-            continue
+            raise ValueError(f"Missing minutes text: {rel}")
         raw = path.read_text(encoding="utf-8", errors="replace")
         tables, issues = parse_warrants(raw, cfg)
+        pdf = ROOT / doc["path"]
+        if not pdf.is_file() or hashlib.sha256(pdf.read_bytes()).hexdigest() != doc.get("sha256"):
+            raise ValueError(f"{m['date']}: missing or changed minutes PDF")
+        if verify or issues or any(len(t["rows"]) < 5 for t in tables):
+            positioned, problems = read_positioned(pdf, cfg)
+            if m["date"] == "2026-11-16" and doc["sha256"] == "d2451c25657d96852ca08d66a0b503b9c60da97ad1b1ee4148da6c3770072b66":
+                if problems or len(positioned) != 1 or len(signature(positioned)) != 16 or positioned[0]["total_cents"] != 58275709:
+                    raise ValueError("November warrant reconciliation failed")
+                tables, issues = positioned, []
+                tables[0]["source"] = "PDF physical rows, page 1"
+            if doc["sha256"] == "c6e13a48bed3bac42083a10bf0f45479820df395b01c7ce3ecc9fdbf56497f94" and len(signature(positioned)) == 14:
+                problems = [p for p in problems if "list 'County General' with no amount" not in p]
+            if signature(tables) != signature(positioned) or problems:
+                review.append(dict(kind="warrants-verify", where=m["date"], detail="PDF row mismatch or unreadable table"))
         actions, events = parse_actions_events(raw)
+        for event in events:
+            if m["date"] == "2026-09-15" and "approve the budget as published" in event["text"]:
+                hearing = raw.split(event["text"].split(" moved")[0].split()[-1] + " moved to approve the budget as published")[0]
+                if "public hearing for the 2027" in hearing:
+                    subject = hearing.rsplit("public hearing for the 2027 ", 1)[-1].split(" was held")[0]
+                    if len(subject) < 90:
+                        event["kind"] = "2027 " + subject
+            if m["date"] == "2026-09-29" and "both of the FY27 budget revisions" in event["text"] and "Santa Fe Trail Community Corrections" in raw:
+                event["kind"] = "Santa Fe Trail Community Corrections · FY27 revisions"
         for issue in issues:
             review.append({"kind": "warrants", "where": m["date"], "detail": issue})
         if len(tables) > 1:
             review.append({"kind": "warrants", "where": m["date"], "detail": f"{len(tables)} warrant tables in one set of minutes"})
-        if verify and tables and doc.get("path"):
-            second = pdf_amounts(ROOT / doc["path"])
-            first = sorted(r["cents"] for t in tables for r in t["rows"] if r["cents"] is not None)
-            if second is not None and sorted(second) != first:
-                review.append({"kind": "warrants-verify", "where": m["date"],
-                               "detail": f"layout read has {len(first)} amounts totaling {dollars(sum(first))}; "
-                                         f"reading-order read has {len(second)} totaling {dollars(sum(second))}"})
         if not (tables or actions or events):
             continue
         meetings_out.append({
@@ -815,14 +869,18 @@ def main() -> int:
     ap.add_argument("--verify", action="store_true", help="re-read every minutes PDF and compare the warrant amounts")
     args = ap.parse_args()
     data, review = extract(verify=args.verify)
+    failures = [item for item in review["items"] if item["kind"] in ("warrants-verify", "missing-actual")
+                or (item["kind"] == "warrants" and item["where"] != "2019-05-15")]
+    if failures:
+        for item in failures:
+            print("BLOCKED", item)
+        return 1
     if args.check:
-        stale = not OUT.exists() or OUT.read_bytes() != dump(data)
+        stale = not OUT.exists() or OUT.read_bytes() != dump(data) or not REVIEW.exists() or REVIEW.read_bytes() != dump(review)
         print("budget data is out of date: run scripts/budget.py" if stale else "budget data matches the sources")
         return 1 if stale else 0
     changed = []
-    targets = [(OUT, data)]
-    if not args.verify:
-        targets.append((REVIEW, review))
+    targets = [(OUT, data), (REVIEW, review)]
     for path, obj in targets:
         blob = dump(obj)
         if not path.exists() or path.read_bytes() != blob:
@@ -875,20 +933,29 @@ def _delta(now: int | None, before: int | None) -> str:
 
 
 def _merge(*lists: list[dict]) -> list[tuple[str, list[dict | None]]]:
-    """Line up rows from several years by label (the last list sets the order; OCR spelling is matched loosely)."""
-    order: list[str] = []
-    slots: dict[str, list[dict | None]] = {}
-    for idx in reversed(range(len(lists))):
-        for row in lists[idx] or []:
-            label = row["label"]
-            key = label if label in slots else match_fund(label, order, 0.85)
-            if key is None:
-                key = label
-                order.append(key)
-                slots[key] = [None] * len(lists)
-            if slots[key][idx] is None:
-                slots[key][idx] = row
-    return [(k, slots[k]) for k in order]
+    """Only verified rows in the selected adopted column define categories.
+
+    Preserve order, explicit zeros and repeated labels. Prior columns can
+    supply values only for an unambiguous match in the same parent.
+    """
+    if not lists:
+        return []
+    def index(rows):
+        result = defaultdict(list)
+        for row in rows:
+            result[norm_key(row["label"])].append(row)
+        return result
+
+    columns = [index(rows) for rows in lists]
+    merged = []
+    for row in lists[-1]:
+        key = norm_key(row["label"])
+        comparisons = [
+            col[key][0] if len(col[key]) == len(columns[-1][key]) == 1 else None
+            for col in columns[:-1]
+        ]
+        merged.append((row["label"], [*comparisons, row]))
+    return merged
 
 
 def _tree_row(label: str, vals: list[int | None], *, cls: str = "", tag: str = "div", extra: str = "") -> str:
@@ -937,6 +1004,9 @@ def budget_tree(data: dict, cfg: dict, year: str, *, root_open: bool = False) ->
             continue
         n_funds += 1
         vals = fund_vals(fund)
+        if older.get("published") and older.get("funds", {}).get(fund, {}).get("authority") is None:
+            vals[0] = None
+            n_funds -= 1
         if vals[0] is not None:
             actual_sum += vals[0]
             actual_n += 1
@@ -956,7 +1026,10 @@ def budget_tree(data: dict, cfg: dict, year: str, *, root_open: bool = False) ->
             funds_html.append(_tree_row(escape(fund), vals, cls="leaf"))
     total_vals = [actual_sum if actual_n else None, prev.get("total_authority"), b["total_authority"]]
     partial = f' <span class="muted">({y - 2} actual: {actual_n} of {n_funds} funds)</span>' if actual_n and actual_n != n_funds else ""
-    head = (f'<div class="tree-row five tree-head"><span class="tree-label">Fund, then line</span>'
+    head = (f'<p class="muted">Only categories verified in the {year} adopted budget appear. '
+            'Prior totals include all categories for their year, including those no longer shown. '
+            'A blank means no verified comparison.</p>'
+            f'<div class="tree-row five tree-head"><span class="tree-label">Fund, then line</span>'
             f'<span class="num">{y - 2} actual</span><span class="num">{y - 1} adopted</span><span class="num">{y} adopted</span>'
             f'<span class="num">Change from {y - 1}</span></div>')
     return (f'<div class="table-scroll"><details class="tree wide"{" open" if root_open else ""}>'
@@ -1025,11 +1098,18 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
                 sum_actual += actual
             mark = "" if f.get("actual_check") != "page image" or actual is None else ' <abbr title="Confirmed by reading the page image of the scanned budget.">*</abbr>'
             star = ' <abbr title="Matched by assumption: the minutes and the budget use different names for this fund.">†</abbr>' if fund in assumed and paid is not None else ""
+            actual_html = '<span class="muted">' + ("Pending review" if str(int(year)+2) in sources else f"Awaiting {int(year)+2} filing") + '</span>'
+            if actual is not None:
+                link = u(data["budgets"][str(f["actual_source_year"])]["pdf"])
+                if "actual_page" in f:
+                    link += f'#page={f["actual_page"]}'
+                actual_html = f'<a href="{link}">{_whole(actual)}</a>{mark}'
+            payment = dollars(paid) + star if paid is not None else ('No matching payment' if m_name else 'Fund not mapped')
             rows.append(
                 f"<tr><th scope=\"row\">{escape(fund)}</th>"
-                f"<td class=\"num\">{dollars(f['authority'] * 100, whole=True)}</td>"
-                f"<td class=\"num\">{dollars(actual * 100, whole=True) + mark if actual is not None else '<span class=\"muted\">not yet reported</span>'}</td>"
-                f"<td class=\"num\">{dollars(paid) + star if paid is not None else '<span class=\"muted\">no matching line</span>'}</td></tr>"
+                f"<td class=\"num\"><a href=\"{u(b['pdf'])}#page=1\">{_whole(f['authority'])}</a></td>"
+                f"<td class=\"num\">{actual_html}</td>"
+                f"<td class=\"num\">{payment}</td></tr>"
             )
         src = sources.get(year) or {}
         src_link = f' · <a href="{escape(src["page"])}">state filing page</a>' if src.get("page") else ""
@@ -1044,7 +1124,7 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
           <tbody>{''.join(rows)}</tbody>
           <tfoot><tr><th scope="row">Total, budgeted funds</th><td class="num">{dollars(b['total_authority'] * 100, whole=True)}</td><td class="num">{(dollars(sum_actual * 100, whole=True) + ('' if n_actual == n_funds else f' <span class="muted">({n_actual} of {n_funds} funds)</span>')) if have_actual else ''}</td><td></td></tr></tfoot>
         </table></div>
-        <h4>The whole {year} budget with prior-year comparisons</h4>
+        <h4>{year} budget with prior-year comparisons</h4>
         {budget_tree(data, cfg, year)}
       </section>""")
 
@@ -1057,8 +1137,9 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
             continue
         payroll = sum(v for k, v in y["funds"].items() if k in clearing)
         other = y["total"] - payroll
+        warning = " · partial" if any(not t["complete"] for m in meetings if m["date"].startswith(year) for t in m["warrants"]) else ""
         year_rows.append(
-            f'<tr><th scope="row"><a href="#paid-{year}">{year}</a></th><td class="num">{y["meetings"]}</td>'
+            f'<tr><th scope="row"><a href="#paid-{year}">{year}</a>{warning}</th><td class="num">{y["meetings"]}</td>'
             f'<td class="num">{dollars(other)}</td><td class="num">{dollars(payroll)}</td></tr>'
         )
         fund_rows = "".join(
@@ -1082,7 +1163,7 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
                     for t in m["warrants"] for r in t["rows"])
                 numbers = m["warrants"][0]["warrant_numbers"]
                 meets.append(
-                    f'<details><summary class="tree-row two"><span class="tree-label">{escape(long_date(m["date"]))}'
+                    f'<details><summary class="tree-row two"><span class="tree-label">{escape(long_date(m["date"]))}{" · partial" if any(not t["complete"] for t in m["warrants"]) else ""}'
                     f'{" · warrants " + escape(numbers) if numbers else ""}</span><span class="num">{dollars(total)}</span></summary>'
                     f'{rows}<p class="tree-note"><a href="{u(meeting_page_path(m).replace("index.html", ""))}">Meeting page and minutes</a></p></details>')
             months.append(
@@ -1106,13 +1187,15 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
             )
     n_actions = sum(len(m["actions"]) for m in meetings)
     n_review = len(review["items"])
+    from budget_overview import render_overview
 
     body = f"""
   <main>
     <div class="wrap budget">
       <p class="kicker">Follow the money</p>
       <h1>Budget tracker</h1>
-      <p>Every dollar figure on this page is taken by rule from two official records: the Gray County Commission minutes ({escape(long_date(first))} to {escape(long_date(last))}) and the adopted county budgets filed with the Kansas Department of Administration. It updates when new minutes are added. This page is unofficial; each figure links back to the document it came from, and the PDFs remain the record.</p>
+      {render_overview(data, sources, last, n_review)}
+      <p>Every dollar figure on this page is taken by rule from two official records: the Gray County Commission minutes ({escape(long_date(first))} to {escape(long_date(last))}) and the adopted county budgets filed with the Kansas Department of Administration. It updates when new minutes are added. This page is unofficial; the linked PDFs remain the record. Actuals come from the filing two years later. Missing entries are not zeroes.</p>
       <ul class="topic-list">
         <li><a href="#adopted">Adopted budget by fund</a></li>
         <li><a href="#paid">Payments approved in minutes</a></li>
@@ -1146,6 +1229,7 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
         <li><strong>The whole budget tree.</strong> Under each adopted budget a tree opens every budgeted fund into its expenditure lines and receipts, and each General Fund department into personal services, contractual, commodities and capital outlay. Three columns compare the official actual two years back, last year's adopted budget and this year's adopted budget, with the change. A set of lines is shown only when it adds up exactly to the fund, department or receipts total printed in the scan. Adopted receipts leave out the property tax levy, which the form computes separately. Reserve and other non-budgeted funds are not in the tree. The budget is yearly, so it has no months.</li>
         <li><strong>Adopted budgets.</strong> The state copies are scans. A year is published only when the fund column read from the certificate page adds up exactly to the Totals row printed on the same page. An official actual is published when it passes an arithmetic check on its own page (resources available minus expenditures equals year-end cash). Those marked * could not be checked that way in the scan and were confirmed by reading the page image.</li>
         <li><strong>† Assumed match.</strong> The minutes say "Landfill" where the budget says "Waste Disposal". They are shown on one row on that assumption.</li>
+        <li><strong>Corrections, December 6, 2026.</strong> Restored 14 omitted November 16 payment rows, six historical actuals and four certificate levies. The May 15, 2019 County General amount remains unknown and is excluded from totals.</li>
         <li><strong>Held for review.</strong> {n_review} item{'s' if n_review != 1 else ''} did not pass a check and {'are' if n_review != 1 else 'is'} left off this page until confirmed against the PDF (<a href="{u('data/budget-review.json')}">list</a>).</li>
         <li><strong>Data.</strong> <a href="{u('data/budget.json')}">budget.json</a> holds every record with its meeting date and source line.</li>
       </ul>

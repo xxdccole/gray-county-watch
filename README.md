@@ -72,7 +72,7 @@ python scripts/budget.py --verify   # also re-read every minutes PDF a second wa
 python scripts/budget.py --check    # exit 1 if data/budget.json is out of date
 ```
 
-To add a new adopted budget, save the county's PDF from the [state filing page](https://admin.ks.gov/offices/accounts-reports/local-government/municipal-services/municipal-budgets) as `docs/budgets/YYYY/adopted-budget.pdf`, add its entry to `data/budget-sources.json`, and run `python scripts/update_site.py`.
+See [budget monitoring and recovery](BUDGET-MONITOR.md) for the state filing check, document review, publication checks and activation instructions.
 
 ## How the build stays honest
 

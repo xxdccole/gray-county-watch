@@ -35,6 +35,8 @@ jobs:
       # Builds from committed data (and any tracked inbox drops) only.
       - name: Ingest, refresh P&Z dates, summaries and site
         run: python scripts/update_site.py
+      - name: Require full financial reconciliation before publication
+        run: python scripts/budget.py --verify --check
 
       - name: Commit updates
         run: |

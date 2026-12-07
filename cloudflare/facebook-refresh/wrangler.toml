@@ -6,7 +6,7 @@ preview_urls = false
 
 [triggers]
 # Include both UTC offsets for the 6 a.m., 8 a.m. and 8 p.m. Chicago jobs.
-crons = ["0 1,2,11,12,13,14 * * *"]
+crons = ["0 1,2,11,12,13,14 * * *", "30 11,12 * * *"]
 
 [observability]
 enabled = true
