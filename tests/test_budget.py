@@ -189,8 +189,9 @@ def test_published_lines_add_up_and_page_has_both_trees():
 
 def test_home_page_has_whole_budget_tree_with_comparisons():
     home = (REPO / "index.html").read_text(encoding="utf-8")
-    assert 'id="county-budget"' in home and "2026 county budget, all budgeted funds" in home
-    assert "2025 adopted" in home and "2024 actual" in home and "Change from 2025" in home
+    latest = max(int(y) for y, b in budget.load_budget()["budgets"].items() if b["published"])
+    assert 'id="county-budget"' in home and f"{latest} county budget, all budgeted funds" in home
+    assert f"{latest-1} adopted" in home and f"{latest-2} actual" in home and f"Change from {latest-1}" in home
     assert "Sheriff" in home and "Personal Services" in home and "Receipts" in home
 
 

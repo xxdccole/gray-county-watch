@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: gcw-site-publish
@@ -22,6 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -39,6 +41,9 @@ jobs:
         run: python scripts/budget.py --verify --check
 
       - name: Commit updates
+        env:
+          GH_TOKEN: ${{ secrets.GCW_PUBLISH_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,5 +52,5 @@ jobs:
             echo "No changes"
           else
             git commit -m "Rebuild site after meetings pass"
-            git push
+            git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
           fi

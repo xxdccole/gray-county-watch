@@ -1,12 +1,14 @@
 name: Check county budget filings
 on:
+  schedule:
+    - cron: "47 12 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: gcw-budget-monitor
+  group: gcw-site-publish
   cancel-in-progress: false
 
 jobs:
@@ -22,14 +24,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install verification tools
-        run: pip install -r requirements.txt pytest
-      - name: Compare every warrant table with PDF rows
-        run: python scripts/budget.py --verify --check
-      - name: Run financial regression tests
-        run: python -m pytest tests/test_budget*.py -q
-      - name: Check public Kansas filings
-        if: ${{ !cancelled() }}
-        run: python scripts/monitor_budgets.py
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y poppler-utils
+          pip install -r requirements.txt pytest
+      - name: Prepare new state filings in the temporary checkout
+        run: python scripts/monitor_budgets.py --prepare-new
       - name: Retain new documents for review
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -38,20 +38,56 @@ jobs:
           path: _cache/budget-candidates/
           if-no-files-found: ignore
           retention-days: 30
-      - name: Verify published data and tracker
+      - name: Reconcile, rebuild and test before publishing
+        run: |
+          python scripts/budget.py --verify
+          python scripts/build.py
+          python scripts/check_site.py
+          python -m pytest tests/test_budget*.py -q
+          node tests/budget-worker.mjs
+      - name: Publish verified changes only
+        env:
+          GH_TOKEN: ${{ secrets.GCW_PUBLISH_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git add data/budget*.json docs/budgets text/budgets budget index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git add -u
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish verified Gray County budget updates"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
+      - name: Verify the live budget and data
         run: |
           python - <<'PY'
           from pathlib import Path
+          from time import monotonic, sleep, time_ns
+          from urllib.error import URLError
           from urllib.request import urlopen
-          from time import time_ns
-          for path in ("budget/index.html", "data/budget.json", "data/budget-review.json"):
-              with urlopen(f"https://xxdccole.github.io/gray-county-watch/{path}?check={time_ns()}", timeout=30) as response:
-                  if response.read() != Path(path).read_bytes():
-                      raise SystemExit(f"Published {path} differs from this revision")
+
+          base = "https://xxdccole.github.io/gray-county-watch/"
+          expected = {path: Path(path).read_bytes()
+                      for path in ("budget/index.html", "data/budget.json", "data/budget-review.json")}
+          deadline = monotonic() + 600
+          pending = dict(expected)
+          while pending and monotonic() < deadline:
+              for path in list(pending):
+                  try:
+                      with urlopen(f"{base}{path}?county-check={time_ns()}", timeout=10) as response:
+                          if response.read() == expected[path]:
+                              del pending[path]
+                  except (URLError, TimeoutError):
+                      pass
+              if pending:
+                  sleep(15)
+          if pending:
+              raise SystemExit("GitHub Pages did not serve the expected files: " + ", ".join(pending))
+          print("Verified the live budget and financial data.")
           PY
       - name: Signal budget monitor result
         if: always()
         env:
           HEALTHCHECK_URL: ${{ secrets.GCW_BUDGET_HEALTHCHECK_URL }}
           RESULT: ${{ job.status }}
-        run: python scripts/report_refresh_status.py
+        run: |
+          if [ -n "$HEALTHCHECK_URL" ]; then python scripts/report_refresh_status.py; fi

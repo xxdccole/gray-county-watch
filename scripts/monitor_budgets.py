@@ -1,5 +1,7 @@
 """Discover Gray County filings without overwriting a reviewed document."""
 import hashlib
+import subprocess
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -53,11 +55,81 @@ def county_link(html, year):
     raise ValueError("No unique county filing. Review directory before proceeding.")
 
 
-def monitor(sources, get=fetch, cache=CACHE):
+def discover(year, get):
+    index = BASE + "/offices/accounts-reports/local-government/municipal-services/municipal-budgets"
+    def links(page, pattern):
+        html = BeautifulSoup(get(page), "html.parser")
+        return {BASE + "/browse/files/categories/" + a["href"].split("/")[-1]
+                for a in html.select("a[href]") if re.fullmatch(pattern, a.get_text(" ", strip=True), re.I)
+                and re.search(r"/categories/[0-9a-f]{32}$", a["href"])}
+    years = links(index, r"Municipal Budgets.* - " + year)
+    if not years:
+        if not links(index, r"Municipal Budgets.* - " + str(int(year)-1)):
+            raise ValueError("Cannot recognize the Kansas annual index")
+        return None
+    if len(years) != 1:
+        raise ValueError("Ambiguous state year directory")
+    counties = links(years.pop(), "Gray County " + year)
+    if len(counties) != 1:
+        raise ValueError("Gray County filing directory not yet identifiable")
+    return counties.pop()
+
+
+def validate_new(year, text, cfg):
+    import budget
+    first = text.split("\f")[0]
+    if not (re.search(r"Gray\s+County", first, re.I)
+            and re.search(year + r"\s+Adopted\s+Budget", first, re.I)
+            and re.search(r"CERTIFICATE", re.sub(r"\s", "", first), re.I)):
+        raise ValueError("County, certificate or adoption year needs review")
+    pages = budget.parse_fund_pages(text, cfg)
+    cert = budget.parse_certificate(first, cfg, pages)
+    if not (cert["authority_checksum"] and cert["ad_valorem_checksum"]
+            and cert["total_authority"] and cert["total_ad_valorem"] and not cert["notes"]):
+        raise ValueError("Certificate authority or levy requires review")
+    if set(cert["funds"]) != set(pages) or not pages:
+        raise ValueError("Certificate and fund roster differ")
+    for name, row in cert["funds"].items():
+        fp = pages[name]
+        if fp["actual_year"] != int(year)-2 or fp["total_expenditures"][2] != row["authority"]:
+            raise ValueError(f"Fund reconciliation failed for {name}")
+    return cert["total_ad_valorem"]
+
+
+def prepare(year, dest, sources):
+    import budget
+    if int(year) != int(max(sources)) + 1:
+        raise ValueError("Revised or out-of-sequence document needs review")
+    pdf = (dest / "adopted-budget.pdf").read_bytes()
+    meta = json.loads((dest / "source.json").read_text(encoding="utf-8"))
+    if hashlib.sha256(pdf).hexdigest() != meta["sha256"]:
+        raise ValueError("Candidate hash mismatch")
+    text = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", "-", "-"],
+                          input=pdf, check=True, capture_output=True, timeout=90).stdout.replace(b"\r\n", b"\n")
+    levy = validate_new(year, text.decode("utf-8"), budget.load_funds())
+    meta.update(retrieved=date.today().isoformat(), text_sha256=hashlib.sha256(text).hexdigest(),
+                certificate_levy=levy)
+    for folder, ext, body in [("docs", "pdf", pdf), ("text", "txt", text)]:
+        target = ROOT / folder / "budgets" / year / ("adopted-budget." + ext)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as out:
+            out.write(body)
+    sources[year] = meta
+    (ROOT / "data/budget-sources.json").write_bytes((json.dumps(sources, indent=1) + "\n").encode())
+    print(year, "ready for reconciliation in the temporary workflow checkout")
+
+
+def monitor(sources, get=fetch, cache=CACHE, *, auto=False):
     errors = []
     directories = {year: BASE + "/browse/files/categories/" + item["page"].rstrip("/").split("/")[-1]
                    for year, item in sources.items()}
     directories.update({y: url for y, url in PENDING.items() if y not in directories})
+    pending = []
+    if auto:
+        year = str(int(max(sources)) + 1)
+        directory = discover(year, get)
+        if directory:
+            directories[year] = directory
     for year, page in sorted(directories.items()):
         try:
             item = county_link(get(page), year)
@@ -80,16 +152,20 @@ def monitor(sources, get=fetch, cache=CACHE):
             (dest / "adopted-budget.pdf").write_bytes(pdf)
             (dest / "source.json").write_text(json.dumps(dict(label=label, url=url, page=page,
                 sha256=digest, bytes=len(pdf)), indent=2), encoding="utf-8")
-            errors.append(f"{year}: new or revised filing staged for certificate review")
+            if auto and not old:
+                pending.append((year, dest))
+            else:
+                errors.append(f"{year}: new or revised filing staged for certificate review")
         except (OSError, ValueError, KeyError) as exc:
             errors.append(f"{year}: {exc}")
-    if max(directories) in sources:
-        errors.append("Register the following state filing directory for the next budget cycle")
+    if not errors:
+        for year, dest in pending:
+            prepare(year, dest, sources)
     return errors
 
 
 if __name__ == "__main__":
-    issues = monitor(json.loads((ROOT / "data/budget-sources.json").read_text(encoding="utf-8")))
+    issues = monitor(json.loads((ROOT / "data/budget-sources.json").read_text(encoding="utf-8")), auto="--prepare-new" in sys.argv)
     for issue in issues:
         print("::error::" + issue)
     sys.exit(bool(issues))
