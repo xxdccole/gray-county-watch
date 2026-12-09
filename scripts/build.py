@@ -589,23 +589,48 @@ def build_resolutions_page(meetings: list[dict], config: dict, index: dict) -> N
     ))
 
 
+def archive_quarter(date: str) -> str:
+    return f"{date[:4]}-Q{(int(date[5:7]) - 1) // 3 + 1}"
+
+
 def build_index(meetings: list[dict], config: dict) -> None:
     archive = held_archive_meetings(meetings)
     years = sorted({m["date"][:4] for m in archive}, reverse=True)
-    rows = []
+    quarter_rows: dict[str, list[str]] = defaultdict(list)
     for m in archive:
         href = public_url(meeting_page_path(m).replace("index.html", ""), config)
         search = " ".join(filter(None, [
             m.get("title"), m["date"], m.get("body"),
             (m.get("summary") or {}).get("short"),
         ]))
-        rows.append(
+        quarter_rows[archive_quarter(m["date"])].append(
             f'<tr data-meeting-row data-year="{escape(m["date"][:4])}" data-body="{escape(m.get("body") or "bocc")}" data-search="{escape(search)}">'
             f'<td>{escape(m["date"])}</td><td>{body_label(m)}</td>'
             f'<td><a href="{escape(href)}">{escape(m.get("title") or "Meeting")}</a></td>'
             f'<td>{doc_links(m, config)}</td></tr>'
         )
-    year_opts = "".join(f'<option value="{y}">{y}</option>' for y in years)
+    periods = sorted(quarter_rows, reverse=True)
+    latest = periods[0] if periods else ""
+    rows = quarter_rows.get(latest, [])
+    ranges = ("Jan–Mar", "Apr–Jun", "Jul–Sep", "Oct–Dec")
+
+    def period_option(key: str, label: str, items: list[str]) -> str:
+        rel = f"data/meeting-archive/{key}.json"
+        payload = json.dumps({"period": key, "rows": "".join(items)}, ensure_ascii=False)
+        write(ROOT / rel, payload)
+        version = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:10]
+        url = public_url(rel, config) + "?v=" + version
+        selected = " selected" if key == latest else ""
+        return (f'<option value="{escape(key)}" data-url="{escape(url)}"{selected}>'
+                f'{escape(label)} ({len(items)})</option>')
+
+    period_opts = "".join(
+        period_option(key, f"{key[:4]} — {key[-2:]} ({ranges[int(key[-1]) - 1]})", quarter_rows[key])
+        for key in periods
+    )
+    if periods:
+        period_opts += period_option("all", "All quarters (full archive)",
+                                    [row for key in periods for row in quarter_rows[key]])
     follow = follow_link(config)
     follow_btn = (
         f'<a class="btn secondary" href="{escape(follow["url"])}" rel="me external">'
@@ -640,14 +665,18 @@ def build_index(meetings: list[dict], config: dict) -> None:
       <h2>Meeting archive</h2>
       <p class="muted">Held meetings through {escape(long_date(TODAY))}. Upcoming meetings are listed on the <a href="{escape(public_url('schedule/', config))}">schedule page</a> only.</p>
       <div class="filters">
-        <input type="search" data-filter-q placeholder="Search titles and summaries" aria-label="Search meetings">
-        <select data-filter-year aria-label="Year"><option value="">All years</option>{year_opts}</select>
+        <select data-filter-period data-default-period="{escape(latest)}" aria-label="Meeting quarter">{period_opts}</select>
+        <input type="search" data-filter-q placeholder="Search selected period" aria-label="Search meetings in selected period">
         <select data-filter-body aria-label="Body"><option value="">All bodies</option><option value="bocc">County Commission</option><option value="pz">Planning &amp; Zoning</option></select>
       </div>
+      <p class="muted">Choose a quarter to load its meetings, or All quarters to search the full archive.</p>
+      <noscript><p>To browse older meetings without JavaScript, use the Year index above.</p></noscript>
+      <p class="muted" data-archive-status role="status"></p>
+      <button type="button" class="btn secondary" data-archive-retry hidden>Retry loading meetings</button>
       <p class="muted" data-empty hidden>No meetings match those filters.</p>
-      <table>
+      <table data-archive-table>
         <thead><tr><th>Date</th><th>Body</th><th>Meeting</th><th>Documents</th></tr></thead>
-        <tbody>
+        <tbody data-archive-rows>
           {''.join(rows)}
         </tbody>
       </table>
@@ -877,6 +906,10 @@ def prune() -> int:
                 removed += 1
                 if not any(path.parent.iterdir()):
                     path.parent.rmdir()
+    for path in (ROOT / "data" / "meeting-archive").glob("*.json"):
+        if rel_posix(path) not in OUTPUTS:
+            path.unlink()
+            removed += 1
     return removed
 
 
