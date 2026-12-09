@@ -430,6 +430,37 @@ def test_minutes_listing_hides_future_and_pins_index(site):
         assert not years_2027.exists()
 
 
+def test_meeting_archive_loads_latest_quarter_only(site):
+    from collections import Counter
+
+    home = (site / "index.html").read_text(encoding="utf-8")
+    expected = json.loads(py(site, """import json
+from build import published_meetings, held_archive_meetings, archive_quarter
+print(json.dumps([(archive_quarter(m["date"]), m["date"]) for m in held_archive_meetings(published_meetings())]))
+"""))
+    row_dates = lambda html: re.findall(r"<tr data-meeting-row[^>]*>\s*<td>(\d{4}-\d{2}-\d{2})</td>", html)
+    periods = sorted({p for p, _ in expected}, reverse=True)
+    latest = periods[0]
+    assert f'data-default-period="{latest}"' in home
+    assert row_dates(home) == [d for p, d in expected if p == latest]
+    assert len(row_dates(home)) < len(expected), "historical rows must not be embedded"
+    archive = site / "data/meeting-archive"
+    assert {p.stem for p in archive.glob("*.json")} == set(periods) | {"all"}
+    for p in periods:
+        payload = json.loads((archive / f"{p}.json").read_text(encoding="utf-8"))
+        assert payload["period"] == p
+        assert row_dates(payload["rows"]) == [d for k, d in expected if k == p]
+        assert f'data/meeting-archive/{p}.json?v=' in home
+    all_payload = json.loads((archive / "all.json").read_text(encoding="utf-8"))
+    assert all_payload["period"] == "all"
+    assert Counter(row_dates(all_payload["rows"])) == Counter(d for _, d in expected)
+    assert 'value="all"' in home and 'All quarters (full archive)' in home
+    stale = archive / "1900-Q1.json"
+    stale.write_text("{}", encoding="utf-8")
+    assert run(site, "build.py").returncode == 0
+    assert not stale.exists()
+
+
 def test_hero_banner_shows_full_cover(site):
     css = (site / "css/style.css").read_text(encoding="utf-8")
     # The live crop was max-height + object-fit:cover; the full 2033x774 cover must show.
