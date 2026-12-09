@@ -672,7 +672,7 @@ def build_index(meetings: list[dict], config: dict) -> None:
       <p class="muted">Choose a quarter to load its meetings, or All quarters to search the full archive.</p>
       <noscript><p>To browse older meetings without JavaScript, use the Year index above.</p></noscript>
       <p class="muted" data-archive-status role="status"></p>
-      <button type="button" class="btn secondary" data-archive-retry hidden>Retry loading meetings</button>
+      <button type="button" data-archive-retry hidden>Retry loading meetings</button>
       <p class="muted" data-empty hidden>No meetings match those filters.</p>
       <table data-archive-table>
         <thead><tr><th>Date</th><th>Body</th><th>Meeting</th><th>Documents</th></tr></thead>
