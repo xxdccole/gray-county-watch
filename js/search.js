@@ -1,101 +1,74 @@
-(function (document) {
-  const input = document.querySelector("[data-filter-q]");
-  const yearFilter = document.querySelector("[data-filter-year]");
-  const bodyFilter = document.querySelector("[data-filter-body]");
-  const rows = Array.from(document.querySelectorAll("[data-meeting-row]"));
+(function (document, fetch) {
+  const period = document.querySelector("[data-filter-period]");
+  const tbody = document.querySelector("[data-archive-rows]");
+  if (!period || !tbody) return;
+  const query = document.querySelector("[data-filter-q]");
+  const body = document.querySelector("[data-filter-body]");
+  const status = document.querySelector("[data-archive-status]");
   const empty = document.querySelector("[data-empty]");
-  if (!rows.length) return;
-  const table = rows[0].closest("table");
-  const header = table && table.querySelector("thead");
-  if (!header || !rows.every(row => row.closest("table") === table)) return;
-
-  const months = ["January–March", "April–June", "July–September", "October–December"];
-  const records = rows.map(row => {
-    const date = row.cells[0].textContent.trim();
-    const match = /^(\d{4})-(0[1-9]|1[0-2])-\d{2}$/.exec(date);
-    return match && {row, date, year: match[1], quarter: Math.ceil(Number(match[2]) / 3)};
-  });
-  // Leave the original table intact if an unexpected row format is encountered.
-  if (records.some(record => !record)) return;
-  records.sort((a, b) => b.date.localeCompare(a.date));
-  const archive = document.createElement("div");
-  archive.setAttribute("data-quarter-archive", "");
-  const status = document.createElement("p");
-  status.className = "muted";
-  status.setAttribute("role", "status");
-  const years = new Map();
-  const quarters = new Map();
-  function section(parent, label) {
-    const details = document.createElement("details");
-    const summary = document.createElement("summary");
-    summary.style.cssText = "cursor:pointer;font-weight:600;padding:.65rem .25rem";
-    details.style.cssText = "margin-bottom:.35rem;border-bottom:1px solid var(--line)";
-    summary.textContent = label;
-    details.appendChild(summary);
-    parent.appendChild(details);
-    return {details, summary, label, records: []};
+  const retry = document.querySelector("[data-archive-retry]");
+  const table = document.querySelector("[data-archive-table]");
+  const latest = period.getAttribute("data-default-period");
+  const cache = new Map([[latest, tbody.innerHTML]]);
+  let loaded = latest;
+  let request = 0;
+  function filter() {
+    if (loaded !== period.value) return;
+    const q = (query.value || "").toLowerCase().trim();
+    const b = body.value;
+    let count = 0;
+    const rows = Array.from(tbody.querySelectorAll("[data-meeting-row]"));
+    for (const row of rows) {
+      const matches = (!b || row.getAttribute("data-body") === b)
+        && (!q || (row.getAttribute("data-search") || "").toLowerCase().includes(q));
+      row.hidden = !matches;
+      if (matches) count++;
+    }
+    empty.hidden = count !== 0;
+    status.textContent = `${count} of ${rows.length} meetings in selected period`;
+    table.setAttribute("aria-busy", "false");
   }
-  for (const record of records) {
-    let y = years.get(record.year);
-    if (!y) {
-      y = section(archive, record.year);
-      y.details.setAttribute("data-archive-year", record.year);
-      years.set(record.year, y);
-    }
-    const key = `${record.year}-Q${record.quarter}`;
-    let q = quarters.get(key);
-    if (!q) {
-      q = section(y.details, `${record.year} — Q${record.quarter} (${months[record.quarter - 1]})`);
-      q.details.setAttribute("data-archive-quarter", key);
-      const groupTable = table.cloneNode(false);
-      groupTable.removeAttribute("id");
-      groupTable.setAttribute("aria-label", q.label);
-      groupTable.appendChild(header.cloneNode(true));
-      q.tbody = document.createElement("tbody");
-      groupTable.appendChild(q.tbody);
-      q.details.appendChild(groupTable);
-      quarters.set(key, q);
-    }
-    q.tbody.appendChild(record.row);
-    q.records.push(record);
-    y.records.push(record);
+  function show(key, html) {
+    tbody.innerHTML = html;
+    loaded = key;
+    retry.hidden = true;
+    filter();
   }
-  table.replaceWith(status, archive);
-  const allSections = [...years.values(), ...quarters.values()];
-  years.values().next().value.details.open = true;
-  quarters.values().next().value.details.open = true;
-  let wasFiltering = false;
-  let previousOpen = new Map();
-  function apply() {
-    const query = (input && input.value || "").toLowerCase().trim();
-    const year = yearFilter && yearFilter.value;
-    const body = bodyFilter && bodyFilter.value;
-    const filtering = Boolean(query || year || body);
-    if (filtering && !wasFiltering) {
-      previousOpen = new Map(allSections.map(s => [s, s.details.open]));
+  async function load() {
+    const key = period.value;
+    const ticket = ++request;
+    retry.hidden = true;
+    if (cache.has(key)) {
+      show(key, cache.get(key));
+      return;
     }
-    let matched = 0;
-    for (const {row} of records) {
-      const hay = (row.getAttribute("data-search") || "").toLowerCase();
-      const on = (!year || row.getAttribute("data-year") === year)
-        && (!body || row.getAttribute("data-body") === body)
-        && (!query || hay.includes(query));
-      row.hidden = !on;
-      if (on) matched++;
+    loaded = null;
+    tbody.innerHTML = "";
+    empty.hidden = true;
+    table.setAttribute("aria-busy", "true");
+    status.textContent = "Loading selected meetings…";
+    try {
+      const option = period.options[period.selectedIndex];
+      const url = option && option.getAttribute("data-url");
+      if (!url) throw new Error("Missing period URL");
+      const response = await fetch(url, {credentials: "same-origin"});
+      if (!response.ok) throw new Error("Request failed");
+      const data = await response.json();
+      if (data.period !== key || typeof data.rows !== "string") throw new Error("Invalid archive response");
+      cache.set(key, data.rows);
+      if (ticket === request && key === period.value) show(key, data.rows);
+    } catch (error) {
+      if (ticket !== request || key !== period.value) return;
+      table.setAttribute("aria-busy", "false");
+      status.textContent = "Unable to load this period. Please retry.";
+      retry.hidden = false;
     }
-    for (const s of allSections) {
-      const count = s.records.filter(r => !r.row.hidden).length;
-      s.summary.textContent = `${s.label} — ${count} ${count === 1 ? "meeting" : "meetings"}`;
-      s.details.hidden = count === 0;
-      if (filtering) s.details.open = count > 0;
-      else if (wasFiltering) s.details.open = previousOpen.get(s) || false;
-    }
-    status.textContent = `${matched} ${filtering ? "matching " : "archived "}${matched === 1 ? "meeting" : "meetings"}`;
-    status.hidden = matched === 0;
-    if (empty) empty.hidden = matched > 0;
-    wasFiltering = filtering;
   }
-  [input, yearFilter, bodyFilter].forEach(el => el && el.addEventListener("input", apply));
-  [yearFilter, bodyFilter].forEach(el => el && el.addEventListener("change", apply));
-  apply();
-})(document);
+  period.addEventListener("change", load);
+  query.addEventListener("input", filter);
+  body.addEventListener("change", filter);
+  retry.addEventListener("click", load);
+  // Keep the embedded quarter on every fresh visit, including browser form restoration.
+  period.value = latest;
+  filter();
+})(document, window.fetch.bind(window));
