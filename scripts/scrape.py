@@ -25,6 +25,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import context_scrape
 from common import (  # noqa: E402
     CACHE, DATA, ROOT, TZ, load_config, load_meetings, meeting_id, parse_hhmm,
     pz_schedule, refresh_pz, save_meetings, save_schedule, store_document,
@@ -192,7 +193,31 @@ async def open_browser():
     return pw, browser, context, page
 
 
-async def goto(page, url: str) -> str:
+COUNTY_HOSTS = {"www.grayco.org", "grayco.org"}
+
+
+async def goto(page, url: str, *, recent=False) -> str:
+    def valid(html):
+        return html.strip() and not is_challenge("", html) and (not recent or parse_listing(html, "recent"))
+
+    try:
+        if page is None:
+            raise CloudflareBlocked("County browser unavailable")
+        html = await browser_listing(page, url)
+        if context_scrape.configured() and not valid(html):
+            raise RuntimeError("Empty county listing")
+        return html
+    except Exception:
+        recovered = await asyncio.to_thread(context_scrape.recover, url, COUNTY_HOSTS,
+                                            rendered=True, cap=10 * 1024 * 1024)
+        if recovered:
+            html = recovered[3].decode()
+            if valid(html):
+                return html
+        raise
+
+
+async def browser_listing(page, url: str) -> str:
     response = await page.goto(url, wait_until="domcontentloaded", timeout=60000)
     try:
         await page.wait_for_load_state("networkidle", timeout=15000)
@@ -243,12 +268,14 @@ async def main_async(args) -> int:
         pw, browser, context, page = await open_browser()
     except Exception as exc:
         print(f"{CLOUDFLARE_TOKEN}: no browser ({exc})", file=sys.stderr)
-        print(CLOUDFLARE_TOKEN)
-        return 2
+        if not context_scrape.configured():
+            print(CLOUDFLARE_TOKEN)
+            return 2
+        pw = browser = page = None
     try:
         upcoming_html = await goto(page, config["sources"]["upcoming"])
         (cache_html / "upcoming.html").write_text(upcoming_html, encoding="utf-8")
-        recent0 = await goto(page, config["sources"]["recent"])
+        recent0 = await goto(page, config["sources"]["recent"], recent=True)
         (cache_html / "recent-p0.html").write_text(recent0, encoding="utf-8")
         pages = pager_pages(recent0, config["sources"]["recent"])
         recents = {0: recent0}
@@ -349,7 +376,7 @@ async def main_async(args) -> int:
                     skipped += 1
             if data is None:
                 err = None
-                for attempt in range(3):
+                for attempt in range(3 if page is not None else 0):
                     try:
                         data = await fetch_pdf(page, doc["source_url"])
                         break
@@ -357,11 +384,19 @@ async def main_async(args) -> int:
                         raise
                     except Exception as exc:
                         err = exc
-                        try:
-                            await goto(page, config["sources"]["recent"])
-                        except CloudflareBlocked:
-                            raise
-                        await asyncio.sleep(1.5)
+                        if attempt < 2:
+                            try:
+                                await browser_listing(page, config["sources"]["recent"])
+                            except Exception:
+                                break
+                            await asyncio.sleep(1.5)
+                if data is None:
+                    recovered = await asyncio.to_thread(context_scrape.recover, doc["source_url"], COUNTY_HOSTS,
+                                                        rendered=False, cap=50 * 1024 * 1024, pdf=True)
+                    if recovered:
+                        data = recovered[3]
+                    elif page is None:
+                        err = "County browser unavailable"
                 if data is None:
                     print(f"FAIL {meeting['date']} {doc['type']} media {doc['media_id']}: {err}", file=sys.stderr)
                     failed += 1
