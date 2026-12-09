@@ -142,6 +142,31 @@ def main() -> None:
     future = [d for d in table_dates if d > today]
     if future:
         errors.append(f"home listing includes future dates {future[:5]}")
+    # Enforce lazy archive partitioning at publication, not just in tests.
+    from build import archive_quarter, held_archive_meetings, published_meetings
+    expected = {}
+    for m in held_archive_meetings(published_meetings()):
+        expected.setdefault(archive_quarter(m["date"]), []).append(m["date"])
+    if expected:
+        latest = max(expected)
+        if table_dates != expected[latest] or f'data-default-period="{latest}"' not in index:
+            errors.append("home archive must contain only the newest populated quarter")
+        archive_dir = ROOT / "data" / "meeting-archive"
+        expected_periods = dict(expected)
+        expected_periods["all"] = [d for key in sorted(expected, reverse=True) for d in expected[key]]
+        if {p.stem for p in archive_dir.glob("*.json")} != set(expected_periods):
+            errors.append("quarter archive file set does not match the published meetings")
+        for key, dates in expected_periods.items():
+            path = archive_dir / f"{key}.json"
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                actual = _re.findall(r"<tr data-meeting-row[^>]*>\s*<td>(\d{4}-\d{2}-\d{2})</td>", payload["rows"])
+                if payload["period"] != key or actual != dates:
+                    errors.append(f"{key}: archive rows do not match published meetings")
+                if f"data/meeting-archive/{key}.json?v=" not in index:
+                    errors.append(f"{key}: missing versioned archive filter option")
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                errors.append(f"{key}: invalid archive payload: {exc}")
     if "id=\"indexes\"" not in index and "id='indexes'" not in index:
         errors.append("home page missing pinned Index block")
     if "topics/" not in index or "resolutions/" not in index:
