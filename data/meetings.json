@@ -483,18 +483,6 @@
       "documents": {}
     },
     {
-      "id": "pz-2026-12-09",
-      "body": "pz",
-      "date": "2026-12-09",
-      "title": "Planning and Zoning Committee",
-      "time": "18:00",
-      "source_url": "https://www.grayco.org/planning-zoning",
-      "location": "300 S. Main Street, Cimarron, KS 67835",
-      "status": "tentative",
-      "schedule_note": "Tentative. This date is generated from the published monthly rule on grayco.org/planning-zoning and has not been confirmed by a county posting. Individual meetings may be cancelled; confirm with the Zoning Administrator.",
-      "documents": {}
-    },
-    {
       "id": "bocc-2026-12-01",
       "body": "bocc",
       "date": "2026-12-01",
@@ -9198,5 +9186,5 @@
       }
     }
   ],
-  "updated": "2026-12-05T22:06:10-06:00"
+  "updated": "2026-12-10T05:38:51-06:00"
 }

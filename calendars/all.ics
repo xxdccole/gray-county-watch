@@ -633,24 +633,6 @@ STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
-UID:pz-2026-12-09@xxdccole.github.io
-DTSTAMP:20261129T182803Z
-DTSTART;TZID=America/Chicago:20261209T180000
-DTEND;TZID=America/Chicago:20261209T200000
-SUMMARY:Tentative: Gray County Planning & Zoning — 2026-12-09
-LOCATION:300 S. Main Street\, Cimarron\, KS 67835
-DESCRIPTION:Tentative: Gray County Planning & Zoning — 2026-12-09\nhttps:
- //xxdccole.github.io/gray-county-watch/meetings/pz/2026-12-09/\nTentative.
-  This date is generated from the published monthly rule on grayco.org/plan
- ning-zoning and has not been confirmed by a county posting. Individual mee
- tings may be cancelled\; confirm with the Zoning Administrator.\nCounty pa
- ge: https://www.grayco.org/planning-zoning
-URL:https://xxdccole.github.io/gray-county-watch/meetings/pz/2026-12-09/
-SEQUENCE:0
-STATUS:TENTATIVE
-TRANSP:OPAQUE
-END:VEVENT
-BEGIN:VEVENT
 UID:bocc-2026-12-01@xxdccole.github.io
 DTSTAMP:20261206T040614Z
 DTSTART;TZID=America/Chicago:20261201T090000
