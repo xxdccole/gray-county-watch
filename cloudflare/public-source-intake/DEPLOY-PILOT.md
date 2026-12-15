@@ -1,6 +1,28 @@
 # Authorized Cloudflare pilot deployment — separate session handoff
 
-The account owner authenticated in another browser. The deployment browser cannot reuse that session. This is a safe alternative to repeated interactive sign-in; it requires one-time owner setup through Cloudflare and GitHub and does not disclose a token to ChatGPT. No pilot is currently deployed.
+**Prefer the existing Stepwise/GCW Wrangler login on the owner's Windows PC.** No new API token or GitHub deployment environment is necessary for that route. The cloud workspace cannot access the owner's local credential store. No pilot is currently deployed.
+
+## Preferred: existing local deployment
+
+Use a fresh checkout on the same PC and Windows user account that deployed Stepwise. Verify the intended account ID in the Cloudflare dashboard and replace the placeholder (not a secret):
+
+```powershell
+git clone --branch feature/shared-kdot-public-intake --single-branch https://github.com/xxdccole/gray-county-watch.git gcw-kdot-pilot-local
+cd gcw-kdot-pilot-local
+node .\cloudflare\public-source-intake\deploy-pilot-local.mjs --account <ACCOUNT_ID>
+```
+
+This is a read-only/preflight command: it runs Node tests, checks the existing Wrangler identity against the specific account, performs a dry-run, and checks R2 and Worker availability. It installs/uses the pinned Wrangler release through npx without requesting a new credential. If it succeeds, the same command with `--apply` creates the isolated R2 Standard bucket and deploys the pilot Worker. It refuses to overwrite an existing pilot bucket or Worker; it aborts on ambiguity, account conflict, R2 unavailability, invalid configuration, or a failed build. It never enables a cron or public route or creates a token. Do not activate billing, accept terms or grant broader access if preflight fails; inspect and resolve on the owner PC first. If authentication has expired, use the normal local Wrangler sign-in instead of sharing credentials. After apply, verify private bindings/routes in the dashboard, set the separate pilot Healthchecks secret if available, and use the live acceptance checks in README Gate 2.
+
+```powershell
+node .\cloudflare\public-source-intake\deploy-pilot-local.mjs --account <ACCOUNT_ID> --apply
+```
+
+The local bootstrap wrapper is unit-tested with fake CLI responses, not verified against the owner's local Wrangler login, account or live Cloudflare R2. If any step fails, stop; do not blindly rerun a partial deployment. No production schedule or data publication is authorized by this script.
+
+## Alternative: scoped GitHub deployment environment
+
+Use this only if the owner prefers CI credentials instead of the existing local login. The original secure setup below is unchanged. It requires one-time owner setup through Cloudflare and GitHub and does not disclose a token to ChatGPT.
 
 ## Owner setup (only in the intended existing Cloudflare account)
 
