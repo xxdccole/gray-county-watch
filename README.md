@@ -39,6 +39,8 @@ Public contact is `graycountywatch@protonmail.com`. The Gray County Watch Facebo
 
 Logo, cover, default Open Graph image, and selected Facebook graphics are committed under `img/`. Rebuild them from the private source assets with `python scripts/prepare_images.py` (those originals are not in this repo).
 
+The [developer claim reader](DEVELOPER-CLAIMS.md) can prepare a private review inbox from authorized public developer Pages. It runs separately from the homepage feed and cannot publish posts or conclusions.
+
 ## Adding documents
 
 Put a file in `inbox/incoming/` (naming is described in [inbox/README.md](inbox/README.md)), then run the one-shot updater (or the individual scripts it wraps):
