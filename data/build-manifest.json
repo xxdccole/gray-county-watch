@@ -1,5 +1,5 @@
 {
- "inputs": "5b1b78916b36b28ac8ce024261565e996609547940ab8ed3a873501b8cf07cc0",
+ "inputs": "da4292949856dc7db057067c17c497d25b5f7be16aa8496f1ae97cc33f058162",
  "outputs": {
   "about/index.html": "319872e98ae870d052e662745ab605f67c7fbd76f9672bc4999d3ae8ca925a4a",
   "book/2018/index.html": "3474e19c6844474fe6893b09bf9b2b7c2f08b506b539602b55a44cbf25edaeae",
@@ -12,7 +12,7 @@
   "book/2025/index.html": "e1d82ae2fba2cfcecd52c0cf7d4ffb887a7051d74e72552a3ed66fb4ac865d3d",
   "book/2026/index.html": "7c69a8207100eaadc205700e92adc39d8ef00dc70c23b9eda4f58cb7c8d150f3",
   "book/all/index.html": "34e5c237f49bd081dc54ac209676fd608294e2ede34c3bdaec9a202f8f19a8c2",
-  "book/index.html": "1feb615d888b05e4af5613f616874e6189f2a22bcf94b2d3c862553cdea67054",
+  "book/index.html": "dc6df3938eae3039423cbc29c9a7a464739187f15bbb674af8903d8647027028",
   "budget/actions/index.html": "2fbb9af09860d3327cf61d7d2663f7e80cd8cec664584d9340b49116728a83f6",
   "budget/index.html": "10b709f3dfa2977287ec7f673e82c94ca08230c05d3d8e8bc13cdd78ab9133c1",
   "calendars/all.ics": "ca6d263ada74b78fd539d4daf3db0409474338c6c75fd9161ee578a243366fdd",
@@ -54,11 +54,11 @@
   "data/meeting-archive/2026-Q1.json": "ad6cdf8a825a9dc2073fd4d62b865c2a9820a1cd92a1e7c26c8695ad50988cbd",
   "data/meeting-archive/2026-Q2.json": "1a241b274b7bc84f74d68d1a84c78d38a30b4992919fd5e8fb19290529918def",
   "data/meeting-archive/2026-Q3.json": "6e1509fcc4784123acf89e32fda83a653f4083d526ad0a5ee58f5d088742c8c3",
-  "data/meeting-archive/2026-Q4.json": "f89285f1483500f51ba51a9c5a18b6422d01f9303274696b04f2f5ff16843710",
-  "data/meeting-archive/all.json": "7b6e5bb00992940ea7922fd2e83f0d5400250c774c574e2afef827748ace550c",
+  "data/meeting-archive/2026-Q4.json": "3101c3f5c7eae5014186513e7035f6fa24ad87b49fa77bbc5bb8a932c22f086e",
+  "data/meeting-archive/all.json": "2ed2b42f9c0e4a74fcf5decfd973e960d4bcd88097b1ff55de2822d8b00b8d46",
   "directory/index.html": "2d1e7efee0b8ced54d4b5ccbc3dc559abf4dc3f56d55acacb7bb364f4cc9989a",
   "feed.xml": "7b919f6a5edd000e0b3b5ea88ae8a2ff6dd2df5dac7297761012c88830ce9d2e",
-  "index.html": "cce268316b16c61bbafa6fe8626b320cdf2f743eef7ca51cf32541073988e531",
+  "index.html": "afe7c4ffbb1e3a580bba69d6ffbadd744003e6c0925f1b2f6bc9b8e642c0435d",
   "kora/index.html": "9a145c26a876d2f84458f77558e45213e5bbaaf8a292ddee068f000bbb2da119",
   "llms.txt": "8622907e14611ed3afd9b61b7bbc5f0ba5548040adcf8662279cc31575e66c10",
   "meetings/2018-01-08/event.ics": "921659335f6724013d3dba84297fe3ecb476c7722e957bbd99a333ba3d309d83",
@@ -619,6 +619,6 @@
   "years/2023/index.html": "1e3ced2e5867b44862fb0cd0ff324b2685728a73293e5431f7cdffcb0b808720",
   "years/2024/index.html": "e066b16ef3fd01bbd1f589198ca1a881829b18e37f1df8071f3e5246882aa85e",
   "years/2025/index.html": "266992e89d9f6efd21fa373150f06b57032887dc13a95a9aa04c867667fc32f7",
-  "years/2026/index.html": "3b4c706cfff8dce0fe49fbeb8ae402e0bd7826eb19bc6144986bd11022b7ef35"
+  "years/2026/index.html": "1b3b1634fa5b514922def9c9dc70d48069a34065e0d1a66a6b7fc7bc3424973b"
  }
 }
