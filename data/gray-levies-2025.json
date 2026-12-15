@@ -1,0 +1,85 @@
+{
+  "year": 2025,
+  "source": "https://www.grayco.org/media/1596",
+  "title": "Gray County Clerk, Tax Levies for Taxing Units Within Gray County, Kansas, 2025",
+  "reviewed": "2026-12-15",
+  "notes": [
+    "Rates are integer thousandths of a mill. Use only for tax year 2025.",
+    "Page 1 supplies unit membership and printed totals. Page 2 supplies fund and district rates.",
+    "Cimarron City lists codes 001, 501 and 502 together. Unit 043 includes Pawnee Watershed 81 in its components and total despite the shorter heading.",
+    "Unit 052 is withheld because USD 225 Recreation differs between pages. Confirm with the clerk."
+  ],
+  "state": {"Educational Building": 1000, "Institutions Building": 500},
+  "county": {
+    "General": 6435, "Road and Bridge": 26134, "Bridge Special": 0,
+    "Waste Disposal": 1062, "Noxious Weed": 800, "County Health": 456,
+    "Mental Health": 325, "Intellectual Disability": 238, "Conservation District": 209,
+    "Extension Council": 1494, "Historical Society": 176, "Fair": 1370,
+    "Council on Aging": 974, "Ambulance": 3660, "Appraisal": 1259,
+    "Election Direct": 305, "Employee Benefit": 15198
+  },
+  "stateTotal": 1500,
+  "countyTotal": 60095,
+  "combinedTotal": 61595,
+  "townships": {
+    "Cimarron": 4843, "Copeland": 2299, "East Hess": 683, "Foote": 0,
+    "Ingalls": 177, "Logan": 337, "Montezuma": 2407
+  },
+  "cities": {"Cimarron": 52298, "Copeland": 33635, "Ensign": 55019, "Ingalls": 38084, "Montezuma": 15500},
+  "districts": {
+    "L": ["County Library District", 427],
+    "F": ["County Fire District No. 1", 1380],
+    "P": ["Pawnee Watershed No. 81", 2628],
+    "H": ["Hospital District", 3500]
+  },
+  "fundSplits": {
+    "townships": {
+      "Montezuma": {"Library": 2233, "Cemetery": 174}
+    },
+    "cities": {
+      "Cimarron": {"General": 41299, "Library": 10999},
+      "Copeland": {"General": 31746, "Library": 1889},
+      "Ingalls": {"General": 30672, "Bond and interest": 7412}
+    },
+    "recreation": {
+      "371": {"General": 3484, "Employee benefit": 498},
+      "477": {"General": 3498, "Employee benefit": 399}
+    }
+  },
+  "schoolColumns": ["general", "supplemental", "capital outlay", "bond and interest", "school total", "separate recreation district"],
+  "schools": {
+    "102": [20000, 16999, 4482, 4501, 45982, 0],
+    "371": [20000, 20225, 8000, 21240, 69465, 3982],
+    "476": [20000, 19437, 8000, 15342, 62779, 3210],
+    "477": [20000, 23401, 7995, 3950, 55346, 3897]
+  },
+  "unitColumns": ["codes", "township", "city", "USD", "districts", "printed total"],
+  "units": [
+    ["001,501,502", "Cimarron", "Cimarron", "102", "P", 167346],
+    ["002", "Copeland", "Copeland", "476", "", 163518],
+    ["003", "East Hess", "Ensign", "102", "L", 163706],
+    ["004", "Ingalls", "Ingalls", "477", "L", 159526],
+    ["005", "Montezuma", "Montezuma", "371", "H", 156449],
+    ["010", "Foote", "", "102", "LFP", 112012],
+    ["011", "Foote", "", "477", "LFP", 125273],
+    ["012", "Foote", "", "477", "LF", 122645],
+    ["013", "Foote", "", "102", "LF", 109384],
+    ["020", "Logan", "", "477", "LFP", 125610],
+    ["021", "Logan", "", "477", "LF", 122982],
+    ["030", "Ingalls", "", "477", "LF", 122822],
+    ["031", "Ingalls", "", "476", "LF", 129568],
+    ["032", "Ingalls", "", "371", "LFH", 140526],
+    ["040", "Cimarron", "", "477", "LF", 127488],
+    ["041", "Cimarron", "", "477", "LFP", 130116],
+    ["042", "Cimarron", "", "102", "LFP", 116855],
+    ["043", "Cimarron", "", "102", "LFP", 116855],
+    ["044", "Cimarron", "", "102", "LF", 114227],
+    ["050", "East Hess", "", "102", "LF", 110067],
+    ["051", "East Hess", "", "371", "LFH", 141032],
+    ["060", "Montezuma", "", "102", "F", 111364],
+    ["061", "Montezuma", "", "371", "FH", 142329],
+    ["070", "Copeland", "", "371", "LFH", 142648],
+    ["071", "Copeland", "", "477", "LF", 124944],
+    ["072", "Copeland", "", "476", "LF", 131690]
+  ]
+}
