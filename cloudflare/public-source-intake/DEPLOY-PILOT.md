@@ -1,0 +1,20 @@
+# Authorized Cloudflare pilot deployment — separate session handoff
+
+The account owner authenticated in another browser. The deployment browser cannot reuse that session. This is a safe alternative to repeated interactive sign-in; it requires one-time owner setup through Cloudflare and GitHub and does not disclose a token to ChatGPT. No pilot is currently deployed.
+
+## Owner setup (only in the intended existing Cloudflare account)
+
+1. Verify the existing GCW/GRRR Cloudflare projects are visible. Do not grant access to them or change them.
+2. Create the isolated **private** R2 Standard bucket `gcw-public-source-intake-pilot`, only if R2 is already active and no new paid plan/terms are required. Keep public development URLs and custom domains disabled.
+3. Create a blank Worker named `gcw-public-source-intake-pilot`. Remove/disable its public workers.dev route, preview URLs and any schedule. No existing Worker should be modified. If the dashboard does not permit setup without public exposure or billing activation, stop and reassess with owner.
+4. Create a short-lived Cloudflare API token with **Editor only for that specific existing pilot Worker**, plus only the minimum metadata read permission needed by Wrangler for the specific account/bucket binding. Do not grant DNS, zones, existing Workers, account-wide Workers edit/admin, or R2 data edit. If the account cannot issue a per-Worker scoped token or binding requires greater authority, stop; use the account owner's local Wrangler login and pilot config rather than broadening persistent CI access. Cloudflare docs: https://developers.cloudflare.com/workers/authorization/ and https://developers.cloudflare.com/workers/authorization/workers/. The owner provisions the bucket directly; CI won't create or delete buckets.
+5. In GCW repository [GitHub Environments](https://github.com/xxdccole/gray-county-watch/settings/environments), create environment `gcw-kdot-pilot`. Restrict deployment branches to the exact branch `feature/shared-kdot-public-intake`; enable required reviewer/approval protection if available. Store environment secrets `CLOUDFLARE_API_TOKEN` (scoped token) and `CLOUDFLARE_ACCOUNT_ID` (intended account). Do not paste credentials into chat, PRs, files, logs or repository-wide secrets.
+6. Tell the operator that setup is ready. After explicit approval of this one deployment, commit the dedicated `PILOT_DEPLOY_REQUEST.md` marker to the pilot branch. Its addition is the only branch push trigger for this pilot deployment workflow. The marker is intentionally absent at initial PR creation. A new workflow's manual dispatch requires it to exist on the default branch; this branch-only trigger avoids merging the draft prematurely.
+
+## Workflow and after-deployment checks
+
+The pilot job runs offline tests, verifies its dedicated config does not include routes or cron, performs a pinned Wrangler dry-run, then deploys that isolated Worker with scoped environment secrets. The action has read-only GitHub permissions, does not persist checkout credentials, and neither provisions nor deletes resources. No other branch or source change triggers it. Manual dispatch is also restricted to the pilot branch and explicit approval input. UI environment protection is separate from branch/code review and should not be waived if offered.
+
+After success: verify Worker name, binding to the private pilot bucket, no public routes/URLs and no cron. Configure the separate Healthchecks secret only in the pilot Worker. Obtain KDOT confirmation/supported endpoint if automated access is denied. Run a single temporary scheduled event as described in README Gate 2; inspect CPU/runtime, status, archive and alerts; remove temporary schedule. **Do not** enable production or publish mileage until live and semantic acceptance gates pass. Revoke/expire the temporary pilot token after the deployment; no token necessary for scheduled execution.
+
+If any step would involve billing, broader credentials, an existing Worker, or enabling public routes, stop and obtain owner approval.
