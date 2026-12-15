@@ -1,0 +1,56 @@
+name: Deploy isolated KDOT intake pilot
+on:
+  push:
+    branches:
+      - feature/shared-kdot-public-intake
+    paths:
+      - cloudflare/public-source-intake/PILOT_DEPLOY_REQUEST.md
+  workflow_dispatch:
+    inputs:
+      approved:
+        description: 'I have reviewed and explicitly authorize deployment of the isolated pilot only'
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: gcw-kdot-pilot-deployment
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: >-
+      github.ref == 'refs/heads/feature/shared-kdot-public-intake' &&
+      (github.event_name == 'push' || inputs.approved == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: gcw-kdot-pilot
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Review gate and offline tests
+        run: |
+          test -f cloudflare/public-source-intake/PILOT_DEPLOY_REQUEST.md
+          node --test cloudflare/public-source-intake/intake.test.mjs
+          grep -Fx 'name = "gcw-public-source-intake-pilot"' cloudflare/public-source-intake/wrangler.pilot.toml
+          grep -Fx 'bucket_name = "gcw-public-source-intake-pilot"' cloudflare/public-source-intake/wrangler.pilot.toml
+          grep -Fx 'workers_dev = false' cloudflare/public-source-intake/wrangler.pilot.toml
+          grep -Fx 'preview_urls = false' cloudflare/public-source-intake/wrangler.pilot.toml
+          if grep -Eq '^\s*(\[triggers\]|crons\s*=|routes?\s*=)' cloudflare/public-source-intake/wrangler.pilot.toml; then
+            echo 'Unexpected schedule or route in pilot config'; exit 1
+          fi
+      - name: Dry-run pinned Wrangler build
+        run: npx --yes wrangler@4.173.0 deploy --dry-run --config cloudflare/public-source-intake/wrangler.pilot.toml
+      - name: Deploy only the pre-provisioned private pilot
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo 'Missing scoped deployment environment secrets'; exit 1
+          fi
+          npx --yes wrangler@4.173.0 deploy --config cloudflare/public-source-intake/wrangler.pilot.toml
