@@ -74,6 +74,24 @@ python scripts/budget.py --check    # exit 1 if data/budget.json is out of date
 
 See [budget monitoring and recovery](BUDGET-MONITOR.md) for the state filing check, document review, publication checks and activation instructions.
 
+## Development property tax claims
+
+Open [Property tax claims](budget/property-tax/) from the home page or Budget tracker. The public site is static. It runs the worksheet in the browser and never uploads the visitor’s inputs. The automated intake only refreshes the meeting leads. Project findings are dated editorial reviews, separate from the budget ledger.
+
+### Check a claim
+
+1. Select **Check a claim** and choose a document or enter the exact claim with speaker, source, page and date. Download the text brief. Attach it in a new analysis with the original documents. The brief requests the Kansas property tax workflow when available. No model runs on the site.
+2. Confirm parcels, legal entity, asset groups, ownership, project phases, valuation authority, tax units and effective years. Check Kansas law and controlling decisions in force for those years, local rules and resolutions, exemption orders, signed payment terms and any offsets. Distinguish eligibility, approval, billing, collection and distribution. The records links open editable KORA drafts.
+3. The worksheet models a single tax unit, year and treatment. Use assessed dollars before relief and a separate existing-use assessment on the same levy base. Download the scenario and run `python scripts/levy.py gray-county-2025-061.json --detail` for a unit 061 example. To test multiple years, add sourced sheets and asset rows with inclusive year intervals. Use one row per asset and treatment period, repeating the same asset ID only in disjoint years. Keep contributions, PILOTs and reimbursements as separate flows.
+4. Compare the project against continued use and against the same build without relief. Reconcile all recipients and document the difference between nominal taxes and net public receipts. Do not assume an agreement and tax bills stack. Report gaps, alternative treatments and dates for rechecking evidence.
+
+### Maintain the public review
+
+- Edit the dated reviews in `scripts/property_tax.py`. Pin reviewed local PDFs by SHA-256 and page. If the archived copy changes, the site withholds the affected note until someone checks the replacement. Reopen external sources and refresh review dates when findings change. Review and commit generated output with the source changes.
+- `scripts/tax_minutes.py` scans held meeting text for possible leads. It can miss matches and never infers a vote or a payment.
+- `data/gray-levies-2025.json` records the clerk’s 2025 sheet in thousandths of a mill. `scripts/tax_rates.py` reconciles fund, school, district and unit sums. Keep 052 out until the clerk resolves the conflicting recreation entries. Preserve historical rates when adding a new year. Check the actual sheet for every unit and year.
+- Run `python scripts/build.py`, `python scripts/check_site.py` and `python -m pytest tests`. With Node installed, the tests replay 336 browser scenarios through the Decimal calculator, including partial and full exemptions, school capital outlay, missing baselines and separate contributions.
+
 ## How the build stays honest
 
 - The build is deterministic: rebuilding unchanged data changes no files. `data/build-state.json` remembers when each calendar event and feed entry last really changed.

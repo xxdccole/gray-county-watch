@@ -98,6 +98,14 @@ def main() -> None:
     _budget_page = (ROOT / "budget" / "index.html").read_text(encoding="utf-8") if (ROOT / "budget" / "index.html").exists() else ""
     if 'id="county-budget"' not in (ROOT / "index.html").read_text(encoding="utf-8"):
         errors.append("home page missing the County budget section")
+    tax_path = need("budget/property-tax/index.html")
+    tax = tax_path.read_text(encoding="utf-8") if tax_path.is_file() else ""
+    for token in ('id="tax-rates"', 'id="worksheet"', 'id="records"', 'id="meetings"',
+                  'css/property-tax.css?v=', 'js/property-tax.js?v='):
+        if token not in tax:
+            errors.append(f"property tax page missing {token}")
+    if "budget/property-tax/" not in _budget_page or "budget/property-tax/" not in (ROOT / "index.html").read_text(encoding="utf-8"):
+        errors.append("missing property tax link from the home page or budget tracker")
     for token in ("Adopted budget by fund", "Payments approved in minutes", "payroll not included"):
         if token not in _budget_page:
             errors.append(f"budget page missing '{token}'")

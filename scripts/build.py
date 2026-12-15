@@ -26,6 +26,7 @@ from common import (  # noqa: E402
 from icsutil import event_summary, google_template_url, utc_stamp, vcalendar, vevent  # noqa: E402
 from index_minutes import build_indexes  # noqa: E402
 from book import PDF_NAME, build_book  # noqa: E402
+from property_tax import build_property_tax  # noqa: E402
 from budget import budget_home_section, build_budget  # noqa: E402
 from civic import STRIP_MARKER, build_directory, build_kora, related_strip_html, sidebar_html  # noqa: E402
 
@@ -190,8 +191,9 @@ def from_facebook_section(config: dict) -> str:
 
 def html_page(
     config: dict, title: str, body: str, *, description: str, path: str,
-    og_type: str = "website", og_image: str | None = None, banner: str = "",
+    og_type: str = "website", og_image: str | None = None, banner: str = "", page_css: str = "",
 ) -> str:
+    extra_css = f'\n  <link rel="stylesheet" href="{escape(asset_url(page_css, config))}">' if page_css else ""
     url = public_url(path, config)
     image = public_url(og_image or "img/og-default.jpg", config)
     follow = follow_link(config)
@@ -244,7 +246,7 @@ def html_page(
   <meta name="twitter:image" content="{escape(image)}">
 {me_tags}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="{escape(asset_url('css/style.css', config))}">
+  <link rel="stylesheet" href="{escape(asset_url('css/style.css', config))}">{extra_css}
   <link rel="alternate" type="application/atom+xml" href="{escape(public_url('feed.xml', config))}">
 </head>
 <body>{banner}
@@ -479,6 +481,11 @@ def index_pin(config: dict, years: list[str]) -> str:
             <h3>Resolutions and ordinances</h3>
             <p>Resolutions and ordinances recorded in the minutes, with votes when those could be extracted.</p>
             <p><a href="{escape(public_url('resolutions/', config))}">Open the resolutions index</a></p>
+          </article>
+          <article class="index-card">
+            <h3>Development property taxes</h3>
+            <p>Check project estimates against county records and calculate how a levy splits among local taxing bodies.</p>
+            <p><a href="{escape(public_url('budget/property-tax/', config))}">Review property tax claims</a></p>
           </article>
           <article class="index-card">
             <h3>KORA request generator</h3>
@@ -885,6 +892,7 @@ Schedule and calendars: {public_url('schedule/', config)}
 Atom feed: {public_url('feed.xml', config)}
 ICS: {public_url('calendars/bocc.ics', config)}, {public_url('calendars/pz.ics', config)}, {public_url('calendars/all.ics', config)}
 Topic index: {public_url('topics/', config)}
+Development tax claims and historical levy worksheet: {public_url('budget/property-tax/', config)}
 Budget tracker (adopted budgets, payments approved in minutes, dollar actions): {public_url('budget/', config)}
 Budget data (JSON): {public_url('data/budget.json', config)}
 Resolutions index: {public_url('resolutions/', config)}
@@ -943,6 +951,7 @@ def main() -> None:
     build_directory(config, write, html_page)
     build_kora(config, write, html_page)
     BUDGET_PAGES[:] = build_budget(config, write, html_page)
+    BUDGET_PAGES.append(build_property_tax(config, meetings, TODAY, write, html_page))
     build_calendars(meetings, config)
     build_feed_and_sitemap(meetings, config)
     removed = prune()

@@ -107,5 +107,21 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     status.textContent = "Downloaded.";
   });
+  // Only fixed, editable prompts. Never interpolate visitor data from a link.
+  var prompts = {
+    agreements: ["county-clerk", "Development agreements",
+      "Executed contribution, payment in lieu of tax and development agreements for [project], including amendments, exhibits, payment schedules and conditions that change or end payments."],
+    assessment: ["appraiser", "Project assessment records",
+      "Public appraisal records for [project or parcels] for [tax year], showing tax units, classifications, assessed values, exempt amounts and any exemption orders held by this office."],
+    receipts: ["treasurer", "Project receipts and distributions",
+      "Existing receipts and distribution reports for [project or parcels] for [tax year] showing property tax amounts collected, refunds and distributions by taxing body, and any separately recorded contributions."]
+  };
+  var key = new URLSearchParams(window.location.search).get("template");
+  if (Object.prototype.hasOwnProperty.call(prompts, key) && !val("records") && !val("subject")) {
+    var preset = prompts[key];
+    form.elements.recipient.value = preset[0];
+    form.elements.subject.value = preset[1];
+    form.elements.records.value = preset[2];
+  }
   update();
 })();
