@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Run on the same owner PC and profile used by the existing Wrangler deployment.
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { dirname, resolve, join } from 'node:path';
 
 export const PILOT = 'gcw-public-source-intake-pilot';
 export const VERSION = '4.173.0';
@@ -83,18 +83,34 @@ export function runLocalPilot({ account, apply, config, runner, log = console.lo
   log('Verify Worker and bucket in Cloudflare dashboard. Live KDOT access and Healthchecks are NOT yet verified.');
   return { applied: true };
 }
-function makeRunner(account) {
+export function locateWindowsNpx({ execPath = process.execPath, locatedShims = [], exists = existsSync } = {}) {
+  const roots = [dirname(execPath), ...locatedShims.map(p => dirname(p))];
+  for (const root of roots) {
+    const candidate = join(root, 'node_modules', 'npm', 'bin', 'npx-cli.js');
+    if (exists(candidate)) return candidate;
+  }
+  throw new Error('Cannot locate an installed Windows npm npx-cli.js; use the existing Node/npm installation');
+}
+export function makeRunner(account) {
   const env = { ...process.env, CLOUDFLARE_ACCOUNT_ID: account, CI: 'true', WRANGLER_SEND_METRICS: 'false' };
+  let executable = 'npx', prefix = [];
+  if (process.platform === 'win32') {
+    // Resolve the installed npm CLI and invoke Node directly: no cmd.exe or deprecated shell=true.
+    const where = spawnSync(join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'where.exe'), ['npx.cmd'],
+      { encoding: 'utf8', timeout: 10000, windowsHide: true });
+    const paths = where.status === 0 ? (where.stdout || '').split(/\r?\n/).filter(Boolean) : [];
+    prefix = [locateWindowsNpx({ locatedShims: paths })];
+    executable = process.execPath;
+  }
   return (kind, args) => {
-    if (kind === 'test') return spawnSync(process.execPath, ['--test', 'intake.test.mjs', 'deploy-pilot-local.test.mjs'],
-      { cwd: DIR, env, encoding: 'utf8', timeout: 120_000, maxBuffer: 8 * 1024 * 1024 });
+    if (kind === 'test') return spawnSync(process.execPath, ['--test', 'intake.test.mjs', 'deploy-pilot-local.test.mjs', 'pilot-smoke.test.mjs'],
+      { cwd: DIR, env, encoding: 'utf8', timeout: 120_000, maxBuffer: 8 * 1024 * 1024, windowsHide: true });
     if (kind !== 'wrangler') throw new Error('Unknown command class');
-    // Windows npx is a .cmd shim. All CLI arguments are constants or the validated hexadecimal account ID.
-    return spawnSync(process.platform === 'win32' ? 'npx.cmd' : 'npx',
-      ['--yes', 'wrangler@' + VERSION, ...args],
-      { cwd: DIR, env, shell: process.platform === 'win32', encoding: 'utf8', timeout: 240_000, maxBuffer: 8 * 1024 * 1024 });
+    return spawnSync(executable, [...prefix, '--yes', 'wrangler@' + VERSION, ...args],
+      { cwd: DIR, env, shell: false, encoding: 'utf8', timeout: 240_000, maxBuffer: 8 * 1024 * 1024, windowsHide: true });
   };
 }
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const options = parseArgs(process.argv.slice(2));
@@ -105,3 +121,4 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exitCode = 1;
   }
 }
+
