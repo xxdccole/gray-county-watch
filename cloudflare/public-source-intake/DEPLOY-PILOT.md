@@ -1,6 +1,6 @@
 # Authorized Cloudflare pilot deployment — separate session handoff
 
-**Prefer the existing Stepwise/GCW Wrangler login on the owner's Windows PC.** No new API token or GitHub deployment environment is necessary for that route. The cloud workspace cannot access the owner's local credential store. No pilot is currently deployed.
+**Prefer the existing Stepwise/GCW Wrangler login on the owner's Windows PC.** No new API token or GitHub deployment environment is necessary for that route. The cloud workspace cannot access the owner's local credential store. Owner terminal output on December 15 confirms the isolated pilot Worker and R2 bucket were deployed. Live runtime, privacy and KDOT access are still unverified.
 
 ## Preferred: existing local deployment
 
@@ -19,6 +19,21 @@ node .\cloudflare\public-source-intake\deploy-pilot-local.mjs --account <ACCOUNT
 ```
 
 The local bootstrap wrapper is unit-tested with fake CLI responses, not verified against the owner's local Wrangler login, account or live Cloudflare R2. If any step fails, stop; do not blindly rerun a partial deployment. No production schedule or data publication is authorized by this script.
+
+## Next: synthetic-only edge smoke test (existing deployed pilot)
+
+In the original local checkout, update the pilot branch with a fast-forward pull; do not re-run the first-time provisioning command. The updated Worker defaults to **no KDOT access** unless a reviewed, authorized deployment explicitly sets `KDOT_ACCESS_APPROVED = "true"`. A smoke invocation takes priority and is limited to a unique synthetic receipt and fixture in the private pilot bucket. No KDOT requests or publication are made.
+
+```powershell
+git pull --ff-only
+node .\cloudflare\public-source-intake\smoke-pilot-local.mjs --account <ACCOUNT_ID> --apply
+```
+
+Allow about 25–35 minutes; leave the terminal running. The script checks the account, existing pilot, private bucket configuration, unit tests, and dry-run bundle. It creates a unique, single intended UTC scheduled event at least 22 minutes ahead; a year-specific timestamp guard prevents subsequent recurring executions from fetching or writing. It reads the synthetic receipt and fixture via authenticated remote R2 CLI and independently checks the SHA-256. In a finally block, it explicitly clears cron triggers and restores a dormant, guarded Worker. If cleanup cannot be confirmed, remove the pilot schedule in Cloudflare; the synthetic guard expires after ten minutes and never contacts KDOT. Do not activate production. If privacy output cannot be interpreted, the script stops for operator review.
+
+For monitoring, create a dedicated **pilot** Healthchecks check in the existing Healthchecks account if available; do not reuse GCW production check URLs. Set its secret directly on the owner PC with `npx --yes wrangler@4.173.0 secret put PUBLIC_SOURCE_HEALTHCHECK_URL --config cloudflare/public-source-intake/wrangler.pilot.toml` (paste only into the terminal prompt, never into chat or Git). The synthetic receipt separately records whether the ping was successful, failed, or not configured. Missing monitoring does not establish alert reliability. Production remains contingent on KDOT's supported method, real-source smoke, independent PDF semantics, alerting and review.
+
+A routine inquiry was sent to KDOT Traffic and Field Operations on December 15 asking for supported recurring mileage access, stable downloads/API, jurisdiction definitions, release cadence and limits. Do not retry denied KDOT content through alternate infrastructure while waiting.
 
 ## Alternative: scoped GitHub deployment environment
 
@@ -40,3 +55,4 @@ The pilot job runs offline tests, verifies its dedicated config does not include
 After success: verify Worker name, binding to the private pilot bucket, no public routes/URLs and no cron. Configure the separate Healthchecks secret only in the pilot Worker. Obtain KDOT confirmation/supported endpoint if automated access is denied. Run a single temporary scheduled event as described in README Gate 2; inspect CPU/runtime, status, archive and alerts; remove temporary schedule. **Do not** enable production or publish mileage until live and semantic acceptance gates pass. Revoke/expire the temporary pilot token after the deployment; no token necessary for scheduled execution.
 
 If any step would involve billing, broader credentials, an existing Worker, or enabling public routes, stop and obtain owner approval.
+
