@@ -26,6 +26,7 @@ from common import (  # noqa: E402
 from icsutil import event_summary, google_template_url, utc_stamp, vcalendar, vevent  # noqa: E402
 from index_minutes import build_indexes  # noqa: E402
 from book import PDF_NAME, build_book  # noqa: E402
+from project_benefits import build_projects  # noqa: E402
 from property_tax import build_property_tax  # noqa: E402
 from budget import budget_home_section, build_budget  # noqa: E402
 from civic import STRIP_MARKER, build_directory, build_kora, related_strip_html, sidebar_html  # noqa: E402
@@ -483,9 +484,9 @@ def index_pin(config: dict, years: list[str]) -> str:
             <p><a href="{escape(public_url('resolutions/', config))}">Open the resolutions index</a></p>
           </article>
           <article class="index-card">
-            <h3>Development property taxes</h3>
+            <h3>Development benefits and taxes</h3>
             <p>Check project estimates against county records and calculate how a levy splits among local taxing bodies.</p>
-            <p><a href="{escape(public_url('budget/property-tax/', config))}">Review property tax claims</a></p>
+            <p><a href="{escape(public_url('budget/property-tax/', config))}">Review property tax claims</a> · <a href="{escape(public_url('budget/projects/', config))}">Track project benefits</a></p>
           </article>
           <article class="index-card">
             <h3>KORA request generator</h3>
@@ -892,6 +893,7 @@ Schedule and calendars: {public_url('schedule/', config)}
 Atom feed: {public_url('feed.xml', config)}
 ICS: {public_url('calendars/bocc.ics', config)}, {public_url('calendars/pz.ics', config)}, {public_url('calendars/all.ics', config)}
 Topic index: {public_url('topics/', config)}
+Project benefit tracker: {public_url('budget/projects/', config)}
 Development tax claims and historical levy worksheet: {public_url('budget/property-tax/', config)}
 Budget tracker (adopted budgets, payments approved in minutes, dollar actions): {public_url('budget/', config)}
 Budget data (JSON): {public_url('data/budget.json', config)}
@@ -952,6 +954,7 @@ def main() -> None:
     build_kora(config, write, html_page)
     BUDGET_PAGES[:] = build_budget(config, write, html_page)
     BUDGET_PAGES.append(build_property_tax(config, meetings, TODAY, write, html_page))
+    BUDGET_PAGES.append(build_projects(config, write, html_page))
     build_calendars(meetings, config)
     build_feed_and_sitemap(meetings, config)
     removed = prune()

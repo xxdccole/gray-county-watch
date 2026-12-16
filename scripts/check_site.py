@@ -98,8 +98,23 @@ def main() -> None:
     _budget_page = (ROOT / "budget" / "index.html").read_text(encoding="utf-8") if (ROOT / "budget" / "index.html").exists() else ""
     if 'id="county-budget"' not in (ROOT / "index.html").read_text(encoding="utf-8"):
         errors.append("home page missing the County budget section")
+    benefits_path = need("budget/projects/index.html")
+    benefits = benefits_path.read_text(encoding="utf-8") if benefits_path.is_file() else ""
+    for token in ('id="benefit-filters"', 'id="project-data"', 'id="unassigned"', 'id="method"',
+                  'css/project-benefits.css?v=', 'js/project-benefits.js?v='):
+        if token not in benefits:
+            errors.append(f"benefit tracker missing {token}")
+    records = json.loads(need("data/project-benefits.json").read_text(encoding="utf-8"))
+    for project in records["projects"]:
+        if f'id="{project["id"]}"' not in benefits:
+            errors.append(f'Missing project {project["id"]}')
+        for claim in project["claims"]:
+            if benefits.count(f'data-key="{claim["id"]}"') != 1:
+                errors.append(f'Missing or duplicated claim {claim["id"]}')
     tax_path = need("budget/property-tax/index.html")
     tax = tax_path.read_text(encoding="utf-8") if tax_path.is_file() else ""
+    if any("budget/projects/" not in page for page in (_budget_page, tax, (ROOT / "index.html").read_text(encoding="utf-8"))):
+        errors.append("missing benefit tracker link from home, budget or property tax page")
     for token in ('id="tax-rates"', 'id="worksheet"', 'id="records"', 'id="meetings"',
                   'css/property-tax.css?v=', 'js/property-tax.js?v='):
         if token not in tax:

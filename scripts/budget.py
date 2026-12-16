@@ -1201,6 +1201,7 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
         <li><a href="#paid">Payments approved in minutes</a></li>
         <li><a href="{u('budget/actions/')}">Dollar actions ledger ({n_actions:,})</a></li>
         <li><a href="{u('budget/property-tax/')}">Development property tax claims</a></li>
+        <li><a href="{u('budget/projects/')}">Project benefit tracker</a></li>
         <li><a href="#events">Budget events ({len(event_items):,})</a></li>
         <li><a href="#method">How to read this</a></li>
       </ul>

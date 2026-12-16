@@ -15,7 +15,7 @@ MANIFEST = ROOT / "data" / "build-manifest.json"
 MARKER = ROOT / "_cache" / "build-in-progress"
 CODE = ("scripts/build.py", "scripts/buildstamp.py", "scripts/common.py", "scripts/icsutil.py",
         "scripts/book.py", "scripts/civic.py", "scripts/index_minutes.py", "scripts/minutes_text.py", "scripts/budget.py", "scripts/budget_overview.py",
-        "scripts/levy.py", "scripts/property_tax.py", "scripts/tax_minutes.py", "scripts/tax_rates.py")
+        "scripts/levy.py", "scripts/property_tax.py", "scripts/project_benefits.py", "scripts/tax_minutes.py", "scripts/tax_rates.py")
 
 
 def begin() -> None:
@@ -36,9 +36,10 @@ def inputs_hash(upcoming_ids: list[str]) -> str:
     h = hashlib.sha256()
     paths = [ROOT / p for p in CODE]
     paths += [ROOT / "data" / n for n in ("meetings.json", "schedule.json", "site-config.json", "directory.json",
-                                         "budget.json", "budget-review.json", "budget-funds.json", "budget-sources.json",
+                                         "budget.json", "project-benefits.json", "budget-review.json", "budget-funds.json", "budget-sources.json",
                                          "gray-levies-2025.json")]
     paths += [ROOT / p for p in ("css/style.css", "js/share.js", "js/search.js", "js/kora.js", "js/budget.js",
+                                 "css/project-benefits.css", "js/project-benefits.js",
                                  "css/property-tax.css", "js/property-tax.js")]  # versioned asset links
     paths += sorted((ROOT / "summaries").rglob("*.md"), key=lambda p: p.as_posix())
     for kind in ("agenda", "minutes"):

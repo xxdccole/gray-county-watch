@@ -1,0 +1,68 @@
+.benefits { container-type: inline-size; overflow-wrap: anywhere; }
+.benefits [hidden] { display: none !important; }
+.benefits h1 { font-size: clamp(2rem, 6cqi, 3.2rem); line-height: 1.08; color: var(--pine); margin: .55rem 0; }
+.benefits .kicker { margin: 0; }
+.benefit-lead { font-size: 1.12rem; max-width: 45rem; margin: .8rem 0; }
+.benefit-links, .benefit-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; font-size: .92rem; color: var(--muted); }
+.benefit-counts { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--pine); color: var(--paper); border-top: 3px solid var(--wheat); padding: 1rem 0; font-size: .92rem; }
+.benefit-counts div { padding: 0 1.1rem; border-left: 1px solid #ffffff40; }
+.benefit-counts b { display: block; font: 600 2rem/1.1 var(--serif); }
+.benefit-intro, .benefit-body, .benefit-control, .benefits #method { font-size: .97rem; }
+#benefit-filters { margin: 1.4rem 0 1rem; }
+.benefit-options { display: grid; grid-template-columns: 1.2fr 1fr 1.15fr 1fr; gap: .7rem; }
+.benefit-options label { font-weight: 650; font-size: .86rem; color: var(--pine); min-width: 0; }
+.benefit-options :is(input, select) { display: block; width: 100%; height: 2.65rem; margin-top: .3rem; padding: 0 .45rem; border-radius: 3px; border: 1px solid #978e7c; font: 400 .95rem var(--sans); background: var(--card); color: var(--ink); }
+.benefit-actions { margin-top: .9rem; gap: .6rem; }
+.benefit-actions output { margin-right: auto; font-weight: 600; }
+.benefits button { cursor: pointer; font: 600 .92rem var(--sans); min-height: 2.5rem; }
+.benefits button:disabled { cursor: auto; opacity: .55; }
+.benefit-list { border-top: 2px solid var(--pine); }
+.benefit-project { border-bottom: 1px solid var(--line); scroll-margin-top: .75rem; }
+.benefit-project[open] { box-shadow: inset 3px 0 var(--wheat); background: var(--card); }
+.benefits summary { cursor: pointer; }
+.benefit-project > summary { display: grid; grid-template-columns: 1.15fr 1fr 1rem; gap: .8rem; align-items: center; padding: 1rem; list-style: none; }
+.benefit-project > summary::-webkit-details-marker { display: none; }
+.benefit-project > summary:hover { background: var(--paper-2); }
+.benefit-project > summary::after { content: '+'; color: var(--brick); font-size: 1.45rem; }
+.benefit-project[open] > summary::after { content: '−'; }
+.benefit-project > summary strong { display: block; color: var(--pine); font: 600 1.4rem/1.25 var(--serif); }
+.benefit-project small { display: block; color: var(--muted); font-size: .85rem; line-height: 1.4; }
+.benefit-feature { text-align: right; line-height: 1.4; font-size: .98rem; color: var(--pine-2); }
+.benefit-body { padding: 0 1.15rem 1.25rem; }
+.benefit-body .identity { color: var(--muted); margin: 0; }
+.benefit-body .finding { font-weight: 600; margin: .55rem 0; }
+.benefit-group h3 { font: 700 .8rem var(--sans); text-transform: uppercase; color: var(--brick); letter-spacing: .1em; margin: 1.4rem 0 .3rem; }
+.benefit-line { display: grid; grid-template-columns: 1fr .84fr 1.55fr; gap: 1rem; border-top: 1px solid var(--line); padding: .8rem 0; font-size: .93rem; }
+.benefit-line span { display: block; color: var(--muted); font-size: .87rem; }
+.benefit-line .part { color: var(--brick); font-weight: 600; margin: .2rem 0; }
+.benefit-line .benefit-value { color: var(--pine); font-variant-numeric: tabular-nums; }
+.benefit-line .benefit-value small { font-weight: 650; color: var(--brick); }
+.benefit-line p { margin: 0; }
+.benefit-line summary { color: var(--pine-2); font-weight: 650; margin-top: .35rem; }
+.benefit-line ul { padding-left: 1rem; font-size: .87rem; }
+.next-record, .benefit-control { padding: 1rem; background: var(--paper-2); margin-top: 1.1rem; }
+.next-record p, .benefit-control p { margin: .4rem 0; }
+.next-record button { margin: .4rem 0 .1rem 1rem; }
+.benefit-control h2 { margin: 0; }
+.benefits #method { max-width: 46rem; margin-top: 2rem; }
+.benefits #method h3 { color: var(--pine); margin-bottom: .4rem; }
+.benefits #method p { margin-top: 0; }
+@container (max-width: 47rem) {
+  .benefit-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .benefit-line { grid-template-columns: 1.3fr 1fr; gap: .6rem; }
+  .benefit-line .evidence { grid-column: 1 / -1; }
+  .next-record button { display: block; margin: .8rem 0 0; }
+  .benefit-counts div { padding: 0 .7rem; }
+}
+@container (max-width: 34rem) {
+  .benefit-counts { grid-template-columns: 1fr 1fr; row-gap: .8rem; }
+  .benefit-project > summary { grid-template-columns: 1fr 1rem; gap: .45rem; padding: .9rem .6rem; }
+  .benefit-project > summary::after { grid-column: 2; grid-row: 1; }
+  .benefit-feature { grid-column: 1 / -1; text-align: left; }
+  .benefit-body { padding: 0 .8rem .9rem; }
+  .benefit-actions output { width: 100%; }
+  .benefit-options :is(input, select) { font-size: 1rem; }
+}
+@container (max-width: 24rem) {
+  .benefit-options, .benefit-line { grid-template-columns: minmax(0, 1fr); }
+}

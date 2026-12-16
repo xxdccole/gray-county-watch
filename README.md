@@ -74,6 +74,14 @@ python scripts/budget.py --check    # exit 1 if data/budget.json is out of date
 
 See [budget monitoring and recovery](BUDGET-MONITOR.md) for the state filing check, document review, publication checks and activation instructions.
 
+## Project benefit tracker
+
+Open the [project benefit tracker](budget/projects/) from the home page, budget or property tax review. It shows manually reviewed public evidence only. Search, filters and CSV downloads run locally. An area filter selects whole projects and keeps the recipient of each record visible. CSV exports preserve the source, bounds, evidence stage and parent record. The county control remains separate.
+
+To update the tracker, review the original evidence and edit [the project ledger](data/project-benefits.json). Keep IDs stable across revisions. Check the entity, phase, area, recipients, period and units. Use null for an unknown amount. Keep the original forecast when recording an approval, contract or receipt. Use a unique transaction reference, payer, date and dated receipt source for collections. Mark each breakdown with its parent and split type. Keep separate views of the same total distinct, including the one-dollar difference in the Cimarron tables.
+
+Run `python scripts/build.py`, `python scripts/check_site.py` and `python -m pytest tests`. Update the source checks in `scripts/project_benefits.py` and baseline tests only after verifying a changed source. Review generated changes before publishing. The page has no access to private submissions or social feeds.
+
 ## Development property tax claims
 
 Open [Property tax claims](budget/property-tax/) from the home page or Budget tracker. The public site is static. It runs the worksheet in the browser and never uploads the visitor’s inputs. The automated intake only refreshes the meeting leads. Project findings are dated editorial reviews, separate from the budget ledger.
