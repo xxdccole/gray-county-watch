@@ -1,5 +1,6 @@
 // Cloudflare Worker, dependency-free; all outputs private and unpublished.
 import { SOURCES } from './sources.mjs';
+import { runPilotSmoke } from './pilot-smoke.mjs';
 const decoder = new TextDecoder();
 const origin = 'https://www.ksdot.gov';
 const MAX_ATTEMPTS = 2;
@@ -201,7 +202,16 @@ export async function signalHealthcheck(pingUrl, ok, fetcher = fetch) {
   if (!response.ok || (await response.text()).trim() !== 'OK') throw new Error('healthcheck_rejected');
 }
 export default {
-  async scheduled(_controller, env) {
+  async scheduled(controller, env) {
+    // Either smoke-only mode or explicitly approved real-source access. Default is dormant.
+    if (env.PILOT_SMOKE_ID !== undefined || env.PILOT_SMOKE_EPOCH !== undefined) {
+      await runPilotSmoke(controller, env, { healthcheck: signalHealthcheck });
+      return;
+    }
+    if (env.KDOT_ACCESS_APPROVED !== 'true') {
+      console.log('KDOT source collection disabled pending agency-approved access');
+      return;
+    }
     try {
       const result = await runIntake({ bucket: env.PUBLIC_SOURCE_ARCHIVE });
       // Logs contain only source IDs and statuses. No content, headers, PII or secrets.
@@ -215,3 +225,4 @@ export default {
     }
   }
 };
+
