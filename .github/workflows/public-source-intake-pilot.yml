@@ -35,7 +35,7 @@ jobs:
       - name: Review gate and offline tests
         run: |
           test -f cloudflare/public-source-intake/PILOT_DEPLOY_REQUEST.md
-          node --test cloudflare/public-source-intake/intake.test.mjs
+          node --test cloudflare/public-source-intake/intake.test.mjs cloudflare/public-source-intake/deploy-pilot-local.test.mjs cloudflare/public-source-intake/pilot-smoke.test.mjs
           grep -Fx 'name = "gcw-public-source-intake-pilot"' cloudflare/public-source-intake/wrangler.pilot.toml
           grep -Fx 'bucket_name = "gcw-public-source-intake-pilot"' cloudflare/public-source-intake/wrangler.pilot.toml
           grep -Fx 'workers_dev = false' cloudflare/public-source-intake/wrangler.pilot.toml
