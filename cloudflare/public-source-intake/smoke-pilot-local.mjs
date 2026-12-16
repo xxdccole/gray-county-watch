@@ -5,7 +5,7 @@ import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID, createHash } from 'node:crypto';
 import { PILOT, parseArgs, verifyConfig, hasAccount, makeRunner } from './deploy-pilot-local.mjs';
-import { fixtureText } from './pilot-smoke.mjs';
+import { fixtureText, cronForEpoch } from './pilot-smoke.mjs';
 const DIR = dirname(fileURLToPath(import.meta.url));
 export const configFor = (plan, cleanup = false) => {
   const base = `name = "${PILOT}"
@@ -18,17 +18,25 @@ binding = "PUBLIC_SOURCE_ARCHIVE"
 bucket_name = "${PILOT}"
 `;
   return cleanup ? base + '\n[triggers]\ncrons = []\n' : base +
+    '\n[observability]\nenabled = true\n[observability.logs]\ninvocation_logs = true\nhead_sampling_rate = 1\n' +
     '\n[vars]\nPILOT_SMOKE_ID = "' + plan.id + '"\nPILOT_SMOKE_EPOCH = "' + plan.epoch +
     '"\n\n[triggers]\ncrons = ["' + plan.cron + '"]\n';
 };
 export function planSmoke(now = Date.now(), id = randomUUID().replace(/-/g,'')) {
   if (!/^[a-f0-9]{32}$/.test(id)) throw Error('invalid smoke id');
   const epoch = Math.ceil((now + 22 * 60000) / 60000) * 60000;
-  const d = new Date(epoch);
-  return { id, epoch, cron: [d.getUTCMinutes(),d.getUTCHours(),d.getUTCDate(),d.getUTCMonth()+1,'*'].join(' ') };
+  return { id, epoch, cron: cronForEpoch(epoch) };
+}
+export function cliFailureSummary(result) {
+  // Only allowlisted diagnostic values; Wrangler output may include account details.
+  const raw = [result.stdout, result.stderr].filter(Boolean).join('\n');
+  const codes = Array.from(raw.matchAll(/\bcode:\s*(\d{1,8})\b/gi), m => m[1]);
+  const category = result.error?.code === 'ETIMEDOUT' ? 'timeout' : /not found|does not exist|no such key/i.test(raw) ? 'not_found' :
+    /unauthorized|forbidden|access denied|permission|authentication/i.test(raw) ? 'authorization' : 'other';
+  return JSON.stringify({ exitStatus: result.status, category, codes: [...new Set(codes)] });
 }
 function success(result, label) {
-  if (result.status !== 0 || result.error) throw new Error(label + ' failed; review this step locally');
+  if (result.status !== 0 || result.error) throw new Error(label + ' failed; ' + cliFailureSummary(result));
   return result.stdout || '';
 }
 export function verifyPrivacy(devUrl, domains) {
@@ -41,9 +49,10 @@ export function verifyPrivacy(devUrl, domains) {
 export function verifyReceipt(plan, receipt, fixture) {
   if (receipt.type !== 'synthetic-pilot-smoke' || receipt.id !== plan.id || receipt.scheduledTime !== plan.epoch ||
     receipt.r2RoundTrip !== true || receipt.kdotNetworkAttempted !== false ||
-    !['not_configured','success','failed'].includes(receipt.healthcheck)) throw Error('invalid smoke receipt');
+    !['not_configured','success','failed'].includes(receipt.healthcheck) ||
+    !Number.isSafeInteger(receipt.actualScheduledTime) || receipt.actualScheduledTime < plan.epoch - 60000 || receipt.actualScheduledTime > plan.epoch + 600000) throw Error('invalid smoke receipt');
   const completed = Date.parse(receipt.completedAt);
-  if (!Number.isFinite(completed) || completed < plan.epoch - 60000 || completed > plan.epoch + 600000) throw Error('smoke receipt time outside window');
+  if (!Number.isFinite(completed) || completed < plan.epoch - 60000 || completed > plan.epoch + 630000) throw Error('smoke receipt time outside window');
   if (fixture !== fixtureText(plan.id, plan.epoch) ||
     createHash('sha256').update(fixture).digest('hex') !== receipt.fixtureSha256) throw Error('R2 smoke fixture/hash mismatch');
   return receipt.healthcheck;
@@ -76,6 +85,7 @@ async function main() {
   process.on('SIGINT', onInterrupt);
   try {
     const plan = planSmoke();
+    console.log('Smoke ID: ' + plan.id + '; private R2 prefix: pilot-smoke/' + plan.id + '/');
     writeFileSync(smokeCfg, configFor(plan), 'utf8');
     writeFileSync(cleanupCfg, configFor(plan,true), 'utf8');
     success(call(['deploy','--dry-run','--config',smokeCfg]), 'Synthetic-only build');
@@ -92,13 +102,16 @@ async function main() {
     await until(plan.epoch + 90*1000);
     const receiptFile = join(work,'receipt.json');
     let received = false;
-    for (let attempt=0; attempt<4; attempt++) {
+    const deadline = plan.epoch + 660000;
+    for (let attempt=0; attempt<12; attempt++) {
       if (interrupted) throw Error('Interrupted');
       const result = call(['r2','object','get',PILOT+'/pilot-smoke/'+plan.id+'/receipt.json','--remote','--file',receiptFile]);
       if (result.status===0 && !result.error) { received=true; break; }
-      if (attempt<3) await until(Date.now()+60000);
+      console.log('Receipt probe ' + (attempt+1) + ': ' + cliFailureSummary(result));
+      if (Date.now() >= deadline) break;
+      if (attempt<11) await until(Math.min(deadline, Date.now()+60000));
     }
-    if (!received) throw Error('No edge receipt received; inspect Cloudflare Cron past events, CPU limits and logs');
+    if (!received) throw Error('No edge receipt received; open pilot Observability and inspect pilot_smoke_guard / R2 stages; run ID ' + plan.id);
     const fixtureFile = join(work,'fixture.json');
     success(call(['r2','object','get',PILOT+'/pilot-smoke/'+plan.id+'/fixture.json','--remote','--file',fixtureFile]), 'Remote R2 fixture read');
     const receipt = JSON.parse(readFileSync(receiptFile,'utf8'));
