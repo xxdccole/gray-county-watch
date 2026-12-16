@@ -1,6 +1,6 @@
 # Shared public-source intake pilot (GCW / GRRR)
 
-**Status: draft, not deployed; no live access claim.** This is the proposed single collection path for KDOT publications that neither existing project refreshes. It is isolated from the existing county minutes, Facebook, budget monitor and GRRR crash pipeline. It does not publish to either site, infer county-maintained mileage, allocate expenditures, or ingest Ashley's intake or other nonpublic content. GRRR issue #50 remains deferred. Coordinate source IDs with GRRR's public source catalog PR #49 before publishing any approved data.
+**Status: draft; isolated pilot deployment owner-reported; no live access claim.** This is the proposed single collection path for KDOT publications that neither existing project refreshes. It is isolated from the existing county minutes, Facebook, budget monitor and GRRR crash pipeline. It does not publish to either site, infer county-maintained mileage, allocate expenditures, or ingest Ashley's intake or other nonpublic content. GRRR issue #50 remains deferred. Coordinate source IDs with GRRR's public source catalog PR #49 before publishing any approved data.
 
 ## Source inventory and boundary
 
@@ -17,7 +17,7 @@ Existing pipelines remain authoritative: GCW budget monitor and county meetings,
 
 ## Operation
 
-- Scheduled Worker (no HTTP handler/route); proposed weekly Monday 15:00 UTC. Explicitly disabled in the checked-in config pending smoke test. Weekly is an initial cadence for annual reports, not a source freshness promise.
+- Scheduled Worker (no HTTP handler/route); proposed weekly Monday 15:00 UTC. Explicitly disabled in the checked-in config pending smoke test. Weekly is an initial cadence for annual reports, not a source freshness promise. The scheduled handler is dormant by default until the reviewed configuration explicitly sets KDOT_ACCESS_APPROVED = "true". Synthetic-only smoke mode takes priority and never fetches KDOT.
 - Exact public HTTPS URLs pre-reviewed in `sources.mjs`; no redirects, logins, dynamic fetches, or externally supplied URLs. At most two attempts per URL on network/selected upstream errors, respecting short Retry-After; no repeated fetches on 401/403/429/451. Access denial, redirects, HTML validation failure or explicit rate-limit Retry-After create an operator hold across runs. Other host-wide failures pause the remainder of that run. A hold is not a workaround request; obtain KDOT's approval/supported endpoint before removing it.
 - Size bounded to at most 16 MiB per document; check PDF MIME/header/EOF or HTML MIME/expected markers; no untrusted HTML is rendered. This is format validation, **not** proof of correct report title, year, jurisdiction, row or totals. Candidate report links are recorded from expected same-origin document paths with a year in their label, never automatically fetched. Candidate detection may miss alternate link formats, nested/dynamic content or unlabeled years; manually review and add exact URLs.
 - Private R2: `sha256/<hash>` stores one copy of validated payload bytes, `runs/<runId>/<sourceId>.json` is per-run evidence, `latest/<sourceId>.json` is last attempt plus last known good, `holds/<host>.json` records persistent host holds. Retain version history; no deletion or lifecycle expiration in this pilot. Conditional ETag/Last-Modified only when the previous content-addressed blob exists. Failed retrieval preserves the last good record, not necessarily a currently available/current-year source. Check object existence and SHA-256 before downstream processing. Skipped attempts have `networkAttempted: false`.
@@ -27,7 +27,7 @@ Existing pipelines remain authoritative: GCW budget monitor and county meetings,
 ## Gate 1 — offline / CI
 
 ```sh
-node --test cloudflare/public-source-intake/intake.test.mjs
+node --test cloudflare/public-source-intake/intake.test.mjs cloudflare/public-source-intake/deploy-pilot-local.test.mjs cloudflare/public-source-intake/pilot-smoke.test.mjs
 ```
 
 Mocked fetch and bucket tests cover request bounds, conditional fetches, source allowlist, 403/429, persistent holds, redirects, retry-after, invalid bodies, max size, dedupe, prior record retention, storage failure, discovery boundaries and Healthchecks. No live KDOT access is demonstrated by these tests.
@@ -38,7 +38,7 @@ Do not enable the production schedule until all checks pass. Requires an authori
 
 1. Check KDOT's access policy and any restrictions on automated acquisition; where access is denied, ask the KDOT Local Projects and Traffic Data Reports teams for the preferred stable public API, static download feed, bulk data export or approved mechanism. Do not retry through an alternative proxy. Confirm exact endpoint and authorization before release of a hold.
 2. From a checkout with a pinned/reviewed Wrangler version, run `npx wrangler deploy --dry-run --config cloudflare/public-source-intake/wrangler.toml` and inspect the bundle, bindings and absence of public routes.
-3. Create a private pilot R2 bucket and a separate pilot Worker name/config, set its bucket binding and `PUBLIC_SOURCE_HEALTHCHECK_URL` secret. Do not enable R2 public access. Test the scheduled event locally with a mock/fake source and local R2 first; confirm both failure and success pings. Configure the pilot with a temporary scheduled trigger and remove it immediately after one observed deployed scheduled event. Verify actual Cloudflare-edge source responses (not merely local browser or local Wrangler dev network), R2 objects, status and Healthchecks. Stop on access denial and maintain the hold. A deployed Worker is not evidence of access by itself.
+3. The existing isolated pilot can first be verified using the synthetic-only edge test in DEPLOY-PILOT.md. For a new pilot, create a private R2 bucket and separate pilot Worker name/config, set its bucket binding and `PUBLIC_SOURCE_HEALTHCHECK_URL` secret. Do not enable R2 public access. Test the scheduled event locally with a mock/fake source and local R2 first; confirm both failure and success pings. Configure the pilot with a temporary scheduled trigger and remove it immediately after one observed deployed scheduled event. Verify actual Cloudflare-edge source responses (not merely local browser or local Wrangler dev network), R2 objects, status and Healthchecks. Stop on access denial and maintain the hold. A deployed Worker is not evidence of access by itself.
 4. Verify each PDF manually against official title/report year/content, including Gray County row, mileage scope, fiscal-year vs calendar-year and county ownership data. Archive the independently checked SHA-256 and source definition in GRRR's review record. Verify both index bodies and candidates. Confirm archive object bytes/hash and change/unchanged behavior on a later authorized run. Confirm notifications on denied/unavailable sources, and absence of HTTP routes or public buckets.
 5. Only after verified successful live source availability, privacy, storage and alerting, provision production private R2 and dedicated check (weekly Monday 15:00 UTC, grace 1 hour). Uncomment the weekly cron trigger, deploy and verify its first run. Remove the pilot schedule. Do not modify the existing GCW worker or GRRR scheduled crash pipeline.
 
@@ -51,3 +51,4 @@ The worker does not publish or calculate costs. A read-only R2 consumer (e.g. a 
 ## Current limitations
 
 Mocked tests are not live acquisition or Cloudflare runtime integration. Report format validation is deliberately minimal; data extraction, semantic checks, verified publication, live run monitoring and automatic approval of new source URLs are not implemented here. A blocked KDOT host stays held for human-approved resolution. Production is explicitly disabled until Gate 2. The existing GCW jobs are untouched.
+
