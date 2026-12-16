@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project benefit tracker — Gray County Watch</title>
+  <meta name="description" content="Compare Kansas project forecasts, public payments, jobs and cost recovery with agreements and county records.">
+  <link rel="canonical" href="https://xxdccole.github.io/gray-county-watch/budget/projects/index.html">
+  <link rel="icon" href="https://xxdccole.github.io/gray-county-watch/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://xxdccole.github.io/gray-county-watch/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="https://xxdccole.github.io/gray-county-watch/img/apple-touch-icon.png">
+  <meta property="og:title" content="Project benefit tracker">
+  <meta property="og:description" content="Compare Kansas project forecasts, public payments, jobs and cost recovery with agreements and county records.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xxdccole.github.io/gray-county-watch/budget/projects/index.html">
+  <meta property="og:site_name" content="Gray County Watch">
+  <meta property="og:image" content="https://xxdccole.github.io/gray-county-watch/img/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Project benefit tracker">
+  <meta name="twitter:description" content="Compare Kansas project forecasts, public payments, jobs and cost recovery with agreements and county records.">
+  <meta name="twitter:image" content="https://xxdccole.github.io/gray-county-watch/img/og-default.jpg">
+  <link rel="me" href="https://www.facebook.com/profile.php?id=61594586913880">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://xxdccole.github.io/gray-county-watch/css/style.css?v=c17761cf8a">
+  <link rel="stylesheet" href="https://xxdccole.github.io/gray-county-watch/css/project-benefits.css?v=5fb3b2c7c1">
+  <link rel="alternate" type="application/atom+xml" href="https://xxdccole.github.io/gray-county-watch/feed.xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="https://xxdccole.github.io/gray-county-watch/">
+        <picture>
+          <source type="image/webp" srcset="https://xxdccole.github.io/gray-county-watch/img/logo-96.webp">
+          <img class="brand-logo" src="https://xxdccole.github.io/gray-county-watch/img/logo-96.jpg" width="52" height="52" alt="">
+        </picture>
+        <span>Gray County Watch<small>People, Land, Facts, Accountability</small></span>
+      </a>
+      <nav>
+        <a href="https://xxdccole.github.io/gray-county-watch/">Meetings</a>
+        <a href="https://xxdccole.github.io/gray-county-watch/book/">Book</a>
+        <a href="https://xxdccole.github.io/gray-county-watch/topics/">Index</a>
+        <a href="https://xxdccole.github.io/gray-county-watch/budget/">Budget</a>
+        <a href="https://xxdccole.github.io/gray-county-watch/schedule/">Schedule</a>
+        <a href="https://xxdccole.github.io/gray-county-watch/kora/">KORA</a>
+        <a href="https://xxdccole.github.io/gray-county-watch/directory/">Directory</a>
+        <a href="https://xxdccole.github.io/gray-county-watch/about/">About</a>
+        <a class="follow" href="https://www.facebook.com/profile.php?id=61594586913880" rel="me external">Follow on Facebook</a>
+        <a class="btn wheat" href="mailto:arogers@grayco.org?subject=Please%20add%20me%20to%20the%20Board%20of%20County%20Commissioners%20agenda%20email%20list&amp;body=Hello%20Ms.%20Rogers%2C%0A%0APlease%20add%20me%20to%20the%20Gray%20County%20Board%20of%20County%20Commissioners%20agenda%20email%20list.%0A%0AName%3A%20%0AEmail%3A%20%0A%0AThank%20you.%0A">Get on the agenda email list</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout"><a class="skip-link" href="#related-pages">Skip to related pages and quick links</a><div class="layout-main" id="content"><main class="benefits"><div class="wrap">
+      <p class="kicker"><a href="https://xxdccole.github.io/gray-county-watch/budget/">Budget tracker</a> / Kansas development</p>
+      <h1>Project benefit tracker</h1>
+      <p class="benefit-lead">Who stands to benefit, when would payments arrive, and what has been received?
+        Open a project to check the amounts, their sources and the records still needed.</p>
+      <p class="benefit-links">Reviewed December 15, 2026
+        <a href="#method">How we check claims</a><a href="https://xxdccole.github.io/gray-county-watch/budget/property-tax/">Property tax review</a></p>
+      <div class="benefit-counts">
+        <div><b>11</b>Projects</div><div><b>58</b>Records</div>
+        <div><b>37</b>Source links</div><div><b>0</b>Matched receipts</div>
+      </div>
+      <p class="benefit-intro">A missing receipt leaves the amount open. See <a href="#unassigned">county receipts without a project match</a>.
+        A project can span several counties. Selecting a county shows whole projects and does not assign it a share.</p>
+      <form id="benefit-filters" hidden role="search">
+        <div class="benefit-options">
+          <label>Project or keyword<input type="search" id="lookup" placeholder="Search records"></label>
+          <label>Project footprint<select id="area"><option value="">All areas</option>
+            <option>Barber</option><option>Finney</option><option>Ford</option><option>Gray</option><option>Haskell</option><option>Kansas statewide</option><option>Meade</option><option>Seward</option></select></label>
+          <label>Category<select id="track"><option value="">All categories</option>
+            <option value="public">Public payments</option><option value="work">Employment</option><option value="business">Economic activity</option><option value="private">Private benefits</option><option value="cost">Public costs</option><option value="offset">Cost recovery</option><option value="context">Project scope</option></select></label>
+          <label>Evidence<select id="stage"><option value="">All stages</option>
+            <option>Projected</option><option>Approved</option><option>Contracted</option><option>Received</option><option>Observed</option><option>Unresolved</option><option>Superseded</option></select></label>
+        </div>
+        <div class="benefit-actions"><output id="benefit-match-count" aria-live="polite"></output>
+         <button class="btn secondary" type="reset">Reset</button>
+         <button class="btn" id="export-rows" type="button">Download CSV</button></div>
+      </form>
+      <p id="no-records" hidden>No records match these filters. An empty result does not establish a zero benefit.</p>
+      <div class="benefit-list"><details id="helium" class="benefit-project" data-counties="Barber">
+      <summary><span><small>Data center · Barber</small>
+        <strong>Project Helium</strong></span>
+        <span class="benefit-feature"><b>About $327,500,000 · Projected</b><small>Property tax forecast · All local taxing bodies · 20 years</small></span></summary>
+      <div class="benefit-body">
+        <p class="identity">Google LLC · Sharon area · multiple buildings</p>
+        <p class="finding">The county share sits inside the 20-year tax forecast. The signed payment schedule is a separate commitment.</p>
+        <p class="quiet filter-note" hidden>Filters narrow the records below. The summary covers the full project.</p>
+        <section class="benefit-group"><h3>Public payments</h3><div class="benefit-line" data-stage="Projected" data-track="public" data-key="helium-tax">
+          <div><b>Property tax forecast</b><span>All local taxing bodies</span><span>20 years</span></div>
+          <div class="benefit-value"><strong>About $327,500,000</strong><small>Projected</small></div>
+          <div class="evidence"><p>Barber County estimates full property tax payments. The agreement preserves qualifying machinery exemptions. The tax base and collections remain unverified.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/press_release.pdf">Barber County announcement</a> · 2026-08-31 · pp. 1–2, taxes and community payments</li><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=9">Google and Barber County development agreement</a> · 2026-08 · pp. 8–10, §§12–14 and p. 11, §19</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="public" data-key="helium-county">
+          <div><b>County portion</b><small class="part">Included · part of Property tax forecast</small><span>Barber County</span><span>20 years</span></div>
+          <div class="benefit-value"><strong>About $138,400,000</strong><small>Projected</small></div>
+          <div class="evidence"><p>Roughly 42.3% of the county’s all-jurisdiction estimate. Count this share once.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/press_release.pdf">Barber County announcement</a> · 2026-08-31 · pp. 1–2, taxes and community payments</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Contracted" data-track="public" data-key="helium-payments">
+          <div><b>Community payments</b><span>Barber County</span><span>2026–2029</span></div>
+          <div class="benefit-value"><strong>$5,500,000</strong><small>Contracted</small></div>
+          <div class="evidence"><p>Four installments depend on the agreement’s default and termination terms. No deposit was established in this review.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=9">Google and Barber County development agreement</a> · 2026-08 · pp. 8–10, §§12–14 and p. 11, §19</li><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/press_release.pdf">Barber County announcement</a> · 2026-08-31 · pp. 1–2, taxes and community payments</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Contracted" data-track="public" data-key="helium-due0">
+          <div><b>Scheduled installment</b><small class="part">Installment · part of Community payments</small><span>Barber County</span><span>By Dec 31, 2026</span></div>
+          <div class="benefit-value"><strong>$500,000</strong><small>Contracted</small></div>
+          <div class="evidence"><p>Part of the community payment schedule. Verify due status and collection against the county ledger.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=9">Google and Barber County development agreement</a> · 2026-08 · pp. 8–10, §§12–14 and p. 11, §19</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Contracted" data-track="public" data-key="helium-due1">
+          <div><b>Scheduled installment</b><small class="part">Installment · part of Community payments</small><span>Barber County</span><span>By Dec 31, 2027</span></div>
+          <div class="benefit-value"><strong>$3,000,000</strong><small>Contracted</small></div>
+          <div class="evidence"><p>Part of the community payment schedule. Verify due status and collection against the county ledger.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=9">Google and Barber County development agreement</a> · 2026-08 · pp. 8–10, §§12–14 and p. 11, §19</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Contracted" data-track="public" data-key="helium-due2">
+          <div><b>Scheduled installment</b><small class="part">Installment · part of Community payments</small><span>Barber County</span><span>By Dec 31, 2028</span></div>
+          <div class="benefit-value"><strong>$1,000,000</strong><small>Contracted</small></div>
+          <div class="evidence"><p>Part of the community payment schedule. Verify due status and collection against the county ledger.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=9">Google and Barber County development agreement</a> · 2026-08 · pp. 8–10, §§12–14 and p. 11, §19</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Contracted" data-track="public" data-key="helium-due3">
+          <div><b>Scheduled installment</b><small class="part">Installment · part of Community payments</small><span>Barber County</span><span>By Dec 31, 2029</span></div>
+          <div class="benefit-value"><strong>$1,000,000</strong><small>Contracted</small></div>
+          <div class="evidence"><p>Part of the community payment schedule. Verify due status and collection against the county ledger.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=9">Google and Barber County development agreement</a> · 2026-08 · pp. 8–10, §§12–14 and p. 11, §19</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="public" data-key="helium-sales">
+          <div><b>Electricity sales tax</b><span>Barber County</span><span>Per operating year</span></div>
+          <div class="benefit-value"><strong>$1,000,000–$1,500,000</strong><small>Projected</small></div>
+          <div class="evidence"><p>Separate estimate tied to power purchases. Check actual sales and distributions before counting county income.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/press_release.pdf">Barber County announcement</a> · 2026-08-31 · pp. 1–2, taxes and community payments</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Employment</h3><div class="benefit-line" data-stage="Projected" data-track="work" data-key="helium-fte">
+          <div><b>Operating employment</b><span>Facility workforce</span><span>Full buildout</span></div>
+          <div class="benefit-value"><strong>At least 300 FTE</strong><small>Projected</small></div>
+          <div class="evidence"><p>Google includes contractors and vendors. The county describes a fifth-year guarantee. Verify the contractual trigger, actual payroll and worker residence.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://www.barbercountydatacenter.com/">Barber County Data Center project site</a> · Undated · 300+ Jobs Created</li><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/press_release.pdf">Barber County announcement</a> · 2026-08-31 · pp. 1–2, taxes and community payments</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Cost recovery</h3><div class="benefit-line" data-stage="Contracted" data-track="offset" data-key="helium-reimb">
+          <div><b>Professional fees cap</b><span>Barber County</span><span>Development phase</span></div>
+          <div class="benefit-value"><strong>Up to $100,000</strong><small>Contracted</small></div>
+          <div class="evidence"><p>Eligible documented county expenses only. Reconcile each eligible invoice to reimbursement before reducing public cost.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=9">Google and Barber County development agreement</a> · 2026-08 · pp. 8–10, §§12–14 and p. 11, §19</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Project scope</h3><div class="benefit-line" data-stage="Superseded" data-track="context" data-key="helium-prior">
+          <div><b>Earlier abatement scenario</b><span>Illustration per building</span><span>April 2026 proposal</span></div>
+          <div class="benefit-value"><strong>70 percent</strong><small>Superseded</small></div>
+          <div class="evidence"><p>The April model assumed a 70% abatement. Section 14 of the later agreement records no request for that bond abatement. Keep the old scenario out of current forecasts.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/project_helium_-_valuation_tax_and_pilot_projections_summary_comparison__4.8.26_-c-c.pdf">Barber County tax scenarios</a> · 2026-04-08 · p. 1, developer estimate per building</li><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=9">Google and Barber County development agreement</a> · 2026-08 · pp. 8–10, §§12–14 and p. 11, §19</li></ul></details>
+          </div>
+        </div></section>
+        <div class="next-record"><b>Next records to check</b><p>Match the first payment to a county deposit. Obtain the building-by-building assessment and local payroll reports.</p>
+          <a href="#helium">Project link</a>
+          <button class="btn secondary export-project" type="button" hidden>Download project CSV</button>
+        </div>
+      </div>
+    </details>
+<details id="cimarron" class="benefit-project" data-counties="Gray">
+      <summary><span><small>Battery storage · Gray</small>
+        <strong>Cimarron Energy Center</strong></span>
+        <span class="benefit-feature"><b>$28,854,771 · Projected</b><small>All modeled payments · All listed recipients · 2027–2057 model</small></span></summary>
+      <div class="benefit-body">
+        <p class="identity">NextEra · Cimarron Energy Storage LLC · 165.6 MW proposal · separate from wind repowering</p>
+        <p class="finding">The $28.8 million headline includes contributions and school payments. Only part is modeled property tax.</p>
+        <p class="quiet filter-note" hidden>Filters narrow the records below. The summary covers the full project.</p>
+        <section class="benefit-group"><h3>Public payments</h3><div class="benefit-line" data-stage="Projected" data-track="public" data-key="cimarron-mix">
+          <div><b>All modeled payments</b><span>All listed recipients</span><span>2027–2057 model</span></div>
+          <div class="benefit-value"><strong>$28,854,771</strong><small>Projected</small></div>
+          <div class="evidence"><p>The advertised 30-year estimate includes a separate school payment before the operating years. The study uses fixed 2025 rates and assumes ten years of relief.</p>
+            <details><summary>Sources (3)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/cimarron-energy-center">NextEra Energy Resources</a> · Undated · Economic benefits and energy demand</li><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=22">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 17–20, Tables 6.1–6.4</li><li><a href="https://www.grayco.org/media/1751">Gray County commissioners</a> · 2026-08-14 · p. 1, storage hearing and payment conditions</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="public" data-key="cimarron-school">
+          <div><b>School payment</b><small class="part">Timing · part of All modeled payments</small><span>USD 102</span><span>One time</span></div>
+          <div class="benefit-value"><strong>$2,490,000</strong><small>Projected</small></div>
+          <div class="evidence"><p>Tables show 2027, narrative says 2026. Confirm the due date and receipt.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=22">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 17–20, Tables 6.1–6.4</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="public" data-key="cimarron-dev">
+          <div><b>Development payments</b><small class="part">Timing · part of All modeled payments</small><span>Modeled recipients</span><span>2028–2037</span></div>
+          <div class="benefit-value"><strong>$4,980,000</strong><small>Projected</small></div>
+          <div class="evidence"><p>Ten payments of $498,000. The hearing raised possible termination on taxation. Check the signed terms.</p>
+            <details><summary>Sources (3)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=22">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 17–20, Tables 6.1–6.4</li><li><a href="https://www.grayco.org/media/1681">Gray County commissioners</a> · 2026-03-31 · p. 1, storage and repower agreements</li><li><a href="https://www.grayco.org/media/1751">Gray County commissioners</a> · 2026-08-14 · p. 1, storage hearing and payment conditions</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="public" data-key="cimarron-tax">
+          <div><b>Later property taxes</b><small class="part">Timing · part of All modeled payments</small><span>All taxing bodies</span><span>2038–2057</span></div>
+          <div class="benefit-value"><strong>$21,384,771</strong><small>Projected</small></div>
+          <div class="evidence"><p>$1,132,441 plus $1,098,278 plus 18 years at $1,064,114. The tax treatment remains conditional.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=22">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 17–20, Tables 6.1–6.4</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="public" data-key="cimarron-county">
+          <div><b>County funds</b><small class="part">Recipient · part of All modeled payments</small><span>Gray County funds</span><span>2027–2057 model</span></div>
+          <div class="benefit-value"><strong>$14,144,833</strong><small>Projected</small></div>
+          <div class="evidence"><p>Six county funds plus $6,151,278 for Road and Bridge. This is a recipient view of the same payments.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=22">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 17–20, Tables 6.1–6.4</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="public" data-key="cimarron-usd">
+          <div><b>School allocation</b><small class="part">Recipient · part of All modeled payments</small><span>USD 102</span><span>2027–2057 model</span></div>
+          <div class="benefit-value"><strong>$13,312,991</strong><small>Projected</small></div>
+          <div class="evidence"><p>The study includes the early school payment. State remittances and school aid can affect what stays local.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=22">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 17–20, Tables 6.1–6.4</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="public" data-key="cimarron-rest">
+          <div><b>Other allocations</b><small class="part">Recipient · part of All modeled payments</small><span>Districts and state</span><span>2027–2057 model</span></div>
+          <div class="benefit-value"><strong>$1,396,948</strong><small>Projected</small></div>
+          <div class="evidence"><p>Together the recipient rows exceed the study total by $1. Preserve the discrepancy instead of adjusting the report.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=22">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 17–20, Tables 6.1–6.4</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Employment</h3><div class="benefit-line" data-stage="Projected" data-track="work" data-key="cimarron-peak">
+          <div><b>Peak construction workforce</b><span>All on-site workers</span><span>Construction peak</span></div>
+          <div class="benefit-value"><strong>About 80 jobs</strong><small>Projected</small></div>
+          <div class="evidence"><p>A headcount at the busiest point differs from local employment measured over a year.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/cimarron-energy-center">NextEra Energy Resources</a> · Undated · Economic benefits and energy demand</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="work" data-key="cimarron-build">
+          <div><b>Modeled local construction</b><span>Gray County economy</span><span>Construction phase</span></div>
+          <div class="benefit-value"><strong>21.6 job-years</strong><small>Projected</small></div>
+          <div class="evidence"><p>10.4 direct plus 8.3 supply chain plus 2.9 induced. These are full-time equivalents over time.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=18">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 13–14, Table 5.1 and definitions</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="work" data-key="cimarron-jobs">
+          <div><b>Modeled long-term employment</b><span>Gray County economy</span><span>Annual operations</span></div>
+          <div class="benefit-value"><strong>9.5 FTE</strong><small>Projected</small></div>
+          <div class="evidence"><p>1.3 direct plus 7.4 supply and revenue effects plus 0.8 induced. The total includes employment outside the site.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=18">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 13–14, Table 5.1 and definitions</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="work" data-key="cimarron-direct">
+          <div><b>Direct site employment</b><small class="part">Included · part of Modeled long-term employment</small><span>Gray County site</span><span>Annual operations</span></div>
+          <div class="benefit-value"><strong>1.3 FTE</strong><small>Projected</small></div>
+          <div class="evidence"><p>This is the direct share of the model. Request payroll and residency evidence to measure local employment.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=18">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 13–14, Table 5.1 and definitions</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Economic activity</h3><div class="benefit-line" data-stage="Projected" data-track="business" data-key="cimarron-output">
+          <div><b>Construction output</b><span>Gray County economy</span><span>Construction phase</span></div>
+          <div class="benefit-value"><strong>$6,369,488</strong><small>Projected</small></div>
+          <div class="evidence"><p>Modeled production includes $2,074,748 in earnings. Neither figure establishes local value added.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=20">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 15–16, Tables 5.2–5.3</li><li><a href="https://www.project.nexteraenergyresources.com/cimarron-energy-center">NextEra Energy Resources</a> · Undated · Economic benefits and energy demand</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="business" data-key="cimarron-annual">
+          <div><b>Operating output</b><span>Gray County economy</span><span>Per operating year</span></div>
+          <div class="benefit-value"><strong>$1,110,042</strong><small>Projected</small></div>
+          <div class="evidence"><p>Includes earnings and other components. Keep gross output out of the public revenue total.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=20">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 15–16, Tables 5.2–5.3</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="business" data-key="cimarron-earn">
+          <div><b>Operating earnings</b><small class="part">Included · part of Operating output</small><span>Gray County economy</span><span>Per operating year</span></div>
+          <div class="benefit-value"><strong>$706,264</strong><small>Projected</small></div>
+          <div class="evidence"><p>Already included in output. Confirm the share earned by residents.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=20">Strategic Economic Research · Cimarron</a> · 2026-04 · pp. 15–16, Tables 5.2–5.3</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Public costs</h3><div class="benefit-line" data-stage="Approved" data-track="cost" data-key="cimarron-road">
+          <div><b>Haul-route engineering cap</b><span>Gray County</span><span>Construction phase</span></div>
+          <div class="benefit-value"><strong>Up to $650,000</strong><small>Approved</small></div>
+          <div class="evidence"><p>The board approved a ceiling. Only invoices or recorded expenses establish actual cost.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.grayco.org/media/1851#page=2">Gray County commissioners</a> · 2026-11-16 · pp. 1–2, solar water and storage haul route</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Cost recovery</h3><div class="benefit-line" data-stage="Approved" data-track="offset" data-key="cimarron-recover">
+          <div><b>Developer reimbursement</b><span>Gray County</span><span>Construction phase</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Approved</small></div>
+          <div class="evidence"><p>Minutes anticipate reimbursement. Match amounts received to the covered costs instead of booking the full ceiling as income.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.grayco.org/media/1851#page=2">Gray County commissioners</a> · 2026-11-16 · pp. 1–2, solar water and storage haul route</li></ul></details>
+          </div>
+        </div></section>
+        <div class="next-record"><b>Next records to check</b><p>Obtain executed payment and tax-offset terms, classification records and an invoice-to-deposit match for haul-route work.</p>
+          <a href="#cimarron">Project link</a> · <a href="https://xxdccole.github.io/gray-county-watch/budget/property-tax/#cimarron">Detailed tax review</a>
+          <button class="btn secondary export-project" type="button" hidden>Download project CSV</button>
+        </div>
+      </div>
+    </details>
+<details id="thresher-solar" class="benefit-project" data-counties="Gray">
+      <summary><span><small>Solar · Gray</small>
+        <strong>Thresher Solar</strong></span>
+        <span class="benefit-feature"><b>At least $350,000,000 · Projected</b><small>Taxes and contributions · Recipients not itemized · Project lifetime</small></span></summary>
+      <div class="benefit-body">
+        <p class="identity">Invenergy · 1,200 MW proposal · solar only</p>
+        <p class="finding">The developer combines taxes and contributions. Land leases are private payments. No county-only share is identified.</p>
+        <p class="quiet filter-note" hidden>Filters narrow the records below. The summary covers the full project.</p>
+        <section class="benefit-group"><h3>Public payments</h3><div class="benefit-line" data-stage="Projected" data-track="public" data-key="thresher-solar-mix">
+          <div><b>Taxes and contributions</b><span>Recipients not itemized</span><span>Project lifetime</span></div>
+          <div class="benefit-value"><strong>At least $350,000,000</strong><small>Projected</small></div>
+          <div class="evidence"><p>The fact sheet gives a combined figure subject to change. Verify term, offsets, annual taxable assets and county share.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://threshersolar.invenergy.com/">Invenergy · Thresher Solar</a> · Undated · Project overview and community benefits</li><li><a href="https://assets.contentstack.io/v3/assets/blt1b4c58e01961ab11/blta4c97fba8c967347/6a3071549d6b6c1378ae05f2/INV_ProjectFactSheet_ThresherSolar_061026.pdf?branch=production">Invenergy · Thresher Solar fact sheet</a> · 2026-05 · p. 1, lifetime estimates</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Employment</h3><div class="benefit-line" data-stage="Projected" data-track="work" data-key="thresher-solar-jobs">
+          <div><b>Peak construction workforce</b><span>Project workforce</span><span>Construction peak</span></div>
+          <div class="benefit-value"><strong>At least 400 jobs</strong><small>Projected</small></div>
+          <div class="evidence"><p>Peak jobs supported. Local hiring and duration have not been established.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://threshersolar.invenergy.com/">Invenergy · Thresher Solar</a> · Undated · Project overview and community benefits</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Private benefits</h3><div class="benefit-line" data-stage="Projected" data-track="private" data-key="thresher-solar-rent">
+          <div><b>Private land leases</b><span>Participating landowners</span><span>Project lifetime</span></div>
+          <div class="benefit-value"><strong>At least $140,000,000</strong><small>Projected</small></div>
+          <div class="evidence"><p>Check owner residency, prior rent and displaced production before estimating the local income change.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://threshersolar.invenergy.com/">Invenergy · Thresher Solar</a> · Undated · Project overview and community benefits</li><li><a href="https://assets.contentstack.io/v3/assets/blt1b4c58e01961ab11/blta4c97fba8c967347/6a3071549d6b6c1378ae05f2/INV_ProjectFactSheet_ThresherSolar_061026.pdf?branch=production">Invenergy · Thresher Solar fact sheet</a> · 2026-05 · p. 1, lifetime estimates</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Public costs</h3><div class="benefit-line" data-stage="Approved" data-track="cost" data-key="thresher-solar-road">
+          <div><b>Engineering services</b><span>Gray County</span><span>Project preparation</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Approved</small></div>
+          <div class="evidence"><p>Commissioners approved a professional services agreement. Price, invoices and recovery require separate records.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.grayco.org/media/1806#page=2">Gray County commissioners</a> · 2026-10-15 · pp. 1–2, solar engineering and storage resolution</li></ul></details>
+          </div>
+        </div></section>
+        <div class="next-record"><b>Next records to check</b><p>Obtain the signed annual schedules, allocations by fund and tax unit, and a map of displaced land uses.</p>
+          <a href="#thresher-solar">Project link</a> · <a href="https://xxdccole.github.io/gray-county-watch/budget/property-tax/#thresher">Detailed tax review</a>
+          <button class="btn secondary export-project" type="button" hidden>Download project CSV</button>
+        </div>
+      </div>
+    </details>
+<details id="thresher-wind" class="benefit-project" data-counties="Gray|Meade|Seward">
+      <summary><span><small>Wind · Gray, Meade, Seward</small>
+        <strong>Thresher Wind</strong></span>
+        <span class="benefit-feature"><b>Up to $4,605,480 · Projected</b><small>Draft contribution ceiling · Seward County · 10 years</small></span></summary>
+      <div class="benefit-body">
+        <p class="identity">Invenergy · Thresher Wind Energy LLC · Three-county proposal · up to 1,200 MW</p>
+        <p class="finding">The available ten-year payment example belongs to Seward County. Gray County approved separate agreements.</p>
+        <p class="quiet filter-note" hidden>Filters narrow the records below. The summary covers the full project.</p>
+        <section class="benefit-group"><h3>Public payments</h3><div class="benefit-line" data-stage="Approved" data-track="public" data-key="thresher-wind-gray">
+          <div><b>Contribution agreement</b><span>Gray County</span><span>Amended April 2026</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Approved</small></div>
+          <div class="evidence"><p>The county amended the agreements to correct the legal name. The minutes do not give the payment amount.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.grayco.org/media/1691">Gray County commissioners</a> · 2026-04-30 · p. 1, amended Thresher Wind agreements</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="public" data-key="thresher-wind-seward">
+          <div><b>Draft contribution ceiling</b><span>Seward County</span><span>10 years</span></div>
+          <div class="benefit-value"><strong>Up to $4,605,480</strong><small>Projected</small></div>
+          <div class="evidence"><p>The draft rates sum to $46,520 per MW. The ceiling implies 99 MW at all ten rates, before tax offsets. Installed capacity and final terms are open.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://www.sewardcountyks.org/650/CU2025-02-Thresher-Wind-LLC">Seward County · CU2025-02</a> · 2026-12 · Draft agreements update and contribution summary</li><li><a href="https://www.sewardcountyks.org/DocumentCenter/View/6429#page=2">Seward County contribution draft</a> · 2026-12-06 · §§2–6, per MW schedule and adjustments</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="public" data-key="thresher-wind-tax">
+          <div><b>Lifetime tax claim</b><span>Seward County area</span><span>Project lifetime</span></div>
+          <div class="benefit-value"><strong>About $40,000,000</strong><small>Projected</small></div>
+          <div class="evidence"><p>The staff report quotes the applicant. Neither the fund split nor overlap with draft contributions is established.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://www.sewardcountyks.org/DocumentCenter/View/5588/Staff-Report-CU2025-02-Thresher-Wind-LLC-v122?bidId=#page=6">Seward County staff report</a> · 2025 · PDF p. 6, CU2025-02, applicant estimate</li><li><a href="https://www.sewardcountyks.org/DocumentCenter/View/6429#page=2">Seward County contribution draft</a> · 2026-12-06 · §§2–6, per MW schedule and adjustments</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Employment</h3><div class="benefit-line" data-stage="Projected" data-track="work" data-key="thresher-wind-peak">
+          <div><b>Peak construction workforce</b><span>Three-county project</span><span>Construction peak</span></div>
+          <div class="benefit-value"><strong>Up to 450 jobs</strong><small>Projected</small></div>
+          <div class="evidence"><p>The fact sheet qualifies this as an upper limit across the development.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://assets.contentstack.io/v3/assets/blt1b4c58e01961ab11/blte62347c7dc87b935/6809192940b6db3665dd8a52/INV_ProjectFactSheet_Dev_Wind_Thresher_041625_%281%29.pdf?branch=production">Invenergy · Thresher Wind fact sheet</a> · 2025-04 · p. 1, employment estimates</li><li><a href="https://thresherwind.invenergy.com/">Invenergy · Thresher Wind</a> · Undated · Project overview and community benefits</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="work" data-key="thresher-wind-ops">
+          <div><b>Full-time operations jobs</b><span>Three-county project</span><span>Operations</span></div>
+          <div class="benefit-value"><strong>Up to 16 jobs</strong><small>Projected</small></div>
+          <div class="evidence"><p>Check actual positions and worker residence before allocating by county.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://assets.contentstack.io/v3/assets/blt1b4c58e01961ab11/blte62347c7dc87b935/6809192940b6db3665dd8a52/INV_ProjectFactSheet_Dev_Wind_Thresher_041625_%281%29.pdf?branch=production">Invenergy · Thresher Wind fact sheet</a> · 2025-04 · p. 1, employment estimates</li><li><a href="https://thresherwind.invenergy.com/">Invenergy · Thresher Wind</a> · Undated · Project overview and community benefits</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Economic activity</h3><div class="benefit-line" data-stage="Projected" data-track="business" data-key="thresher-wind-capital">
+          <div><b>Capital investment</b><span>Three-county project</span><span>Project build</span></div>
+          <div class="benefit-value"><strong>At least $2,000,000,000</strong><small>Projected</small></div>
+          <div class="evidence"><p>No local supplier allocation. Capital spending alone does not establish local value added.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://thresherwind.invenergy.com/">Invenergy · Thresher Wind</a> · Undated · Project overview and community benefits</li></ul></details>
+          </div>
+        </div></section>
+        <div class="next-record"><b>Next records to check</b><p>Check final agreements in each county, installed capacity, commissioning dates, any tax credits and annual collections.</p>
+          <a href="#thresher-wind">Project link</a>
+          <button class="btn secondary export-project" type="button" hidden>Download project CSV</button>
+        </div>
+      </div>
+    </details>
+<details id="triton" class="benefit-project" data-counties="Finney|Gray|Haskell">
+      <summary><span><small>Wind · Finney, Gray, Haskell</small>
+        <strong>Triton Wind</strong></span>
+        <span class="benefit-feature"><b>Evidence needed</b><small>Public payment amount unresolved</small></span></summary>
+      <div class="benefit-body">
+        <p class="identity">Triton Wind Energy LLC · Sponsor filing · three-county development</p>
+        <p class="finding">A filing identifies the sponsor and proposed capacity. It does not support a dollar value or a local job count.</p>
+        <p class="quiet filter-note" hidden>Filters narrow the records below. The summary covers the full project.</p>
+        <section class="benefit-group"><h3>Public payments</h3><div class="benefit-line" data-stage="Unresolved" data-track="public" data-key="triton-income">
+          <div><b>County receipts and terms</b><span>County allocation open</span><span>Unspecified</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Unresolved</small></div>
+          <div class="evidence"><p>No attributable payment schedule was verified in this review. Do not apply another wind project’s rate.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.courthousenews.com/wp-content/uploads/2026/08/wind-energy-hegseth-amended-complaint.pdf#page=17">Triton Wind Energy LLC · federal pleading</a> · 2026-06-22 · p. 17, ¶42, sponsor statement</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Project scope</h3><div class="benefit-line" data-stage="Projected" data-track="context" data-key="triton-capacity">
+          <div><b>Proposed capacity</b><span>All three counties</span><span>Development filing</span></div>
+          <div class="benefit-value"><strong>1,500 MW</strong><small>Projected</small></div>
+          <div class="evidence"><p>Sponsor statement in a court pleading. Capacity does not measure community income.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.courthousenews.com/wp-content/uploads/2026/08/wind-energy-hegseth-amended-complaint.pdf#page=17">Triton Wind Energy LLC · federal pleading</a> · 2026-06-22 · p. 17, ¶42, sponsor statement</li></ul></details>
+          </div>
+        </div></section>
+        <div class="next-record"><b>Next records to check</b><p>Obtain project applications and county-specific agreements, turbine and access maps, workforce and revenue schedules.</p>
+          <a href="#triton">Project link</a>
+          <button class="btn secondary export-project" type="button" hidden>Download project CSV</button>
+        </div>
+      </div>
+    </details>
+<details id="iron-star" class="benefit-project" data-counties="Ford">
+      <summary><span><small>Wind · Ford</small>
+        <strong>Iron Star Wind</strong></span>
+        <span class="benefit-feature"><b>Evidence needed</b><small>Public payment amount unresolved</small></span></summary>
+      <div class="benefit-body">
+        <p class="identity">ENGIE · Iron Star Wind Project · Operating since 2022 per ENGIE</p>
+        <p class="finding">A Ford County agreement vote and later reimbursement request can be traced. Neither fixes the cash received.</p>
+        <p class="quiet filter-note" hidden>Filters narrow the records below. The summary covers the full project.</p>
+        <section class="benefit-group"><h3>Public payments</h3><div class="benefit-line" data-stage="Approved" data-track="public" data-key="iron-star-pilot">
+          <div><b>Payment in lieu of taxes</b><span>Ford County</span><span>May 2021 approval</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Approved</small></div>
+          <div class="evidence"><p>The board approved the agreement. The recorded vote gives no amount paid.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_05172021-357#page=3">Ford County commissioners</a> · 2021-05-17 · p. 3, payment in lieu of taxes</li><li><a href="https://www.engie-na.com/project/iron-star/">ENGIE · Iron Star Wind</a> · Undated · Project overview and operating date</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Public costs</h3><div class="benefit-line" data-stage="Approved" data-track="cost" data-key="iron-star-roads">
+          <div><b>Engineering and liaison cost</b><span>Ford County</span><span>Construction and cleanup</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Approved</small></div>
+          <div class="evidence"><p>Track oversight separately from unrelated bridge work. Reconcile the underlying invoice and any extension.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_09082020-330#page=4">Ford County commissioners</a> · 2020-09-08 · p. 4, Iron Star engineering services</li><li><a href="https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_01032022-381#page=2">Ford County commissioners</a> · 2022-01-03 · p. 2, Iron Star liaison request</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Cost recovery</h3><div class="benefit-line" data-stage="Unresolved" data-track="offset" data-key="iron-star-extension">
+          <div><b>Extended liaison recovery</b><span>Ford County</span><span>January 2022 request</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Unresolved</small></div>
+          <div class="evidence"><p>The county sought one to two additional months of reimbursement. Approval and deposit require confirmation.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_01032022-381#page=2">Ford County commissioners</a> · 2022-01-03 · p. 2, Iron Star liaison request</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Project scope</h3><div class="benefit-line" data-stage="Observed" data-track="context" data-key="iron-star-size">
+          <div><b>Operating capacity</b><span>Ford County project</span><span>Since 2022</span></div>
+          <div class="benefit-value"><strong>297.6 MW</strong><small>Observed</small></div>
+          <div class="evidence"><p>Operator reports commercial operation. Equivalent homes are an energy comparison, not a count of local customers.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.engie-na.com/project/iron-star/">ENGIE · Iron Star Wind</a> · Undated · Project overview and operating date</li></ul></details>
+          </div>
+        </div></section>
+        <div class="next-record"><b>Next records to check</b><p>Request the payment schedule, annual receipts, pre- and post-construction pavement records, final liaison invoices and recoveries.</p>
+          <a href="#iron-star">Project link</a>
+          <button class="btn secondary export-project" type="button" hidden>Download project CSV</button>
+        </div>
+      </div>
+    </details>
+<details id="pixley" class="benefit-project" data-counties="Barber">
+      <summary><span><small>Solar · Barber</small>
+        <strong>Pixley Solar</strong></span>
+        <span class="benefit-feature"><b>Evidence needed</b><small>Public payment amount unresolved</small></span></summary>
+      <div class="benefit-body">
+        <p class="identity">Public Service Company of Oklahoma · AEP · Original facility · placed in service May 2025</p>
+        <p class="finding">Ownership and service date are documented. The new owner’s accounting value does not establish a tax receipt.</p>
+        <p class="quiet filter-note" hidden>Filters narrow the records below. The summary covers the full project.</p>
+        <section class="benefit-group"><h3>Public payments</h3><div class="benefit-line" data-stage="Unresolved" data-track="public" data-key="pixley-revenue">
+          <div><b>Local public payments</b><span>Barber County taxing units</span><span>Since acquisition</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Unresolved</small></div>
+          <div class="evidence"><p>A financial statement can establish ownership. Confirm payer, year and local distribution separately.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.sec.gov/Archives/edgar/data/92487/000000490426000072/R59.htm">AEP and PSO financial filing</a> · 2026 · Pixley acquisition and asset allocation</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Project scope</h3><div class="benefit-line" data-stage="Observed" data-track="context" data-key="pixley-capacity">
+          <div><b>Operating capacity</b><span>Original facility</span><span>May 2025</span></div>
+          <div class="benefit-value"><strong>189 MW</strong><small>Observed</small></div>
+          <div class="evidence"><p>The acquisition filing distinguishes this operating asset from the later Pixley II proposal.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.sec.gov/Archives/edgar/data/92487/000000490426000072/R59.htm">AEP and PSO financial filing</a> · 2026 · Pixley acquisition and asset allocation</li></ul></details>
+          </div>
+        </div></section>
+        <div class="next-record"><b>Next records to check</b><p>Obtain assignment of payment obligations, the parcel tax record and actual post-acquisition distributions.</p>
+          <a href="#pixley">Project link</a>
+          <button class="btn secondary export-project" type="button" hidden>Download project CSV</button>
+        </div>
+      </div>
+    </details>
+<details id="pixley-ii" class="benefit-project" data-counties="Barber">
+      <summary><span><small>Solar · Barber</small>
+        <strong>Pixley II Solar</strong></span>
+        <span class="benefit-feature"><b>About 250 jobs · Projected</b><small>Peak construction workforce · Project workforce · Construction peak</small></span></summary>
+      <div class="benefit-body">
+        <p class="identity">Invenergy · 120 MW solar proposal · distinct from Pixley I</p>
+        <p class="finding">The project forecasts about 250 peak jobs and three full-time jobs. The county vote does not establish cash collected.</p>
+        <p class="quiet filter-note" hidden>Filters narrow the records below. The summary covers the full project.</p>
+        <section class="benefit-group"><h3>Public payments</h3><div class="benefit-line" data-stage="Approved" data-track="public" data-key="pixley-ii-contribution">
+          <div><b>Contribution agreement</b><span>Barber County</span><span>May 2026 approval</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Approved</small></div>
+          <div class="evidence"><p>The county uses the name Pixley Solar II. Match the agreement and amount to this phase before counting a payment.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://barber.ks.gov/uploads/5/6/1/9/56198487/may_2026_minutes.pdf#page=2">Barber County commissioners</a> · 2026-05-18 · p. 2, Pixley Solar II agreements</li><li><a href="https://pixleysolar2.invenergy.com/">Invenergy · Pixley II Solar</a> · Undated · Project overview and community benefits</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Employment</h3><div class="benefit-line" data-stage="Projected" data-track="work" data-key="pixley-ii-peak">
+          <div><b>Peak construction workforce</b><span>Project workforce</span><span>Construction peak</span></div>
+          <div class="benefit-value"><strong>About 250 jobs</strong><small>Projected</small></div>
+          <div class="evidence"><p>Peak job count, with no local residency breakdown.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://pixleysolar2.invenergy.com/">Invenergy · Pixley II Solar</a> · Undated · Project overview and community benefits</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="work" data-key="pixley-ii-ops">
+          <div><b>Full-time jobs</b><span>Project workforce</span><span>Operations</span></div>
+          <div class="benefit-value"><strong>3 jobs</strong><small>Projected</small></div>
+          <div class="evidence"><p>Keep the recurring positions separate from the construction peak.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://pixleysolar2.invenergy.com/">Invenergy · Pixley II Solar</a> · Undated · Project overview and community benefits</li></ul></details>
+          </div>
+        </div></section>
+        <div class="next-record"><b>Next records to check</b><p>Check the signed contribution schedule, emergency-service terms and payroll by residence. Separate any storage expansion.</p>
+          <a href="#pixley-ii">Project link</a>
+          <button class="btn secondary export-project" type="button" hidden>Download project CSV</button>
+        </div>
+      </div>
+    </details>
+<details id="stellar-forge" class="benefit-project" data-counties="Ford">
+      <summary><span><small>Data center · Ford</small>
+        <strong>Stellar Forge</strong></span>
+        <span class="benefit-feature"><b>25–35 jobs · Projected</b><small>Additional employee goal · Spearville project · Expansion target</small></span></summary>
+      <div class="benefit-body">
+        <p class="identity">Stellar Forge Properties · SFP 241 242 LLC · Spearville project · 126 Road</p>
+        <p class="finding">A hiring target is separate from existing company employment. The project’s road and closure records need a legal-entity match.</p>
+        <p class="quiet filter-note" hidden>Filters narrow the records below. The summary covers the full project.</p>
+        <section class="benefit-group"><h3>Employment</h3><div class="benefit-line" data-stage="Projected" data-track="work" data-key="stellar-forge-hires">
+          <div><b>Additional employee goal</b><span>Spearville project</span><span>Expansion target</span></div>
+          <div class="benefit-value"><strong>25–35 jobs</strong><small>Projected</small></div>
+          <div class="evidence"><p>The interview describes new employees. Do not add existing company staff or assume local residency or full-time hours.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://www.dodgedev.org/news-articles/cctax-cd7l4-fd2l9">Dodge City and Ford County Development Corporation</a> · 2025-11-14 · Company interview, paragraphs 1 and 4</li><li><a href="https://fordcounty.net/DocumentCenter/View/24476/ZC2025-09-Data-Center">Ford County zoning notice</a> · 2025 · p. 1, case 2025-09</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Economic activity</h3><div class="benefit-line" data-stage="Projected" data-track="business" data-key="stellar-forge-capital">
+          <div><b>Substation investment</b><span>Project and partners</span><span>Proposed build</span></div>
+          <div class="benefit-value"><strong>$15,000,000</strong><small>Projected</small></div>
+          <div class="evidence"><p>A partner project estimate. Ownership, actual spend, payer and local sourcing remain open.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.dodgedev.org/news-articles/cctax-cd7l4-fd2l9">Dodge City and Ford County Development Corporation</a> · 2025-11-14 · Company interview, paragraphs 1 and 4</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Public costs</h3><div class="benefit-line" data-stage="Approved" data-track="cost" data-key="stellar-forge-roads">
+          <div><b>Road and engineering agreements</b><span>Ford County</span><span>February 2026</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Approved</small></div>
+          <div class="evidence"><p>Two votes concern the same site. Confirm construction charges and recoveries separately.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_02172026-575#page=2">Ford County commissioners</a> · 2026-02-17 · p. 2, SFP 241 242 and engineering</li><li><a href="https://fordcounty.net/DocumentCenter/View/24476/ZC2025-09-Data-Center">Ford County zoning notice</a> · 2025 · p. 1, case 2025-09</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Project scope</h3><div class="benefit-line" data-stage="Unresolved" data-track="context" data-key="stellar-forge-close">
+          <div><b>Closure security</b><span>Entity match needed</span><span>March 2026</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Unresolved</small></div>
+          <div class="evidence"><p>The decommissioning entry names SF 241 242 LLC. Resolve the name and facility mismatch before assigning any security.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_03162026-578#page=2">Ford County commissioners</a> · 2026-03-16 · pp. 1–2, SF 241 242 decommissioning</li><li><a href="https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_02172026-575#page=2">Ford County commissioners</a> · 2026-02-17 · p. 2, SFP 241 242 and engineering</li></ul></details>
+          </div>
+        </div></section>
+        <div class="next-record"><b>Next records to check</b><p>Reconcile SF and SFP entity names against the parcel and agreement exhibits. Request local payroll, road invoices and cost recovery.</p>
+          <a href="#stellar-forge">Project link</a>
+          <button class="btn secondary export-project" type="button" hidden>Download project CSV</button>
+        </div>
+      </div>
+    </details>
+<details id="saddle-ridge" class="benefit-project" data-counties="Ford">
+      <summary><span><small>Energy facility · Ford</small>
+        <strong>Saddle Ridge Energy Center</strong></span>
+        <span class="benefit-feature"><b>Evidence needed</b><small>Public payment amount unresolved</small></span></summary>
+      <div class="benefit-body">
+        <p class="identity">Sponsor to verify · Ford County zoning case 2026-12</p>
+        <p class="finding">The hearing agenda identifies a permit case only. The record reviewed does not establish an approval or benefit amount.</p>
+        <p class="quiet filter-note" hidden>Filters narrow the records below. The summary covers the full project.</p>
+        <section class="benefit-group"><h3>Public payments</h3><div class="benefit-line" data-stage="Unresolved" data-track="public" data-key="saddle-ridge-terms">
+          <div><b>Benefit terms</b><span>Jurisdiction to verify</span><span>November 2026 hearing</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Unresolved</small></div>
+          <div class="evidence"><p>A listed hearing is insufficient to attribute revenue, job numbers or city utility costs to this county case.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_11092026-607">Ford County zoning agenda</a> · 2026-11-09 · p. 1, zoning case 2026-12</li></ul></details>
+          </div>
+        </div></section>
+        <div class="next-record"><b>Next records to check</b><p>Obtain the application, site map, decision and fiscal exhibits. Confirm the city utility study’s site and applicant before linking it.</p>
+          <a href="#saddle-ridge">Project link</a>
+          <button class="btn secondary export-project" type="button" hidden>Download project CSV</button>
+        </div>
+      </div>
+    </details>
+<details id="grain-belt" class="benefit-project" data-counties="Kansas statewide">
+      <summary><span><small>Transmission · Kansas statewide</small>
+        <strong>Grain Belt Express</strong></span>
+        <span class="benefit-feature"><b>2,661 job-years · Projected</b><small>Direct construction labor · Kansas line construction · Construction phase</small></span></summary>
+      <div class="benefit-body">
+        <p class="identity">Grain Belt Express LLC · Invenergy · Kansas estimates · transmission line</p>
+        <p class="finding">The construction number is job-years across Kansas. The Southwest Kansas collector and enabled generation require separate attribution.</p>
+        <p class="quiet filter-note" hidden>Filters narrow the records below. The summary covers the full project.</p>
+        <section class="benefit-group"><h3>Public payments</h3><div class="benefit-line" data-stage="Unresolved" data-track="public" data-key="grain-belt-collector">
+          <div><b>Collector allocation</b><span>Southwest Kansas collector</span><span>Modified routing</span></div>
+          <div class="benefit-value"><strong>Amount open</strong><small>Unresolved</small></div>
+          <div class="evidence"><p>The siting docket covers route changes. It does not assign statewide transmission benefits to the collector or determine county shares.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://www.kcc.ks.gov/commission_meetings_files/minutes_20250410.pdf">Kansas Corporation Commission</a> · 2025-04-10 · p. 1, docket 24-GBEE-790-STG</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Employment</h3><div class="benefit-line" data-stage="Projected" data-track="work" data-key="grain-belt-build">
+          <div><b>Direct construction labor</b><span>Kansas line construction</span><span>Construction phase</span></div>
+          <div class="benefit-value"><strong>2,661 job-years</strong><small>Projected</small></div>
+          <div class="evidence"><p>The original model uses 2,080 hours per job-year. Spread over three years this implies 887 annual FTE on average. Do not add separate generation jobs.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://grainbeltexpress.com/state-updates/kansas/">Grain Belt Express · Kansas</a> · Undated · Kansas benefits</li><li><a href="https://grainbeltexpress.com/wp-content/uploads/2022/12/Economic-Impact-Analysis-of-Grain-Belt-Express_Strategic-Economic-Research_Dec-2022.pdf#page=6">Strategic Economic Research · Grain Belt Express</a> · 2022-12 · pp. 5–7, job definition and Tables 1–3</li></ul></details>
+          </div>
+        </div><div class="benefit-line" data-stage="Projected" data-track="work" data-key="grain-belt-ops">
+          <div><b>Direct operations employment</b><span>Kansas line operations</span><span>Annual operations</span></div>
+          <div class="benefit-value"><strong>24 FTE</strong><small>Projected</small></div>
+          <div class="evidence"><p>Annual model for the line. No county breakdown or local hiring commitments here.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://grainbeltexpress.com/wp-content/uploads/2022/12/Economic-Impact-Analysis-of-Grain-Belt-Express_Strategic-Economic-Research_Dec-2022.pdf#page=6">Strategic Economic Research · Grain Belt Express</a> · 2022-12 · pp. 5–7, job definition and Tables 1–3</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Economic activity</h3><div class="benefit-line" data-stage="Projected" data-track="business" data-key="grain-belt-output">
+          <div><b>Construction output</b><span>Kansas economy</span><span>Construction phase</span></div>
+          <div class="benefit-value"><strong>$1,527,669,050</strong><small>Projected</small></div>
+          <div class="evidence"><p>The statewide model includes earnings. Gross output cannot be counted again as wages or county receipts.</p>
+            <details><summary>Sources (2)</summary><ul><li><a href="https://grainbeltexpress.com/wp-content/uploads/2022/12/Economic-Impact-Analysis-of-Grain-Belt-Express_Strategic-Economic-Research_Dec-2022.pdf#page=6">Strategic Economic Research · Grain Belt Express</a> · 2022-12 · pp. 5–7, job definition and Tables 1–3</li><li><a href="https://grainbeltexpress.com/state-updates/kansas/">Grain Belt Express · Kansas</a> · Undated · Kansas benefits</li></ul></details>
+          </div>
+        </div></section><section class="benefit-group"><h3>Private benefits</h3><div class="benefit-line" data-stage="Projected" data-track="private" data-key="grain-belt-savings">
+          <div><b>Energy cost savings</b><span>Kansas energy consumers</span><span>15 years</span></div>
+          <div class="benefit-value"><strong>$1,200,000,000</strong><small>Projected</small></div>
+          <div class="evidence"><p>Statewide forecast. Verify the comparison case, tariff pass-through and share reaching local ratepayers.</p>
+            <details><summary>Sources (1)</summary><ul><li><a href="https://grainbeltexpress.com/state-updates/kansas/">Grain Belt Express · Kansas</a> · Undated · Kansas benefits</li></ul></details>
+          </div>
+        </div></section>
+        <div class="next-record"><b>Next records to check</b><p>Obtain as-built county segments, affected tax units, Kansas savings model and worker hours by residency and construction year.</p>
+          <a href="#grain-belt">Project link</a>
+          <button class="btn secondary export-project" type="button" hidden>Download project CSV</button>
+        </div>
+      </div>
+    </details></div>
+      <section id="unassigned" class="benefit-control"><h2>Unassigned receipts</h2><p><b>Gray County wind gifts · FY 2025 · &#36;820,945</b></p><p>The General Fund reports actual receipts from wind companies. The budget does not split them by payer. Keep this amount unassigned until deposit records identify each project.</p><p><a href="https://admin.ks.gov/browse/files/e1b2e48a9bbe440db2700f18f8466c3d/download#page=6">Gray County 2027 adopted budget</a> · 2026 · p. 6, General Fund, wind company gifts</p>
+        <a href="https://xxdccole.github.io/gray-county-watch/kora/?template=receipts#generator">Prepare a records request</a>
+      </section>
+      <div class="related-strip" role="navigation" aria-label="Related pages"><strong>Related pages</strong><a href="https://www.facebook.com/profile.php?id=61569175354213" rel="external"><svg class="fb-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Kingman Accountability Project</span></a><a href="https://www.facebook.com/profile.php?id=61593694715891" rel="external"><svg class="fb-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>The Limestone Post (Facebook)</span></a><a href="https://gray-county-road-register.github.io/GRRR/" rel="external"><span>Gray County Road Registry (GRRR)</span></a></div>
+      <section id="method">
+        <h2>How we check claims</h2>
+        <h3>Match each claim to a project</h3>
+        <p>Check the legal entity, facility, phase, geography, recipient and time period. Compare the original claim
+        with filings, agreements and public accounts. A repeated claim has one underlying source.
+        The highlight beside each name is one selected record. The CSV includes a parent ID for each breakdown.
+        Adding parts to a headline would count the same benefit twice.</p>
+        <h3>Follow the money</h3>
+        <p>Projected figures are estimates. Approval records a government action. Contracted payments depend on the terms and triggers
+        of an executed agreement. Received requires a dated, project-specific transaction. Observed describes a documented fact.
+        Unresolved amounts stay open. Superseded estimates remain visible for comparison.</p>
+        <h3>Measure the local change</h3>
+        <p>For the same years and area, compare collections with continued use of the site without the project.
+        Deduct added public costs after reimbursements. Check construction, maintenance and replacement separately.
+        Keep peak workers, job-years and ongoing full-time equivalents separate. Count displaced employment and lost local
+        value added against new activity. Sales, wages, taxes and value added can overlap.</p>
+        <p>County finances and the wider community require separate comparisons. Net benefits remain open until
+        those baselines and costs are documented.</p>
+        <a href="https://xxdccole.github.io/gray-county-watch/data/project-benefits.json">Download the reviewed records and sources (JSON)</a>
+      </section>
+    </div><script type="application/json" id="project-data">{"reviewed":"2026-12-15","sources":{"helium-news":{"name":"Barber County announcement","date":"2026-08-31","url":"https://barber.ks.gov/uploads/5/6/1/9/56198487/press_release.pdf","pin":"pp. 1\u20132, taxes and community payments"},"helium-terms":{"name":"Google and Barber County development agreement","date":"2026-08","url":"https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=9","pin":"pp. 8\u201310, \u00a7\u00a712\u201314 and p. 11, \u00a719"},"helium-model":{"name":"Barber County tax scenarios","date":"2026-04-08","url":"https://barber.ks.gov/uploads/5/6/1/9/56198487/project_helium_-_valuation_tax_and_pilot_projections_summary_comparison__4.8.26_-c-c.pdf","pin":"p. 1, developer estimate per building"},"helium-site":{"name":"Barber County Data Center project site","date":"Undated","url":"https://www.barbercountydatacenter.com/","pin":"300+ Jobs Created"},"pixley-sec":{"name":"AEP and PSO financial filing","date":"2026","url":"https://www.sec.gov/Archives/edgar/data/92487/000000490426000072/R59.htm","pin":"Pixley acquisition and asset allocation"},"pixley-site":{"name":"Invenergy \u00b7 Pixley II Solar","date":"Undated","url":"https://pixleysolar2.invenergy.com/","pin":"Project overview and community benefits"},"pixley-vote":{"name":"Barber County commissioners","date":"2026-05-18","url":"https://barber.ks.gov/uploads/5/6/1/9/56198487/may_2026_minutes.pdf#page=2","pin":"p. 2, Pixley Solar II agreements"},"triton-filing":{"name":"Triton Wind Energy LLC \u00b7 federal pleading","date":"2026-06-22","url":"https://www.courthousenews.com/wp-content/uploads/2026/08/wind-energy-hegseth-amended-complaint.pdf#page=17","pin":"p. 17, \u00b642, sponsor statement"},"iron-site":{"name":"ENGIE \u00b7 Iron Star Wind","date":"Undated","url":"https://www.engie-na.com/project/iron-star/","pin":"Project overview and operating date"},"iron-vote":{"name":"Ford County commissioners","date":"2021-05-17","url":"https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_05172021-357#page=3","pin":"p. 3, payment in lieu of taxes"},"iron-roads":{"name":"Ford County commissioners","date":"2020-09-08","url":"https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_09082020-330#page=4","pin":"p. 4, Iron Star engineering services"},"sf-site":{"name":"Ford County zoning notice","date":"2025","url":"https://fordcounty.net/DocumentCenter/View/24476/ZC2025-09-Data-Center","pin":"p. 1, case 2025-09"},"sf-roads":{"name":"Ford County commissioners","date":"2026-02-17","url":"https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_02172026-575#page=2","pin":"p. 2, SFP 241 242 and engineering"},"sf-close":{"name":"Ford County commissioners","date":"2026-03-16","url":"https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_03162026-578#page=2","pin":"pp. 1\u20132, SF 241 242 decommissioning"},"sr-agenda":{"name":"Ford County zoning agenda","date":"2026-11-09","url":"https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_11092026-607","pin":"p. 1, zoning case 2026-12"},"tw-site":{"name":"Invenergy \u00b7 Thresher Wind","date":"Undated","url":"https://thresherwind.invenergy.com/","pin":"Project overview and community benefits"},"tw-facts":{"name":"Invenergy \u00b7 Thresher Wind fact sheet","date":"2025-04","url":"https://assets.contentstack.io/v3/assets/blt1b4c58e01961ab11/blte62347c7dc87b935/6809192940b6db3665dd8a52/INV_ProjectFactSheet_Dev_Wind_Thresher_041625_%281%29.pdf?branch=production","pin":"p. 1, employment estimates"},"tw-seward":{"name":"Seward County staff report","date":"2025","url":"https://www.sewardcountyks.org/DocumentCenter/View/5588/Staff-Report-CU2025-02-Thresher-Wind-LLC-v122?bidId=#page=6","pin":"PDF p. 6, CU2025-02, applicant estimate"},"tw-board":{"name":"Gray County commissioners","date":"2026-04-30","url":"https://www.grayco.org/media/1691","pin":"p. 1, amended Thresher Wind agreements"},"ts-site":{"name":"Invenergy \u00b7 Thresher Solar","date":"Undated","url":"https://threshersolar.invenergy.com/","pin":"Project overview and community benefits"},"ts-facts":{"name":"Invenergy \u00b7 Thresher Solar fact sheet","date":"2026-05","url":"https://assets.contentstack.io/v3/assets/blt1b4c58e01961ab11/blta4c97fba8c967347/6a3071549d6b6c1378ae05f2/INV_ProjectFactSheet_ThresherSolar_061026.pdf?branch=production","pin":"p. 1, lifetime estimates"},"gray-oct":{"name":"Gray County commissioners","date":"2026-10-15","url":"https://www.grayco.org/media/1806#page=2","pin":"pp. 1\u20132, solar engineering and storage resolution"},"gray-mar":{"name":"Gray County commissioners","date":"2026-03-31","url":"https://www.grayco.org/media/1681","pin":"p. 1, storage and repower agreements"},"gray-aug":{"name":"Gray County commissioners","date":"2026-08-14","url":"https://www.grayco.org/media/1751","pin":"p. 1, storage hearing and payment conditions"},"gray-nov":{"name":"Gray County commissioners","date":"2026-11-16","url":"https://www.grayco.org/media/1851#page=2","pin":"pp. 1\u20132, solar water and storage haul route"},"cim-site":{"name":"NextEra Energy Resources","date":"Undated","url":"https://www.project.nexteraenergyresources.com/cimarron-energy-center","pin":"Economic benefits and energy demand"},"cim-tax":{"name":"Strategic Economic Research \u00b7 Cimarron","date":"2026-04","url":"https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=22","pin":"pp. 17\u201320, Tables 6.1\u20136.4"},"cim-jobs":{"name":"Strategic Economic Research \u00b7 Cimarron","date":"2026-04","url":"https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=18","pin":"pp. 13\u201314, Table 5.1 and definitions"},"cim-output":{"name":"Strategic Economic Research \u00b7 Cimarron","date":"2026-04","url":"https://www.project.nexteraenergyresources.com/hubfs/Digital%20Advocacy%20(DA)/PDF/cimarron-storage-economic-impact-study.pdf?hsLang=en#page=20","pin":"pp. 15\u201316, Tables 5.2\u20135.3"},"gb-site":{"name":"Grain Belt Express \u00b7 Kansas","date":"Undated","url":"https://grainbeltexpress.com/state-updates/kansas/","pin":"Kansas benefits"},"gb-study":{"name":"Strategic Economic Research \u00b7 Grain Belt Express","date":"2022-12","url":"https://grainbeltexpress.com/wp-content/uploads/2022/12/Economic-Impact-Analysis-of-Grain-Belt-Express_Strategic-Economic-Research_Dec-2022.pdf#page=6","pin":"pp. 5\u20137, job definition and Tables 1\u20133"},"gb-kcc":{"name":"Kansas Corporation Commission","date":"2025-04-10","url":"https://www.kcc.ks.gov/commission_meetings_files/minutes_20250410.pdf","pin":"p. 1, docket 24-GBEE-790-STG"},"gray-budget":{"name":"Gray County 2027 adopted budget","date":"2026","url":"https://admin.ks.gov/browse/files/e1b2e48a9bbe440db2700f18f8466c3d/download#page=6","pin":"p. 6, General Fund, wind company gifts"},"sf-plan":{"name":"Dodge City and Ford County Development Corporation","date":"2025-11-14","url":"https://www.dodgedev.org/news-articles/cctax-cd7l4-fd2l9","pin":"Company interview, paragraphs 1 and 4"},"tw-permit":{"name":"Seward County \u00b7 CU2025-02","date":"2026-12","url":"https://www.sewardcountyks.org/650/CU2025-02-Thresher-Wind-LLC","pin":"Draft agreements update and contribution summary"},"tw-draft":{"name":"Seward County contribution draft","date":"2026-12-06","url":"https://www.sewardcountyks.org/DocumentCenter/View/6429#page=2","pin":"\u00a7\u00a72\u20136, per MW schedule and adjustments"},"iron-extra":{"name":"Ford County commissioners","date":"2022-01-03","url":"https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_01032022-381#page=2","pin":"p. 2, Iron Star liaison request"}},"projects":[{"id":"helium","name":"Project Helium","type":"Data center","counties":["Barber"],"owner":"Google LLC","scope":"Sharon area \u00b7 multiple buildings","finding":"The county share sits inside the 20-year tax forecast. The signed payment schedule is a separate commitment.","next":"Match the first payment to a county deposit. Obtain the building-by-building assessment and local payroll reports.","claims":[{"id":"helium-tax","metric":"Property tax forecast","amount":327500000,"unit":"USD","qualifier":"About","stage":"Projected","track":"public","recipient":"All local taxing bodies","period":"20 years","basis":"Barber County estimates full property tax payments. The agreement preserves qualifying machinery exemptions. The tax base and collections remain unverified.","sources":["helium-news","helium-terms"]},{"id":"helium-county","metric":"County portion","amount":138400000,"unit":"USD","qualifier":"About","stage":"Projected","track":"public","recipient":"Barber County","period":"20 years","basis":"Roughly 42.3% of the county\u2019s all-jurisdiction estimate. Count this share once.","sources":["helium-news"],"part_of":"helium-tax","split":"subset"},{"id":"helium-payments","metric":"Community payments","amount":5500000,"unit":"USD","qualifier":"","stage":"Contracted","track":"public","recipient":"Barber County","period":"2026\u20132029","basis":"Four installments depend on the agreement\u2019s default and termination terms. No deposit was established in this review.","sources":["helium-terms","helium-news"]},{"id":"helium-due0","metric":"Scheduled installment","amount":500000,"unit":"USD","qualifier":"","stage":"Contracted","track":"public","recipient":"Barber County","period":"By Dec 31, 2026","basis":"Part of the community payment schedule. Verify due status and collection against the county ledger.","sources":["helium-terms"],"part_of":"helium-payments","split":"installments"},{"id":"helium-due1","metric":"Scheduled installment","amount":3000000,"unit":"USD","qualifier":"","stage":"Contracted","track":"public","recipient":"Barber County","period":"By Dec 31, 2027","basis":"Part of the community payment schedule. Verify due status and collection against the county ledger.","sources":["helium-terms"],"part_of":"helium-payments","split":"installments"},{"id":"helium-due2","metric":"Scheduled installment","amount":1000000,"unit":"USD","qualifier":"","stage":"Contracted","track":"public","recipient":"Barber County","period":"By Dec 31, 2028","basis":"Part of the community payment schedule. Verify due status and collection against the county ledger.","sources":["helium-terms"],"part_of":"helium-payments","split":"installments"},{"id":"helium-due3","metric":"Scheduled installment","amount":1000000,"unit":"USD","qualifier":"","stage":"Contracted","track":"public","recipient":"Barber County","period":"By Dec 31, 2029","basis":"Part of the community payment schedule. Verify due status and collection against the county ledger.","sources":["helium-terms"],"part_of":"helium-payments","split":"installments"},{"id":"helium-sales","metric":"Electricity sales tax","amount":1000000,"unit":"USD","qualifier":"Range","stage":"Projected","track":"public","recipient":"Barber County","period":"Per operating year","basis":"Separate estimate tied to power purchases. Check actual sales and distributions before counting county income.","sources":["helium-news"],"high":1500000},{"id":"helium-fte","metric":"Operating employment","amount":300,"unit":"FTE","qualifier":"At least","stage":"Projected","track":"work","recipient":"Facility workforce","period":"Full buildout","basis":"Google includes contractors and vendors. The county describes a fifth-year guarantee. Verify the contractual trigger, actual payroll and worker residence.","sources":["helium-site","helium-news"]},{"id":"helium-reimb","metric":"Professional fees cap","amount":100000,"unit":"USD","qualifier":"Up to","stage":"Contracted","track":"offset","recipient":"Barber County","period":"Development phase","basis":"Eligible documented county expenses only. Reconcile each eligible invoice to reimbursement before reducing public cost.","sources":["helium-terms"]},{"id":"helium-prior","metric":"Earlier abatement scenario","amount":70,"unit":"percent","qualifier":"","stage":"Superseded","track":"context","recipient":"Illustration per building","period":"April 2026 proposal","basis":"The April model assumed a 70% abatement. Section 14 of the later agreement records no request for that bond abatement. Keep the old scenario out of current forecasts.","sources":["helium-model","helium-terms"]}]},{"id":"cimarron","name":"Cimarron Energy Center","type":"Battery storage","counties":["Gray"],"owner":"NextEra \u00b7 Cimarron Energy Storage LLC","scope":"165.6 MW proposal \u00b7 separate from wind repowering","finding":"The $28.8 million headline includes contributions and school payments. Only part is modeled property tax.","next":"Obtain executed payment and tax-offset terms, classification records and an invoice-to-deposit match for haul-route work.","claims":[{"id":"cimarron-mix","metric":"All modeled payments","amount":28854771,"unit":"USD","qualifier":"","stage":"Projected","track":"public","recipient":"All listed recipients","period":"2027\u20132057 model","basis":"The advertised 30-year estimate includes a separate school payment before the operating years. The study uses fixed 2025 rates and assumes ten years of relief.","sources":["cim-site","cim-tax","gray-aug"]},{"id":"cimarron-school","metric":"School payment","amount":2490000,"unit":"USD","qualifier":"","stage":"Projected","track":"public","recipient":"USD 102","period":"One time","basis":"Tables show 2027, narrative says 2026. Confirm the due date and receipt.","sources":["cim-tax"],"part_of":"cimarron-mix","split":"timing"},{"id":"cimarron-dev","metric":"Development payments","amount":4980000,"unit":"USD","qualifier":"","stage":"Projected","track":"public","recipient":"Modeled recipients","period":"2028\u20132037","basis":"Ten payments of $498,000. The hearing raised possible termination on taxation. Check the signed terms.","sources":["cim-tax","gray-mar","gray-aug"],"part_of":"cimarron-mix","split":"timing"},{"id":"cimarron-tax","metric":"Later property taxes","amount":21384771,"unit":"USD","qualifier":"","stage":"Projected","track":"public","recipient":"All taxing bodies","period":"2038\u20132057","basis":"$1,132,441 plus $1,098,278 plus 18 years at $1,064,114. The tax treatment remains conditional.","sources":["cim-tax"],"part_of":"cimarron-mix","split":"timing"},{"id":"cimarron-county","metric":"County funds","amount":14144833,"unit":"USD","qualifier":"","stage":"Projected","track":"public","recipient":"Gray County funds","period":"2027\u20132057 model","basis":"Six county funds plus $6,151,278 for Road and Bridge. This is a recipient view of the same payments.","sources":["cim-tax"],"part_of":"cimarron-mix","split":"recipient"},{"id":"cimarron-usd","metric":"School allocation","amount":13312991,"unit":"USD","qualifier":"","stage":"Projected","track":"public","recipient":"USD 102","period":"2027\u20132057 model","basis":"The study includes the early school payment. State remittances and school aid can affect what stays local.","sources":["cim-tax"],"part_of":"cimarron-mix","split":"recipient"},{"id":"cimarron-rest","metric":"Other allocations","amount":1396948,"unit":"USD","qualifier":"","stage":"Projected","track":"public","recipient":"Districts and state","period":"2027\u20132057 model","basis":"Together the recipient rows exceed the study total by $1. Preserve the discrepancy instead of adjusting the report.","sources":["cim-tax"],"part_of":"cimarron-mix","split":"recipient"},{"id":"cimarron-peak","metric":"Peak construction workforce","amount":80,"unit":"jobs","qualifier":"About","stage":"Projected","track":"work","recipient":"All on-site workers","period":"Construction peak","basis":"A headcount at the busiest point differs from local employment measured over a year.","sources":["cim-site"]},{"id":"cimarron-build","metric":"Modeled local construction","amount":21.6,"unit":"job-years","qualifier":"","stage":"Projected","track":"work","recipient":"Gray County economy","period":"Construction phase","basis":"10.4 direct plus 8.3 supply chain plus 2.9 induced. These are full-time equivalents over time.","sources":["cim-jobs"]},{"id":"cimarron-jobs","metric":"Modeled long-term employment","amount":9.5,"unit":"FTE","qualifier":"","stage":"Projected","track":"work","recipient":"Gray County economy","period":"Annual operations","basis":"1.3 direct plus 7.4 supply and revenue effects plus 0.8 induced. The total includes employment outside the site.","sources":["cim-jobs"]},{"id":"cimarron-direct","metric":"Direct site employment","amount":1.3,"unit":"FTE","qualifier":"","stage":"Projected","track":"work","recipient":"Gray County site","period":"Annual operations","basis":"This is the direct share of the model. Request payroll and residency evidence to measure local employment.","sources":["cim-jobs"],"part_of":"cimarron-jobs","split":"subset"},{"id":"cimarron-output","metric":"Construction output","amount":6369488,"unit":"USD","qualifier":"","stage":"Projected","track":"business","recipient":"Gray County economy","period":"Construction phase","basis":"Modeled production includes $2,074,748 in earnings. Neither figure establishes local value added.","sources":["cim-output","cim-site"]},{"id":"cimarron-annual","metric":"Operating output","amount":1110042,"unit":"USD","qualifier":"","stage":"Projected","track":"business","recipient":"Gray County economy","period":"Per operating year","basis":"Includes earnings and other components. Keep gross output out of the public revenue total.","sources":["cim-output"]},{"id":"cimarron-earn","metric":"Operating earnings","amount":706264,"unit":"USD","qualifier":"","stage":"Projected","track":"business","recipient":"Gray County economy","period":"Per operating year","basis":"Already included in output. Confirm the share earned by residents.","sources":["cim-output"],"part_of":"cimarron-annual","split":"subset"},{"id":"cimarron-road","metric":"Haul-route engineering cap","amount":650000,"unit":"USD","qualifier":"Up to","stage":"Approved","track":"cost","recipient":"Gray County","period":"Construction phase","basis":"The board approved a ceiling. Only invoices or recorded expenses establish actual cost.","sources":["gray-nov"]},{"id":"cimarron-recover","metric":"Developer reimbursement","amount":null,"unit":"USD","qualifier":"","stage":"Approved","track":"offset","recipient":"Gray County","period":"Construction phase","basis":"Minutes anticipate reimbursement. Match amounts received to the covered costs instead of booking the full ceiling as income.","sources":["gray-nov"]}]},{"id":"thresher-solar","name":"Thresher Solar","type":"Solar","counties":["Gray"],"owner":"Invenergy","scope":"1,200 MW proposal \u00b7 solar only","finding":"The developer combines taxes and contributions. Land leases are private payments. No county-only share is identified.","next":"Obtain the signed annual schedules, allocations by fund and tax unit, and a map of displaced land uses.","claims":[{"id":"thresher-solar-mix","metric":"Taxes and contributions","amount":350000000,"unit":"USD","qualifier":"At least","stage":"Projected","track":"public","recipient":"Recipients not itemized","period":"Project lifetime","basis":"The fact sheet gives a combined figure subject to change. Verify term, offsets, annual taxable assets and county share.","sources":["ts-site","ts-facts"]},{"id":"thresher-solar-rent","metric":"Private land leases","amount":140000000,"unit":"USD","qualifier":"At least","stage":"Projected","track":"private","recipient":"Participating landowners","period":"Project lifetime","basis":"Check owner residency, prior rent and displaced production before estimating the local income change.","sources":["ts-site","ts-facts"]},{"id":"thresher-solar-jobs","metric":"Peak construction workforce","amount":400,"unit":"jobs","qualifier":"At least","stage":"Projected","track":"work","recipient":"Project workforce","period":"Construction peak","basis":"Peak jobs supported. Local hiring and duration have not been established.","sources":["ts-site"]},{"id":"thresher-solar-road","metric":"Engineering services","amount":null,"unit":"USD","qualifier":"","stage":"Approved","track":"cost","recipient":"Gray County","period":"Project preparation","basis":"Commissioners approved a professional services agreement. Price, invoices and recovery require separate records.","sources":["gray-oct"]}]},{"id":"thresher-wind","name":"Thresher Wind","type":"Wind","counties":["Gray","Meade","Seward"],"owner":"Invenergy \u00b7 Thresher Wind Energy LLC","scope":"Three-county proposal \u00b7 up to 1,200 MW","finding":"The available ten-year payment example belongs to Seward County. Gray County approved separate agreements.","next":"Check final agreements in each county, installed capacity, commissioning dates, any tax credits and annual collections.","claims":[{"id":"thresher-wind-gray","metric":"Contribution agreement","amount":null,"unit":"USD","qualifier":"","stage":"Approved","track":"public","recipient":"Gray County","period":"Amended April 2026","basis":"The county amended the agreements to correct the legal name. The minutes do not give the payment amount.","sources":["tw-board"]},{"id":"thresher-wind-seward","metric":"Draft contribution ceiling","amount":4605480,"unit":"USD","qualifier":"Up to","stage":"Projected","track":"public","recipient":"Seward County","period":"10 years","basis":"The draft rates sum to $46,520 per MW. The ceiling implies 99 MW at all ten rates, before tax offsets. Installed capacity and final terms are open.","sources":["tw-permit","tw-draft"]},{"id":"thresher-wind-tax","metric":"Lifetime tax claim","amount":40000000,"unit":"USD","qualifier":"About","stage":"Projected","track":"public","recipient":"Seward County area","period":"Project lifetime","basis":"The staff report quotes the applicant. Neither the fund split nor overlap with draft contributions is established.","sources":["tw-seward","tw-draft"]},{"id":"thresher-wind-capital","metric":"Capital investment","amount":2000000000,"unit":"USD","qualifier":"At least","stage":"Projected","track":"business","recipient":"Three-county project","period":"Project build","basis":"No local supplier allocation. Capital spending alone does not establish local value added.","sources":["tw-site"]},{"id":"thresher-wind-peak","metric":"Peak construction workforce","amount":450,"unit":"jobs","qualifier":"Up to","stage":"Projected","track":"work","recipient":"Three-county project","period":"Construction peak","basis":"The fact sheet qualifies this as an upper limit across the development.","sources":["tw-facts","tw-site"]},{"id":"thresher-wind-ops","metric":"Full-time operations jobs","amount":16,"unit":"jobs","qualifier":"Up to","stage":"Projected","track":"work","recipient":"Three-county project","period":"Operations","basis":"Check actual positions and worker residence before allocating by county.","sources":["tw-facts","tw-site"]}]},{"id":"triton","name":"Triton Wind","type":"Wind","counties":["Finney","Gray","Haskell"],"owner":"Triton Wind Energy LLC","scope":"Sponsor filing \u00b7 three-county development","finding":"A filing identifies the sponsor and proposed capacity. It does not support a dollar value or a local job count.","next":"Obtain project applications and county-specific agreements, turbine and access maps, workforce and revenue schedules.","claims":[{"id":"triton-capacity","metric":"Proposed capacity","amount":1500,"unit":"MW","qualifier":"","stage":"Projected","track":"context","recipient":"All three counties","period":"Development filing","basis":"Sponsor statement in a court pleading. Capacity does not measure community income.","sources":["triton-filing"]},{"id":"triton-income","metric":"County receipts and terms","amount":null,"unit":"USD","qualifier":"","stage":"Unresolved","track":"public","recipient":"County allocation open","period":"Unspecified","basis":"No attributable payment schedule was verified in this review. Do not apply another wind project\u2019s rate.","sources":["triton-filing"]}]},{"id":"iron-star","name":"Iron Star Wind","type":"Wind","counties":["Ford"],"owner":"ENGIE \u00b7 Iron Star Wind Project","scope":"Operating since 2022 per ENGIE","finding":"A Ford County agreement vote and later reimbursement request can be traced. Neither fixes the cash received.","next":"Request the payment schedule, annual receipts, pre- and post-construction pavement records, final liaison invoices and recoveries.","claims":[{"id":"iron-star-size","metric":"Operating capacity","amount":297.6,"unit":"MW","qualifier":"","stage":"Observed","track":"context","recipient":"Ford County project","period":"Since 2022","basis":"Operator reports commercial operation. Equivalent homes are an energy comparison, not a count of local customers.","sources":["iron-site"]},{"id":"iron-star-pilot","metric":"Payment in lieu of taxes","amount":null,"unit":"USD","qualifier":"","stage":"Approved","track":"public","recipient":"Ford County","period":"May 2021 approval","basis":"The board approved the agreement. The recorded vote gives no amount paid.","sources":["iron-vote","iron-site"]},{"id":"iron-star-roads","metric":"Engineering and liaison cost","amount":null,"unit":"USD","qualifier":"","stage":"Approved","track":"cost","recipient":"Ford County","period":"Construction and cleanup","basis":"Track oversight separately from unrelated bridge work. Reconcile the underlying invoice and any extension.","sources":["iron-roads","iron-extra"]},{"id":"iron-star-extension","metric":"Extended liaison recovery","amount":null,"unit":"USD","qualifier":"","stage":"Unresolved","track":"offset","recipient":"Ford County","period":"January 2022 request","basis":"The county sought one to two additional months of reimbursement. Approval and deposit require confirmation.","sources":["iron-extra"]}]},{"id":"pixley","name":"Pixley Solar","type":"Solar","counties":["Barber"],"owner":"Public Service Company of Oklahoma \u00b7 AEP","scope":"Original facility \u00b7 placed in service May 2025","finding":"Ownership and service date are documented. The new owner\u2019s accounting value does not establish a tax receipt.","next":"Obtain assignment of payment obligations, the parcel tax record and actual post-acquisition distributions.","claims":[{"id":"pixley-capacity","metric":"Operating capacity","amount":189,"unit":"MW","qualifier":"","stage":"Observed","track":"context","recipient":"Original facility","period":"May 2025","basis":"The acquisition filing distinguishes this operating asset from the later Pixley II proposal.","sources":["pixley-sec"]},{"id":"pixley-revenue","metric":"Local public payments","amount":null,"unit":"USD","qualifier":"","stage":"Unresolved","track":"public","recipient":"Barber County taxing units","period":"Since acquisition","basis":"A financial statement can establish ownership. Confirm payer, year and local distribution separately.","sources":["pixley-sec"]}]},{"id":"pixley-ii","name":"Pixley II Solar","type":"Solar","counties":["Barber"],"owner":"Invenergy","scope":"120 MW solar proposal \u00b7 distinct from Pixley I","finding":"The project forecasts about 250 peak jobs and three full-time jobs. The county vote does not establish cash collected.","next":"Check the signed contribution schedule, emergency-service terms and payroll by residence. Separate any storage expansion.","claims":[{"id":"pixley-ii-peak","metric":"Peak construction workforce","amount":250,"unit":"jobs","qualifier":"About","stage":"Projected","track":"work","recipient":"Project workforce","period":"Construction peak","basis":"Peak job count, with no local residency breakdown.","sources":["pixley-site"]},{"id":"pixley-ii-ops","metric":"Full-time jobs","amount":3,"unit":"jobs","qualifier":"","stage":"Projected","track":"work","recipient":"Project workforce","period":"Operations","basis":"Keep the recurring positions separate from the construction peak.","sources":["pixley-site"]},{"id":"pixley-ii-contribution","metric":"Contribution agreement","amount":null,"unit":"USD","qualifier":"","stage":"Approved","track":"public","recipient":"Barber County","period":"May 2026 approval","basis":"The county uses the name Pixley Solar II. Match the agreement and amount to this phase before counting a payment.","sources":["pixley-vote","pixley-site"]}]},{"id":"stellar-forge","name":"Stellar Forge","type":"Data center","counties":["Ford"],"owner":"Stellar Forge Properties \u00b7 SFP 241 242 LLC","scope":"Spearville project \u00b7 126 Road","finding":"A hiring target is separate from existing company employment. The project\u2019s road and closure records need a legal-entity match.","next":"Reconcile SF and SFP entity names against the parcel and agreement exhibits. Request local payroll, road invoices and cost recovery.","claims":[{"id":"stellar-forge-hires","metric":"Additional employee goal","amount":25,"unit":"jobs","qualifier":"Range","stage":"Projected","track":"work","recipient":"Spearville project","period":"Expansion target","basis":"The interview describes new employees. Do not add existing company staff or assume local residency or full-time hours.","sources":["sf-plan","sf-site"],"high":35},{"id":"stellar-forge-capital","metric":"Substation investment","amount":15000000,"unit":"USD","qualifier":"","stage":"Projected","track":"business","recipient":"Project and partners","period":"Proposed build","basis":"A partner project estimate. Ownership, actual spend, payer and local sourcing remain open.","sources":["sf-plan"]},{"id":"stellar-forge-roads","metric":"Road and engineering agreements","amount":null,"unit":"USD","qualifier":"","stage":"Approved","track":"cost","recipient":"Ford County","period":"February 2026","basis":"Two votes concern the same site. Confirm construction charges and recoveries separately.","sources":["sf-roads","sf-site"]},{"id":"stellar-forge-close","metric":"Closure security","amount":null,"unit":"USD","qualifier":"","stage":"Unresolved","track":"context","recipient":"Entity match needed","period":"March 2026","basis":"The decommissioning entry names SF 241 242 LLC. Resolve the name and facility mismatch before assigning any security.","sources":["sf-close","sf-roads"]}]},{"id":"saddle-ridge","name":"Saddle Ridge Energy Center","type":"Energy facility","counties":["Ford"],"owner":"Sponsor to verify","scope":"Ford County zoning case 2026-12","finding":"The hearing agenda identifies a permit case only. The record reviewed does not establish an approval or benefit amount.","next":"Obtain the application, site map, decision and fiscal exhibits. Confirm the city utility study\u2019s site and applicant before linking it.","claims":[{"id":"saddle-ridge-terms","metric":"Benefit terms","amount":null,"unit":"USD","qualifier":"","stage":"Unresolved","track":"public","recipient":"Jurisdiction to verify","period":"November 2026 hearing","basis":"A listed hearing is insufficient to attribute revenue, job numbers or city utility costs to this county case.","sources":["sr-agenda"]}]},{"id":"grain-belt","name":"Grain Belt Express","type":"Transmission","counties":["Kansas statewide"],"owner":"Grain Belt Express LLC \u00b7 Invenergy","scope":"Kansas estimates \u00b7 transmission line","finding":"The construction number is job-years across Kansas. The Southwest Kansas collector and enabled generation require separate attribution.","next":"Obtain as-built county segments, affected tax units, Kansas savings model and worker hours by residency and construction year.","claims":[{"id":"grain-belt-savings","metric":"Energy cost savings","amount":1200000000,"unit":"USD","qualifier":"","stage":"Projected","track":"private","recipient":"Kansas energy consumers","period":"15 years","basis":"Statewide forecast. Verify the comparison case, tariff pass-through and share reaching local ratepayers.","sources":["gb-site"]},{"id":"grain-belt-build","metric":"Direct construction labor","amount":2661,"unit":"job-years","qualifier":"","stage":"Projected","track":"work","recipient":"Kansas line construction","period":"Construction phase","basis":"The original model uses 2,080 hours per job-year. Spread over three years this implies 887 annual FTE on average. Do not add separate generation jobs.","sources":["gb-site","gb-study"]},{"id":"grain-belt-ops","metric":"Direct operations employment","amount":24,"unit":"FTE","qualifier":"","stage":"Projected","track":"work","recipient":"Kansas line operations","period":"Annual operations","basis":"Annual model for the line. No county breakdown or local hiring commitments here.","sources":["gb-study"]},{"id":"grain-belt-output","metric":"Construction output","amount":1527669050,"unit":"USD","qualifier":"","stage":"Projected","track":"business","recipient":"Kansas economy","period":"Construction phase","basis":"The statewide model includes earnings. Gross output cannot be counted again as wages or county receipts.","sources":["gb-study","gb-site"]},{"id":"grain-belt-collector","metric":"Collector allocation","amount":null,"unit":"USD","qualifier":"","stage":"Unresolved","track":"public","recipient":"Southwest Kansas collector","period":"Modified routing","basis":"The siting docket covers route changes. It does not assign statewide transmission benefits to the collector or determine county shares.","sources":["gb-kcc"]}]}],"controls":[{"id":"wind-gifts","period":"FY 2025","amount":820945,"source":"gray-budget","title":"Gray County wind gifts","basis":"The General Fund reports actual receipts from wind companies. The budget does not split them by payer. Keep this amount unassigned until deposit records identify each project."}]}</script>
+    <script src="https://xxdccole.github.io/gray-county-watch/js/project-benefits.js?v=9b56272567"></script></main></div>
+    <aside class="sidebar" aria-label="Related pages and quick links">
+      <section class="side-block side-related" id="related-pages">
+        <h2><svg class="fb-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>Related pages</h2>
+        <ul><li><a href="https://www.facebook.com/profile.php?id=61569175354213" rel="external"><svg class="fb-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>Kingman Accountability Project</span></a><small>Government accountability in Kingman County, Kansas.</small></li><li><a href="https://www.facebook.com/profile.php?id=61593694715891" rel="external"><svg class="fb-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg><span>The Limestone Post (Facebook)</span></a><small>Community news and commentary on Facebook.</small></li><li><a href="https://gray-county-road-register.github.io/GRRR/" rel="external"><span>Gray County Road Registry (GRRR)</span></a><small>Explore the road map and report road conditions anonymously.</small></li></ul>
+      </section>
+      <section class="side-block">
+        <h2>Gray County Watch</h2>
+        <ul><li><a href="https://www.facebook.com/profile.php?id=61594586913880" rel="me external">Follow on Facebook</a></li><li><a href="mailto:graycountywatch@protonmail.com">graycountywatch@protonmail.com</a></li><li><a href="https://xxdccole.github.io/gray-county-watch/feed.xml">Atom feed</a></li></ul>
+      </section>
+      <section class="side-block">
+        <h2>Quick links</h2>
+        <ul><li><a href="https://xxdccole.github.io/gray-county-watch/book/">The Minutes Book</a></li><li><a href="https://xxdccole.github.io/gray-county-watch/budget/">Budget tracker</a></li><li><a href="https://xxdccole.github.io/gray-county-watch/schedule/">Meeting schedule &amp; calendars</a></li><li><a href="https://xxdccole.github.io/gray-county-watch/kora/">KORA request generator</a></li><li><a href="https://xxdccole.github.io/gray-county-watch/directory/">County directory</a></li><li><a href="https://xxdccole.github.io/gray-county-watch/topics/">Topic index</a></li><li><a href="https://xxdccole.github.io/gray-county-watch/resolutions/">Resolutions index</a></li></ul>
+      </section>
+    </aside>
+  </div>
+  <footer>
+    <div class="wrap">
+      <p>Unofficial public archive. Official documents remain on <a href="https://www.grayco.org/meetings">grayco.org</a>. Location: 300 S. Main Street, Cimarron, KS 67835. Contact: <a href="mailto:graycountywatch@protonmail.com">graycountywatch@protonmail.com</a></p>
+      <p><a href="https://www.facebook.com/profile.php?id=61594586913880" rel="me external">Facebook</a> · Related: <a href="https://www.facebook.com/profile.php?id=61569175354213" rel="external">Kingman Accountability Project</a> · <a href="https://www.facebook.com/profile.php?id=61593694715891" rel="external">The Limestone Post (Facebook)</a> · <a href="https://gray-county-road-register.github.io/GRRR/" rel="external">Gray County Road Registry (GRRR)</a></p>
+      <p><a href="https://xxdccole.github.io/gray-county-watch/feed.xml">Atom feed</a> · <a href="https://xxdccole.github.io/gray-county-watch/calendars/all.ics">Calendar</a></p>
+    </div>
+  </footer>
+  <script src="https://xxdccole.github.io/gray-county-watch/js/share.js?v=3d814d8461"></script>
+</body>
+</html>

@@ -226,7 +226,7 @@ def build_property_tax(config, meetings, today, write, html_page):
       <p class="kicker"><a href="{url('budget/')}">Budget tracker</a> / Development</p>
       <h1>Property tax claims</h1>
       <p class="tax-deck">How much of a developer’s estimate would reach Gray County? Trace the payments, check the legal assumptions and test the numbers.</p>
-      <div class="tax-jump"><a href="#thresher">Thresher Solar</a><a href="#cimarron">Cimarron</a><a href="#worksheet">Tax worksheet</a><a href="#meetings">Meetings</a><a href="#review" id="review-link" hidden>Check a claim</a><a href="#records">Request records</a></div>
+      <div class="tax-jump"><a href="{url('budget/projects/')}">Project benefits</a><a href="#thresher">Thresher Solar</a><a href="#cimarron">Cimarron</a><a href="#worksheet">Tax worksheet</a><a href="#meetings">Meetings</a><a href="#review" id="review-link" hidden>Check a claim</a><a href="#records">Request records</a></div>
       <p class="tax-note">Reviews dated December 15, 2026 · Independent analysis of published projections. Neither estimate establishes collections or net public benefit. This page does not determine a taxpayer’s legal status.</p>
       {reviews(url)}
       {worksheet()}
