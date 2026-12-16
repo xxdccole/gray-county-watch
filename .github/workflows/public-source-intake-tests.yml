@@ -16,4 +16,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test cloudflare/public-source-intake/intake.test.mjs cloudflare/public-source-intake/deploy-pilot-local.test.mjs
+      - run: node --test cloudflare/public-source-intake/intake.test.mjs cloudflare/public-source-intake/deploy-pilot-local.test.mjs cloudflare/public-source-intake/pilot-smoke.test.mjs
