@@ -36894,6 +36894,158 @@
      "warrant_numbers": "#67889-#68000"
     }
    ]
+  },
+  {
+   "actions": [
+    {
+     "amounts_cents": [
+      770000
+     ],
+     "funds_named": [],
+     "has_motion": true,
+     "kind": "Contract or agreement",
+     "largest_cents": 770000,
+     "text": "The total cost will be $7,700.00. Mark moved to approve and sign the contract and Troy seconded."
+    },
+    {
+     "amounts_cents": [
+      642600
+     ],
+     "funds_named": [],
+     "has_motion": true,
+     "kind": "Bid or quote",
+     "largest_cents": 642600,
+     "text": "He presented a bid for (3) Whelen 54” Liberty II Solo Lightbars from Superior Emergency Response Vehicles for $6,426.00. Troy moved to accept the bid and Glenn seconded."
+    },
+    {
+     "amounts_cents": [
+      160000
+     ],
+     "funds_named": [],
+     "has_motion": true,
+     "kind": "Bid or quote",
+     "largest_cents": 160000,
+     "text": "Alex then presented a bid for (36) Feniex T3 Surface Mount Grille Lights from Ultra Bright Lightz for $1,600.00. Glenn moved to accept the bid and Troy seconded."
+    },
+    {
+     "amounts_cents": [
+      170000
+     ],
+     "funds_named": [],
+     "has_motion": true,
+     "kind": "Bid or quote",
+     "largest_cents": 170000,
+     "text": "Alex then presented a bid for a K770 Saw from Fire Safety U.S.A. for $1,700.00. Mark moved to accept the bid and Troy seconded."
+    },
+    {
+     "amounts_cents": [
+      3076596
+     ],
+     "funds_named": [],
+     "has_motion": true,
+     "kind": "Bid or quote",
+     "largest_cents": 3076596,
+     "text": "Mark moved to accept the bid of $30,765.96 from KanEquip for a 2026 Land Pride RCBM5715 Mower."
+    }
+   ],
+   "date": "2026-12-01",
+   "events": [
+    {
+     "kind": "Audit",
+     "text": "Sean Wendel entered the meeting at 9:15 a.m. Jeremy Appel, Kennedy McKee & Co also entered the meeting at 9:15 a.m. Jeremy presented and discussed the 2025 Gray County Audit."
+    }
+   ],
+   "id": "bocc-2026-12-01",
+   "text_sha": "2a07431cdebc3807",
+   "title": "County Commissioners Meeting",
+   "warrants": [
+    {
+     "complete": true,
+     "lead": "Warrants were presented and allowed as follows: Accounts Payable #68001-#68050 and Payroll by direct deposit. Payments by funds were:",
+     "rows": [
+      {
+       "as_written": "Payroll",
+       "cents": 8607138,
+       "fund": "Payroll",
+       "line": 14
+      },
+      {
+       "as_written": "County General",
+       "cents": 3086677,
+       "fund": "County General",
+       "line": 15
+      },
+      {
+       "as_written": "Road & Bridge",
+       "cents": 43551594,
+       "fund": "Road & Bridge",
+       "line": 16
+      },
+      {
+       "as_written": "Special Bridge",
+       "cents": 4080000,
+       "fund": "Special Bridge",
+       "line": 17
+      },
+      {
+       "as_written": "Landfill",
+       "cents": 17569750,
+       "fund": "Landfill",
+       "line": 18
+      },
+      {
+       "as_written": "Noxious Weed",
+       "cents": 333742,
+       "fund": "Noxious Weed",
+       "line": 19
+      },
+      {
+       "as_written": "County Health",
+       "cents": 283445,
+       "fund": "County Health",
+       "line": 20
+      },
+      {
+       "as_written": "Special Health",
+       "cents": 119500,
+       "fund": "Special Health",
+       "line": 21
+      },
+      {
+       "as_written": "Ambulance",
+       "cents": 208505,
+       "fund": "Ambulance",
+       "line": 22
+      },
+      {
+       "as_written": "Appraiser",
+       "cents": 251450,
+       "fund": "Appraiser",
+       "line": 23
+      },
+      {
+       "as_written": "Election",
+       "cents": 134800,
+       "fund": "Election",
+       "line": 24
+      },
+      {
+       "as_written": "Payroll Holding",
+       "cents": 13121940,
+       "fund": "Payroll Holding",
+       "line": 25
+      },
+      {
+       "as_written": "Rural Fire",
+       "cents": 15862,
+       "fund": "Rural Fire",
+       "line": 26
+      }
+     ],
+     "total_cents": 91364403,
+     "warrant_numbers": "#68001-#68050"
+    }
+   ]
   }
  ],
  "schema": 1

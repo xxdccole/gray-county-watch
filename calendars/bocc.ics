@@ -418,16 +418,26 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bocc-2026-12-01@xxdccole.github.io
-DTSTAMP:20261206T040614Z
+DTSTAMP:20261217T161355Z
 DTSTART;TZID=America/Chicago:20261201T090000
 DTEND;TZID=America/Chicago:20261201T120000
 SUMMARY:Gray County Commission — 2026-12-01
 LOCATION:300 S. Main Street\, Cimarron\, KS 67835
 DESCRIPTION:Gray County Commission — 2026-12-01\nhttps://xxdccole.github.
- io/gray-county-watch/meetings/2026-12-01/\nCounty page: https://www.grayco
- .org/county-commissioners/meeting/120126-county-commissioners-meeting
+ io/gray-county-watch/meetings/2026-12-01/\nMinutes: https://xxdccole.githu
+ b.io/gray-county-watch/docs/2026/2026-12-01/minutes.pdf\nCounty page: http
+ s://www.grayco.org/county-commissioners/meeting/120126-county-commissioner
+ s-meeting\n\nThe Gray County Board of Commissioners met in regular session
+  on Tuesday\, December 1\, 2026\, at 9:00 a.m. with Mark Busch\, Glenn Oyl
+ er\, Troy Buller and Ashley Rogers\, County Clerk attending. He presented 
+ a bid for (3) Whelen 54” Liberty II Solo Lightbars from Superior Emergen
+ cy Response Vehicles for $6\,426.00. Troy moved to accept the bid and Glen
+ n seconded. The motion carried. Payment will be from the Rural Fire budget
+ . The bid is on file. Alex then presented a bid for (36) Feniex T3 Surface
+  Mount Grille Lights from Ultra Bright Lightz for $1\,600.00. Glenn moved 
+ to accept the bid and Troy seconded. The motion carried.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-12-01/
-SEQUENCE:0
+SEQUENCE:1
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
