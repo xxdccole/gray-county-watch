@@ -508,7 +508,7 @@
           "versions": []
         }
       },
-      "sequence": 1,
+      "sequence": 2,
       "summary": {
         "short": "The Gray County Board of Commissioners met in regular session on Tuesday, December 1, 2026, at 9:00 a.m. with Mark Busch, Glenn Oyler, Troy Buller and Ashley Rogers, County Clerk attending. He presented a bid for (3) Whelen 54” Liberty II Solo Lightbars from Superior Emergency Response Vehicles for $6,426.00. Troy moved to accept the bid and Glenn seconded. The motion carried. Payment will be from the Rural Fire budget. The bid is on file. Alex then presented a bid for (36) Feniex T3 Surface Mount Grille Lights from Ultra Bright Lightz for $1,600.00. Glenn moved to accept the bid and Troy seconded. The motion carried.",
         "long_path": "summaries/2026/2026-12-01.md",
@@ -518,7 +518,8 @@
           "minutes": "634278a449eda8e5c5fdf2ba73bb41b70b4c822a3578841ce2225b3e8280d1c3"
         },
         "file_sha256": "cf6fd4ed5892ccd730f1115b2cd5fe493c35dc3962165f9a0b99fd145aa86bf4"
-      }
+      },
+      "rescheduled_from": "2026-11-30"
     },
     {
       "id": "bocc-2026-11-30",
@@ -530,8 +531,11 @@
       "source_url": "https://www.grayco.org/county-commissioners/meeting/113026-county-commissioners-meeting",
       "source_path": "/county-commissioners/meeting/113026-county-commissioners-meeting",
       "location": "300 S. Main Street, Cimarron, KS 67835",
-      "status": "scheduled",
-      "documents": {}
+      "status": "rescheduled",
+      "documents": {},
+      "rescheduled_to": "2026-12-01",
+      "change_evidence": "GCW editor confirmed the move. November 29 schedule, December 5 listing update and December 1 minutes (county media 1856).",
+      "sequence": 1
     },
     {
       "id": "bocc-2026-11-16",
@@ -9211,5 +9215,5 @@
       }
     }
   ],
-  "updated": "2026-12-17T10:13:53-06:00"
+  "updated": "2026-12-17T21:39:57-06:00"
 }

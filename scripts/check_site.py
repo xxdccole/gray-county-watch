@@ -23,6 +23,8 @@ def need(rel: str) -> Path:
 
 def check_ics() -> None:
     manifest = json.loads((ROOT / "data" / "meetings.json").read_text(encoding="utf-8"))["meetings"]
+    from bocc_changes import validate
+    validate({"meetings": manifest})
     by_uid = {f"{m['body']}-{m['date']}@xxdccole.github.io": m for m in manifest}
     for path in [*ROOT.glob("calendars/*.ics"), *ROOT.glob("meetings/**/event.ics")]:
         rel = path.relative_to(ROOT).as_posix()
@@ -38,7 +40,10 @@ def check_ics() -> None:
                 errors.append(f"{rel}: {uid} is not in meetings.json")
                 continue
             tentative = (m["body"] == "pz" and not m.get("confirmed") and not m.get("documents"))
-            if f"STATUS:{'TENTATIVE' if tentative else 'CONFIRMED'}" not in ev:
+            expected = "TENTATIVE" if tentative or m.get("status") == "unconfirmed" else "CONFIRMED"
+            if m.get("status") in ("cancelled", "rescheduled"):
+                expected = "CANCELLED"
+            if f"STATUS:{expected}" not in ev.splitlines():
                 errors.append(f"{rel}: {uid} has the wrong STATUS")
     for m in manifest:
         for doc in (m.get("documents") or {}).values():

@@ -25,8 +25,9 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bocc_changes import RETIRED, minutes_received, reconcile, validate
 from common import (  # noqa: E402
-    CACHE, DATA, ROOT, TZ, load_config, load_meetings, meeting_id, parse_hhmm,
+    CACHE, DATA, ROOT, TZ, load_config, load_meetings, load_schedule, meeting_id, parse_hhmm,
     pz_schedule, refresh_pz, save_meetings, save_schedule, store_document,
     today_local, upsert_meeting,
 )
@@ -263,11 +264,14 @@ async def main_async(args) -> int:
         (cache_html / "planning-zoning.html").write_text(pz_html, encoding="utf-8")
 
         upcoming = parse_listing(upcoming_html, "upcoming")
+        if not upcoming:
+            raise RuntimeError("Empty upcoming listing; keeping previous BOCC schedule.")
         recent_rows = []
         for n in sorted(recents):
-            recent_rows.extend(parse_listing(recents[n], f"recent-p{n}"))
-        if not recent_rows:
-            raise RuntimeError("No meeting rows could be parsed from the county's recent listings.")
+            parsed = parse_listing(recents[n], f"recent-p{n}")
+            if not parsed:
+                raise RuntimeError(f"No meetings parsed on recent page {n}; keeping previous schedule.")
+            recent_rows.extend(parsed)
         # de-dupe recent by date+path
         seen = set()
         recent = []
@@ -284,13 +288,12 @@ async def main_async(args) -> int:
             "pz": hashlib.sha256(pz_html.encode("utf-8", "replace")).hexdigest(),
             "checked_at": datetime.now(TZ).isoformat(timespec="seconds"),
         }
-        (DATA / "listing-fingerprint.json").write_text(json.dumps(fp, indent=2) + "\n", encoding="utf-8")
-
         bundle = load_meetings()
+        reconcile(bundle, load_schedule(), upcoming, recent)
         today = today_local()
         cutoff = (today - timedelta(days=548)).isoformat()  # re-hash last ~18 months
         downloads = []
-        def apply_row(row, status_if_new: str):
+        def apply_row(row, listing_status: str):
             existing = None
             mid = meeting_id("bocc", row["date"])
             for m in bundle.get("meetings") or []:
@@ -307,9 +310,12 @@ async def main_async(args) -> int:
                 "source_url": row.get("source_url"),
                 "source_path": row.get("source_path"),
                 "location": config["location"]["address"],
-                "status": "held" if row["date"] < today.isoformat() else "scheduled",
+                "status": listing_status if row["date"] <= today.isoformat() else "scheduled",
             }
             if existing:
+                # A stale row without minutes cannot undo an editor's decision.
+                if existing.get("status") in RETIRED or existing.get("status") == "held":
+                    updates["status"] = existing["status"]
                 maybe_bump_sequence(existing, updates)
             meeting = upsert_meeting(bundle, updates)
             for doc in row.get("documents") or []:
@@ -339,6 +345,7 @@ async def main_async(args) -> int:
                 continue
             seen_dl.add(key)
             unique.append((meeting, doc))
+        staged = []
         for meeting, doc in unique:
             cache = CACHE / "pdfs" / f"{meeting['date']}-{doc['type']}-media{doc['media_id']}.pdf"
             data = None
@@ -347,6 +354,9 @@ async def main_async(args) -> int:
                 if args.cache_only or meeting["date"] < cutoff:
                     data = cache.read_bytes()
                     skipped += 1
+            if data is None and args.cache_only:
+                failed += 1
+                continue
             if data is None:
                 err = None
                 for attempt in range(3):
@@ -370,6 +380,15 @@ async def main_async(args) -> int:
                 cache.write_bytes(data)
                 fetched += 1
                 await asyncio.sleep(0.35)
+            staged.append((meeting, doc, cache))
+
+        # Never advance the comparison baseline after a failed download.
+        if failed:
+            print(f"failed={failed}; keeping previous schedule and fingerprint", file=sys.stderr)
+            return 1
+        # Keep canonical PDFs and version history intact if a later download fails.
+        for meeting, doc, cache in staged:
+            data = cache.read_bytes()
             existing_hash = ((meeting.get("documents") or {}).get(doc["type"]) or {}).get("sha256")
             new_hash = hashlib.sha256(data).hexdigest()
             if existing_hash and existing_hash != new_hash:
@@ -384,6 +403,10 @@ async def main_async(args) -> int:
                 imported_from="grayco.org",
             )
 
+            if doc["type"] == "minutes":
+                minutes_received(bundle, meeting)
+
+        validate(bundle)
         save_meetings(bundle)
         save_schedule({
             "bocc_upcoming": [
@@ -395,8 +418,7 @@ async def main_async(args) -> int:
             "fingerprint": fp,
         })
         print(f"recent={len(recent)} upcoming={len(upcoming)} downloads={fetched} reused={skipped} failed={failed}")
-        if failed:
-            return 1
+        (DATA / "listing-fingerprint.json").write_text(json.dumps(fp, indent=2) + "\n", encoding="utf-8")
         return 0
     except CloudflareBlocked as exc:
         print(str(exc), file=sys.stderr)

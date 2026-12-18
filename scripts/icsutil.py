@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import datetime
 from urllib.parse import urlencode
 
+from bocc_changes import RETIRED
 from common import PZ_NOTE, is_tentative
 
 CHICAGO_VTIMEZONE = """BEGIN:VTIMEZONE
@@ -77,11 +78,21 @@ def event_summary(meeting: dict) -> str:
     if meeting.get("body") == "pz":
         prefix = "Tentative: " if is_tentative(meeting) else ""
         return f"{prefix}Gray County Planning & Zoning — {meeting['date']}"
+    if meeting.get("status") == "rescheduled":
+        return f"Gray County Commission — moved to {meeting['rescheduled_to']}"
+    if meeting.get("status") == "cancelled":
+        return f"Cancelled: Gray County Commission — {meeting['date']}"
+    if meeting.get("status") == "unconfirmed":
+        return f"Date under review: Gray County Commission — {meeting['date']}"
     return f"Gray County Commission — {meeting['date']}"
 
 
 def event_description(meeting: dict, config: dict, page_url: str) -> str:
     lines = [event_summary(meeting), page_url]
+    if meeting.get("rescheduled_to"):
+        lines.append("New date: " + config["baseUrl"] + "meetings/" + meeting["rescheduled_to"] + "/")
+    if meeting.get("rescheduled_from"):
+        lines.append("Originally scheduled for " + meeting["rescheduled_from"])
     if is_tentative(meeting):
         lines.append(PZ_NOTE)
     docs = meeting.get("documents") or {}
@@ -101,6 +112,11 @@ def event_description(meeting: dict, config: dict, page_url: str) -> str:
 def vevent(meeting: dict, config: dict, start: datetime, end: datetime, page_url: str, stamp: str) -> str:
     loc = meeting.get("location") or config["location"]["address"]
     seq = int(meeting.get("sequence") or 0)
+    status = "CONFIRMED"
+    if meeting.get("status") in RETIRED:
+        status = "CANCELLED"
+    elif meeting.get("status") == "unconfirmed" or is_tentative(meeting):
+        status = "TENTATIVE"
     lines = [
         "BEGIN:VEVENT",
         f"UID:{event_uid(meeting)}",
@@ -112,8 +128,8 @@ def vevent(meeting: dict, config: dict, start: datetime, end: datetime, page_url
         f"DESCRIPTION:{escape(event_description(meeting, config, page_url))}",
         f"URL:{page_url}",
         f"SEQUENCE:{seq}",
-        "STATUS:TENTATIVE" if is_tentative(meeting) else "STATUS:CONFIRMED",
-        "TRANSP:OPAQUE",
+        f"STATUS:{status}",
+        "TRANSP:TRANSPARENT" if status == "CANCELLED" or meeting.get("status") == "unconfirmed" else "TRANSP:OPAQUE",
         "END:VEVENT",
     ]
     return "\r\n".join(fold(line) for line in lines)
