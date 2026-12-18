@@ -15,6 +15,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bocc_changes import minutes_received
 from common import (  # noqa: E402
     ROOT, TZ, convert_docx_to_pdf, extract_pdf_text, find_meeting, load_config,
     load_meetings, meeting_id, save_meetings, sha256_bytes, store_document,
@@ -215,7 +216,9 @@ def ingest_file(path: Path, bundle: dict) -> dict:
     )
     if source_sha:
         doc["source_sha256"] = source_sha
-    if doc["sha256"] != before:
+    if dtype == "minutes" and body == "bocc" and meeting.get("status") != "held":
+        minutes_received(bundle, meeting)
+    elif doc["sha256"] != before:
         meeting["sequence"] = int(meeting.get("sequence") or 0) + 1
     return {"file": path.name, "date": day, "type": dtype, "sha256": doc["sha256"], "path": doc["path"]}
 

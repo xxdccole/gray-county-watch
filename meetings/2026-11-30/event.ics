@@ -3,7 +3,7 @@ PRODID:-//Gray County Watch//EN
 VERSION:2.0
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Gray County Commission — 2026-11-30
+X-WR-CALNAME:Gray County Commission — moved to 2026-12-01
 X-WR-TIMEZONE:America/Chicago
 X-WR-CALDESC:Gray County\, Kansas public meeting calendar from Gray County 
  Watch.
@@ -29,17 +29,19 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2026-11-30@xxdccole.github.io
-DTSTAMP:20261129T182803Z
+DTSTAMP:20261218T034121Z
 DTSTART;TZID=America/Chicago:20261130T090000
 DTEND;TZID=America/Chicago:20261130T120000
-SUMMARY:Gray County Commission — 2026-11-30
+SUMMARY:Gray County Commission — moved to 2026-12-01
 LOCATION:300 S. Main Street\, Cimarron\, KS 67835
-DESCRIPTION:Gray County Commission — 2026-11-30\nhttps://xxdccole.github.
- io/gray-county-watch/meetings/2026-11-30/\nCounty page: https://www.grayco
- .org/county-commissioners/meeting/113026-county-commissioners-meeting
+DESCRIPTION:Gray County Commission — moved to 2026-12-01\nhttps://xxdccol
+ e.github.io/gray-county-watch/meetings/2026-11-30/\nNew date: https://xxdc
+ cole.github.io/gray-county-watch/meetings/2026-12-01/\nCounty page: https:
+ //www.grayco.org/county-commissioners/meeting/113026-county-commissioners-
+ meeting
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2026-11-30/
-SEQUENCE:0
-STATUS:CONFIRMED
-TRANSP:OPAQUE
+SEQUENCE:1
+STATUS:CANCELLED
+TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

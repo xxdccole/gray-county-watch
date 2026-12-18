@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "build-manifest.json"
 MARKER = ROOT / "_cache" / "build-in-progress"
-CODE = ("scripts/build.py", "scripts/buildstamp.py", "scripts/common.py", "scripts/icsutil.py",
+CODE = ("scripts/bocc_changes.py", "scripts/build.py", "scripts/buildstamp.py", "scripts/common.py", "scripts/icsutil.py",
         "scripts/book.py", "scripts/civic.py", "scripts/index_minutes.py", "scripts/minutes_text.py", "scripts/budget.py", "scripts/budget_overview.py",
         "scripts/levy.py", "scripts/property_tax.py", "scripts/project_benefits.py", "scripts/tax_minutes.py", "scripts/tax_rates.py")
 

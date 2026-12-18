@@ -56,6 +56,19 @@ Then commit and push. `pdftotext` (poppler) is required. LibreOffice is needed o
 
 A GitHub Actions schedule (`.github/workflows/daily.yml`, 12:10 a.m. CST / 1:10 a.m. CDT) rebuilds from committed data and any inbox drops. The separate [Cloudflare scheduler](cloudflare/facebook-refresh/README.md) triggers the county meeting scraper and Facebook refresh in GitHub Actions.
 
+## Reviewing BOCC date changes
+
+On a successful refresh, the scraper compares the previous schedule with both county meeting lists. If a scheduled date disappears from both, the schedule marks it under review and the log shows `REVIEW BOCC`. The scraper suggests a replacement only when a newly listed date falls within seven days and the match is unique in both directions. It keeps checking unresolved dates on later runs. A date returning to the county list clears the automatic flag.
+
+Check the county records before confirming a change. Use the original and replacement dates already in GCW and include a public source or review note. For example, the November 30 meeting moved to December 1.
+
+```bash
+python scripts/bocc_changes.py 2026-11-30 --to 2026-12-01 --evidence "Editor review of the county schedule and December 1 minutes, media 1856"
+python scripts/update_site.py
+```
+
+For a confirmed cancellation use `--cancel` in place of `--to YYYY-MM-DD`. Commit the updated data and generated pages together. The original page and calendar ID remain available, and documents stay on their recorded dates. If minutes later arrive for the original date, GCW restores it to the archive and preserves the earlier decision in its history.
+
 ## Budget tracker
 
 `scripts/budget.py` runs inside `update_site.py` (after `summarize.py`, before `build.py`), so new minutes dropped in `inbox/incoming/` update the budget pages in the same run and the nightly rebuild keeps them current. It uses rules only: no network and no AI.

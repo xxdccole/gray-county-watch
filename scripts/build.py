@@ -17,6 +17,7 @@ import buildstamp  # noqa: E402
 if __name__ == "__main__":
     buildstamp.begin()  # before anything that could fail; cleared when the build completes
 
+from bocc_changes import INACTIVE, validate
 from common import (  # noqa: E402
     asset_url,
     DATA, ROOT, TZ, base_url, is_published, is_tentative, load_config, load_meetings,
@@ -301,6 +302,28 @@ def write(path: Path, text: str) -> None:
         CHANGED.append(rel)
 
 
+def change_notice(meeting: dict, config: dict) -> str:
+    def link(day):
+        href = public_url(f"meetings/{day}/", config)
+        return f'<a href="{escape(href)}">{escape(long_date(day))}</a>'
+
+    status = meeting.get("status")
+    if status == "rescheduled":
+        return f'Rescheduled to {link(meeting["rescheduled_to"])}.'
+    if status == "cancelled":
+        return "This meeting was cancelled."
+    if status == "unconfirmed":
+        return "This date no longer appears on the county schedule. The change is under review."
+    if meeting.get("rescheduled_from"):
+        return f'Originally scheduled for {link(meeting["rescheduled_from"])}.'
+    if meeting.get("body") == "bocc" and meeting["date"] < TODAY:
+        if status == "scheduled":
+            return "The scheduled date has passed. GCW has yet to verify whether the meeting took place."
+        if not (meeting.get("documents") or {}).get("minutes"):
+            return "Awaiting minutes."
+    return ""
+
+
 def doc_links(meeting: dict, config: dict) -> str:
     docs = meeting.get("documents") or {}
     parts = []
@@ -311,6 +334,8 @@ def doc_links(meeting: dict, config: dict) -> str:
         parts.append(f'<a class="pill {key}" href="{escape(public_url(doc["path"], config))}">{escape(label)} (PDF)</a>')
         if doc.get("text_path"):
             parts.append(f'<a class="pill" href="{escape(public_url(doc["text_path"], config))}">{escape(label)} text</a>')
+    if meeting.get("body") == "bocc" and not docs.get("minutes"):
+        parts.append('<span class="muted">Awaiting minutes</span>')
     return " ".join(parts) or '<span class="muted">No documents yet</span>'
 
 
@@ -400,6 +425,10 @@ def build_meeting_page(meeting: dict, config: dict) -> None:
     rel = meeting_page_path(meeting)
     ics_rel = meeting_ics_rel(meeting)
     short = (meeting.get("summary") or {}).get("short") or f"{'Tentative: ' if is_tentative(meeting) else ''}{meeting.get('title')} on {pretty_date(meeting['date'])}."
+    inactive = meeting.get("status") in INACTIVE
+    notice = change_notice(meeting, config)
+    if inactive:
+        short = event_summary(meeting)
     docs_html = []
     for key, label in (("agenda", "Agenda"), ("packet", "Agenda packet"), ("minutes", "Minutes")):
         doc = (meeting.get("documents") or {}).get(key) or {}
@@ -417,27 +446,40 @@ def build_meeting_page(meeting: dict, config: dict) -> None:
         )
     note = meeting.get("schedule_note") if is_tentative(meeting) else None
     note_html = f'<p class="notice">{escape(note)}</p>' if note else ""
+    if notice:
+        note_html += f'<p class="notice">{notice}</p>'
+    if not inactive:
+        docs_html = docs_html or ['<p class="muted">No agenda or minutes are on file yet.</p>']
+    documents = '<h2>Documents</h2>\n      <div class="docs">' + "".join(docs_html) + "</div>" if docs_html else ""
+    overview = "" if inactive else f'<div class="summary"><p>{escape(short)}</p></div>'
+    summary = "" if inactive else '<h2>Summary</h2>\n      <div class="long-summary">' + (
+        long_summary_html(meeting) or '<p class="muted">A longer summary has not been written yet.</p>') + "</div>"
     official = f'<p>Official meeting page: <a href="{escape(meeting["source_url"])}">{escape(meeting["source_url"])}</a></p>' if meeting.get("source_url") else ""
+    if inactive:
+        official = ""
+    add = note_html if inactive else f"<p>{calendar_links(meeting, config, ics_rel)}</p>"
+    if inactive:
+        note_html = ""
     body = f"""
   <main>
     <div class="wrap">
       <p class="kicker">{body_label(meeting)}</p>
       <h1>{escape(meeting.get("title") or "Meeting")}{tentative_badge(meeting)}</h1>
       <p class="muted">{escape(pretty_date(meeting["date"]))} · {escape(pretty_time(meeting, config))} America/Chicago · {escape(meeting.get("location") or config["location"]["address"])}</p>
-      <p>{calendar_links(meeting, config, ics_rel)}</p>
+      {add}
       {share_bar(config, meeting_page_url(meeting, config), event_summary(meeting))}
       {("<p>" + social_anchor(follow_link(config), rel_me=True, class_name="btn secondary", cta=True) + "</p>") if follow_link(config) else ""}
       {note_html}
-      <div class="summary"><p>{escape(short)}</p></div>
-      <h2>Documents</h2>
-      <div class="docs">{''.join(docs_html) or '<p class="muted">No agenda or minutes are on file yet.</p>'}</div>
-      <h2>Summary</h2>
-      <div class="long-summary">{long_summary_html(meeting) or '<p class="muted">A longer summary has not been written yet.</p>'}</div>
+      {overview}
+      {documents}
+      {summary}
       {official}
       <p class="notice">This page is an unofficial archive hosted by Gray County Watch. The county's copy is the official record.</p>
     </div>
   </main>
 """
+    if inactive:
+        body = "\n".join(line for line in body.split("\n") if not line.isspace())
     write(ROOT / rel, html_page(config, f"{meeting.get('title')} — {meeting['date']}", body, description=short, path=rel, og_type="article"))
     # per-meeting ics
     ev = event_for(meeting, config)
@@ -455,7 +497,8 @@ def is_placeholder_pz(meeting: dict) -> bool:
 
 def held_archive_meetings(meetings: list[dict]) -> list[dict]:
     """Minutes listing: held meetings with date <= today, no bare P&Z placeholders."""
-    return [m for m in meetings if m["date"] <= TODAY and not is_placeholder_pz(m)]
+    return [m for m in meetings if m["date"] <= TODAY and not is_placeholder_pz(m)
+            and (m.get("body") != "bocc" or m.get("status") == "held")]
 
 
 def index_pin(config: dict, years: list[str]) -> str:
@@ -608,13 +651,14 @@ def build_index(meetings: list[dict], config: dict) -> None:
     for m in archive:
         href = public_url(meeting_page_path(m).replace("index.html", ""), config)
         search = " ".join(filter(None, [
-            m.get("title"), m["date"], m.get("body"),
+            m.get("title"), m["date"], m.get("body"), m.get("rescheduled_from"),
             (m.get("summary") or {}).get("short"),
         ]))
+        moved = f'<br><small>{change_notice(m, config)}</small>' if m.get("rescheduled_from") else ""
         quarter_rows[archive_quarter(m["date"])].append(
             f'<tr data-meeting-row data-year="{escape(m["date"][:4])}" data-body="{escape(m.get("body") or "bocc")}" data-search="{escape(search)}">'
             f'<td>{escape(m["date"])}</td><td>{body_label(m)}</td>'
-            f'<td><a href="{escape(href)}">{escape(m.get("title") or "Meeting")}</a></td>'
+            f'<td><a href="{escape(href)}">{escape(m.get("title") or "Meeting")}</a>{moved}</td>'
             f'<td>{doc_links(m, config)}</td></tr>'
         )
     periods = sorted(quarter_rows, reverse=True)
@@ -697,7 +741,15 @@ def build_index(meetings: list[dict], config: dict) -> None:
 
 def build_schedule(meetings: list[dict], config: dict, schedule: dict) -> None:
     today = TODAY
-    bocc_up = [m for m in meetings if m.get("body") != "pz" and m["date"] >= today]
+    bocc_up = [m for m in meetings if m.get("body") != "pz" and m["date"] >= today
+               and m.get("status") not in INACTIVE]
+    changed = []
+    for m in meetings:
+        if m["body"] == "bocc" and (m.get("status") in INACTIVE
+                                    or (m.get("status") == "scheduled" and m["date"] < today)):
+            changed.append(f'<li><a href="{escape(meeting_page_url(m, config))}">{long_date(m["date"])}</a>'
+                           f' · {change_notice(m, config)}</li>')
+    changes = "<h3>Schedule changes and dates under review</h3><ul>" + "".join(changed) + "</ul>" if changed else ""
     bocc_up.sort(key=lambda m: m["date"])
     pz_up = [m for m in meetings if m.get("body") == "pz" and m["date"] >= today]
     pz_up.sort(key=lambda m: m["date"])
@@ -742,6 +794,7 @@ def build_schedule(meetings: list[dict], config: dict, schedule: dict) -> None:
         <thead><tr><th>Date</th><th>Time</th><th>Meeting</th><th>Calendar</th></tr></thead>
         <tbody>{rows_for(bocc_up)}</tbody>
       </table>
+      {changes}
 
       <h2>Planning &amp; Zoning Committee</h2>
       <p>{escape(rule)} Source: <a href="https://www.grayco.org/planning-zoning">grayco.org/planning-zoning</a>.</p>
@@ -828,7 +881,7 @@ def build_calendars(meetings: list[dict], config: dict) -> None:
 def build_feed_and_sitemap(meetings: list[dict], config: dict) -> None:
     # Newest held meeting first; upcoming meetings appear only once they have a
     # document, and always after the held ones.
-    with_docs = [m for m in meetings if any((d or {}).get("sha256") for d in (m.get("documents") or {}).values())]
+    with_docs = [m for m in meetings if m.get("status") not in INACTIVE and any((d or {}).get("sha256") for d in (m.get("documents") or {}).values())]
     held = sorted((m for m in with_docs if m["date"] < TODAY), key=lambda m: m["date"], reverse=True)
     upcoming = sorted((m for m in with_docs if m["date"] >= TODAY), key=lambda m: m["date"])
     entries, stamps = [], []
@@ -924,7 +977,9 @@ def prune() -> int:
 
 
 def published_meetings() -> list[dict]:
-    meetings = [m for m in load_meetings().get("meetings") or [] if is_published(m, today_local())]
+    bundle = load_meetings()
+    validate(bundle)
+    meetings = [m for m in bundle.get("meetings") or [] if is_published(m, today_local())]
     return sorted(meetings, key=lambda m: (m["date"], m.get("body") or ""), reverse=True)
 
 
@@ -939,7 +994,8 @@ def main() -> None:
     schedule = load_schedule()
     if STATE_PATH.exists():
         OLD_STATE = json.loads(STATE_PATH.read_text(encoding="utf-8"))
-    indexes = build_indexes(meetings, today=TODAY)
+    held = held_archive_meetings(meetings)
+    indexes = build_indexes(held, today=TODAY)
     for m in meetings:
         build_meeting_page(m, config)
     build_index(meetings, config)
@@ -948,7 +1004,7 @@ def main() -> None:
     build_schedule(meetings, config, schedule)
     build_about(config)
     build_year_pages(meetings, config)
-    BOOK_PAGES[:] = [p for p in build_book(meetings, config, TODAY, indexes, write, html_page)
+    BOOK_PAGES[:] = [p for p in build_book(held, config, TODAY, indexes, write, html_page)
                      if p not in ("book/index.html", "book/all/index.html")]
     build_directory(config, write, html_page)
     build_kora(config, write, html_page)
