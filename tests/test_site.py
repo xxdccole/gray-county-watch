@@ -412,7 +412,8 @@ def test_minutes_listing_hides_future_and_pins_index(site):
     for page in (home, listing, (site / "about/index.html").read_text(encoding="utf-8")):
         assert 'meetings/">Meetings</a>' in page and '/">Home</a>' in page
     assert "data-meeting-row" not in home and "data-filter-period" not in home
-    assert 'id="featured"' in home and home.count("data-panel") == home.count("data-pick") == 4
+    assert 'id="featured"' in home and home.count("data-panel") == home.count("data-pick") == 5
+    assert 'data-active><h2>Upcoming meetings</h2>' in home and 'schedule/">View the full schedule' in home
     assert "js/featured.js?v=" in home and "js/search.js" not in home
     assert "js/search.js?v=" in listing and "js/featured.js" not in listing
     assert 'id="second-bid"' in home and 'id="county-budget"' in home
@@ -437,6 +438,31 @@ def test_minutes_listing_hides_future_and_pins_index(site):
     assert ydates and all(d <= today for d in ydates)
     if today < "2027-01-01":
         assert not years_2027.exists()
+
+
+def test_upcoming_preview_uses_active_dates_and_agendas():
+    sys.path.insert(0, str(REPO / "scripts"))
+    import build
+    config = build.load_config()
+    day = build.TODAY
+    morning = {"body": "bocc", "date": day, "time": "09:15", "status": "scheduled",
+               "documents": {"agenda": {"path": "docs/current/agenda.pdf"},
+                             "packet": {"path": "docs/current/packet.pdf"}}}
+    evening = {"body": "pz", "date": day, "time": "18:00", "status": "tentative"}
+    excluded = [dict(morning, status=s) for s in ("cancelled", "rescheduled", "unconfirmed", "held")]
+    later = dict(morning, date="2099-08-01")
+    rows = build.scheduled_meetings([later, evening, *excluded, dict(morning, date="2018-01-01"), morning], config)
+    assert rows == [morning, evening, later]
+    preview = build.upcoming_preview(rows, config)
+    assert preview.count("<time ") == 2 and preview.index("9:15 AM CT") < preview.index("6:00 PM CT")
+    assert "2099-08-01" not in preview and preview.count("Tentative") == 1
+    assert 'docs/current/agenda.pdf"' in preview and 'packet.pdf' not in preview
+    assert preview.count("No agenda on file") == 1
+    packet = dict(morning, documents={"packet": {"path": "docs/current/packet.pdf"}})
+    assert 'docs/current/packet.pdf"' in build.upcoming_preview([packet], config)
+    county = dict(morning, documents={"agenda": {"source_url": "https://www.grayco.org/media/123"}})
+    assert 'href="https://www.grayco.org/media/123"' in build.upcoming_preview([county], config)
+    assert "No upcoming meetings" in build.upcoming_preview([], config)
 
 
 def test_meeting_archive_loads_latest_quarter_only(site):

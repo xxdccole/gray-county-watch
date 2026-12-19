@@ -700,7 +700,7 @@ def build_meeting_archive(archive: list[dict], config: dict, years: list[str]) -
     <div class="wrap meeting-archive">
       <p class="kicker">Gray County Watch</p>
       <h1>Meeting archive</h1>
-      <p class="muted">Held meetings through {escape(long_date(TODAY))}. Upcoming meetings are listed on the <a href="{escape(public_url('schedule/', config))}">schedule page</a> only.</p>
+      <p class="muted">Held meetings through {escape(long_date(TODAY))}. See the <a href="{escape(public_url('schedule/', config))}">full schedule</a> for upcoming meetings.</p>
       <div class="filters">
         <select data-filter-period data-default-period="{escape(latest)}" aria-label="Meeting quarter">{period_opts}</select>
         <input type="search" data-filter-q placeholder="Search selected period" aria-label="Search meetings in selected period">
@@ -728,7 +728,43 @@ def build_meeting_archive(archive: list[dict], config: dict, years: list[str]) -
     ))
 
 
-def featured_card(archive: list[dict], config: dict) -> str:
+def scheduled_meetings(meetings: list[dict], config: dict) -> list[dict]:
+    """Use the same active dates and local start times on Home and Schedule."""
+    return sorted(
+        (m for m in meetings if m["date"] >= TODAY and m.get("status") not in INACTIVE
+         and m.get("status") != "held"),
+        key=lambda m: meeting_bounds(m, config)[0],
+    )
+
+
+def upcoming_preview(upcoming: list[dict], config: dict) -> str:
+    rows = []
+    for m in upcoming[:2]:
+        start, _ = meeting_bounds(m, config)
+        when = f"{start:%a, %b} {start.day}, {start.year} · {clock(start)} CT"
+        docs = m.get("documents") or {}
+        agenda = '<small class="muted">No agenda on file</small>'
+        for key, label in (("agenda", "Agenda"), ("packet", "Agenda packet")):
+            doc = docs.get(key) or {}
+            if doc.get("path"):
+                url = public_url(doc["path"], config)
+                label += " (PDF)"
+            elif (doc.get("source_url") or "").startswith("https://www.grayco.org/"):
+                url = doc["source_url"]
+            else:
+                continue
+            agenda = (f'<a class="pill agenda" href="{escape(url)}" '
+                      f'aria-label="{label} for {body_label(m)}, {long_date(m["date"])}">{label}</a>')
+            break
+        rows.append(
+            f'<div class="preview-row"><div><a href="{escape(meeting_page_url(m, config))}">'
+            f'{body_label(m)}</a>{tentative_badge(m)}<br>'
+            f'<time datetime="{start.isoformat(timespec="minutes")}">{when}</time></div>{agenda}</div>'
+        )
+    return "".join(rows) or '<p>No upcoming meetings are listed.</p>'
+
+
+def featured_card(archive: list[dict], upcoming: list[dict], config: dict) -> str:
     """Render short previews from the same records as the archive and budget tracker."""
     def link(path: str, label: str, value: str) -> str:
         return (f'<a class="preview-row" href="{escape(public_url(path, config))}">'
@@ -755,14 +791,15 @@ def featured_card(archive: list[dict], config: dict) -> str:
     example = ('<div class="preview-row"><span>160 acres</span><strong>+$100 per acre each year</strong></div>'
                '<div class="preview-row"><span>25 years</span><strong>+$400,000 gross rent</strong></div>')
     previews = [
-        ("Meetings", "Recent meetings", recent, "meetings/", "Search the meeting archive"),
+        ("Next up", "Upcoming meetings", upcoming_preview(upcoming, config), "schedule/", "View the full schedule"),
+        ("Recent", "Recent meetings", recent, "meetings/", "Search the meeting archive"),
         ("Budget", "County budget authority", totals, "budget/", "Open the budget tracker"),
         ("Solar", "Solar lease example", example, "second-bid/", "Compare lease offers"),
         ("Book", "The Minutes Book", book, "book/", "Read all chapters"),
     ]
     buttons, panels = [], []
     for i, (label, heading, rows, path, action) in enumerate(previews):
-        buttons.append(f'<button type="button" data-pick aria-controls="preview-{i}" '
+        buttons.append(f'<button type="button" data-pick title="{heading}" aria-controls="preview-{i}" '
                        f'aria-pressed="{str(i == 0).lower()}">{label}</button>')
         active = " data-active" if i == 0 else ""
         panels.append(
@@ -780,7 +817,7 @@ def featured_card(archive: list[dict], config: dict) -> str:
       </section>"""
 
 
-def build_index(archive: list[dict], config: dict, years: list[str]) -> None:
+def build_index(archive: list[dict], upcoming: list[dict], config: dict, years: list[str]) -> None:
     follow = follow_link(config)
     follow_btn = (
         f'<a class="btn secondary" href="{escape(follow["url"])}" rel="me external">'
@@ -807,7 +844,7 @@ def build_index(archive: list[dict], config: dict, years: list[str]) -> None:
           <a class="btn secondary" href="{escape(mailto_href(config))}">Get on the agenda email list</a>
         </div>
       </div>
-      {featured_card(archive, config)}
+      {featured_card(archive, upcoming, config)}
     </div>
   </section>
   {from_facebook_section(config)}
@@ -821,10 +858,10 @@ def build_index(archive: list[dict], config: dict, years: list[str]) -> None:
     write(ROOT / "index.html", html_page(config, "Home", body, description=config.get("description") or config["tagline"], path="index.html", banner=banner))
 
 
-def build_schedule(meetings: list[dict], config: dict, schedule: dict) -> None:
+def build_schedule(meetings: list[dict], upcoming: list[dict], config: dict, schedule: dict) -> None:
     today = TODAY
-    bocc_up = [m for m in meetings if m.get("body") != "pz" and m["date"] >= today
-               and m.get("status") not in INACTIVE]
+    bocc_up = [m for m in upcoming if m.get("body") != "pz"]
+    pz_up = [m for m in upcoming if m.get("body") == "pz"]
     changed = []
     for m in meetings:
         if m["body"] == "bocc" and (m.get("status") in INACTIVE
@@ -832,9 +869,6 @@ def build_schedule(meetings: list[dict], config: dict, schedule: dict) -> None:
             changed.append(f'<li><a href="{escape(meeting_page_url(m, config))}">{long_date(m["date"])}</a>'
                            f' · {change_notice(m, config)}</li>')
     changes = "<h3>Schedule changes and dates under review</h3><ul>" + "".join(changed) + "</ul>" if changed else ""
-    bocc_up.sort(key=lambda m: m["date"])
-    pz_up = [m for m in meetings if m.get("body") == "pz" and m["date"] >= today]
-    pz_up.sort(key=lambda m: m["date"])
     rule = (schedule.get("pz") or {}).get("rule_text") or config["pz"]["ruleText"]
 
     def rows_for(items):
@@ -1083,10 +1117,11 @@ def main() -> None:
         build_meeting_page(m, config)
     years = sorted({m["date"][:4] for m in held}, reverse=True)
     build_meeting_archive(held, config, years)
-    build_index(held, config, years)
+    upcoming = scheduled_meetings(meetings, config)
+    build_index(held, upcoming, config, years)
     build_topic_pages(meetings, config, indexes)
     build_resolutions_page(meetings, config, indexes)
-    build_schedule(meetings, config, schedule)
+    build_schedule(meetings, upcoming, config, schedule)
     build_about(config)
     build_year_pages(meetings, config)
     BOOK_PAGES[:] = [p for p in build_book(held, config, TODAY, indexes, write, html_page)

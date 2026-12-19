@@ -164,6 +164,7 @@ def main() -> None:
     archive_path = ROOT / "meetings/index.html"
     archive = archive_path.read_text(encoding="utf-8") if archive_path.exists() else ""
     for token in ('id="featured"', 'data-rotate', 'js/featured.js?v=', 'id="county-budget"', 'id="second-bid"',
+                  'data-active><h2>Upcoming meetings</h2>', 'schedule/">View the full schedule',
                   'meetings/">Meetings</a>', 'budget/">Budget</a>'):
         if token not in index:
             errors.append(f"home page missing {token}")
