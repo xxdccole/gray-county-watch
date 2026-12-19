@@ -101,7 +101,13 @@
     write('proj',cash(m.project));write('projectNote','Over '+years+' years, all '+pretty(land)+' acres');
     write('per',dollars(m.per,6));write('perNote','Year one · '+dollars(m.per*1000,3)+' per MWh');
     write('sharePct',pretty(m.per/Lease.price.spp*100,Math.abs(m.per)>0&&Math.abs(m.per/Lease.price.spp)<0.001?3:2)+'%');
-    write('home',small(m.per*909));
+    // KiloCost, Kansas residential averages, Oct 2025–Sep 2026. Use the reported bill
+    // because the published usage and retail price are rounded independently.
+    const costForUsage=m.per*909;
+    const billPct=costForUsage/138.29*100;
+    write('home',small(costForUsage));
+    const pct=billPct!==0&&Math.abs(billPct)<0.005?'Less than 0.01%':pretty(Math.abs(billPct),2)+'%';
+    write('billShare',pct+' of the average Kansas monthly electric bill');
     write('settingText',pretty(land)+' acres · '+capacity+'% capacity factor');
     write('modeled','At '+capacity+'% capacity factor, annual generation is '+pretty(m.kwh)+' kWh. Spreading $140 million over '+span+' years gives '+cash(m.original)+' a year, equivalent to '+dollars(m.perAcre,2)+' per acre or '+dollars(m.base,6)+' per kWh.');
     bars(m);
