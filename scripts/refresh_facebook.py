@@ -107,11 +107,16 @@ def card(post):
     message = post.get("message", "")
     # Excerpts are plain text. The site renderer escapes them before inserting HTML.
     lines = [" ".join(re.sub(r"https?://\S+", "", line).split()) for line in message.splitlines()]
+    # Facebook can return literal Markdown emphasis. Keep the words as plain text.
+    lines = [re.sub(r"\*\*([^*]+)\*\*", r"\1", line).strip() for line in lines]
     lines = [line for line in lines if line]
+    title = shorten(lines[0], width=82, placeholder="…") if lines else "Gray County Watch on Facebook"
+    # Omit a separate headline from the excerpt only if it fit in full.
+    body = lines[1:] if len(lines) > 1 and title == lines[0] else lines
     return {
         "date": timestamp(post).astimezone(ZoneInfo("America/Chicago")).date().isoformat(),
-        "title": shorten(lines[0], width=82, placeholder="…") if lines else "Gray County Watch on Facebook",
-        "summary": shorten(" ".join(lines), width=240, placeholder="…") if lines else "Open the original Facebook post.",
+        "title": title,
+        "summary": shorten(" ".join(body), width=240, placeholder="…") if body else "Open the original Facebook post.",
         "url": clean_link(post["permalink_url"]),
     }
 

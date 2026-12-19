@@ -57,3 +57,18 @@ class FacebookRefreshTest(unittest.TestCase):
             "permalink_url": f"https://www.facebook.com/permalink.php?id={feed.PAGE}&story_fbid=122135443563486230",
         }))
         self.assertFalse(feed.excluded({"id": f"{feed.PAGE}_122135443563486231"}))
+
+    @patch.object(feed, "ZoneInfo", return_value=timezone.utc)
+    def test_standalone_headline_is_not_repeated(self, _zone):
+        post = original(4, "2026-12-19T17:00:00+0000",
+                        message="**Who's Afraid of a Second Bid?**\n\nIf we were going to build a house…")
+        card = feed.card(post)
+        self.assertEqual(card["title"], "Who's Afraid of a Second Bid?")
+        self.assertEqual(card["summary"], "If we were going to build a house…")
+
+    @patch.object(feed, "ZoneInfo", return_value=timezone.utc)
+    def test_long_opening_is_preserved_in_summary(self, _zone):
+        opening = "A long first sentence " * 5 + "with a question?"
+        card = feed.card(original(3, "2026-12-19T16:00:00+0000", message=f"**{opening}**\nMore."))
+        self.assertTrue(card["title"].endswith("…"))
+        self.assertEqual(card["summary"], opening + " More.")
