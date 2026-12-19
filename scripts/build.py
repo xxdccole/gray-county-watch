@@ -531,6 +531,11 @@ def index_pin(config: dict, years: list[str]) -> str:
             <p>Check project estimates against county records and calculate how a levy splits among local taxing bodies.</p>
             <p><a href="{escape(public_url('budget/property-tax/', config))}">Review property tax claims</a> · <a href="{escape(public_url('budget/projects/', config))}">Track project benefits</a></p>
           </article>
+          <article class="index-card" id="second-bid">
+            <h3>Solar lease calculator</h3>
+            <p>Try the Thresher Solar example or compare two lease offers over 25 or 50 years.</p>
+            <p><a href="{escape(public_url('second-bid/', config))}">Compare bids</a> · <a href="{escape(public_url('second-bid/sources/', config))}">Sources &amp; math</a></p>
+          </article>
           <article class="index-card">
             <h3>KORA request generator</h3>
             <p>Write a Kansas Open Records Act request to a Gray County office in your browser. Nothing is stored or sent.</p>
