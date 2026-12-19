@@ -104,7 +104,7 @@ EIA, Electric Power Monthly, September 2026 data released November 24, 2026, tab
 https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_04_b
 https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_5_b
 
-KiloCost reports an average monthly Kansas electric bill of $138.29. Multiplying the rounded usage and retail rate gives 909 kWh × $0.1521/kWh ≈ $138.26. We use the reported $138.29 as the comparison point. We calculate the developer’s extra cost independently, then divide that cost for 909 kWh by $138.29 and multiply by 100.
+KiloCost reports an average monthly Kansas electric bill of $138.29. Multiplying the rounded usage and retail rate gives 909 kWh × $0.1521/kWh ≈ $138.26. We start with the reported bill of $138.29. For this example, assume Thresher supplies the household’s entire 909 kWh and the utility passes through the full change in land rent per kWh, dollar for dollar. We hold usage and every other charge constant and do not adjust for delivery losses.
 
 For each bid, multiply the increase in annual rent per acre by 7,690 acres. Divide by the assumed annual generation of 2,628,000,000 kWh, then multiply by 909 kWh. Round only the final dollar amount.
 
@@ -112,15 +112,15 @@ $100 more per acre per year
 $100 × 7,690 = $769,000 in additional annual rent.
 $769,000 ÷ 2,628,000,000 kWh ≈ $0.00029262/kWh.
 ($769,000 ÷ 2,628,000,000) × 909 ≈ $0.26599, or $0.27 for 909 kWh.
-$0.26599 ÷ $138.29 × 100 ≈ 0.19% of the average Kansas monthly electric bill.
+Your monthly bill would go from $138.29 to $138.56 ($138.29 + $0.27).
 
 $500 more per acre per year
 $500 × 7,690 = $3,845,000 in additional annual rent.
 $3,845,000 ÷ 2,628,000,000 kWh ≈ $0.00146309/kWh.
 ($3,845,000 ÷ 2,628,000,000) × 909 ≈ $1.32995, or $1.33 for 909 kWh.
-$1.32995 ÷ $138.29 × 100 ≈ 0.96% of the average Kansas monthly electric bill.
+Your monthly bill would go from $138.29 to $139.62 ($138.29 + $1.33).
 
-Using the post’s rounded $0.00029/kWh in the first example gives $0.26 for 909 kWh. The unrounded calculation gives $0.27. The percentages compare the developer’s additional cost for 909 kWh with what Kansas households paid for a month’s electricity. Estimating any effect on a customer’s bill would require the utility’s contracts and rates.
+Using the post’s rounded $0.00029/kWh in the first example gives $0.26 for 909 kWh. The unrounded calculation gives $0.27. Estimating any effect on a customer’s bill would require the utility’s contracts and rates.
 
 Wholesale prices
 

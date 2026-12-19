@@ -18,7 +18,7 @@
 <link rel="icon" href="https://xxdccole.github.io/gray-county-watch/favicon.ico">
 <link rel="stylesheet" href="./style.css?v=gcw-logo">
 <script defer src="model.js"></script>
-<script defer src="./app.js?v=ks-bill"></script>
+<script defer src="./app.js?v=bill-example"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="https://xxdccole.github.io/gray-county-watch/">
@@ -74,9 +74,14 @@
 <div><span id="pt">Extra project rent</span><strong id="proj"></strong><small id="projectNote"></small></div>
 <div><span>Rent change per kWh</span><strong id="per"></strong><small id="perNote"></small></div>
 <div><span>Year-one share of wholesale</span><strong id="sharePct"></strong><small>Compared with SPP North in 2025</small></div>
-<div><span>Cost difference for 909 kWh</span><strong id="home"></strong><small id="billShare"></small></div>
+<div><span>Monthly bill example</span><strong id="billAfter"></strong><small id="home"></small></div>
 </div>
-<p class="caution"><a href="sources/#household">How does that compare with a Kansas electric bill?</a> From October 2025 through September 2026, the average Kansas residential bill was <strong>$138.29 a month</strong> for about 909 kWh at $0.1521 per kWh. We compare the developer’s first-year cost difference for that same amount of electricity with the average bill. Any change to your bill depends on your utility’s contracts and rates.</p>
+<div class="caution">
+<h3>What would that mean for my electric bill?</h3>
+<p>Say you use 909 kWh a month and pay <strong>$138.29</strong>, about the <a href="sources/#household">Kansas average</a>. Suppose Thresher supplies all your electricity and your utility passes the full change in land cost per kWh through to you. Everything else stays the same.</p>
+<p id="billExample" aria-live="polite"></p>
+<p>This example uses the first year of the lease. Your utility’s contracts and rates determine how much, if any, reaches your bill.</p>
+</div>
 <p class="caution">The developer’s actual profit and maximum offer remain unknown.</p>
 <details class="assumptions" id="assumptions">
 <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h9m4 0h5M8 4h4v6H8zM12 14h4v6h-4z"/></svg> Project assumptions <span id="settingText"></span></summary>

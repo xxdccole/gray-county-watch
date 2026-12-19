@@ -8,7 +8,6 @@
   const pretty=(n,min=0,max=min)=>n.toLocaleString('en-US',{minimumFractionDigits:min,maximumFractionDigits:max});
   const dollars=(n,dec=0)=> (n<0&&Math.abs(n)>=0.5/10**dec?'−':'')+'$'+pretty(Math.abs(n),dec);
   const cash=n=>dollars(n, Math.abs(n-Math.round(n))<0.0049?0:2);
-  const small=n=>dollars(n,Math.abs(n)>0&&Math.abs(n)<.005?6:2);
   let state, invalid=false, unit='kwh', prev;
   const canonical=one('link[rel=canonical]').href;
   const url=()=> canonical+(calculator && $('include').checked && !invalid?Lease.pack(state):'');
@@ -96,18 +95,25 @@
     const intro=switchAt?'Bid '+(switchAt.total>0?'B':'A')+' pulls ahead in cumulative rent in year '+switchAt.year+'. ':'';
     write('gross',two?intro+'In year one, B minus A is '+cash(m.year1)+'. Totals are before taxes and inflation.':'Gross rent before taxes and inflation. The extra payment stays flat.');
     const area=pretty(land)+' '+(land===7690?'fenced':'participating solar')+' acres';
-    write('explain','Across all '+area+', the first-year rent change'+(two?' (Bid B minus Bid A)':'')+' is '+cash(m.delta)+'. We divide that by '+pretty(m.kwh)+' kWh of estimated annual generation, then multiply the unrounded result by 909 kWh for the household comparison.');
+    write('explain','Across all '+area+', the first-year change in rent'+(two?' (Bid B minus Bid A)':'')+' is '+cash(m.delta)+'. We spread it over '+pretty(m.kwh)+' kWh of estimated annual generation.');
     write('pt',two?'Project rent difference':'Extra project rent');
     write('proj',cash(m.project));write('projectNote','Over '+years+' years, all '+pretty(land)+' acres');
     write('per',dollars(m.per,6));write('perNote','Year one · '+dollars(m.per*1000,3)+' per MWh');
     write('sharePct',pretty(m.per/Lease.price.spp*100,Math.abs(m.per)>0&&Math.abs(m.per/Lease.price.spp)<0.001?3:2)+'%');
     // KiloCost, Kansas residential averages, Oct 2025–Sep 2026. Use the reported bill
     // because the published usage and retail price are rounded independently.
-    const costForUsage=m.per*909;
-    const billPct=costForUsage/138.29*100;
-    write('home',small(costForUsage));
-    const pct=billPct!==0&&Math.abs(billPct)<0.005?'Less than 0.01%':pretty(Math.abs(billPct),2)+'%';
-    write('billShare',pct+' of the average Kansas monthly electric bill');
+    const startingBill=138.29, costForUsage=m.per*909;
+    const revisedBill=startingBill+costForUsage;
+    const direction=costForUsage<0?'less':'more';
+    const monthlyChange=dollars(Math.abs(costForUsage),2)+' '+direction+' a month';
+    const newBill=dollars(revisedBill,2);
+    const unchanged=newBill===dollars(startingBill,2);
+    write('billAfter',revisedBill<0?'—':newBill);
+    write('home',revisedBill<0?'Outside the example’s range':unchanged?'No change to the nearest cent':monthlyChange+' if fully passed on');
+    let result='Your bill would go from '+dollars(startingBill,2)+' to '+newBill+'. That’s '+monthlyChange+' for you and '+cash(Math.abs(m.delta))+' '+direction+' in the first year for landowners across all '+pretty(land)+' acres.';
+    if(unchanged) result='Your bill would stay at '+newBill+' to the nearest cent.';
+    if(revisedBill<0) result='The savings would exceed the entire starting bill, so this example cannot give a realistic monthly total.';
+    write('billExample',result);
     write('settingText',pretty(land)+' acres · '+capacity+'% capacity factor');
     write('modeled','At '+capacity+'% capacity factor, annual generation is '+pretty(m.kwh)+' kWh. Spreading $140 million over '+span+' years gives '+cash(m.original)+' a year, equivalent to '+dollars(m.perAcre,2)+' per acre or '+dollars(m.base,6)+' per kWh.');
     bars(m);
