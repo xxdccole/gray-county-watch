@@ -1,5 +1,5 @@
 {
- "inputs": "cb136543361585b37fcb1aa0f597bec7f38e2693849b8c8ae51ecd1492cd3986",
+ "inputs": "f657b6131551fc09f26d88f714b648b8c2332790064c9b1dcac7a51e7f5e0213",
  "outputs": {
   "about/index.html": "ebbbb6b0b30457f9726601fc6ef2447a689bce7bf780947711811ad8021191cd",
   "book/2018/index.html": "ad6e7c72c55fecef969dd8a237f73d206be3db287866eb70fc276373b74875e6",
@@ -60,7 +60,7 @@
   "data/meeting-archive/all.json": "f5404766acd9178fda0df613bfd58bbeb71e34f7d7853da508dad18d2e028272",
   "directory/index.html": "8a7fd33409f95ec4fa9ff87e70ab11b1568a3a3bd730a82fc958f0ccd42aca9e",
   "feed.xml": "01ddcd34a9daabb1d71204f41573a98bf0aabac201aefe7aece62d8578f0d515",
-  "index.html": "553fac75bc3a00a480353c099767c8417530d43f1e89d6b69a39508ca19c71b7",
+  "index.html": "02eebce272fa5175c1c8d442fa4ae28d5c037e8570e1bf3018bebbaf17ccbecc",
   "kora/index.html": "482b1fadbed75cbd5d6a203ddcc8d956c3ae4e11c8751448daebd8c412eee34d",
   "llms.txt": "17f35c25ebfe4e5c0d2047809e01b04c450c8e2c285977d9ae02dc0cc9ca909d",
   "meetings/2018-01-08/event.ics": "921659335f6724013d3dba84297fe3ecb476c7722e957bbd99a333ba3d309d83",
