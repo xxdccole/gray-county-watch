@@ -1,5 +1,6 @@
 """Budget extractor tests: fixed text in, exact figures out. No network, no PDFs."""
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -187,12 +188,19 @@ def test_published_lines_add_up_and_page_has_both_trees():
     assert "with prior-year comparisons" in page and 'id="by-month"' in page and "October 2026" in page
 
 
-def test_home_page_has_whole_budget_tree_with_comparisons():
+def test_home_previews_budget_and_annual_tables_start_closed():
     home = (REPO / "index.html").read_text(encoding="utf-8")
-    latest = max(int(y) for y, b in budget.load_budget()["budgets"].items() if b["published"])
-    assert 'id="county-budget"' in home and f"{latest} county budget, all budgeted funds" in home
-    assert f"{latest-1} adopted" in home and f"{latest-2} actual" in home and f"Change from {latest-1}" in home
-    assert "Sheriff" in home and "Personal Services" in home and "Receipts" in home
+    tracker = (REPO / "budget/index.html").read_text(encoding="utf-8")
+    years = {int(y): b for y, b in budget.load_budget()["budgets"].items() if b["published"]}
+    latest = max(years)
+    assert 'id="county-budget"' in home and 'class="tree wide"' not in home
+    assert f"budget/#budget-{latest}" in home and f"${years[latest]['total_authority']:,}" in home
+    assert not re.search(r"<details\b[^>]*\sopen\b", tracker)
+    for year in years:
+        assert f'<details class="adopted-year" id="budget-{year}">' in tracker
+    assert f"{latest} county budget, all budgeted funds" in tracker
+    assert f"{latest-1} adopted" in tracker and f"{latest-2} actual" in tracker and f"Change from {latest-1}" in tracker
+    assert "Sheriff" in tracker and "Personal Services" in tracker and "Receipts" in tracker
 
 
 def test_receipt_lines_need_the_column_to_add_up_and_delta_format():

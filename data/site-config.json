@@ -115,6 +115,10 @@
     "quickTitle": "Quick links",
     "quickLinks": [
       {
+        "label": "Meeting archive",
+        "path": "meetings/"
+      },
+      {
         "label": "The Minutes Book",
         "path": "book/"
       },

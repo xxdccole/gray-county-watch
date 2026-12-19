@@ -38,7 +38,7 @@ def inputs_hash(upcoming_ids: list[str]) -> str:
     paths += [ROOT / "data" / n for n in ("meetings.json", "schedule.json", "site-config.json", "directory.json",
                                          "budget.json", "project-benefits.json", "budget-review.json", "budget-funds.json", "budget-sources.json",
                                          "gray-levies-2025.json")]
-    paths += [ROOT / p for p in ("css/style.css", "js/share.js", "js/search.js", "js/kora.js", "js/budget.js",
+    paths += [ROOT / p for p in ("css/style.css", "js/share.js", "js/featured.js", "js/search.js", "js/kora.js", "js/budget.js",
                                  "css/project-benefits.css", "js/project-benefits.js",
                                  "css/property-tax.css", "js/property-tax.js")]  # versioned asset links
     paths += sorted((ROOT / "summaries").rglob("*.md"), key=lambda p: p.as_posix())

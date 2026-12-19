@@ -63,6 +63,8 @@ def check_build() -> None:
 def main() -> None:
     for rel in (
         "index.html",
+        "meetings/index.html",
+        "js/featured.js",
         "schedule/index.html",
         "about/index.html",
         "feed.xml",
@@ -101,8 +103,11 @@ def main() -> None:
     if _budget_path.exists() and _budget_path.read_bytes() != _budget.dump(_budget_data):
         errors.append("data/budget.json does not match the minutes and budget text: run scripts/budget.py, then build.py")
     _budget_page = (ROOT / "budget" / "index.html").read_text(encoding="utf-8") if (ROOT / "budget" / "index.html").exists() else ""
-    if 'id="county-budget"' not in (ROOT / "index.html").read_text(encoding="utf-8"):
-        errors.append("home page missing the County budget section")
+    if re.search(r"<details\b[^>]*\sopen\b", _budget_page):
+        errors.append("budget details must start collapsed")
+    for year, budget in _budget_data["budgets"].items():
+        if budget.get("published") and f'<details class="adopted-year" id="budget-{year}">' not in _budget_page:
+            errors.append(f"missing collapsible {year} budget")
     benefits_path = need("budget/projects/index.html")
     benefits = benefits_path.read_text(encoding="utf-8") if benefits_path.is_file() else ""
     for token in ('id="benefit-filters"', 'id="project-data"', 'id="unassigned"', 'id="method"',
@@ -156,7 +161,18 @@ def main() -> None:
     if "BALSTER" in index or "Llewellyn" in index:
         errors.append("home page must not publish the skipped easement-map graphic")
 
-    # Minutes listing must not include future dates; indexes must be pinned.
+    archive_path = ROOT / "meetings/index.html"
+    archive = archive_path.read_text(encoding="utf-8") if archive_path.exists() else ""
+    for token in ('id="featured"', 'data-rotate', 'js/featured.js?v=', 'id="county-budget"', 'id="second-bid"',
+                  'meetings/">Meetings</a>', 'budget/">Budget</a>'):
+        if token not in index:
+            errors.append(f"home page missing {token}")
+    if any(token in index for token in ("data-meeting-row", "data-archive-table", "js/search.js", 'class="tree wide"')):
+        errors.append("home page must not embed the meeting archive or budget tree")
+    if 'data-filter-period' not in archive or 'js/search.js?v=' not in archive:
+        errors.append("meeting archive missing filters or search script")
+
+    # The archive must not include future dates. Keep the indexes on the home page.
     import re as _re
     from datetime import date as _date
     import sys as _sys
@@ -164,12 +180,12 @@ def main() -> None:
     _sys.path.insert(0, str(_P(__file__).resolve().parent))
     from common import today_local as _today_local  # noqa: E402
     today = _today_local().isoformat()
-    table_dates = _re.findall(r"<tr data-meeting-row[^>]*>\s*<td>(\d{4}-\d{2}-\d{2})</td>", index)
+    table_dates = _re.findall(r"<tr data-meeting-row[^>]*>\s*<td>(\d{4}-\d{2}-\d{2})</td>", archive)
     if not table_dates:
-        errors.append("home listing has no meeting rows")
+        errors.append("meeting archive has no meeting rows")
     future = [d for d in table_dates if d > today]
     if future:
-        errors.append(f"home listing includes future dates {future[:5]}")
+        errors.append(f"meeting archive includes future dates {future[:5]}")
     # Enforce lazy archive partitioning at publication, not just in tests.
     from build import archive_quarter, held_archive_meetings, published_meetings
     expected = {}
@@ -177,8 +193,8 @@ def main() -> None:
         expected.setdefault(archive_quarter(m["date"]), []).append(m["date"])
     if expected:
         latest = max(expected)
-        if table_dates != expected[latest] or f'data-default-period="{latest}"' not in index:
-            errors.append("home archive must contain only the newest populated quarter")
+        if table_dates != expected[latest] or f'data-default-period="{latest}"' not in archive:
+            errors.append("meeting archive must contain only the newest populated quarter")
         archive_dir = ROOT / "data" / "meeting-archive"
         expected_periods = dict(expected)
         expected_periods["all"] = [d for key in sorted(expected, reverse=True) for d in expected[key]]
@@ -191,7 +207,7 @@ def main() -> None:
                 actual = _re.findall(r"<tr data-meeting-row[^>]*>\s*<td>(\d{4}-\d{2}-\d{2})</td>", payload["rows"])
                 if payload["period"] != key or actual != dates:
                     errors.append(f"{key}: archive rows do not match published meetings")
-                if f"data/meeting-archive/{key}.json?v=" not in index:
+                if f"data/meeting-archive/{key}.json?v=" not in archive:
                     errors.append(f"{key}: missing versioned archive filter option")
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 errors.append(f"{key}: invalid archive payload: {exc}")

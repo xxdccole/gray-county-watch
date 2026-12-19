@@ -977,7 +977,7 @@ def _lines_html(merged: list[tuple[str, list[dict | None]]]) -> str:
     return "".join(out)
 
 
-def budget_tree(data: dict, cfg: dict, year: str, *, root_open: bool = False) -> str:
+def budget_tree(data: dict, cfg: dict, year: str) -> str:
     """The whole adopted budget for one year as a collapsible tree with prior-year comparisons.
 
     Columns: official actual two years back, adopted budget one year back, adopted budget, change in the adopted budget.
@@ -1014,7 +1014,7 @@ def budget_tree(data: dict, cfg: dict, year: str, *, root_open: bool = False) ->
         receipts = _merge(detail(older, fund, "actual_receipts"), detail(prev, fund, "adopted_receipts"), detail(b, fund, "adopted_receipts"))
         inner = ""
         if spend:
-            inner += f'<details open>{_tree_row("Expenditures", vals, tag="summary")}{_lines_html(spend)}</details>'
+            inner += f'<details>{_tree_row("Expenditures", vals, tag="summary")}{_lines_html(spend)}</details>'
         if receipts:
             r_tot = [sum(r["amount"] for r in col) if col else None for col in
                      (detail(older, fund, "actual_receipts"), detail(prev, fund, "adopted_receipts"), detail(b, fund, "adopted_receipts"))]
@@ -1032,30 +1032,9 @@ def budget_tree(data: dict, cfg: dict, year: str, *, root_open: bool = False) ->
             f'<div class="tree-row five tree-head"><span class="tree-label">Fund, then line</span>'
             f'<span class="num">{y - 2} actual</span><span class="num">{y - 1} adopted</span><span class="num">{y} adopted</span>'
             f'<span class="num">Change from {y - 1}</span></div>')
-    return (f'<div class="table-scroll"><details class="tree wide"{" open" if root_open else ""}>'
+    return ('<div class="table-scroll"><details class="tree wide">'
             f'{_tree_row(f"{y} county budget, all budgeted funds{partial}", total_vals, tag="summary")}'
             f'{head}{"".join(funds_html)}</details></div>')
-
-
-def budget_home_section(config: dict) -> str:
-    """Home page section: the latest adopted budget as a tree, with links to earlier years."""
-    data = load_budget()
-    if data is None:
-        return ""
-    cfg = load_funds()
-    years = sorted((y for y, b in data["budgets"].items() if b["published"]), reverse=True)
-    if not years:
-        return ""
-    u = lambda rel: escape(public_url(rel, config))  # noqa: E731
-    latest = years[0]
-    others = " · ".join(f'<a href="{u("budget/")}#budget-{y}">{y}</a>' for y in years[1:])
-    return f"""
-      <section id="county-budget" class="budget home-budget" aria-labelledby="county-budget-heading">
-        <h2 id="county-budget-heading">County budget</h2>
-        <p>The {latest} adopted Gray County budget, fund by fund, beside last year's adopted budget and the latest official actual. Open a fund to see its expenditure lines and receipts; open a General Fund department to see pay, contracts, supplies and equipment. Figures come from the budget the county filed with the state and are shown only when they add up to the printed totals.</p>
-        {budget_tree(data, cfg, latest, root_open=True)}
-        <p class="muted">Earlier budgets: {others} · <a href="{u('budget/')}">Budget tracker: payments by month, dollar actions and how to read this</a></p>
-      </section>"""
 
 
 def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str]:
@@ -1115,8 +1094,8 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
         src_link = f' · <a href="{escape(src["page"])}">state filing page</a>' if src.get("page") else ""
         note = " ".join(escape(n[:1].upper() + n[1:]) + "." for n in b["notes"])
         budget_sections.append(f"""
-      <section id="budget-{year}">
-        <h3>{year} adopted budget</h3>
+      <details class="adopted-year" id="budget-{year}">
+        <summary>{year} adopted budget <span class="num">{_whole(b['total_authority'])}</span></summary>
         <p class="muted">Total budget authority {dollars(b['total_authority'] * 100, whole=True)}{' · property tax levied ' + dollars(b['total_ad_valorem'] * 100, whole=True) if b.get('total_ad_valorem') else ''}.
         <a href="{u(b['pdf'])}">Adopted budget PDF</a>{src_link}. {note}</p>
         <div class="table-scroll"><table class="budget-table">
@@ -1126,7 +1105,7 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
         </table></div>
         <h4>{year} budget with prior-year comparisons</h4>
         {budget_tree(data, cfg, year)}
-      </section>""")
+      </details>""")
 
     # ---- 2. payments approved in minutes, by year and fund
     year_rows = []
@@ -1207,6 +1186,7 @@ def build_budget(config: dict, write: Callable, html_page: Callable) -> list[str
       </ul>
 
       <h2 id="adopted">Adopted budget by fund</h2>
+      <p>Choose a year to see the funds, source documents and comparisons with earlier years.</p>
       <p>What did the county adopt, what did it later report spending, and what do the minutes show being paid? The first column is the adopted budget authority for the year. The second is the official actual the county reported two years later in its own budget form. The third adds up the accounts-payable lines the commission approved at meetings held that calendar year.</p>
       <p class="notice">The third column is not total spending. The minutes list payroll as one line that is not divided among funds, so wages are missing from every fund in that column, and a January meeting can pay December bills. Use the official actual for totals.</p>
       {''.join(budget_sections)}

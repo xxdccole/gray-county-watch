@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -29,7 +29,7 @@ from index_minutes import build_indexes  # noqa: E402
 from book import PDF_NAME, build_book  # noqa: E402
 from project_benefits import build_projects  # noqa: E402
 from property_tax import build_property_tax  # noqa: E402
-from budget import budget_home_section, build_budget  # noqa: E402
+from budget import build_budget, load_budget  # noqa: E402
 from civic import STRIP_MARKER, build_directory, build_kora, related_strip_html, sidebar_html  # noqa: E402
 
 NOW = datetime.now(TZ)
@@ -262,7 +262,8 @@ def html_page(
         <span>{escape(config['name'])}<small>{escape(config.get('tagline') or 'Gray County, Kansas')}</small></span>
       </a>
       <nav>
-        <a href="{escape(public_url('', config))}">Meetings</a>
+        <a href="{escape(public_url('', config))}">Home</a>
+        <a href="{escape(public_url('meetings/', config))}">Meetings</a>
         <a href="{escape(public_url('book/', config))}">Book</a>
         <a href="{escape(public_url('topics/', config))}">Index</a>
         <a href="{escape(public_url('budget/', config))}">Budget</a>
@@ -501,16 +502,29 @@ def held_archive_meetings(meetings: list[dict]) -> list[dict]:
             and (m.get("body") != "bocc" or m.get("status") == "held")]
 
 
-def index_pin(config: dict, years: list[str]) -> str:
-    year_links = "".join(
+def year_links(config: dict, years: list[str]) -> str:
+    return "".join(
         f'<li><a href="{escape(public_url(f"years/{y}/", config))}">{escape(y)}</a></li>'
         for y in years
     )
+
+
+def index_pin(config: dict, years: list[str]) -> str:
     return f"""
       {STRIP_MARKER}
       <section id="indexes" class="indexes" aria-labelledby="indexes-heading">
         <h2 id="indexes-heading">Index</h2>
         <div class="index-pin">
+          <article class="index-card">
+            <h3>Meeting archive</h3>
+            <p><a href="{escape(public_url('meetings/', config))}">Search meetings</a> or browse by year.</p>
+            <ul class="year-links">{year_links(config, years)}</ul>
+          </article>
+          <article class="index-card" id="county-budget">
+            <h3>County budget</h3>
+            <p>Compare adopted budgets with reported spending and payments approved at meetings.</p>
+            <p><a href="{escape(public_url('budget/', config))}">Open the budget tracker</a></p>
+          </article>
           <article class="index-card book-card">
             <h3>The Minutes Book</h3>
             <p>Every commission meeting summarized in plain prose, in yearly chapters, with a full table of contents and a printable PDF.</p>
@@ -545,11 +559,6 @@ def index_pin(config: dict, years: list[str]) -> str:
             <h3>County directory</h3>
             <p>Official county offices and their published email addresses, including who receives open records requests.</p>
             <p><a href="{escape(public_url('directory/', config))}">Open the directory</a></p>
-          </article>
-          <article class="index-card">
-            <h3>Year index</h3>
-            <p>Held meetings grouped by year.</p>
-            <ul class="year-links">{year_links}</ul>
           </article>
         </div>
       </section>
@@ -649,9 +658,7 @@ def archive_quarter(date: str) -> str:
     return f"{date[:4]}-Q{(int(date[5:7]) - 1) // 3 + 1}"
 
 
-def build_index(meetings: list[dict], config: dict) -> None:
-    archive = held_archive_meetings(meetings)
-    years = sorted({m["date"][:4] for m in archive}, reverse=True)
+def build_meeting_archive(archive: list[dict], config: dict, years: list[str]) -> None:
     quarter_rows: dict[str, list[str]] = defaultdict(list)
     for m in archive:
         href = public_url(meeting_page_path(m).replace("index.html", ""), config)
@@ -688,6 +695,92 @@ def build_index(meetings: list[dict], config: dict) -> None:
     if periods:
         period_opts += period_option("all", "All quarters (full archive)",
                                     [row for key in periods for row in quarter_rows[key]])
+    body = f"""
+  <main>
+    <div class="wrap meeting-archive">
+      <p class="kicker">Gray County Watch</p>
+      <h1>Meeting archive</h1>
+      <p class="muted">Held meetings through {escape(long_date(TODAY))}. Upcoming meetings are listed on the <a href="{escape(public_url('schedule/', config))}">schedule page</a> only.</p>
+      <div class="filters">
+        <select data-filter-period data-default-period="{escape(latest)}" aria-label="Meeting quarter">{period_opts}</select>
+        <input type="search" data-filter-q placeholder="Search selected period" aria-label="Search meetings in selected period">
+        <select data-filter-body aria-label="Body"><option value="">All bodies</option><option value="bocc">County Commission</option><option value="pz">Planning &amp; Zoning</option></select>
+      </div>
+      <p class="muted">Choose a quarter to load its meetings, or All quarters to search the full archive.</p>
+      <div class="archive-years">Browse by year <ul class="year-links">{year_links(config, years)}</ul></div>
+      <p class="muted" data-archive-status role="status"></p>
+      <button type="button" data-archive-retry hidden>Retry loading meetings</button>
+      <p class="muted" data-empty hidden>No meetings match those filters.</p>
+      <div class="table-scroll"><table data-archive-table>
+        <thead><tr><th>Date</th><th>Body</th><th>Meeting</th><th>Documents</th></tr></thead>
+        <tbody data-archive-rows>
+          {''.join(rows)}
+        </tbody>
+      </table></div>
+    </div>
+  </main>
+  <script src="{escape(asset_url('js/search.js', config))}"></script>
+"""
+    write(ROOT / "meetings" / "index.html", html_page(
+        config, "Meeting archive", body,
+        description="Find Gray County Commission and Planning & Zoning agendas and minutes by date, keyword or meeting body.",
+        path="meetings/index.html",
+    ))
+
+
+def featured_card(archive: list[dict], config: dict) -> str:
+    """Render short previews from the same records as the archive and budget tracker."""
+    def link(path: str, label: str, value: str) -> str:
+        return (f'<a class="preview-row" href="{escape(public_url(path, config))}">'
+                f'<span>{label}</span><strong>{value}</strong></a>')
+
+    recent = "".join(
+        link(meeting_page_path(m).removesuffix("index.html"), body_label(m), long_date(m["date"]))
+        for m in archive[:2]
+    )
+    budgets = (load_budget() or {}).get("budgets", {})
+    published = sorted((y for y, b in budgets.items() if b.get("published")), reverse=True)
+    totals = "".join(
+        link(f"budget/#budget-{year}", f"{year} adopted", f"${budgets[year]['total_authority']:,}")
+        for year in published[:2]
+    )
+    chapters = Counter(
+        m["date"][:4] for m in archive if m.get("body", "bocc") == "bocc"
+        and any((m.get("documents") or {}).get(k) for k in ("agenda", "minutes"))
+    )
+    book = "".join(
+        link(f"book/{year}/", f"{year} chapter", f"{count} meeting{'s' if count != 1 else ''}")
+        for year, count in sorted(chapters.items(), reverse=True)[:2]
+    )
+    example = ('<div class="preview-row"><span>160 acres</span><strong>+$100 per acre each year</strong></div>'
+               '<div class="preview-row"><span>25 years</span><strong>+$400,000 gross rent</strong></div>')
+    previews = [
+        ("Meetings", "Recent meetings", recent, "meetings/", "Search the meeting archive"),
+        ("Budget", "County budget authority", totals, "budget/", "Open the budget tracker"),
+        ("Solar", "Solar lease example", example, "second-bid/", "Compare lease offers"),
+        ("Book", "The Minutes Book", book, "book/", "Read all chapters"),
+    ]
+    buttons, panels = [], []
+    for i, (label, heading, rows, path, action) in enumerate(previews):
+        buttons.append(f'<button type="button" data-pick aria-controls="preview-{i}" '
+                       f'aria-pressed="{str(i == 0).lower()}">{label}</button>')
+        active = " data-active" if i == 0 else ""
+        panels.append(
+            f'<div id="preview-{i}" data-panel{active}><h2>{heading}</h2>{rows}'
+            f'<a class="preview-more" href="{escape(public_url(path, config))}">'
+            f'{action} <span aria-hidden="true">→</span></a></div>'
+        )
+    return f"""
+      <section id="featured" aria-label="Explore Gray County Watch" aria-roledescription="carousel">
+        <div class="preview-controls" hidden>
+          <button type="button" data-rotate aria-label="Pause previews" title="Pause previews"></button>
+          {''.join(buttons)}
+        </div>
+        <div class="preview-pages" aria-live="off">{''.join(panels)}</div>
+      </section>"""
+
+
+def build_index(archive: list[dict], config: dict, years: list[str]) -> None:
     follow = follow_link(config)
     follow_btn = (
         f'<a class="btn secondary" href="{escape(follow["url"])}" rel="me external">'
@@ -703,45 +796,29 @@ def build_index(meetings: list[dict], config: dict) -> None:
   </picture>"""
     body = f"""
   <section class="hero hero-banner">
-    <div class="wrap">
-      <p class="kicker">{escape(config.get("tagline") or "")}</p>
-      <h1>Gray County Watch</h1>
-      <p>{escape(intro)} Documents go back to January 2018. Summaries are unofficial; the PDFs are the record.</p>
-      <div class="actions">
-        <a class="btn" href="{escape(public_url('schedule/', config))}">Upcoming schedule &amp; calendars</a>
-        {follow_btn}
-        <a class="btn secondary" href="{escape(mailto_href(config))}">Get on the agenda email list</a>
+    <div class="wrap home-intro">
+      <div class="intro-copy">
+        <p class="kicker">{escape(config.get("tagline") or "")}</p>
+        <h1>Gray County Watch</h1>
+        <p>{escape(intro)} Documents go back to January 2018. Summaries are unofficial; the PDFs are the record.</p>
+        <div class="actions">
+          <a class="btn" href="{escape(public_url('schedule/', config))}">Upcoming schedule &amp; calendars</a>
+          {follow_btn}
+          <a class="btn secondary" href="{escape(mailto_href(config))}">Get on the agenda email list</a>
+        </div>
       </div>
+      {featured_card(archive, config)}
     </div>
   </section>
   {from_facebook_section(config)}
   <main>
     <div class="wrap">
       {index_pin(config, years)}
-      {budget_home_section(config)}
-      <h2>Meeting archive</h2>
-      <p class="muted">Held meetings through {escape(long_date(TODAY))}. Upcoming meetings are listed on the <a href="{escape(public_url('schedule/', config))}">schedule page</a> only.</p>
-      <div class="filters">
-        <select data-filter-period data-default-period="{escape(latest)}" aria-label="Meeting quarter">{period_opts}</select>
-        <input type="search" data-filter-q placeholder="Search selected period" aria-label="Search meetings in selected period">
-        <select data-filter-body aria-label="Body"><option value="">All bodies</option><option value="bocc">County Commission</option><option value="pz">Planning &amp; Zoning</option></select>
-      </div>
-      <p class="muted">Choose a quarter to load its meetings, or All quarters to search the full archive.</p>
-      <noscript><p>To browse older meetings without JavaScript, use the Year index above.</p></noscript>
-      <p class="muted" data-archive-status role="status"></p>
-      <button type="button" data-archive-retry hidden>Retry loading meetings</button>
-      <p class="muted" data-empty hidden>No meetings match those filters.</p>
-      <table data-archive-table>
-        <thead><tr><th>Date</th><th>Body</th><th>Meeting</th><th>Documents</th></tr></thead>
-        <tbody data-archive-rows>
-          {''.join(rows)}
-        </tbody>
-      </table>
     </div>
   </main>
-  <script src="{escape(asset_url('js/search.js', config))}"></script>
+  <script src="{escape(asset_url('js/featured.js', config))}"></script>
 """
-    write(ROOT / "index.html", html_page(config, "Meetings", body, description=config.get("description") or config["tagline"], path="index.html", banner=banner))
+    write(ROOT / "index.html", html_page(config, "Home", body, description=config.get("description") or config["tagline"], path="index.html", banner=banner))
 
 
 def build_schedule(meetings: list[dict], config: dict, schedule: dict) -> None:
@@ -922,7 +999,7 @@ def build_feed_and_sitemap(meetings: list[dict], config: dict) -> None:
 </feed>
 """
     write(ROOT / "feed.xml", feed)
-    pages = ["index.html", "schedule/index.html", "about/index.html", "topics/index.html", "resolutions/index.html",
+    pages = ["index.html", "meetings/index.html", "schedule/index.html", "about/index.html", "topics/index.html", "resolutions/index.html",
              "book/index.html", "book/all/index.html", *BOOK_PAGES, "kora/index.html", "directory/index.html", *BUDGET_PAGES, "calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"]
     years = {m["date"][:4] for m in held_archive_meetings(meetings)}
     pages += [f"years/{y}/index.html" for y in sorted(years)]
@@ -947,6 +1024,7 @@ Official county listings: {config['sources']['upcoming']} and {config['sources']
 Planning & Zoning rule: {config['sources']['planningZoning']}.
 
 Site: {base_url(config)}
+Meeting archive: {public_url('meetings/', config)}
 Schedule and calendars: {public_url('schedule/', config)}
 Atom feed: {public_url('feed.xml', config)}
 ICS: {public_url('calendars/bocc.ics', config)}, {public_url('calendars/pz.ics', config)}, {public_url('calendars/all.ics', config)}
@@ -1003,7 +1081,9 @@ def main() -> None:
     indexes = build_indexes(held, today=TODAY)
     for m in meetings:
         build_meeting_page(m, config)
-    build_index(meetings, config)
+    years = sorted({m["date"][:4] for m in held}, reverse=True)
+    build_meeting_archive(held, config, years)
+    build_index(held, config, years)
     build_topic_pages(meetings, config, indexes)
     build_resolutions_page(meetings, config, indexes)
     build_schedule(meetings, config, schedule)
