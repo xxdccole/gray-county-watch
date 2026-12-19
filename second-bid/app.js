@@ -110,7 +110,13 @@
     const unchanged=newBill===dollars(startingBill,2);
     write('billAfter',revisedBill<0?'—':newBill);
     write('home',revisedBill<0?'Outside the example’s range':unchanged?'No change to the nearest cent':monthlyChange+' if fully passed on');
-    let result='Your bill would go from '+dollars(startingBill,2)+' to '+newBill+'. That’s '+monthlyChange+' for you and '+cash(Math.abs(m.delta))+' '+direction+' in the first year for landowners across all '+pretty(land)+' acres.';
+    const higher=costForUsage>0;
+    write('billQuestion',higher?'How much more would the developer pay in land rent to generate that same 909 kWh?':'How would that change your monthly electric bill?');
+    write('billAssumption',higher?'Say your electric bill is $138.29 a month. Suppose all your electricity came from Thresher and your utility passed every penny of the higher land rent on to you.':'Say your electric bill is $138.29 a month. Suppose all your electricity came from Thresher and your utility passed the full difference in land rent on to you.');
+    const cents=Math.round(Math.abs(costForUsage)*100);
+    const amount=cents<100?cents+(cents===1?' cent':' cents'):dollars(Math.abs(costForUsage),2);
+    const billIntro=two?'Comparing Bid B with Bid A in the first year, ':'If the developer paid landowners another '+cash(extra)+' an acre each year, ';
+    let result=billIntro+'your monthly bill would go from '+dollars(startingBill,2)+' to '+newBill+'. That’s '+amount+' '+direction+' a month for you and '+cash(Math.abs(m.delta))+' '+direction+(two?' in the first year':' a year')+' for landowners as a whole.';
     if(unchanged) result='Your bill would stay at '+newBill+' to the nearest cent.';
     if(revisedBill<0) result='The savings would exceed the entire starting bill, so this example cannot give a realistic monthly total.';
     write('billExample',result);
