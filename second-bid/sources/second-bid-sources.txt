@@ -1,0 +1,124 @@
+Who’s Afraid of a Second Bid?
+Sources and calculations
+
+Here are the records behind the post, for anyone who wants to check the numbers or read the original language.
+
+Landowner negotiations and public records
+
+Kansas Farm Bureau, A Guide to Solar Leasing for the Agricultural Landowner, May 2025. See compensation and confidentiality. The range describes reported offers. It does not establish a market rate for any specific parcel.
+https://www.kfb.org/WebsitePageFile/file/596ac894-8867-43a0-9d69-c8b17532427f/A%20Guide%20to%20Solar%20Leasing%20for%20the%20Agricultural%20Landowner%20-%20May%202025.pdf
+
+K.S.A. 58-3801 and 58-3802 cover recording and contents of solar-access easements.
+https://kslegislature.gov/b2025_26/laws/058_000_0000_chapter/058_038_0000_article/058_038_0001_section/058_038_0001_k
+https://kslegislature.gov/b2025_26/laws/058_000_0000_chapter/058_038_0000_article/058_038_0002_section/058_038_0002_k
+
+K.S.A. 58-2272 covers documents conveying wind or solar generation rights. Subsection (a)(3) allows landowner compensation to be omitted from the recorded document. The general recording statute, 58-2221, says eligible instruments may be recorded.
+https://www.kslegislature.gov/media/statute/058_000_0000_chapter/058_022_0000_article/058_022_0072_section/058_022_0072_k.pdf#page=1
+https://www.kslegislature.gov/b2025_26/laws/058_000_0000_chapter/058_022_0000_article/058_022_0021_section/058_022_0021_k/
+
+Gray County Register of Deeds, Book 148, page 214, May 4, 2026. Memorandum of Transmission Easement Agreement, paragraphs 4, 8 and 9. The memorandum incorporates the agreement by reference and records the parties’ intent to keep the full agreement off the record. That language alone cannot establish whether someone later filed a separate instrument or whether this transmission filing violates Kansas law.
+
+Kansas examples
+
+Kansas Attorney General Opinion 88-148, October 13, 1988, especially page 2. The reasons for closing discussions came from the request for advice.
+https://ksag.washburnlaw.edu/opinions/1988/1988-148.pdf
+
+Junction City-Geary County Economic Development Commission, September 5, 2024
+https://www.jcgced.com/news/p/item/59220/why-confidentiality-is-crucial-in-economic-development
+
+Bourbon County commission minutes, February 18, 2020, reproduced by Fort Scott Biz
+https://fortscott.biz/news/bourbon-county-commission-minutes-of-feb-18-2020
+
+Jackson County, The Holton Recorder, October 8, 2025
+https://www.holtonrecorder.net/news/tensions-high-first-solar-regulations-meeting
+
+Johnson County, Johnson County Post, November 22, 2021
+https://johnsoncountypost.com/2021/11/22/sunflower-army-ammunition-plant-solar-farm-136919/
+
+Gray County Planning Commission minutes, April 28, 2025, Article 23 discussion. The county link below is the adopted rule, §23-105(2)(a), page 4. Residence setbacks appear separately in subsection (b).
+https://www.grayco.org/media/1476#page=4
+
+Kansas open government laws
+
+K.S.A. 75-4317, 45-216 and 75-4319, including subsection (c)
+https://www.kslegislature.gov/b2025_26/laws///075_000_0000_chapter/075_043_0000_article/075_043_0017_section/075_043_0017_k/
+https://www.kslegislature.gov/b2025_26/laws/045_000_0000_chapter/045_002_0000_article/045_002_0016_section/045_002_0016_k
+https://www.kslegislature.gov/b2025_26/laws/075_000_0000_chapter/075_043_0000_article/075_043_0019_section/075_043_0019_k/
+
+Thresher Solar
+
+Invenergy’s project page and fact sheet list $140 million or more in projected lease payments.
+https://threshersolar.invenergy.com/
+https://assets.contentstack.io/v3/assets/blt1b4c58e01961ab11/blta4c97fba8c967347/6a3071549d6b6c1378ae05f2/INV_ProjectFactSheet_ThresherSolar_061026.pdf?branch=production
+
+Thresher Solar’s Gray County conditional use permit application, sections 1.4–1.6, pages 8–11. The application identifies 1,200 MW AC, 13,850 participating solar acres, 7,690 fenced acres, 25 operating years and an optional additional 25 years. It describes the estimate as covering the project’s lifespan without specifying which term it uses. The project also involves transmission rights. Neither solar acreage figure establishes paid acreage.
+
+For the illustration we used $140 million over the first 25 years. That yields $5.6 million per year, equivalent to $728.22 per fenced acre or $404.33 per participating solar acre. We could not verify the actual rent schedule or renewal terms. If the same $140 million instead covered 50 years, those simple annual averages would fall to $364.11 and $202.17, respectively. Neither calculation establishes the rate paid to any individual owner.
+
+1,200 MW × 8,760 hours × 25% assumed capacity factor = 2,628,000 MWh per year. At that output, $5.6 million in annual payments equals $2.13/MWh or $0.00213/kWh. The capacity factor is an assumption for comparison.
+
+Each additional $100 per fenced acre per year would add $769,000 a year, or $19,225,000 over 25 years. Dividing $769,000 by 2,628,000 MWh gives $0.29262/MWh. One MWh equals 1,000 kWh.
+
+Added annual rent per fenced acre, average generation cost and total additional rent over 25 years
+
+$100    •   $0.29262/MWh   •   $0.000293/kWh   •   $19,225,000
+$250    •   $0.73154/MWh   •   $0.000732/kWh   •   $48,062,500
+$500    •   $1.46309/MWh   •   $0.001463/kWh   •   $96,125,000
+$1,000  •   $2.92618/MWh   •   $0.002926/kWh   •   $192,250,000
+
+The illustration holds acreage, output and additional rent constant, with no inflation, output degradation or present-value adjustment. For every additional $1/MWh ($0.001/kWh) of margin above the required return, the calculation is 2,628,000 MWh × $1 ÷ 7,690 acres = $341.74/acre/year before any further tax or financing effects. These figures do not establish profitability or a maximum rent offer.
+
+A quarter section
+
+Extra rent per acre each year   •   160 acres each year   •   25 years   •   50 years
+$100    •   $16,000    •   $400,000      •   $800,000
+$250    •   $40,000    •   $1,000,000    •   $2,000,000
+$500    •   $80,000    •   $2,000,000    •   $4,000,000
+$1,000  •   $160,000   •   $4,000,000    •   $8,000,000
+
+These are gross amounts if all 160 acres receive the increase for the full period. The 50-year column assumes renewal with the same annual increase over the original offer. We calculated the extra cost per kWh by spreading the increase on all 7,690 fenced acres across the project’s assumed annual output. The dollar amounts for the family refer only to the 160 qualifying acres.
+
+Purchasing power
+
+To express a hypothetical flat $728 payment in today’s dollars at 3% annual inflation, divide $728 by (1.03)^years. Dividing $728 by 1.03^10 gives $541.70. Dividing by 1.03^25 gives $347.70, and dividing by 1.03^50 gives $166.06. This example shows the value of one future payment. Neither inflation nor a flat lease is a prediction.
+
+Household comparison
+
+KiloCost’s summary of U.S. Energy Information Administration data for October 2025 through September 2026 estimates 909 kWh per Kansas residential customer per month at an average retail price of 15.21 cents per kWh. Its rolling figures change as new data arrive.
+https://kilocost.org/electricity-rates/kansas/
+
+The Pennsylvania residential rate in the graphic uses the same 12 months. KiloCost reports 21.00 cents per kWh based on EIA data.
+https://kilocost.org/electricity-rates/pennsylvania/
+
+909 kWh = 0.909 MWh. Multiplying by $0.29262 or $1.46309 per MWh gives $0.27 or $1.33. These figures show extra rent associated with generating that much electricity. A retail bill forecast would require utility-specific purchasing and rate information.
+
+Wholesale prices
+
+Federal Energy Regulatory Commission, 2025 State of the Markets, figure 30, page 39. The three figures use the same year, on-peak hours as defined for each trading hub and day-ahead market. Divide dollars per megawatt-hour by 10 to get cents per kilowatt-hour.
+https://www.ferc.gov/sites/default/files/2026-03/26_State-of-the-Market_0324_1430.pdf#page=39
+
+SPP North Hub        $36.45/MWh   •   3.645 cents/kWh
+MISO Indiana Hub     $52.34/MWh   •   5.234 cents/kWh
+PJM Western Hub      $60.30/MWh   •   6.030 cents/kWh
+
+How to read the graphic
+
+We divided each price by the unrounded estimated rent per kWh ($5.6 million ÷ 2.628 billion kWh). The bars use the unrounded values. The labels show the nearest whole multiple of the rent estimate.
+
+Estimated rent per kWh    $0.002130898…    1×
+SPP North Hub             $0.03645        17×
+MISO Indiana Hub          $0.05234        25×
+PJM Western Hub           $0.06030        28×
+Kansas residential        $0.1521         71×
+Pennsylvania residential  $0.2100         99×
+
+The wholesale prices are trading hub averages. The retail prices include the costs of delivering electricity to households. Neither series tells us how much Thresher receives or keeps.
+
+At the SPP North Hub benchmark, $0.29262 ÷ $36.45 = 0.803% and $1.46309 ÷ $36.45 = 4.014%. These comparisons use a wholesale price. Thresher’s profit and actual sales price remain unknown. The value of solar output depends on the hours it is produced, local prices, congestion, curtailment, delivery charges and the terms of any power sales agreement.
+
+Monitoring Analytics, Independent Market Monitor for PJM, January–September 2026 report, section 3, Energy Market, Prices. The load-weighted regional average real-time price rose from $50.51/MWh for January–September 2025 to $74.98/MWh for the corresponding 2026 period. That is a 48.4% increase. This second comparison is over time within PJM and uses a different price series from the day-ahead hub figures above.
+https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2026/2026q3-som-pjm-sec3.pdf
+
+Grain Belt Express, March 12, 2024, project description and subsequent landowner updates. The proposed 800-mile project would link Kansas resources to MISO and AECI in Missouri in Phase 1 and PJM in Phase 2. The comparison makes no assumption that Thresher Solar has a contract for delivery over this line or receives any particular hub price.
+https://grainbeltexpress.com/grain-belt-express-launches-open-solicitation-process-to-offer-hvdc-transmission-line-capacity-delivering-to-miso-aeci/
+https://grainbeltexpress.com/landowners/

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What’s a second bid worth? Solar lease calculator | Gray County Watch</title>
+<meta name="description" content="An extra $100 per acre on 160 paid acres adds $400,000 over 25 years. Compare solar lease offers and see the cost per kilowatt-hour.">
+<link rel="canonical" href="https://xxdccole.github.io/gray-county-watch/second-bid/">
+<meta name="theme-color" content="#16382f">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="What’s a second bid worth? Solar lease calculator">
+<meta property="og:description" content="An extra $100 per acre on 160 paid acres adds $400,000 over 25 years. Compare solar lease offers and see the cost per kilowatt-hour.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gray County Watch">
+<meta property="og:url" content="https://xxdccole.github.io/gray-county-watch/second-bid/">
+<meta property="og:image" content="https://xxdccole.github.io/gray-county-watch/second-bid/second-bid-preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="An extra $100 per acre each year on 160 acres adds $400,000 in gross rent over 25 years.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xxdccole.github.io/gray-county-watch/second-bid/second-bid-preview.jpg">
+<link rel="icon" href="https://xxdccole.github.io/gray-county-watch/favicon.ico">
+<link rel="stylesheet" href="./style.css">
+<script defer src="model.js"></script>
+<script defer src="./app.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a href="https://xxdccole.github.io/gray-county-watch/" class="brand"><svg viewBox="0 0 49 42" fill="none" aria-hidden="true"><circle cx="25" cy="17" r="10.4" fill="#efc26b"/><path fill="#16382f" d="M1 14Q20 14 48 28V41H1Z"/><path stroke="#f5edd6" stroke-width="2.4" d="M2 16Q30 17 46 34M2 23Q23 23 34 37M2 30Q11 30 20 38M25 21Q36 16 47 17M34 25Q40 23 47 24"/><path stroke="#efc26b" stroke-width="2" d="M25 1v3M16 3l2 3M34 3l-2 3M40 9l-3 2M10 9l3 2"/></svg>Gray County Watch</a>
+<nav aria-label="Solar lease tools"><a href="./" aria-current="page">Calculator</a><a href="sources/" >Sources &amp; math</a></nav><button class="share" type="button" id="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button></div></header>
+<main id="main">
+<section class="sky"><div class="wrap scene">
+  <div><div class="kicker">Thresher Solar &nbsp; / &nbsp; Gray County, Kansas</div>
+  <h1>What’s a second bid worth?</h1>
+  <p>Compare solar lease offers and see how rent affects the cost of generating electricity.</p></div>
+  <img src="prairie.svg" alt="" width="640" height="234">
+</div></section>
+<div class="wrap">
+<noscript>Turn on JavaScript to compare offers, or <a href="sources/">read the sources and worked example</a>.</noscript>
+<div role="status" id="notice" hidden></div>
+<div class="desk">
+<section class="entry" aria-labelledby="lease">
+<div class="heading"><h2 id="lease">Lease details</h2><button type="button" class="quiet" id="reset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v6h6M3.6 10A9 9 0 1 1 5 17"/></svg> Reset</button></div>
+<div class="switch mode" role="group" aria-label="Calculation type"><button data-key="mode" data-value="quick" aria-pressed="true">Quick estimate</button><button data-key="mode" data-value="two" aria-pressed="false">Compare two bids</button></div>
+<div id="quick" class="flexfields">
+<label class="field" for="acres">Paid acres<span class="frame"><input id="acres" value="160" inputmode="decimal" type="text" autocomplete="off" maxlength="10" aria-describedby="error" spellcheck="false"><span>acres</span></span></label>
+<label class="field" for="extra">Extra rent / acre / year<span class="frame"><span>$</span><input id="extra" value="100" inputmode="decimal" type="text" autocomplete="off" maxlength="10" aria-describedby="error" spellcheck="false"></span></label>
+</div>
+<div id="presets"><span>Try</span><button type="button" data-preset="100" aria-pressed="true">$100</button><button type="button" data-preset="250" aria-pressed="false">$250</button><button type="button" data-preset="500" aria-pressed="false">$500</button><button type="button" data-preset="1000" aria-pressed="false">$1,000</button></div>
+<div id="two" hidden>
+<div class="flexfields"><label class="field" for="a">Bid A / acre / year<span class="frame"><span>$</span><input id="a" value="700" inputmode="decimal" type="text" autocomplete="off" maxlength="10" aria-describedby="error" spellcheck="false"></span></label><label class="field" for="b">Bid B / acre / year<span class="frame"><span>$</span><input id="b" value="800" inputmode="decimal" type="text" autocomplete="off" maxlength="10" aria-describedby="error" spellcheck="false"></span></label></div>
+<div class="flexfields"><label class="field" for="ra">A annual increase<span class="frame"><input id="ra" value="0" inputmode="decimal" type="text" autocomplete="off" maxlength="10" aria-describedby="error" spellcheck="false"><span>%</span></span></label><label class="field" for="rb">B annual increase<span class="frame"><input id="rb" value="0" inputmode="decimal" type="text" autocomplete="off" maxlength="10" aria-describedby="error" spellcheck="false"><span>%</span></span></label></div>
+<p class="hint">Both bids cover the same acres. Increases compound each year after year one. Starting figures are examples.</p>
+</div>
+<div class="term"><div class="sm">Lease term</div><div class="switch" role="group" aria-label="Lease term"><button data-key="years" data-value="25" aria-pressed="true">25 years</button><button data-key="years" data-value="50" aria-pressed="false">50 years</button></div></div>
+<a href="#results" class="goResult" id="goResult">See result ↓</a><p class="hint" id="termHint">The 50-year option assumes a renewal on the same terms.</p>
+</section>
+<section class="payout" id="results" aria-labelledby="rentHead">
+<div class="over" id="rentHead">Extra rent over 25 years</div>
+<div aria-live="polite" aria-atomic="true" id="announcement"><div class="amount" id="total">$400,000</div><p id="formula">160 acres × $100 per acre × 25 years</p></div>
+<div class="splits"><div><span id="l1">Extra each year</span><strong id="t1">$16,000</strong></div><div><span id="l2">With 25-year renewal</span><strong id="t2">$800,000</strong></div></div>
+<div class="plot" id="plot"></div>
+<div class="note" id="gross">Gross rent before taxes and inflation. The extra payment stays flat.</div>
+</section>
+</div>
+<div class="validation" role="alert" id="error" hidden></div>
+<div class="under"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg> Your figures stay in this browser unless you share them.</span>
+<div><button class="quiet" id="export"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h14M12 3v12m-5-5 5 5 5-5"/></svg> Yearly CSV</button><button class="quiet print"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 10h1"/></svg> Print</button></div></div>
+<section class="impact" aria-labelledby="impactHead">
+<div class="heading"><h2 id="impactHead">What changes for the project?</h2><a href="sources/#math">See the math <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+<p id="explain"></p>
+<div class="numbers">
+<div><span id="pt">Extra project rent</span><strong id="proj"></strong><small id="projectNote"></small></div>
+<div><span>Year-one change per kWh</span><strong id="per"></strong><small id="perNote"></small></div>
+<div><span>Year-one share of wholesale</span><strong id="sharePct"></strong><small>Compared with SPP North in 2025</small></div>
+<div><span>Year-one cost for 909 kWh</span><strong id="home"></strong><small>One Kansas household’s average monthly use</small></div>
+</div>
+<p class="caution">These figures show how rent affects generation costs. A household bill depends on the utility’s contracts and rates. The developer’s actual profit and maximum offer remain unknown.</p>
+<details class="assumptions" id="assumptions">
+<summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h9m4 0h5M8 4h4v6H8zM12 14h4v6h-4z"/></svg> Project assumptions <span id="settingText"></span></summary>
+<div class="inside"><p>We use 1,200 MW and 8,760 hours per year. Capacity factor is the share of that maximum output produced on average. Choose an acreage to test how far the same rent pool would stretch.</p>
+<div class="modelFields"><label class="field" for="land">Project acres receiving rent<select id="land"><option value="7690">7,690 fenced acres</option><option value="13850">13,850 participating acres</option></select></label>
+<label class="field" for="capacity">Capacity factor<span class="frame"><input id="capacity" value="25" inputmode="decimal" type="text" autocomplete="off" maxlength="10" aria-describedby="error" spellcheck="false"><span>%</span></span></label>
+<label class="field" for="span">Spread $140 million over<select id="span"><option value="25">25 years</option><option value="50">50 years</option></select></label></div>
+<p id="modeled"></p><p>The time span for the $140 million estimate is separate from the term of the bids above. The developer hasn’t specified the paid acreage, payment schedule or whether its estimate includes the renewal in the documents we reviewed.</p>
+</div></details>
+</section>
+<section class="market" aria-labelledby="prices">
+<div class="heading"><h2 id="prices">Land rent and electricity prices</h2><div class="switch" role="group" aria-label="Price unit"><button data-unit="kwh" aria-pressed="true">¢/kWh</button><button data-unit="mwh" aria-pressed="false">$/MWh</button></div></div>
+<p>How do market prices compare with the estimated rent in each unit of electricity? The bars use the project assumptions above, independent of the two offers.</p>
+<div id="bench"></div>
+<div class="legend"><span>Wholesale · 2025 day-ahead peak hours</span><span>Residential · October 2025 – September 2026</span></div>
+<p>Wholesale averages don’t establish Thresher’s sales price. Retail rates include delivery and other costs. <a href="sources/#prices">Price sources</a></p>
+<a class="graphicLink" href="farmer-vs-developer.png" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M15 8h1"/></svg> View the original comparison graphic</a>
+</section>
+<div class="bottom"><div><h2>Where do the numbers come from?</h2><p>Read the public records, follow the calculations and see what remains unknown.</p></div><a class="fill" href="sources/">Sources &amp; math <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+</div></main>
+<footer><div class="wrap footer"><div><b>Gray County Watch</b><span>Independent public records and analysis · Gray County, Kansas</span></div><div><a href="https://xxdccole.github.io/gray-county-watch/budget/projects/#thresher-solar">Project benefit tracker</a><a href="https://xxdccole.github.io/gray-county-watch/kora/">Request a record</a><a href="mailto:graycountywatch@protonmail.com">Report a correction</a></div></div></footer>
+<dialog id="shareBox" aria-labelledby="shareHead">
+<button class="x" aria-label="Close" type="button" id="dismiss">×</button><h2 id="shareHead">Share this page</h2>
+<p id="shareDesc"></p><label id="shareChoice" class="shareChoice"><input type="checkbox" id="include"> Include the numbers we entered</label>
+<label for="url" class="sm">Link to share</label><input readonly id="url" type="text" spellcheck="false"><div class="shareOptions"><button id="copy" type="button" class="fill">Copy link</button><button id="native" type="button" hidden>Share…</button></div><p id="copied" role="status"></p></dialog>
+</body></html>

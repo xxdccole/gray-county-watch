@@ -21,6 +21,12 @@ This site is unofficial. The county's copy on [grayco.org/meetings](https://www.
 
 Event times are in `America/Chicago`. Event UIDs are stable, and changes bump `SEQUENCE` instead of creating duplicates.
 
+## Solar lease calculator
+
+[Compare a second bid](https://xxdccole.github.io/gray-county-watch/second-bid/) or [review the sources and calculations](https://xxdccole.github.io/gray-county-watch/second-bid/sources/). The standalone `second-bid/` directory is served alongside the generated archive. The model calculates gross nominal rent and the change in generation costs. It does not estimate project profit, a household bill change or a county fiscal benefit.
+
+All calculations run locally in the browser. Shared URLs default to the published example. Only the opt-in option includes edited amounts in the URL fragment. Run `node tests/second-bid.cjs` for the model checks. Keep the posted source notes, dated price examples, graphic and share preview in sync if revising the model.
+
 ## Planning & Zoning dates are tentative
 
 The county publishes a rule (second Wednesday of the month, 6:00 p.m.) rather than dated meetings. Upcoming dates are generated from that rule in `data/site-config.json` and marked **Tentative** on the pages and `STATUS:TENTATIVE` in the calendars until a county posting confirms them. Generated dates that pass without confirmation are not published. Cancellations are posted by the county or can be confirmed with Sean Wendel, Planning and Zoning Administrator, 620-855-0329.
