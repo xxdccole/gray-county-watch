@@ -1,13 +1,15 @@
 # Gray County Watch cloud jobs
 
-One Cloudflare Worker schedules two GitHub Actions workflows. All times below are in America/Chicago, including daylight saving time.
+GitHub Actions schedules the Facebook refresh independently at minute 37 of every hour. Scheduled runs can start late. Run **Refresh Facebook posts** on `main` for an immediate check. Only changes to the four newest eligible posts trigger a build and publication. The homepage omits the December 3, 2026 placeholder by post ID. The original remains on Facebook.
+
+The optional Cloudflare Worker dispatches the jobs below when deployed. All times below are in America/Chicago, including daylight saving time.
 
 | GitHub Actions workflow | Schedule | What it does |
 | --- | --- | --- |
 | Scrape county meetings | 6 a.m. daily | Downloads public county meeting listings and PDFs, rebuilds and checks the archive, then verifies the live homepage and schedule. |
-| Refresh Facebook posts | 8 a.m. and 8 p.m. daily | Verifies the four newest eligible Page posts through Meta, publishes changes, and checks the live Facebook section. |
+| Refresh Facebook posts | 8 a.m. and 8 p.m. daily | Additional checks using the same workflow as the hourly schedule. |
 
-Both jobs use the existing GitHub Pages site and send completion or failure signals to Healthchecks. The separate overnight rebuild already in GitHub Actions still runs from existing data.
+All runs use the existing GitHub Pages site and send completion or failure signals to Healthchecks. The separate overnight rebuild already in GitHub Actions still runs from existing data.
 
 ## 1. Create the two Healthchecks monitors
 
@@ -47,4 +49,4 @@ npx wrangler secret put HEALTHCHECK_URL
 
 Use a separate fine-grained GitHub token scoped to this repository with **Actions: Read and write** for `GITHUB_DISPATCH_TOKEN`. Enter the county and Facebook ping URLs at their respective prompts. The Worker has no public HTTP route.
 
-After the first Cloudflare-triggered run of each job succeeds, verify both Healthchecks monitors are receiving pings. Disable the old Windows county intake task if it is still active. The Codex Facebook schedule is already paused.
+Verify dispatches in the GitHub Actions history. Hourly Facebook runs also ping Healthchecks, so a healthy monitor alone does not prove Cloudflare dispatched a run. Disable the old Windows county intake task if it is still active. The Codex Facebook schedule is already paused.

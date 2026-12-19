@@ -18,6 +18,18 @@ API_VERSION = "v27.0"
 CONFIG = Path(__file__).resolve().parents[1] / "data/site-config.json"
 FIELDS = "id,from,created_time,is_published,is_hidden,privacy,targeting,parent_id,status_type,permalink_url"
 ORIGINAL_TYPES = {"mobile_status_update", "added_photos", "added_video", "published_story"}
+# Retire the Dec 3, 2026 placeholder from the homepage only. The public
+# permalink may use a different Page ID from the API's app-scoped ID.
+EXCLUDED_POST_IDS = {"122135443563486230"}
+
+
+def excluded(post):
+    if post["id"].rsplit("_", 1)[-1] in EXCLUDED_POST_IDS:
+        return True
+    url = urlsplit(post.get("permalink_url") or "")
+    if url.path == "/permalink.php":
+        return any(item in EXCLUDED_POST_IDS for item in parse_qs(url.query).get("story_fbid", []))
+    return url.path.rstrip("/").rsplit("/", 1)[-1] in EXCLUDED_POST_IDS
 
 
 def graph(token, path, **parameters):
@@ -115,7 +127,7 @@ def collect(token):
     while True:
         result = graph(token, f"{PAGE}/published_posts", **params)
         for post in result["data"]:
-            if eligible(post):
+            if eligible(post) and not excluded(post):
                 candidates[post["id"]] = post
         paging = result.get("paging", {})
         if not paging.get("next"):
@@ -132,7 +144,7 @@ def collect(token):
     posts = []
     for candidate in newest:
         post = graph(token, candidate["id"], fields=f"{FIELDS},message")
-        if not eligible(post):
+        if not eligible(post) or excluded(post):
             raise ValueError("Post details failed the public original-post check.")
         if post["id"] != candidate["id"]:
             raise ValueError("Post ID differs between listing and details.")

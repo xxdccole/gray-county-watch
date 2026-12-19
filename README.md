@@ -60,7 +60,7 @@ python scripts/update_site.py
 
 Then commit and push. `pdftotext` (poppler) is required. LibreOffice is needed only for Word files.
 
-A GitHub Actions schedule (`.github/workflows/daily.yml`, 12:10 a.m. CST / 1:10 a.m. CDT) rebuilds from committed data and any inbox drops. The separate [Cloudflare scheduler](cloudflare/facebook-refresh/README.md) triggers the county meeting scraper and Facebook refresh in GitHub Actions.
+A GitHub Actions schedule (`.github/workflows/daily.yml`, 12:10 a.m. CST / 1:10 a.m. CDT) rebuilds from committed data and any inbox drops. [Refresh Facebook posts](.github/workflows/facebook-refresh.yml) checks Meta hourly at minute 37 and verifies the live cards. The [Cloudflare scheduler](cloudflare/facebook-refresh/README.md) can also dispatch the county meeting scraper and Facebook refresh.
 
 ## Reviewing BOCC date changes
 
