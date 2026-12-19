@@ -50,7 +50,7 @@
     const prices=[['Estimated rent',m.base,'#d8830d'],['SPP North',Lease.price.spp,'#288359'],['MISO Indiana',Lease.price.miso,'#127cb3'],['PJM Western',Lease.price.pjm,'#127cb3'],['Kansas homes',Lease.price.ks,'#714287'],['Pennsylvania homes',Lease.price.pa,'#aa4336']];
     const max=Math.max(...prices.map(p=>p[1]));
     $('bench').innerHTML=prices.map(([name,p,c],i)=>{
-      const u=unit==='kwh'?pretty(p*100,3)+'¢':dollars(p*1000,2);
+      const u=unit==='kwh'?dollars(p,i===0?6:i<4?5:4):dollars(p*1000,2);
       const x=p/m.base,number=i===0?'1':pretty(x,x<1?2:0);
       return '<div class="line"><span>'+name+'</span><div class="rail"><div style="width:'+(100*p/max)+'%;background:'+c+'"></div></div><b>'+u+'</b><small>'+number+'×</small></div>';
     }).join('');
@@ -95,10 +95,11 @@
     const switchAt=two && m.rows.find(r=>closeZero(r.total)*closeZero(m.year1)<0);
     const intro=switchAt?'Bid '+(switchAt.total>0?'B':'A')+' pulls ahead in cumulative rent in year '+switchAt.year+'. ':'';
     write('gross',two?intro+'In year one, B minus A is '+cash(m.year1)+'. Totals are before taxes and inflation.':'Gross rent before taxes and inflation. The extra payment stays flat.');
-    write('explain','If the same '+(two?'two offers':'increase')+' applied to all '+pretty(land)+' '+(land===7690?'fenced':'participating solar')+' acres, '+(two?'these differences would reflect Bid B minus Bid A.':'the added cost would be spread over the project’s entire output.'));
+    const area=pretty(land)+' '+(land===7690?'fenced':'participating solar')+' acres';
+    write('explain','Across all '+area+', the first-year rent change'+(two?' (Bid B minus Bid A)':'')+' is '+cash(m.delta)+'. We divide that by '+pretty(m.kwh)+' kWh of estimated annual generation, then multiply the unrounded result by 909 kWh for the household comparison.');
     write('pt',two?'Project rent difference':'Extra project rent');
     write('proj',cash(m.project));write('projectNote','Over '+years+' years, all '+pretty(land)+' acres');
-    write('per',dollars(m.per,6));write('perNote',dollars(m.per*1000,3)+' per megawatt-hour');
+    write('per',dollars(m.per,6));write('perNote','Year one · '+dollars(m.per*1000,3)+' per MWh');
     write('sharePct',pretty(m.per/Lease.price.spp*100,Math.abs(m.per)>0&&Math.abs(m.per/Lease.price.spp)<0.001?3:2)+'%');
     write('home',small(m.per*909));
     write('settingText',pretty(land)+' acres · '+capacity+'% capacity factor');

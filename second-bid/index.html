@@ -18,7 +18,7 @@
 <link rel="icon" href="https://xxdccole.github.io/gray-county-watch/favicon.ico">
 <link rel="stylesheet" href="./style.css?v=gcw-logo">
 <script defer src="model.js"></script>
-<script defer src="./app.js"></script>
+<script defer src="./app.js?v=rent-909"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar"><a class="brand" href="https://xxdccole.github.io/gray-county-watch/">
@@ -72,11 +72,12 @@
 <p id="explain"></p>
 <div class="numbers">
 <div><span id="pt">Extra project rent</span><strong id="proj"></strong><small id="projectNote"></small></div>
-<div><span>Year-one change per kWh</span><strong id="per"></strong><small id="perNote"></small></div>
+<div><span>Rent change per kWh</span><strong id="per"></strong><small id="perNote"></small></div>
 <div><span>Year-one share of wholesale</span><strong id="sharePct"></strong><small>Compared with SPP North in 2025</small></div>
-<div><span>Year-one cost for 909 kWh</span><strong id="home"></strong><small>One Kansas household’s average monthly use</small></div>
+<div><span>Rent change for 909 kWh</span><strong id="home"></strong><small>Year one · Average monthly use in Kansas homes</small></div>
 </div>
-<p class="caution">These figures show how rent affects generation costs. A household bill depends on the utility’s contracts and rates. The developer’s actual profit and maximum offer remain unknown.</p>
+<p class="caution"><a href="sources/#household">Why 909 kWh?</a> From October 2025 through September 2026, Kansas households used about 909 kWh a month, worth about $138 at the average retail price of $0.1521 per kWh. The calculator shows the change in land rent the developer would pay to generate that much electricity. Any change to your bill depends on your utility’s contracts and rates.</p>
+<p class="caution">The developer’s actual profit and maximum offer remain unknown.</p>
 <details class="assumptions" id="assumptions">
 <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h9m4 0h5M8 4h4v6H8zM12 14h4v6h-4z"/></svg> Project assumptions <span id="settingText"></span></summary>
 <div class="inside"><p>We use 1,200 MW and 8,760 hours per year. Capacity factor is the share of that maximum output produced on average. Choose an acreage to test how far the same rent pool would stretch.</p>
@@ -87,7 +88,7 @@
 </div></details>
 </section>
 <section class="market" aria-labelledby="prices">
-<div class="heading"><h2 id="prices">Land rent and electricity prices</h2><div class="switch" role="group" aria-label="Price unit"><button data-unit="kwh" aria-pressed="true">¢/kWh</button><button data-unit="mwh" aria-pressed="false">$/MWh</button></div></div>
+<div class="heading"><h2 id="prices">Land rent and electricity prices</h2><div class="switch" role="group" aria-label="Price unit"><button data-unit="kwh" aria-pressed="true">$/kWh</button><button data-unit="mwh" aria-pressed="false">$/MWh</button></div></div>
 <p>How do market prices compare with the estimated rent in each unit of electricity? The bars use the project assumptions above, independent of the two offers.</p>
 <div id="bench"></div>
 <div class="legend"><span>Wholesale · 2025 day-ahead peak hours</span><span>Residential · October 2025 – September 2026</span></div>

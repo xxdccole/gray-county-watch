@@ -84,22 +84,50 @@ To express a hypothetical flat $728 payment in today’s dollars at 3% annual in
 
 Household comparison
 
-KiloCost’s summary of U.S. Energy Information Administration data for October 2025 through September 2026 estimates 909 kWh per Kansas residential customer per month at an average retail price of 15.21 cents per kWh. Its rolling figures change as new data arrive.
+KiloCost’s summary of U.S. Energy Information Administration data for October 2025 through September 2026 estimates 909 kWh per Kansas residential customer per month at an average retail price of $0.1521 per kWh. Its rolling figures change as new data arrive.
 https://kilocost.org/electricity-rates/kansas/
 
-The Pennsylvania residential rate in the graphic uses the same 12 months. KiloCost reports 21.00 cents per kWh based on EIA data.
+The Pennsylvania residential rate in the graphic uses the same 12 months. KiloCost reports $0.2100 per kWh based on EIA data.
 https://kilocost.org/electricity-rates/pennsylvania/
 
-909 kWh = 0.909 MWh. Multiplying by $0.29262 or $1.46309 per MWh gives $0.27 or $1.33. These figures show extra rent associated with generating that much electricity. A retail bill forecast would require utility-specific purchasing and rate information.
+To check the retail price, start with Kansas residential sales and revenue for 2025. Subtract January–September 2025 and add January–September 2026. The EIA tables below report rounded totals.
+
+Electricity sold in millions of kWh = 13,944 − 11,012 + 11,828 = 14,760.
+Revenue in millions of dollars = 2,013 − 1,581 + 1,813 = 2,245.
+Average retail price = $2,245 million ÷ 14,760 million kWh ≈ $0.1521/kWh.
+
+EIA, Electric Power Annual 2025, tables 2.8 and 2.9, Kansas residential columns
+https://www.eia.gov/electricity/annual/html/epa_02_08.html
+https://www.eia.gov/electricity/annual/html/epa_02_09.html
+
+EIA, Electric Power Monthly, September 2026 data released November 24, 2026, tables 5.4.B and 5.5.B. These links update monthly.
+https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_04_b
+https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_5_b
+
+The average retail price puts 909 kWh in perspective. Using the rounded figures, 909 kWh × $0.1521/kWh = $138.26, or about $138. KiloCost lists an average monthly bill of $138.29. The retail price plays no part in the rent calculation.
+
+For each bid, multiply the increase in annual rent per acre by 7,690 acres. Divide by the assumed annual generation of 2,628,000,000 kWh, then multiply by 909 kWh. Round only the final dollar amount.
+
+$100 more per acre per year
+$100 × 7,690 = $769,000 in additional annual rent.
+$769,000 ÷ 2,628,000,000 kWh ≈ $0.00029262/kWh.
+($769,000 ÷ 2,628,000,000) × 909 ≈ $0.26599, or $0.27 for 909 kWh.
+
+$500 more per acre per year
+$500 × 7,690 = $3,845,000 in additional annual rent.
+$3,845,000 ÷ 2,628,000,000 kWh ≈ $0.00146309/kWh.
+($3,845,000 ÷ 2,628,000,000) × 909 ≈ $1.32995, or $1.33 for 909 kWh.
+
+Using the post’s rounded $0.00029/kWh in the first example gives $0.26 for 909 kWh. The unrounded calculation gives $0.27. Both examples allocate the developer’s additional land rent across estimated generation. Estimating any effect on a customer’s bill would require the utility’s contracts and rates.
 
 Wholesale prices
 
-Federal Energy Regulatory Commission, 2025 State of the Markets, figure 30, page 39. The three figures use the same year, on-peak hours as defined for each trading hub and day-ahead market. Divide dollars per megawatt-hour by 10 to get cents per kilowatt-hour.
+Federal Energy Regulatory Commission, 2025 State of the Markets, figure 30, page 39. The three figures use the same year, on-peak hours as defined for each trading hub and day-ahead market. Divide dollars per megawatt-hour by 1,000 to get dollars per kilowatt-hour.
 https://www.ferc.gov/sites/default/files/2026-03/26_State-of-the-Market_0324_1430.pdf#page=39
 
-SPP North Hub        $36.45/MWh   •   3.645 cents/kWh
-MISO Indiana Hub     $52.34/MWh   •   5.234 cents/kWh
-PJM Western Hub      $60.30/MWh   •   6.030 cents/kWh
+SPP North Hub        $36.45/MWh   •   $0.03645/kWh
+MISO Indiana Hub     $52.34/MWh   •   $0.05234/kWh
+PJM Western Hub      $60.30/MWh   •   $0.06030/kWh
 
 How to read the graphic
 
@@ -116,7 +144,7 @@ The wholesale prices are trading hub averages. The retail prices include the cos
 
 At the SPP North Hub benchmark, $0.29262 ÷ $36.45 = 0.803% and $1.46309 ÷ $36.45 = 4.014%. These comparisons use a wholesale price. Thresher’s profit and actual sales price remain unknown. The value of solar output depends on the hours it is produced, local prices, congestion, curtailment, delivery charges and the terms of any power sales agreement.
 
-Monitoring Analytics, Independent Market Monitor for PJM, January–September 2026 report, section 3, Energy Market, Prices. The load-weighted regional average real-time price rose from $50.51/MWh for January–September 2025 to $74.98/MWh for the corresponding 2026 period. That is a 48.4% increase. This second comparison is over time within PJM and uses a different price series from the day-ahead hub figures above.
+Monitoring Analytics, Independent Market Monitor for PJM, January–September 2026 report, section 3, Energy Market, Prices. The load-weighted regional average real-time price rose from $0.05051/kWh for January–September 2025 to $0.07498/kWh for the corresponding 2026 period. That is a 48.4% increase. This second comparison is over time within PJM and uses a different price series from the day-ahead hub figures above.
 https://www.monitoringanalytics.com/reports/PJM_State_of_the_Market/2026/2026q3-som-pjm-sec3.pdf
 
 Grain Belt Express, March 12, 2024, project description and subsequent landowner updates. The proposed 800-mile project would link Kansas resources to MISO and AECI in Missouri in Phase 1 and PJM in Phase 2. The comparison makes no assumption that Thresher Solar has a contract for delivery over this line or receives any particular hub price.
