@@ -8,6 +8,10 @@
   const indexed = new Map(issues.map(i=>[i.id,i]));
   const menu = new Map(records.map(r=>[r.id,r]));
   const project = id => projects.find(p=>p.id===id);
+  const counties = new Map(all('[data-pids]').map(n=>[n.dataset.filter,{
+    label:n.dataset.label, ids:n.dataset.pids.split(',')
+  }]));
+  const included = (key,p) => !key || key===p || counties.get(key)?.ids.includes(p);
   const office = id => offices.find(o=>o.id===id);
   const group = () => KoraLetters.group([...selected.values()], offices);
   const selected = new Map();
@@ -83,7 +87,7 @@
   function filter(first=false) {
     const list=issues.filter(i=>{
       const [p,t]=i.id.split('-');
-      const ok=(!pid||pid===p) && (!related||related.items.includes(i.id)) &&
+      const ok=included(pid,p) && (!related||related.items.includes(i.id)) &&
         (!$('topic').value||$('topic').value===t) && (!$('step').value||$('step').value===i.stage) &&
         match(articleText.get(i.id),$('search').value);
       $(i.id).hidden=!ok;
@@ -92,16 +96,39 @@
     if(first) list.forEach((i,k)=>$(i.id).open=k===0);
     $('empty').hidden=!!list.length;
     $('number').textContent=list.length+' of '+issues.length+' findings';
+    $('project-picker').value=project(pid)?pid:'';
     for(const n of all('[data-filter]')) n.setAttribute('aria-current',String(!related && n.dataset.filter===pid));
+    for(const n of all('.issue')) {
+      n.querySelector('.tools a').href='#compare/'+n.dataset.topic+(counties.has(pid)?'/'+pid:'');
+    }
     const f=$('focus');
     f.hidden=!pid&&!related;
     f.replaceChildren();
     if(related) f.append(el('strong',related.title),el('p','Topics related to this log entry. The wording below is for a new, independent request.'),a('#log/'+related.id,'Back to entry'));
-    else if(pid) {
+    else if(counties.has(pid)) {
+      const county=counties.get(pid);
+      const names=el('p'), links=el('div','','tools');
+      county.ids.forEach((id,i)=>{
+        if(i) names.append(' · ');
+        names.append(a('#project/'+id,project(id).name));
+      });
+      links.append(a('#log/'+pid,'Request history'),a('#builder/'+pid,'Browse records'),
+        button('Copy county link',()=>share(pid),'link'));
+      f.append(el('strong',county.label+' · '+county.ids.length+' projects'),names,links);
+      const first=records.filter(r=>r.firstFor===pid);
+      if(first.length) {
+        const offices=new Set(first.map(r=>r.custodian)).size;
+        const intro=el('p');
+        intro.append(a('#selection/'+first.map(r=>r.id).join(','),'Add the first '+first.length+' records'),
+          ' · '+offices+' offices. Review each selection before sending.');
+        f.append(intro);
+      }
+    } else if(pid) {
       const p=project(pid);
-      f.append(el('strong',p.name+' · '+p.kind+' · '+p.county),el('p',p.summary),a('../budget/projects/#'+p.benefit,'View financial claims'));
-      if(pid==='P') f.append(' · ',a('../budget/projects/#pixley-ii','Phase II claims'));
-      f.append(' · ',button('Copy project link',()=>share('project/'+pid),'link'));
+      f.append(el('strong',p.name+' · '+p.kind+' · '+p.county),el('p',p.summary));
+      if(p.benefit) f.append(a('../budget/projects/#'+p.benefit,'View financial claims'),' · ');
+      if(pid==='P') f.append(a('../budget/projects/#pixley-ii','Phase II claims'),' · ');
+      f.append(button('Copy project link',()=>share('project/'+pid),'link'));
     }
     expandLabel();
   }
@@ -110,23 +137,27 @@
     $('expand').disabled=!visible.length;
     $('expand').textContent=visible.every(n=>n.open)?'Collapse all':'Expand all';
   }
-  function compare(code) {
+  function compare(code,county) {
     const t=Object.hasOwn(topics, code)?code:'C13';
     $('compare-topic').value=t;
+    $('compare-group').value=county;
     const root=$('matrix');
+    const missing=[];
     root.replaceChildren();
     for(const p of projects) {
+      if(!included(county,p.id)) continue;
       const i=indexed.get(p.id+'-'+t);
+      if(!i){missing.push(p.name);continue;}
       const box=el('div','','card');
       box.append(el('h3',p.name),el('small',p.county+' · '+p.kind));
-      if(i) box.append(el('h4','What the records show'),el('p',i.found),el('h4','Still to verify'),el('p',i.need),a('#'+i.id,'Sources and request options →'));
-      else box.append(el('p','No high-priority finding on this topic in the published review.'));
+      box.append(el('h4','What the records show'),el('p',i.found),el('h4','Still to verify'),el('p',i.need),a('#'+i.id,'Sources and request options →'));
       root.append(box);
     }
+    $('unlisted').textContent=missing.length?'No high-priority finding on this topic was published for '+missing.join(', ')+'.':'';
   }
   function filterLog(){
     const k=$('log-project').value;
-    for(const n of all('.event')) n.hidden=!!k&&!n.dataset.projects.includes(k);
+    for(const n of all('.event')) n.hidden=![...n.dataset.projects].some(id=>included(k,id));
     for(const col of all('.log-columns>div')) {
       col.querySelector('.none')?.remove();
       if(!col.querySelector('.event:not([hidden])')) col.append(el('p','No entry verified for this project.','none'));
@@ -136,18 +167,31 @@
     for(const sec of all('.view')) sec.hidden=sec.id!==page;
     for(const n of all('[data-view]')) n.setAttribute('aria-current',String(n.dataset.view===page));
   }
+  function countyNav(county) {
+    const suffix=county?'/'+county:'';
+    document.querySelector('a[data-view=analysis]').href='#'+(county||'analysis');
+    document.querySelector('a[data-view=compare]').href=county?'#compare/C13'+suffix:'#compare';
+    document.querySelector('a[data-view=log]').href='#log'+suffix;
+    document.querySelector('a[data-view=builder]').href=$('open-builder').href='#builder'+suffix;
+    $('activity').textContent=county?'Request activity · all counties':'Request activity';
+    $('compare-811').href='#compare/U02'+suffix;
+    $('open-builder').textContent=builderLabel();
+  }
   function route() {
-    const [path,arg='']=location.hash.slice(1).split('/');
+    const [path,arg='',scope='']=location.hash.slice(1).split('/');
     const event=log.find(l=>l.id===arg);
+    const groupKey=path==='compare'?scope:['log','builder'].includes(path)?arg:path;
+    const county=counties.has(groupKey)?groupKey:'';
+    countyNav(county);
     let target=null;
     if(indexed.has(path)){
       view('analysis'); reset(path.split('-')[0]);filter();
       for(const n of all('.issue')) n.open=n.id===path;
       target=$(path);
     } else if(path==='log') {
-      view('log');$('log-project').value='';filterLog();
+      view('log');$('log-project').value=county;filterLog();
       if(event) target=$('event-'+event.id);
-    } else if(path==='compare'){view('compare');compare(arg);}
+    } else if(path==='compare'){view('compare');compare(arg,county);}
     else if(path==='builder'||path==='selection'){
       if(path==='selection') {
         // Only public IDs are accepted. Never import recipients, text or identity from a URL.
@@ -158,11 +202,16 @@
         if(added){invalidate();toast(added+' public record selections added. Review each before use.');}
         history.replaceState(null,'','#builder');
       }
+      if(county||counties.has($('menu-project').value)) {
+        $('menu-project').value=county;
+        $('menu-search').value='';
+        catalog();
+      }
       view('builder');basket();renderSelection();
       $('catalog').open=!selected.size;
     } else if(path==='worksheet') view('worksheet');
     else {
-      view('analysis');reset(project(arg)&&path==='project'?arg:'');
+      view('analysis');reset(project(arg)&&path==='project'?arg:county);
       if(path==='related'&&event) related=event;
       filter(true);
     }
@@ -176,15 +225,24 @@
   window.addEventListener('hashchange',route);
   $('search').oninput=()=>filter(true);
   $('step').onchange=$('topic').onchange=()=>filter(true);
-  $('compare-topic').onchange=()=>location.hash='compare/'+$('compare-topic').value;
-  $('log-project').onchange=filterLog;
+  $('project-picker').onchange=()=>location.hash=$('project-picker').value?'project/'+$('project-picker').value:'analysis';
+  $('compare-topic').onchange=$('compare-group').onchange=()=>{
+    const county=$('compare-group').value;
+    location.hash='compare/'+$('compare-topic').value+(county?'/'+county:'');
+  };
+  $('log-project').onchange=()=>{
+    const k=$('log-project').value;
+    const county=counties.has(k)?k:'';
+    history.replaceState(null,'',county?'#log/'+county:'#log');
+    countyNav(county);filterLog();
+  };
   $('expand').onclick=()=>{
     const expand=$('expand').textContent==='Expand all';
     for(const n of all('.issue:not([hidden])')) n.open=expand;
     expandLabel();
   };
   for(const n of all('.issue')) n.ontoggle=expandLabel;
-  $('clear').onclick=()=>{history.replaceState(null,'','#analysis');reset();filter(true);};
+  $('clear').onclick=()=>{history.replaceState(null,'','#analysis');countyNav('');reset();filter(true);};
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href^="#"]');
     if(link && link.hash===location.hash){event.preventDefault();route();}
@@ -205,11 +263,15 @@
     invalidate();basket();
     if(!$('builder').hidden) renderSelection();
   }
+  function builderLabel() {
+    if(selected.size) return 'Review selections →';
+    return $('open-builder').hash==='#builder'?'Browse all records':'Browse county projects';
+  }
   function basket() {
     for(const n of all('[data-record]')) n.checked=selected.has(n.dataset.record);
     const size=selected.size, groups=group();
     $('total').textContent=size;
-    $('open-builder').textContent=size?'Review selections →':'Browse all records';
+    $('open-builder').textContent=builderLabel();
     $('pick-count').textContent=size ? size+' selection'+(size>1?'s':'')+' · '+groups.length+' office'+(groups.length>1?'s':'') :
       'Choose a record in any finding. Each office gets its own draft.';
     $('picked').replaceChildren();
@@ -241,7 +303,7 @@
     return true;
   }
   function catalog(){
-    const results=records.filter(r=>(!$('menu-project').value||r.items.some(id=>id.startsWith($('menu-project').value+'-')))&&
+    const results=records.filter(r=>r.items.some(id=>included($('menu-project').value,id.split('-')[0]))&&
       match([r.project,r.title,office(r.custodian).name,r.text,r.items.join(' ')].join(' '),$('menu-search').value));
     $('choices').replaceChildren();
     for(const r of results) {
@@ -262,7 +324,13 @@
     }
     if(!results.length)$('choices').append(el('p','No records match these filters.'));
   }
-  $('menu-project').onchange=$('menu-search').oninput=catalog;
+  $('menu-project').onchange=()=>{
+    const k=$('menu-project').value;
+    const county=counties.has(k)?k:'';
+    history.replaceState(null,'',county?'#builder/'+county:'#builder');
+    countyNav(county);catalog();
+  };
+  $('menu-search').oninput=catalog;
   function renderSelection() {
     const root=$('selection');
     root.replaceChildren(el('h3','Selected records ('+selected.size+')'));
@@ -351,7 +419,8 @@
       const recipient=el('p',details.join(' · ')||'Verify the custodian and submission address before sending.');
       box.append(el('h3',o.name),recipient);
       if(o.url) box.append(a(o.url,o.id==='dwr'?'Open state request form ↗':'Verify office details ↗'));
-      if(['barber','treasurer','deeds'].includes(o.id))box.append(' · ',a('https://barber.ks.gov/uploads/5/6/1/9/56198487/kora_request_form.pdf','Review county form and certification ↗'));
+      if(o.form) box.append(' · ',a(o.form,'Review request form ↗'));
+      else if(['barber','treasurer','deeds'].includes(o.id))box.append(' · ',a('https://barber.ks.gov/uploads/5/6/1/9/56198487/kora_request_form.pdf','Review county form and certification ↗'));
       const key=signature(o), previous=edits.get(key);
       const letter=control('textarea',previous?.value??body);
       letter.rows=15;letter.spellcheck=true;
@@ -395,6 +464,7 @@
     if(!window.confirm('Erase all draft letters, personal details, selections and custom records? Your separate review worksheet will stay open.'))return;
     selected.clear();edits.clear();$('letters').replaceChildren();
     for(const id of ['sender','email','address','fee','menu-search','menu-project'])$(id).value='';
+    history.replaceState(null,'','#builder');countyNav('');
     $('custom-fields').replaceChildren();customFields();
     through.value=today;invalidate();basket();renderSelection();catalog();
     $('catalog').open=true;toast('Letter data cleared');
