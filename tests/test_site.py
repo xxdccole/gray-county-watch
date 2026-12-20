@@ -12,7 +12,7 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 # A minimal but valid one-page PDF builder, so tests need no real county files.
-PARTS = ("data", "scripts", "summaries", "text", "meetings", "years", "calendars", "schedule", "about", "inbox", "css", "js", "img", "book")
+PARTS = ("data", "scripts", "summaries", "text", "meetings", "years", "calendars", "schedule", "about", "inbox", "css", "js", "img", "book", "projects")
 FILES = ("index.html", "feed.xml", "sitemap.xml", "llms.txt", ".nojekyll", ".gitattributes", "favicon.ico")
 
 
@@ -146,7 +146,15 @@ def test_one_change_touches_only_related_files(site):
     assert run(site, "build.py").returncode == 0
     changed = {k for k, v in snapshot(site).items() if before.get(k) != v}
     assert {"meetings/2020-01-15/index.html", "feed.xml"} - changed <= {"feed.xml"}
-    assert not [c for c in changed if c.startswith("meetings/") and "2020-01-15" not in c]
+    # The archive embeds the edited quarter and all-meetings cache keys.
+    # Verify both change and reject any unrelated index modifications.
+    archive = "meetings/index.html"
+    quarter = "data/meeting-archive/2020-Q1.json"
+    assert {archive, quarter, "data/meeting-archive/all.json"} <= changed
+    pattern = rb"(data/meeting-archive/(?:2020-Q1|all)\.json\?v=)[0-9a-f]{10}"
+    assert re.sub(pattern, rb"\1", before[archive]) == re.sub(pattern, rb"\1", (site / archive).read_bytes())
+    assert not [c for c in changed if c.startswith("meetings/") and c != archive and "2020-01-15" not in c]
+    assert not [c for c in changed if c.startswith("projects/") or c == "data/project-records.json"]
 
 
 # ---- calendars

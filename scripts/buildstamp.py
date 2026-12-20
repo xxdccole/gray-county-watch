@@ -34,7 +34,10 @@ def sha(data: bytes) -> str:
 def inputs_hash(upcoming_ids: list[str]) -> str:
     """Hash of everything a build reads, plus which meetings are still upcoming."""
     h = hashlib.sha256()
+    from project_records import ASSETS
     paths = [ROOT / p for p in CODE]
+    paths += [ROOT / "scripts/project_records.py", ROOT / "data/project-records.json"]
+    paths += [ROOT / "projects" / name for name in ASSETS]
     paths += [ROOT / "data" / n for n in ("meetings.json", "schedule.json", "site-config.json", "directory.json",
                                          "budget.json", "project-benefits.json", "budget-review.json", "budget-funds.json", "budget-sources.json",
                                          "gray-levies-2025.json")]

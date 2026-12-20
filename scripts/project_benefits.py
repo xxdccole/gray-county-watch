@@ -215,6 +215,7 @@ def build_projects(config, write, html_page):
       <p class="benefit-lead">Who stands to benefit, when would payments arrive, and what has been received?
         Open a project to check the amounts, their sources and the records still needed.</p>
       <p class="benefit-links">Reviewed {e(long_date(data['reviewed']))}
+        <a href="{url('projects/')}">Project reviews and KORA requests</a>
         <a href="#method">How we check claims</a><a href="{url('budget/property-tax/')}">Property tax review</a></p>
       <div class="benefit-counts">
         <div><b>{len(projects)}</b>Projects</div><div><b>{len(rows)}</b>Records</div>
