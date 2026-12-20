@@ -24,6 +24,42 @@
       "kind": "Data center",
       "benefit": "helium",
       "summary": "The county signed agreements for the proposed campus. Deeds, road status, funding and utility commitments require separate checks."
+    },
+    {
+      "id": "L",
+      "name": "Lone Bison Solar",
+      "county": "Finney",
+      "kind": "Solar and transmission",
+      "summary": "330 MWac southwest of Garden City. The July 6 permit, grid queue and removal estimate use different dates or areas. Check the county’s acceptance record, final layout and security calculation first."
+    },
+    {
+      "id": "S",
+      "name": "Sherlock Solar",
+      "county": "Finney",
+      "kind": "Solar and transmission",
+      "summary": "400 MWac solar component of Home Range. The June 1 permit is separate from storage and gas. Use the amended boundary and count shared facilities only once."
+    },
+    {
+      "id": "B",
+      "name": "Sherlock Energy Storage",
+      "county": "Finney",
+      "kind": "Battery storage",
+      "summary": "A separate June 1 permit covers Sherlock’s 400 MW battery. The duration differs across filings. Verify the final equipment, response zone and funding before relying on either description."
+    },
+    {
+      "id": "G",
+      "name": "Sherlock Generation",
+      "county": "Finney",
+      "kind": "Natural gas generation",
+      "summary": "A December 7 vote was reported for about 600 MW. Confirm the amended permit, water conversion and which public costs belong to gas. A proposed data center has a separate approval path."
+    },
+    {
+      "id": "W",
+      "name": "Triton Wind",
+      "county": "Finney, Gray and Haskell",
+      "kind": "Wind and transmission",
+      "summary": "The sponsor describes 1,500 MW across three counties. Start with a Finney County filing and layout. The county share, proposed sites and any signed obligations remain open.",
+      "benefit": "triton"
     }
   ],
   "topics": {
@@ -43,7 +79,15 @@
     "E01": "Power lines",
     "I02": "Emergency funding",
     "G01": "Electric capacity",
-    "I01": "Noise and emissions"
+    "I01": "Noise and emissions",
+    "C01": "Project footprint",
+    "A02": "Farming and work sites",
+    "V01": "Aircraft and radar",
+    "V02": "Glare and aerial work",
+    "E03": "Induction and grounding",
+    "U03": "Locate capacity",
+    "C16": "Shared impacts",
+    "F02": "Net fiscal benefit"
   },
   "issues": [
     {
@@ -794,6 +838,1480 @@
           "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=7"
         }
       ]
+    },
+    {
+      "id": "L-C02",
+      "title": "Signed permit and applicant acceptance",
+      "stage": "R",
+      "found": "Finney commissioners approved Lone Bison Solar LLC on July 6, 2026, 4–0 with one abstention. Appendix 2 §10 ends the permit term if the county does not receive the signed acceptance within 30 days of effectiveness. That points to August 5, 2026, before any adjustment.",
+      "need": "Check the dated receipt and any waiver, extension or superseding action. The signed resolution alone cannot settle current standing. Construction and operation have separate 36- and 60-month clocks, subject to delay terms.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=1",
+          "label": "Res. 13-2026 & exhibits · pp. 1–2"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=14",
+          "label": "Res. 13-2026 & exhibits · p. 14"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/888/Special-Use-Permit-Forms",
+          "label": "County permit guidance"
+        }
+      ]
+    },
+    {
+      "id": "L-C14",
+      "title": "Separate contracts and authority to start",
+      "stage": "M",
+      "found": "Appendix 1 §2 requires further documents before initial construction, including development, benefits, roads and decommissioning terms. No separate executed set or clearance was verified in this review.",
+      "need": "Match the signed terms to the approved site, start notice, insurance and enforcement file. Check assignments, successor liability, amendment approvals, cure periods and security before releasing an existing obligor.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=4",
+          "label": "Res. 13-2026 & exhibits · pp. 4–9"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=13",
+          "label": "Res. 13-2026 & exhibits · pp. 13–17"
+        }
+      ]
+    },
+    {
+      "id": "L-C13",
+      "title": "Conditional payments and actual receipts",
+      "stage": "R",
+      "found": "If the applicant pursues or qualifies for a property tax exemption, the permit starts at $2,500–$6,000 per nameplate MWac, escalating 3% annually, compounded. At 330 MWac that implies $825,000–$1,980,000 for year one. An agreed rate can differ.",
+      "need": "Obtain the signed rate, qualifying capacity, term, trigger, payees, credits and ledger. Keep application fees, taxes by taxing unit and restricted contributions separate. The illustration establishes no receivable or net benefit.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=5",
+          "label": "Res. 13-2026 & exhibits · p. 5"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=68",
+          "label": "Res. 13-2026 & exhibits · p. 68"
+        }
+      ]
+    },
+    {
+      "id": "L-C15",
+      "title": "Removal security and partial shutdown",
+      "stage": "M",
+      "found": "The 2025-dollar estimate shows $17,552,321 gross less $6,449,204 salvage. At 110%, a gross or net basis would imply $19,307,553 or $12,213,429, a difference of about $7.09 million. §2N does not expressly give the same salvage adjustment as Sherlock’s §2O(iv).",
+      "need": "Check the approved cost including Sand Hills restoration, amounts posted and available after a draw. Look for a clock per disturbed or idle unit, proof of sustained restart, common asset coverage, replenishment and county sign-off before release.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=8",
+          "label": "Res. 13-2026 & exhibits · pp. 8–9"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=14",
+          "label": "Res. 13-2026 & exhibits · p. 14"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=76",
+          "label": "Res. 13-2026 & exhibits · p. 76"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=9",
+          "label": "Res. 15-2026 & exhibits · p. 9"
+        }
+      ]
+    },
+    {
+      "id": "L-C01",
+      "title": "Which acres are being counted?",
+      "stage": "V",
+      "found": "The original plan describes about 3,853 acres, the farming analysis removes 1,992 acres from production, and the retirement estimate uses 1,945 fenced acres. The latter two differ by 47 acres and measure different things.",
+      "need": "Overlay final disturbance, roads, fencing, cropland, off-site lines and drainage outlets. Check all affected acres against restoration costs and the existing field drainage pattern.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=26",
+          "label": "Res. 13-2026 & exhibits · p. 26"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=68",
+          "label": "Res. 13-2026 & exhibits · pp. 68–70"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=94",
+          "label": "Res. 13-2026 & exhibits · p. 94"
+        }
+      ]
+    },
+    {
+      "id": "L-G01",
+      "title": "Grid connection and operating date",
+      "stage": "R",
+      "found": "The application names GEN-2023-015 and targets early 2029. The Southwest Power Pool queue shows an executed interconnection agreement and a June 30, 2030 commercial date for 330 MW on the Finney–Carpenter 345 kV line.",
+      "need": "Reconcile the latest milestones with the permit clock. Confirm the proposed 2.6-mile line, route authority and upgrade cost allocation. The queue date alone does not establish delay or default.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=57",
+          "label": "Res. 13-2026 & exhibits · p. 57"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=63",
+          "label": "Res. 13-2026 & exhibits · p. 63"
+        },
+        {
+          "url": "https://opsportal.spp.org/Studies/GISummary",
+          "label": "SPP queue • GEN-2023-015"
+        }
+      ]
+    },
+    {
+      "id": "L-W01",
+      "title": "Nine pivots and projected water savings",
+      "stage": "V",
+      "found": "The applicant estimates annual savings above one billion gallons from retiring nine pivots, equivalent to roughly 3,069 acre-feet. A retired pivot alone does not establish the change in withdrawals if a right is used elsewhere.",
+      "need": "Check actual pumping by point, rights retained or changed, project withdrawals and the allocation applicable without the project from 2028. Compare both scenarios over the same five years.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=24",
+          "label": "Res. 13-2026 & exhibits · pp. 24–26"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=9",
+          "label": "Res. 13-2026 & exhibits · pp. 9–10"
+        },
+        {
+          "url": "https://content.govdelivery.com/accounts/KSDOA/bulletins/43393a4",
+          "label": "KDA allocation notice"
+        }
+      ]
+    },
+    {
+      "id": "L-C12",
+      "title": "Two different employment forecasts",
+      "stage": "R",
+      "found": "The economic study gives 16.5 operating full-time equivalents in the text and 3.96 in its table. The capital figures also differ, $462 million and $405.9 million.",
+      "need": "Check model versions, capital basis, local payroll and displaced farm work. Do not count construction job-years as permanent resident jobs.",
+      "refs": [
+        {
+          "url": "https://d3n9y02raazwpg.cloudfront.net/finneycounty/6840c315-fd17-11f0-bb28-005056a89546-dd748706-baf6-4ba6-b254-e0dd73d9e213-1783259583.pdf#page=194",
+          "label": "July 6 board packet · pp. 194–195"
+        }
+      ]
+    },
+    {
+      "id": "L-C06",
+      "title": "Perimeter and neighboring buildings",
+      "stage": "V",
+      "found": "The submitted design discusses fencing near adjacent land. The use-specific standard in the permit packet calls for a six-foot perimeter fence and controlled emergency access. Building buffers depend on participation and use.",
+      "need": "Overlay the entire fence, gates, buildings, road rights-of-way and any signed exceptions. Check visibility for trucks and irrigation access at the final gates.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=50",
+          "label": "Res. 13-2026 & exhibits · pp. 50–51"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=59",
+          "label": "Res. 13-2026 & exhibits · p. 59"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=205",
+          "label": "Res. 13-2026 & exhibits · pp. 205–206"
+        }
+      ]
+    },
+    {
+      "id": "L-T03",
+      "title": "Road condition and repair guarantees",
+      "stage": "M",
+      "found": "The application refers road reviewers to the evaluation narrative. The permit requires a road agreement before construction. A signed route inventory and posted road coverage remain unverified.",
+      "need": "Compare loaded routes and crossing work with a dated county inspection. Check bridge and culvert limits, repairs, haul restrictions during harvest, excess costs, draw rights and replenishment.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=38",
+          "label": "Res. 13-2026 & exhibits · p. 38"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=6",
+          "label": "Res. 13-2026 & exhibits · pp. 6–8"
+        }
+      ]
+    },
+    {
+      "id": "L-U02",
+      "title": "Cables at the four-foot boundary",
+      "stage": "V",
+      "found": "The removal plan proposes burying cables about 48 inches deep. It allows deeper cable to stay unless recovery pays, while the base form bars abandonment. The plan does not resolve cable at exactly four feet. The foundation rule alone cannot settle this.",
+      "need": "Check final removal specifications, cover after grading, mapped ownership, post-closure locating and who restores fields after a strike. Compare the adopted form with the version incorporated into the permit.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=71",
+          "label": "Res. 13-2026 & exhibits · p. 71"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=40",
+          "label": "Res. 13-2026 & exhibits · p. 40"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=194",
+          "label": "Res. 13-2026 & exhibits · p. 194"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=8",
+          "label": "Res. 13-2026 & exhibits · pp. 8–9"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf",
+          "label": "K.S.A. 66-1805"
+        }
+      ]
+    },
+    {
+      "id": "L-E03",
+      "title": "The gen-tie and farm machinery",
+      "stage": "V",
+      "found": "The 345 kV proposal creates a route to check for road crossings, fence parallels and irrigation equipment. No field measurements or project-specific shock finding were established.",
+      "need": "Compare seasonal sag, wind, wet and dry soil, accessible metal, fault paths and maintenance clearances. Require a qualified engineering check for the actual spans before drawing safety conclusions.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=63",
+          "label": "Res. 13-2026 & exhibits · p. 63"
+        },
+        {
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.269AppC",
+          "label": "OSHA grounding guidance"
+        }
+      ]
+    },
+    {
+      "id": "L-A02",
+      "title": "Farm operations beside new work sites",
+      "stage": "V",
+      "found": "Nine pivot areas may change use while adjacent fields stay in production. Kansas nuisance protection for qualifying established farming is conditional. Product labels, applicable EPA exclusion rules and each employer’s hazard controls require separate review.",
+      "need": "Compare existing spray passes, wind, irrigation and harvest routes with occupied areas. Check who warns crews, pauses work, pays for downtime and restores access. A coordination clause is a proposed safeguard. No drift incident or violation is inferred.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=24",
+          "label": "Res. 13-2026 & exhibits · pp. 24–26"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/002_000_0000_chapter/002_032_0000_article/002_032_0002_section/002_032_0002_k.pdf",
+          "label": "K.S.A. 2-3202"
+        },
+        {
+          "url": "https://www.epa.gov/pesticide-worker-safety/worker-protection-standard-application-exclusion-zone",
+          "label": "EPA exclusion zone"
+        },
+        {
+          "url": "https://www.osha.gov/safety-management/hazard-prevention",
+          "label": "OSHA hazard controls"
+        }
+      ]
+    },
+    {
+      "id": "L-U03",
+      "title": "Added locate calls and private lines",
+      "stage": "V",
+      "found": "Buried collectors and cables remaining after closure need an identified locator. There is no verified incremental ticket count or staffing estimate in this review. No explicit 811 covenant surfaced in the signed permit text. Kansas membership depends on the operator and facility.",
+      "need": "Compare seasonal ticket volumes, response time, repeat markings, private calls and damage costs with current service. Check staffing, as-built updates, emergency contacts and who funds added calls. County-held records may cover only part of the network.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=71",
+          "label": "Res. 13-2026 & exhibits · p. 71"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0002_section/066_018_0002_k.pdf",
+          "label": "K.S.A. 66-1802"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf",
+          "label": "K.S.A. 66-1805"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0004_section/066_018_0004_k.pdf",
+          "label": "K.S.A. 66-1804"
+        }
+      ]
+    },
+    {
+      "id": "S-C02",
+      "title": "Signed permit and applicant acceptance",
+      "stage": "R",
+      "found": "Finney commissioners approved Sherlock Solar LLC on June 1, 2026, 4–0 with one abstention. Appendix 2 §10 ends the permit term if the county does not receive the signed acceptance within 30 days of effectiveness. That points to July 1, 2026, before any adjustment.",
+      "need": "Check the dated receipt and any waiver, extension or superseding action. The signed resolution alone cannot settle current standing. Construction and operation have separate 36- and 60-month clocks, subject to delay terms.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=1",
+          "label": "Res. 15-2026 & exhibits · pp. 1–2"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=14",
+          "label": "Res. 15-2026 & exhibits · p. 14"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/888/Special-Use-Permit-Forms",
+          "label": "County permit guidance"
+        }
+      ]
+    },
+    {
+      "id": "S-C14",
+      "title": "Separate contracts and authority to start",
+      "stage": "M",
+      "found": "Appendix 1 §2 requires further documents before initial construction, including development, benefits, roads and decommissioning terms. No separate executed set or clearance was verified in this review.",
+      "need": "Match the signed terms to the approved site, start notice, insurance and enforcement file. Check assignments, successor liability, amendment approvals, cure periods and security before releasing an existing obligor.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=4",
+          "label": "Res. 15-2026 & exhibits · pp. 4–9"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=13",
+          "label": "Res. 15-2026 & exhibits · pp. 13–17"
+        }
+      ]
+    },
+    {
+      "id": "S-C13",
+      "title": "Conditional payments and actual receipts",
+      "stage": "R",
+      "found": "If the applicant pursues or qualifies for a property tax exemption, the permit starts at $2,500–$6,000 per nameplate MWac, escalating 3% annually, compounded. At 400 MWac that implies $1,000,000–$2,400,000 for year one. An upward adjustment is possible.",
+      "need": "Obtain the signed rate, qualifying capacity, term, trigger, payees, credits and ledger. Keep application fees, taxes by taxing unit and restricted contributions separate. The illustration establishes no receivable or net benefit.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=5",
+          "label": "Res. 15-2026 & exhibits · p. 5"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=30",
+          "label": "Res. 15-2026 & exhibits · p. 30"
+        }
+      ]
+    },
+    {
+      "id": "S-C15",
+      "title": "Removal security and partial shutdown",
+      "stage": "M",
+      "found": "The 110% security provision allows a county-approved reduction for realizable net salvage. The 36-month continuous shutdown test is framed around the project. One idle array could remain while other blocks deliver.",
+      "need": "Check the approved cost including Sand Hills restoration, amounts posted and available after a draw. Look for a clock per disturbed or idle unit, proof of sustained restart, common asset coverage, replenishment and county sign-off before release.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=8",
+          "label": "Res. 15-2026 & exhibits · pp. 8–9"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=14",
+          "label": "Res. 15-2026 & exhibits · p. 14"
+        }
+      ]
+    },
+    {
+      "id": "S-C06",
+      "title": "Revised boundary and mailed notice",
+      "stage": "R",
+      "found": "The original 400 MWac / 520 MWdc filing described roughly 6,150 acres. The April 15 supplement reports two missed owner mailings and a smaller boundary. The final surveyed footprint remains open.",
+      "need": "Compare the adopted legal description with the revised notice map, mailing certificate, documented cure and final setbacks. Determine affected homes, outbuildings and participating parcels without publishing personal details.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=30",
+          "label": "Res. 15-2026 & exhibits · pp. 30–31"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8065/02--Sherlock-Solar-CSECS-Application-Addendum#page=1",
+          "label": "April 15 amendment · p. 1"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=11",
+          "label": "Res. 15-2026 & exhibits · p. 11"
+        }
+      ]
+    },
+    {
+      "id": "S-C03",
+      "title": "Construction schedule cross-check",
+      "stage": "V",
+      "found": "The narrative pairs a second-quarter 2027 start and about 24 months of construction with operation in mid-2028. Twenty-four months from that start lands in the second quarter of 2029.",
+      "need": "Check whether a phased opening, revised start or shorter build explains the dates. Evaluate compliance against the signed time limits and approved extensions.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=31",
+          "label": "Res. 15-2026 & exhibits · p. 31"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=14",
+          "label": "Res. 15-2026 & exhibits · p. 14"
+        }
+      ]
+    },
+    {
+      "id": "S-E01",
+      "title": "Collectors, transmission and a pipeline",
+      "stage": "V",
+      "found": "Plans show a possible shared 345 kV double circuit and a 24-inch Northern Natural Gas line. Certain utility dimensions and nonparticipant structures within half a mile were deferred. A preliminary map cannot resolve actual crossings.",
+      "need": "Locate every road, home, well, pipeline and pivot along final spans. Verify crossing approvals, minimum sag clearance in heat and ice, access under load, and any utility-required separation.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=33",
+          "label": "Res. 15-2026 & exhibits · pp. 33–34"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=73",
+          "label": "Res. 15-2026 & exhibits · pp. 73–74"
+        }
+      ]
+    },
+    {
+      "id": "S-V02",
+      "title": "Glare along roads and flight paths",
+      "stage": "M",
+      "found": "The application anticipates a glare report with the building permit. A preliminary airport discussion does not test a low agricultural pass or each road approach at morning and evening sun angles.",
+      "need": "Check final tracker limits, seasonal glare hours, pilot routes and turns, driver eye positions and proposed mitigation. Confirm the reviewer and any retest after layout changes.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=8",
+          "label": "Res. 15-2026 & exhibits · p. 8"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=82",
+          "label": "Res. 15-2026 & exhibits · pp. 82–83"
+        }
+      ]
+    },
+    {
+      "id": "S-C12",
+      "title": "Job-years versus peak headcount",
+      "stage": "R",
+      "found": "The construction study shows 600 job-years over 1.5 years, implying 400 average full-time equivalents, versus a stated peak of 300 onsite. Different labor populations or hours could explain the difference. The operating model lists three jobs.",
+      "need": "Verify direct versus indirect and off-site hours, peak shifts, local hires and dates. The solar and battery packets repeat a joint study. Count each component once.",
+      "refs": [
+        {
+          "url": "https://d3n9y02raazwpg.cloudfront.net/finneycounty/683cdf6f-fd17-11f0-bb28-005056a89546-dd748706-baf6-4ba6-b254-e0dd73d9e213-1779919660.pdf#page=338",
+          "label": "June 1 board packet · pp. 338–341"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=134",
+          "label": "Res. 15-2026 & exhibits · pp. 134–137"
+        }
+      ]
+    },
+    {
+      "id": "S-T03",
+      "title": "One public route across three jurisdictions",
+      "stage": "V",
+      "found": "The three Sherlock plans describe the same preliminary haul corridor from US 50 west of Deerfield through Sixth, Main, Road 170, Road Aa and Crist Road. Shared mileage should be counted once. Truck passes and axle loads accumulate across projects.",
+      "need": "Combine monthly truck forecasts with farm and school travel. Verify authority in Deerfield, Kearny and Finney, state access, bridge ratings, sight distance, sequencing, baseline inspections, repair triggers and security after each draw.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=131",
+          "label": "Res. 15-2026 & exhibits · pp. 131–132"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=135",
+          "label": "Res. 16-2026 & exhibits · pp. 135–136"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8158/Sherlock-Generation-NGES-Application#page=96",
+          "label": "Gas application · p. 96"
+        }
+      ]
+    },
+    {
+      "id": "S-E03",
+      "title": "Shared electrical and pipeline crossings",
+      "stage": "V",
+      "found": "The Sherlock solar and storage drawings show electrical infrastructure and a nearby gas pipeline. The gas proposal adds a potential generation connection. Proximity alone establishes neither a hazardous voltage nor adequate protection.",
+      "need": "Trace final parallels and crossings. Check induced voltage on pipelines, fences and pivots under normal load and faults, soil moisture and grounding changes. Identify the responsible engineer, mitigation owner and acceptance tests.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=74",
+          "label": "Res. 15-2026 & exhibits · p. 74"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=71",
+          "label": "Res. 16-2026 & exhibits · p. 71"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8158/Sherlock-Generation-NGES-Application#page=28",
+          "label": "Gas application · pp. 28–31"
+        },
+        {
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.269AppC",
+          "label": "OSHA grounding guidance"
+        }
+      ]
+    },
+    {
+      "id": "S-W01",
+      "title": "Shared water and displaced irrigation",
+      "stage": "M",
+      "found": "The revised solar site covers existing farm ground. An aquifer study is required. A displaced irrigation point cannot also be credited as a separate saving for gas or storage.",
+      "need": "Match right numbers and diversion points to the revised footprint. Reconcile farm pumping, site use by phase, transfers and the allocated no-project baseline without counting an acre or well twice.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=9",
+          "label": "Res. 15-2026 & exhibits · pp. 9–10"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=31",
+          "label": "Res. 15-2026 & exhibits · p. 31"
+        },
+        {
+          "url": "https://content.govdelivery.com/accounts/KSDOA/bulletins/43393a4",
+          "label": "KDA allocation notice"
+        }
+      ]
+    },
+    {
+      "id": "S-A02",
+      "title": "Farm operations beside new work sites",
+      "stage": "V",
+      "found": "Irrigated fields and oil and gas operations surround the proposed solar work area. Kansas nuisance protection for qualifying established farming is conditional. Product labels, applicable EPA exclusion rules and each employer’s hazard controls require separate review.",
+      "need": "Compare existing spray passes, wind, irrigation and harvest routes with occupied areas. Check who warns crews, pauses work, pays for downtime and restores access. A coordination clause is a proposed safeguard. No drift incident or violation is inferred.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=35",
+          "label": "Res. 15-2026 & exhibits · pp. 35–37"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/002_000_0000_chapter/002_032_0000_article/002_032_0002_section/002_032_0002_k.pdf",
+          "label": "K.S.A. 2-3202"
+        },
+        {
+          "url": "https://www.epa.gov/pesticide-worker-safety/worker-protection-standard-application-exclusion-zone",
+          "label": "EPA exclusion zone"
+        },
+        {
+          "url": "https://www.osha.gov/safety-management/hazard-prevention",
+          "label": "OSHA hazard controls"
+        }
+      ]
+    },
+    {
+      "id": "S-U02",
+      "title": "Who must participate in Kansas 811?",
+      "stage": "R",
+      "found": "Collector circuits and shared lines may have different owners on opposite sides of a substation. Kansas requires membership for covered operators. No express 811 covenant was found in the 17-page signed permit text. Check separate contracts.",
+      "need": "Classify each underground segment and operator under state definitions. Check membership, ticket boundaries and private locating duties for excluded segments. Require contractual proof through ownership changes as a separate safeguard.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=33",
+          "label": "Res. 15-2026 & exhibits · pp. 33–34"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0002_section/066_018_0002_k.pdf",
+          "label": "K.S.A. 66-1802"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf",
+          "label": "K.S.A. 66-1805"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=1",
+          "label": "Res. 15-2026 & exhibits · pp. 1–17"
+        }
+      ]
+    },
+    {
+      "id": "S-U03",
+      "title": "Added locate calls and private lines",
+      "stage": "V",
+      "found": "Collector circuits and shared lines may have different owners on opposite sides of a substation. There is no verified incremental ticket count or staffing estimate in this review.",
+      "need": "Compare seasonal ticket volumes, response time, repeat markings, private calls and damage costs with current service. Check staffing, as-built updates, emergency contacts and who funds added calls. County-held records may cover only part of the network.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=33",
+          "label": "Res. 15-2026 & exhibits · pp. 33–34"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0002_section/066_018_0002_k.pdf",
+          "label": "K.S.A. 66-1802"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf",
+          "label": "K.S.A. 66-1805"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0004_section/066_018_0004_k.pdf",
+          "label": "K.S.A. 66-1804"
+        }
+      ]
+    },
+    {
+      "id": "B-C02",
+      "title": "Signed permit and applicant acceptance",
+      "stage": "R",
+      "found": "Finney commissioners approved Sherlock Energy Storage LLC on June 1, 2026, 4–0 with one abstention. Appendix 2 §10 ends the permit term if the county does not receive the signed acceptance within 30 days of effectiveness. That points to July 1, 2026, before any adjustment.",
+      "need": "Check the dated receipt and any waiver, extension or superseding action. The signed resolution alone cannot settle current standing. Construction and operation have separate 36- and 60-month clocks, subject to delay terms.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=1",
+          "label": "Res. 16-2026 & exhibits · pp. 1–2"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=14",
+          "label": "Res. 16-2026 & exhibits · p. 14"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/888/Special-Use-Permit-Forms",
+          "label": "County permit guidance"
+        }
+      ]
+    },
+    {
+      "id": "B-C14",
+      "title": "Separate contracts and authority to start",
+      "stage": "M",
+      "found": "Appendix 1 §2 requires further documents before initial construction, including development, benefits, roads and decommissioning terms. No separate executed set or clearance was verified in this review.",
+      "need": "Match the signed terms to the approved site, start notice, insurance and enforcement file. Check assignments, successor liability, amendment approvals, cure periods and security before releasing an existing obligor.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=4",
+          "label": "Res. 16-2026 & exhibits · pp. 4–9"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=13",
+          "label": "Res. 16-2026 & exhibits · pp. 13–17"
+        }
+      ]
+    },
+    {
+      "id": "B-C13",
+      "title": "Conditional payments and actual receipts",
+      "stage": "R",
+      "found": "If the applicant pursues or qualifies for a property tax exemption, the permit starts at $2,500–$6,000 per nameplate MWac, escalating 3% annually, compounded. At 400 MWac that implies $1,000,000–$2,400,000 for year one. An upward adjustment is possible. The formula uses power in MW, regardless of storage duration.",
+      "need": "Obtain the signed rate, qualifying capacity, term, trigger, payees, credits and ledger. Keep application fees, taxes by taxing unit and restricted contributions separate. The illustration establishes no receivable or net benefit.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=5",
+          "label": "Res. 16-2026 & exhibits · p. 5"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=31",
+          "label": "Res. 16-2026 & exhibits · p. 31"
+        }
+      ]
+    },
+    {
+      "id": "B-C15",
+      "title": "Removal security and partial shutdown",
+      "stage": "M",
+      "found": "Security is tied to 110% of the approved cost with a county-controlled salvage adjustment. A damaged rack or isolated enclosure can sit idle while the facility as a whole stays online. The project-wide 36-month shutdown clause leaves that case open.",
+      "need": "Check the approved cost including Sand Hills restoration, amounts posted and available after a draw. Look for a clock per disturbed or idle unit, proof of sustained restart, common asset coverage, replenishment and county sign-off before release.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=8",
+          "label": "Res. 16-2026 & exhibits · pp. 8–9"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=14",
+          "label": "Res. 16-2026 & exhibits · p. 14"
+        }
+      ]
+    },
+    {
+      "id": "B-G01",
+      "title": "Battery energy differs across filings",
+      "stage": "V",
+      "found": "The storage filing describes 400 MW for four hours, nominally 1,600 MWh at constant rated power. The solar narrative describes 400 MWh over two hours. These specifications imply materially different energy and power.",
+      "need": "Confirm installed MW, usable MWh, duration, auxiliaries, chemistry, enclosure count and permitted revisions. Keep stored energy and solar generation separate.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=31",
+          "label": "Res. 16-2026 & exhibits · pp. 31–32"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=30",
+          "label": "Res. 15-2026 & exhibits · p. 30"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8158/Sherlock-Generation-NGES-Application#page=22",
+          "label": "Gas application · p. 22"
+        }
+      ]
+    },
+    {
+      "id": "B-C06",
+      "title": "Shared parcel and separate perimeter",
+      "stage": "V",
+      "found": "The battery filing describes about 54 acres on land also listed for solar. The battery permit requires a locked fence at least ten feet high and a control center able to shut the site down remotely. The solar fence has a six-foot minimum.",
+      "need": "Map shared and separate gates, setbacks and access corridors. Check emergency overrides, signs, staffed response and any fence exceptions against both permits.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=31",
+          "label": "Res. 16-2026 & exhibits · pp. 31–32"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=11",
+          "label": "Res. 16-2026 & exhibits · p. 11"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=30",
+          "label": "Res. 15-2026 & exhibits · pp. 30–31"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=11",
+          "label": "Res. 15-2026 & exhibits · p. 11"
+        }
+      ]
+    },
+    {
+      "id": "B-C10",
+      "title": "Fire response beyond the fence",
+      "stage": "V",
+      "found": "A draft procedure calls for an initial exclusion zone of at least 300 meters, about 984 feet. It also contains a radio placeholder and a turbine reference. This is response guidance, distinct from a siting setback.",
+      "need": "Check the final plan against the selected cell and enclosure tests, nearby workers, roads, smoke, wind, evacuation and re-entry. Verify who can isolate each unit and notify adjoining sites.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=80",
+          "label": "Res. 16-2026 & exhibits · pp. 80–84"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=11",
+          "label": "Res. 16-2026 & exhibits · p. 11"
+        }
+      ]
+    },
+    {
+      "id": "B-I02",
+      "title": "Fire water, staff and equipment",
+      "stage": "M",
+      "found": "The permit addresses emergency supply before the building permit. The application defers provider documentation. A source letter alone cannot establish response time, sustained supply or cleanup capacity.",
+      "need": "Confirm agency sign-off, training, apparatus, isolation strategy, runoff containment, reimbursement and replacement funding through closure. Use the approved incident strategy for the specific battery design.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=7",
+          "label": "Res. 16-2026 & exhibits · p. 7"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=35",
+          "label": "Res. 16-2026 & exhibits · p. 35"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=80",
+          "label": "Res. 16-2026 & exhibits · pp. 80–84"
+        }
+      ]
+    },
+    {
+      "id": "B-C12",
+      "title": "Construction and permanent staffing",
+      "stage": "R",
+      "found": "The joint study uses both one year and 1.5 years for battery construction, with 200 job-years and a peak of 100. Those periods imply 200 or about 133 average full-time equivalents. Five operating jobs are modeled.",
+      "need": "Separate off-site work, overtime, contractors and overlapping solar crews. Obtain any revised assumptions and identify resident employment.",
+      "refs": [
+        {
+          "url": "https://d3n9y02raazwpg.cloudfront.net/finneycounty/683cdf6f-fd17-11f0-bb28-005056a89546-dd748706-baf6-4ba6-b254-e0dd73d9e213-1779919660.pdf#page=340",
+          "label": "June 1 board packet · pp. 340–341"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=138",
+          "label": "Res. 16-2026 & exhibits · pp. 138–141"
+        }
+      ]
+    },
+    {
+      "id": "B-F02",
+      "title": "Charging source and taxable equipment",
+      "stage": "R",
+      "found": "The economic model assumes a conditional exemption. Application material allows grid charging subject to interconnection. Kansas guidance distinguishes renewable equipment, commercial machinery and other property.",
+      "need": "Check the final charging arrangement, fixture analysis and any exemption order by component. Grid charging capability alone does not resolve classification or the actual levy.",
+      "refs": [
+        {
+          "url": "https://d3n9y02raazwpg.cloudfront.net/finneycounty/683cdf6f-fd17-11f0-bb28-005056a89546-dd748706-baf6-4ba6-b254-e0dd73d9e213-1779919660.pdf#page=344",
+          "label": "June 1 board packet · p. 344"
+        },
+        {
+          "url": "https://d3n9y02raazwpg.cloudfront.net/finneycounty/683cdf6f-fd17-11f0-bb28-005056a89546-dd748706-baf6-4ba6-b254-e0dd73d9e213-1779919660.pdf#page=522",
+          "label": "June 1 board packet · pp. 522–524"
+        },
+        {
+          "url": "https://www.ksrevenue.gov/pdf/RenEnergyExempt-BESS.pdf#page=3",
+          "label": "Kansas property tax guidance · p. 3"
+        }
+      ]
+    },
+    {
+      "id": "B-T03",
+      "title": "One public route across three jurisdictions",
+      "stage": "V",
+      "found": "The three Sherlock plans describe the same preliminary haul corridor from US 50 west of Deerfield through Sixth, Main, Road 170, Road Aa and Crist Road. Shared mileage should be counted once. Truck passes and axle loads accumulate across projects.",
+      "need": "Combine monthly truck forecasts with farm and school travel. Verify authority in Deerfield, Kearny and Finney, state access, bridge ratings, sight distance, sequencing, baseline inspections, repair triggers and security after each draw.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=131",
+          "label": "Res. 15-2026 & exhibits · pp. 131–132"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=135",
+          "label": "Res. 16-2026 & exhibits · pp. 135–136"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8158/Sherlock-Generation-NGES-Application#page=96",
+          "label": "Gas application · p. 96"
+        }
+      ]
+    },
+    {
+      "id": "B-E03",
+      "title": "Shared electrical and pipeline crossings",
+      "stage": "V",
+      "found": "The Sherlock solar and storage drawings show electrical infrastructure and a nearby gas pipeline. The gas proposal adds a potential generation connection. Proximity alone establishes neither a hazardous voltage nor adequate protection.",
+      "need": "Trace final parallels and crossings. Check induced voltage on pipelines, fences and pivots under normal load and faults, soil moisture and grounding changes. Identify the responsible engineer, mitigation owner and acceptance tests.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=74",
+          "label": "Res. 15-2026 & exhibits · p. 74"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=71",
+          "label": "Res. 16-2026 & exhibits · p. 71"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8158/Sherlock-Generation-NGES-Application#page=28",
+          "label": "Gas application · pp. 28–31"
+        },
+        {
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.269AppC",
+          "label": "OSHA grounding guidance"
+        }
+      ]
+    },
+    {
+      "id": "B-W01",
+      "title": "Shared water and displaced irrigation",
+      "stage": "M",
+      "found": "The battery area overlaps a solar parcel. Temporary water, fire reserves and any operating supply need distinct quantities. Emergency storage volume differs from annual consumption.",
+      "need": "Match right numbers and diversion points to the revised footprint. Reconcile farm pumping, site use by phase, transfers and the allocated no-project baseline without counting an acre or well twice.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=9",
+          "label": "Res. 16-2026 & exhibits · pp. 9–10"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=31",
+          "label": "Res. 16-2026 & exhibits · p. 31"
+        },
+        {
+          "url": "https://content.govdelivery.com/accounts/KSDOA/bulletins/43393a4",
+          "label": "KDA allocation notice"
+        }
+      ]
+    },
+    {
+      "id": "B-A02",
+      "title": "Farm operations beside new work sites",
+      "stage": "V",
+      "found": "A battery emergency perimeter could reach active farm ground or neighboring work areas, depending on the final layout. Kansas nuisance protection for qualifying established farming is conditional. Product labels, applicable EPA exclusion rules and each employer’s hazard controls require separate review.",
+      "need": "Compare existing spray passes, wind, irrigation and harvest routes with occupied areas. Check who warns crews, pauses work, pays for downtime and restores access. A coordination clause is a proposed safeguard. No drift incident or violation is inferred.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=31",
+          "label": "Res. 16-2026 & exhibits · pp. 31–35"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/002_000_0000_chapter/002_032_0000_article/002_032_0002_section/002_032_0002_k.pdf",
+          "label": "K.S.A. 2-3202"
+        },
+        {
+          "url": "https://www.epa.gov/pesticide-worker-safety/worker-protection-standard-application-exclusion-zone",
+          "label": "EPA exclusion zone"
+        },
+        {
+          "url": "https://www.osha.gov/safety-management/hazard-prevention",
+          "label": "OSHA hazard controls"
+        }
+      ]
+    },
+    {
+      "id": "B-U02",
+      "title": "Who must participate in Kansas 811?",
+      "stage": "R",
+      "found": "Battery service, controls and shared collector connections can cross ownership boundaries. Kansas requires membership for covered operators. No express 811 covenant was found in the 17-page signed permit text. Check separate contracts.",
+      "need": "Classify each underground segment and operator under state definitions. Check membership, ticket boundaries and private locating duties for excluded segments. Require contractual proof through ownership changes as a separate safeguard.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=32",
+          "label": "Res. 16-2026 & exhibits · pp. 32–34"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0002_section/066_018_0002_k.pdf",
+          "label": "K.S.A. 66-1802"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf",
+          "label": "K.S.A. 66-1805"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=1",
+          "label": "Res. 16-2026 & exhibits · pp. 1–17"
+        }
+      ]
+    },
+    {
+      "id": "B-U03",
+      "title": "Added locate calls and private lines",
+      "stage": "V",
+      "found": "Battery service, controls and shared collector connections can cross ownership boundaries. There is no verified incremental ticket count or staffing estimate in this review.",
+      "need": "Compare seasonal ticket volumes, response time, repeat markings, private calls and damage costs with current service. Check staffing, as-built updates, emergency contacts and who funds added calls. County-held records may cover only part of the network.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=32",
+          "label": "Res. 16-2026 & exhibits · pp. 32–34"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0002_section/066_018_0002_k.pdf",
+          "label": "K.S.A. 66-1802"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf",
+          "label": "K.S.A. 66-1805"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0004_section/066_018_0004_k.pdf",
+          "label": "K.S.A. 66-1804"
+        }
+      ]
+    },
+    {
+      "id": "G-C02",
+      "title": "What the December 7 vote adopted",
+      "stage": "R",
+      "found": "The public meeting record and local reporting indicate a 4–0 vote with one abstention on FC2026-27, with changes addressing county terms, private rights and other permits. The application index still describes consideration. The December 7 packet contains a proposal.",
+      "need": "Obtain signed Resolution 50-2026 and the exact amended appendices. Check effectiveness, any acceptance received and the actual deadlines before testing compliance. The draft’s 30-day term cannot start a verified clock.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8244/Zoning-Administrator-Staff-Report-to-Commission-#page=1",
+          "label": "County staff report · pp. 1–2"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=of5VlLjzAGQ&t=6744s",
+          "label": "Dec 7 meeting • motion"
+        },
+        {
+          "url": "https://kansasrecord.org/finneycounty/meetings/2026-12-07-county-commission-regular-session-dec-7-2026-703b1be2-27c1-4504-9071-76a8c1b03e85",
+          "label": "Meeting digest • unofficial"
+        },
+        {
+          "url": "https://greatergardencity.org/2026/12/finney-county-approves-sup-application-for-natural-gas-generation-facility/",
+          "label": "Dec 9 local account"
+        },
+        {
+          "url": "https://d3n9y02raazwpg.cloudfront.net/finneycounty/68557870-fd17-11f0-bb28-005056a89546-dd748706-baf6-4ba6-b254-e0dd73d9e213-1796405812.pdf#page=47",
+          "label": "Dec 7 board packet · pp. 47–66"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/889/Submitted-Special-Use-Permit-Application",
+          "label": "County application index"
+        }
+      ]
+    },
+    {
+      "id": "G-W01",
+      "title": "What changes the water comparison?",
+      "stage": "V",
+      "found": "At 40% operation the gas model uses 774 acre-feet/year. Its 1,012 acre-foot annual baseline adds a 253 acre-foot placeholder to 242 + 256 + 261. The resulting 23.5% reduction becomes 18.4% against 948.6 in 2015–24 or 20.5% against 973.8 in 2016–25. Each alternative averages ten annual sums across reporting points, including predecessors.",
+      "need": "Verify replacement wells, nonadditive quantities and the state’s historical-use calculation. The 759 subtotal omits a diversion. None of these comparisons establishes net water savings for the entire campus or the future irrigation baseline.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8242/Sherlock-Generation-NGES-Application-Supplement-1#page=3",
+          "label": "Gas supplement 1 · p. 3"
+        },
+        {
+          "url": "https://geohydro.kgs.ku.edu/geohydro/wimas/water_right_list_direct.cfm?wr_id=21279",
+          "label": "WIMAS 20898-00"
+        },
+        {
+          "url": "https://geohydro.kgs.ku.edu/geohydro/wimas/pd_list_direct.cfm?pdiv_id=91663",
+          "label": "WIMAS diversion 7"
+        },
+        {
+          "url": "https://xxdccole.github.io/gray-county-watch/projects/Finney-20898-WIMAS.csv",
+          "label": "44 point-year reports · CSV"
+        }
+      ]
+    },
+    {
+      "id": "G-C08",
+      "title": "Irrigation rights and future allocation",
+      "stage": "R",
+      "found": "The December 13 WIMAS snapshot shows irrigation on 20898-00. Diversion 7 reports 272 acre-feet in 2025. Neither proves which well the applicant modeled as its fourth or whether a subsequent industrial change was approved. Covered nondomestic rights enter five-year allocations January 1, 2028.",
+      "need": "Obtain the state change file and allocation letter. Check the order boundary, amendments, points and simultaneous uses. Keep the county’s impact review separate from state approval of water rights.",
+      "refs": [
+        {
+          "url": "https://geohydro.kgs.ku.edu/geohydro/wimas/water_right_list_direct.cfm?wr_id=21279",
+          "label": "WIMAS 20898-00"
+        },
+        {
+          "url": "https://geohydro.kgs.ku.edu/geohydro/wimas/pd_list_direct.cfm?pdiv_id=91663",
+          "label": "WIMAS diversion 7"
+        },
+        {
+          "url": "https://content.govdelivery.com/accounts/KSDOA/bulletins/43393a4",
+          "label": "KDA allocation notice"
+        },
+        {
+          "url": "https://kslegislature.gov/b2025_26/laws/082a_000_0000_chapter/082a_007_0000_article/082a_007_0008b_section/082a_007_0008b_k",
+          "label": "K.S.A. 82a-708b"
+        },
+        {
+          "url": "https://www.sos.ks.gov/publications/sessionlaws/2026/Chapter-19-HB-2433.html",
+          "label": "2026 Kansas laws, ch. 19"
+        }
+      ]
+    },
+    {
+      "id": "G-I01",
+      "title": "Thirteen modeled units and fourteen permitted",
+      "stage": "V",
+      "found": "The water model uses 13 turbines at 1,200 gpm combined. At 10% operation that is about 194 acre-feet/year. The October 27 KDHE construction permit for source 055019 allows up to 14 turbines rated 44.5 MW each and limits heat input per turbine over rolling 12 months.",
+      "need": "Reconcile 13 and 14 units, site derating, peak demand and the air limits with the final layout. A 40% modeling case does not set a water cap. Compare permitted emissions and predicted noise with actual monitoring when available.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8242/Sherlock-Generation-NGES-Application-Supplement-1#page=3",
+          "label": "Gas supplement 1 · p. 3"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8242/Sherlock-Generation-NGES-Application-Supplement-1#page=7",
+          "label": "Gas supplement 1 · pp. 7–16"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8222/Draft-Project-Terms-and-Conditions-Appendices---NGES-SUP-#page=5",
+          "label": "Draft gas conditions · p. 5"
+        }
+      ]
+    },
+    {
+      "id": "G-C12",
+      "title": "Construction payroll differs by $17.63 million",
+      "stage": "R",
+      "found": "The study’s 240 job-years × $141,440 equals $33,945,600. Its table lists $16,320,000. The reported $41,540,520 total reconciles with the higher figure plus lodging and spending. The difference is $17,625,600.",
+      "need": "Reconcile the workbook, hours, wage base, nonlocal crews and local retention. Keep the projected eight operating jobs separate from temporary work and county revenue.",
+      "refs": [
+        {
+          "url": "https://d3n9y02raazwpg.cloudfront.net/finneycounty/68557870-fd17-11f0-bb28-005056a89546-dd748706-baf6-4ba6-b254-e0dd73d9e213-1796405812.pdf#page=170",
+          "label": "Dec 7 board packet · pp. 170–171"
+        }
+      ]
+    },
+    {
+      "id": "G-F02",
+      "title": "Which tax base and which beneficiaries?",
+      "stage": "V",
+      "found": "One study uses 40 acres where staff describes about 80 operating acres inside 1,920 acres. With $900 million and 132 combined mills, model scenarios give roughly $304.4 million or $401.8 million for years 11–30 across taxing units, depending on classification.",
+      "need": "Verify taxable equipment, land definition, assessment ratio, valuation trend, levy split, exemption eligibility and service costs. No county net return can be derived from a combined model alone.",
+      "refs": [
+        {
+          "url": "https://d3n9y02raazwpg.cloudfront.net/finneycounty/68557870-fd17-11f0-bb28-005056a89546-dd748706-baf6-4ba6-b254-e0dd73d9e213-1796405812.pdf#page=171",
+          "label": "Dec 7 board packet · pp. 171–175"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8244/Zoning-Administrator-Staff-Report-to-Commission-#page=1",
+          "label": "County staff report · p. 1"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/079_000_0000_chapter/079_002_0000_article/079_002_0066_section/079_002_0066_k.pdf",
+          "label": "K.S.A. 79-266"
+        }
+      ]
+    },
+    {
+      "id": "G-C13",
+      "title": "Gas contribution terms are provisional",
+      "stage": "R",
+      "found": "Draft terms use $2,500–$5,000 per installed MWac under an exemption trigger, with adjustment and annual 3% compounding. At 600 eligible MWac, that gives an illustrative $1.5–$3 million first year. Actual eligible capacity and rate remain open.",
+      "need": "Check the adopted wording and executed payment schedule, including shared costs, tax credits, recipients, exemptions, due dates, enforcement and posted receipts.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8222/Draft-Project-Terms-and-Conditions-Appendices---NGES-SUP-#page=9",
+          "label": "Draft gas conditions · p. 9"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8244/Zoning-Administrator-Staff-Report-to-Commission-#page=1",
+          "label": "County staff report · p. 1"
+        },
+        {
+          "url": "https://d3n9y02raazwpg.cloudfront.net/finneycounty/68557870-fd17-11f0-bb28-005056a89546-dd748706-baf6-4ba6-b254-e0dd73d9e213-1796405812.pdf#page=224",
+          "label": "Dec 7 board packet · p. 224"
+        }
+      ]
+    },
+    {
+      "id": "G-C14",
+      "title": "Who remains responsible for shared facilities?",
+      "stage": "M",
+      "found": "Staff lists development, road, decommissioning and benefit agreements before construction. The gas project could supply the grid or a separate customer. An agreement for another Sherlock project cannot settle responsibility for gas assets.",
+      "need": "Match every obligation to a signer, guarantor, cure period and enforceable remedy. Check transfers, fuel connections, off-site work, shared protection and release triggers.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8244/Zoning-Administrator-Staff-Report-to-Commission-#page=1",
+          "label": "County staff report · pp. 1–2"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8158/Sherlock-Generation-NGES-Application#page=21",
+          "label": "Gas application · pp. 21–22"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8222/Draft-Project-Terms-and-Conditions-Appendices---NGES-SUP-#page=13",
+          "label": "Draft gas conditions · pp. 13–16"
+        }
+      ]
+    },
+    {
+      "id": "G-C15",
+      "title": "Retiring one turbine or a stalled phase",
+      "stage": "M",
+      "found": "The draft ties financial assurance to at least 110% of the approved removal cost, including Sand Hills remediation. It is unclear how the final documents handle an idle unit while the other turbines or shared substation remain in service.",
+      "need": "Check whether a unit-specific clock runs from cessation or construction stoppage. Verify cost to finish after a partial draw, replacement coverage, isolation of fuel and utility lines and county release authority.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8222/Draft-Project-Terms-and-Conditions-Appendices---NGES-SUP-#page=7",
+          "label": "Draft gas conditions · pp. 7–8"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8222/Draft-Project-Terms-and-Conditions-Appendices---NGES-SUP-#page=15",
+          "label": "Draft gas conditions · p. 15"
+        }
+      ]
+    },
+    {
+      "id": "G-C16",
+      "title": "A potential data center is a separate case",
+      "stage": "R",
+      "found": "Planning minutes identify Acorn Power Properties as the intended campus applicant. December reporting anticipates an early 2027 filing. The county application index reviewed shows no separate digital campus case. The gas approval does not establish campus authorization.",
+      "need": "Check intake under Acorn, Home Range and Sherlock, including any accessory-use decision. If filed, add the campus’s own cooling, backup generation, wastewater, noise, workload and electric demand. Avoid counting a gas water estimate as a campus total.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8246/Planning-Commission-Minutes-August-20-2026#page=7",
+          "label": "Aug 20 planning minutes · p. 7"
+        },
+        {
+          "url": "https://greatergardencity.org/2026/12/finney-county-approves-sup-application-for-natural-gas-generation-facility/",
+          "label": "Dec 9 local account"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/889/Submitted-Special-Use-Permit-Application",
+          "label": "County application index"
+        },
+        {
+          "url": "https://homerangecleanpower.com/",
+          "label": "Sponsor overview"
+        }
+      ]
+    },
+    {
+      "id": "G-C10",
+      "title": "Compound incidents and fuel isolation",
+      "stage": "M",
+      "found": "The plan places gas turbines and fuel equipment near other proposed energy uses. A turbine incident may require a different isolation or evacuation response from a battery event. Site overlap and joint staffing commitments require confirmation.",
+      "need": "Map access from more than one direction, fire supply and the dispatch boundary. Check simultaneous calls, shutdown authority, mutual aid, containment, training and unreimbursed county costs.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8158/Sherlock-Generation-NGES-Application#page=28",
+          "label": "Gas application · pp. 28–31"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8222/Draft-Project-Terms-and-Conditions-Appendices---NGES-SUP-#page=4",
+          "label": "Draft gas conditions · pp. 4–6"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=84",
+          "label": "Res. 16-2026 & exhibits · p. 84"
+        }
+      ]
+    },
+    {
+      "id": "G-T03",
+      "title": "One public route across three jurisdictions",
+      "stage": "V",
+      "found": "The three Sherlock plans describe the same preliminary haul corridor from US 50 west of Deerfield through Sixth, Main, Road 170, Road Aa and Crist Road. Shared mileage should be counted once. Truck passes and axle loads accumulate across projects.",
+      "need": "Combine monthly truck forecasts with farm and school travel. Verify authority in Deerfield, Kearny and Finney, state access, bridge ratings, sight distance, sequencing, baseline inspections, repair triggers and security after each draw.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=131",
+          "label": "Res. 15-2026 & exhibits · pp. 131–132"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=135",
+          "label": "Res. 16-2026 & exhibits · pp. 135–136"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8158/Sherlock-Generation-NGES-Application#page=96",
+          "label": "Gas application · p. 96"
+        }
+      ]
+    },
+    {
+      "id": "G-E03",
+      "title": "Shared electrical and pipeline crossings",
+      "stage": "V",
+      "found": "The Sherlock solar and storage drawings show electrical infrastructure and a nearby gas pipeline. The gas proposal adds a potential generation connection. Proximity alone establishes neither a hazardous voltage nor adequate protection.",
+      "need": "Trace final parallels and crossings. Check induced voltage on pipelines, fences and pivots under normal load and faults, soil moisture and grounding changes. Identify the responsible engineer, mitigation owner and acceptance tests.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=74",
+          "label": "Res. 15-2026 & exhibits · p. 74"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8160/Resolution-16-2026---Finney-County-Triple-Oak-BESS-SUP#page=71",
+          "label": "Res. 16-2026 & exhibits · p. 71"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8158/Sherlock-Generation-NGES-Application#page=28",
+          "label": "Gas application · pp. 28–31"
+        },
+        {
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.269AppC",
+          "label": "OSHA grounding guidance"
+        }
+      ]
+    },
+    {
+      "id": "G-A02",
+      "title": "Farm operations beside new work sites",
+      "stage": "V",
+      "found": "An industrial work site and shift traffic would occupy part of a larger agricultural district. Kansas nuisance protection for qualifying established farming is conditional. Product labels, applicable EPA exclusion rules and each employer’s hazard controls require separate review.",
+      "need": "Compare existing spray passes, wind, irrigation and harvest routes with occupied areas. Check who warns crews, pauses work, pays for downtime and restores access. A coordination clause is a proposed safeguard. No drift incident or violation is inferred.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8244/Zoning-Administrator-Staff-Report-to-Commission-#page=1",
+          "label": "County staff report · p. 1"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/002_000_0000_chapter/002_032_0000_article/002_032_0002_section/002_032_0002_k.pdf",
+          "label": "K.S.A. 2-3202"
+        },
+        {
+          "url": "https://www.epa.gov/pesticide-worker-safety/worker-protection-standard-application-exclusion-zone",
+          "label": "EPA exclusion zone"
+        },
+        {
+          "url": "https://www.osha.gov/safety-management/hazard-prevention",
+          "label": "OSHA hazard controls"
+        }
+      ]
+    },
+    {
+      "id": "G-U02",
+      "title": "Who must participate in Kansas 811?",
+      "stage": "R",
+      "found": "Fuel, water and electrical laterals require a separate check at each change of ownership. Kansas requires membership for covered operators. A project-specific contractual commitment has yet to be verified.",
+      "need": "Classify each underground segment and operator under state definitions. Check membership, ticket boundaries and private locating duties for excluded segments. Require contractual proof through ownership changes as a separate safeguard.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8158/Sherlock-Generation-NGES-Application#page=28",
+          "label": "Gas application · pp. 28–31"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0002_section/066_018_0002_k.pdf",
+          "label": "K.S.A. 66-1802"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf",
+          "label": "K.S.A. 66-1805"
+        }
+      ]
+    },
+    {
+      "id": "G-U03",
+      "title": "Added locate calls and private lines",
+      "stage": "V",
+      "found": "Fuel, water and electrical laterals require a separate check at each change of ownership. There is no verified incremental ticket count or staffing estimate in this review.",
+      "need": "Compare seasonal ticket volumes, response time, repeat markings, private calls and damage costs with current service. Check staffing, as-built updates, emergency contacts and who funds added calls. County-held records may cover only part of the network.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8158/Sherlock-Generation-NGES-Application#page=28",
+          "label": "Gas application · pp. 28–31"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0002_section/066_018_0002_k.pdf",
+          "label": "K.S.A. 66-1802"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf",
+          "label": "K.S.A. 66-1805"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0004_section/066_018_0004_k.pdf",
+          "label": "K.S.A. 66-1804"
+        }
+      ]
+    },
+    {
+      "id": "W-C02",
+      "title": "Identify the Finney filing first",
+      "stage": "R",
+      "found": "Triton Wind Energy LLC described a proposed 1,500 MW project across Finney, Haskell and Gray in a June court filing. No exact Triton match surfaced on Finney’s posted application list or in searchable text of 74 commission minute sets from January 2025 through November 23, 2026.",
+      "need": "Check aliases, informal or withdrawn proposals and the Finney-only site. The three-county figure cannot establish local capacity, turbine count, receipt of a permit or a decision.",
+      "refs": [
+        {
+          "url": "https://www.courthousenews.com/wp-content/uploads/2026/08/wind-energy-hegseth-amended-complaint.pdf#page=17",
+          "label": "June 22 pleading ¶42 · p. 17"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/889/Submitted-Special-Use-Permit-Application",
+          "label": "County application index"
+        },
+        {
+          "url": "https://finneycounty.granicus.com/ViewPublisher.php?view_id=1",
+          "label": "County minutes archive"
+        }
+      ]
+    },
+    {
+      "id": "W-V01",
+      "title": "Runways, radar and aerial work",
+      "stage": "V",
+      "found": "Finney’s May wind form uses one mile from any point on public or private runways. A federal lawsuit described a review delay. A later federal order addressed the wider review process. Neither establishes clearance for a particular turbine or crane.",
+      "need": "Map turbines, cranes and lines against runway ends and sides, approach paths, airstrips, spray turns and documented radar findings. Check the applicable filing version, exceptions and project-specific determinations.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8036/CWECS-Special-Use-Specific-Attachment-to-SUP-Application-Base-Form-Finney-Co-BOCC-Approved-5042026?bidId=#page=2",
+          "label": "Finney wind form · pp. 2–5"
+        },
+        {
+          "url": "https://www.courthousenews.com/wp-content/uploads/2026/08/wind-energy-hegseth-amended-complaint.pdf#page=17",
+          "label": "June 22 pleading ¶42 · p. 17"
+        },
+        {
+          "url": "https://law.justia.com/cases/federal/district-courts/oregon/ordce/3:2026cv01092/194424/125/",
+          "label": "Aug 6 federal order"
+        }
+      ]
+    },
+    {
+      "id": "W-C06",
+      "title": "Separate nuisance and setback tests",
+      "stage": "V",
+      "found": "The May form screens turbines and overhead lines at 1,000 feet from boundaries with nonparticipating property. It separately addresses 1.1 times turbine height at specified receptors, 60 dBA Leq at designated boundaries and 30 annual hours of shadow at existing nonparticipant occupied homes.",
+      "need": "Identify the controlling version and check each receptor, height, sound and flicker model, waiver authority and agreement. These are screening values until a site is confirmed.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8036/CWECS-Special-Use-Specific-Attachment-to-SUP-Application-Base-Form-Finney-Co-BOCC-Approved-5042026?bidId=#page=2",
+          "label": "Finney wind form · pp. 2–5"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/7961/07-2026-Amend-Zoning-Regs---SIGNED?bidId=#page=10",
+          "label": "Article 36 · pp. 10–13"
+        }
+      ]
+    },
+    {
+      "id": "W-T03",
+      "title": "Oversize deliveries and road coverage",
+      "stage": "M",
+      "found": "The county wind form calls for access and infrastructure plans. No turbine dimensions or verified Finney haul route was available to test bridge capacity, turn geometry or restoration costs.",
+      "need": "Check crane walks, blade sweep, gates, utility relocations and farm access. Assign repair, inspection and security to the party using each route, including out-of-county and off-permit segments.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8036/CWECS-Special-Use-Specific-Attachment-to-SUP-Application-Base-Form-Finney-Co-BOCC-Approved-5042026?bidId=#page=2",
+          "label": "Finney wind form · p. 2"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8041/SUP-Application-Base-Form-Finney-County-BOCC-approved-4202026#page=9",
+          "label": "County base form · pp. 9–13"
+        }
+      ]
+    },
+    {
+      "id": "W-C13",
+      "title": "Finney’s share and fee basis",
+      "stage": "R",
+      "found": "The May wind-only form states the greater of $50,000 or $325 per requested MWac. The crossover is about 153.85 MWac. Applying the rate to the entire 1,500 MW would assume a county allocation that has not been established.",
+      "need": "Check the actual filing, applicable form, paid fee, Finney equipment, leases versus public payments and the allocation method across counties. There is no verified local payment estimate.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8036/CWECS-Special-Use-Specific-Attachment-to-SUP-Application-Base-Form-Finney-Co-BOCC-Approved-5042026?bidId=#page=1",
+          "label": "Finney wind form · p. 1"
+        },
+        {
+          "url": "https://www.courthousenews.com/wp-content/uploads/2026/08/wind-energy-hegseth-amended-complaint.pdf#page=17",
+          "label": "June 22 pleading ¶42 · p. 17"
+        }
+      ]
+    },
+    {
+      "id": "W-C15",
+      "title": "Who removes an idle turbine?",
+      "stage": "M",
+      "found": "The general form contemplates decommissioning and security. There is no verified Triton instrument here covering an idle turbine, abandoned foundation, interrupted construction or shared collector in Finney County.",
+      "need": "Look for a clock per turbine, sustained return test, removal depth, soil restoration, cost update, security after a draw, replacement obligor and county sign-off before release.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8041/SUP-Application-Base-Form-Finney-County-BOCC-approved-4202026#page=9",
+          "label": "County base form · pp. 9–13"
+        },
+        {
+          "url": "https://www.finneycountyks.gov/889/Submitted-Special-Use-Permit-Application",
+          "label": "County application index"
+        }
+      ]
+    },
+    {
+      "id": "W-A02",
+      "title": "Farm operations beside new work sites",
+      "stage": "V",
+      "found": "Tower sites, lines and crane moves could affect spray runs and farm access if sited near active fields. The layout is unverified. Kansas nuisance protection for qualifying established farming is conditional. Product labels, applicable EPA exclusion rules and each employer’s hazard controls require separate review.",
+      "need": "Compare existing spray passes, wind, irrigation and harvest routes with occupied areas. Check who warns crews, pauses work, pays for downtime and restores access. A coordination clause is a proposed safeguard. No drift incident or violation is inferred.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8036/CWECS-Special-Use-Specific-Attachment-to-SUP-Application-Base-Form-Finney-Co-BOCC-Approved-5042026?bidId=#page=2",
+          "label": "Finney wind form · pp. 2–4"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/002_000_0000_chapter/002_032_0000_article/002_032_0002_section/002_032_0002_k.pdf",
+          "label": "K.S.A. 2-3202"
+        },
+        {
+          "url": "https://www.epa.gov/pesticide-worker-safety/worker-protection-standard-application-exclusion-zone",
+          "label": "EPA exclusion zone"
+        },
+        {
+          "url": "https://www.osha.gov/safety-management/hazard-prevention",
+          "label": "OSHA hazard controls"
+        }
+      ]
+    },
+    {
+      "id": "W-U02",
+      "title": "Who must participate in Kansas 811?",
+      "stage": "R",
+      "found": "The wind form requests collector and off-site infrastructure plans. No Triton segment inventory was verified. Kansas requires membership for covered operators. A project-specific contractual commitment has yet to be verified.",
+      "need": "Classify each underground segment and operator under state definitions. Check membership, ticket boundaries and private locating duties for excluded segments. Require contractual proof through ownership changes as a separate safeguard.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8036/CWECS-Special-Use-Specific-Attachment-to-SUP-Application-Base-Form-Finney-Co-BOCC-Approved-5042026?bidId=#page=2",
+          "label": "Finney wind form · p. 2"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0002_section/066_018_0002_k.pdf",
+          "label": "K.S.A. 66-1802"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf",
+          "label": "K.S.A. 66-1805"
+        }
+      ]
+    },
+    {
+      "id": "W-U03",
+      "title": "Added locate calls and private lines",
+      "stage": "V",
+      "found": "The wind form requests collector and off-site infrastructure plans. No Triton segment inventory was verified. There is no verified incremental ticket count or staffing estimate in this review.",
+      "need": "Compare seasonal ticket volumes, response time, repeat markings, private calls and damage costs with current service. Check staffing, as-built updates, emergency contacts and who funds added calls. County-held records may cover only part of the network.",
+      "refs": [
+        {
+          "url": "https://www.finneycountyks.gov/DocumentCenter/View/8036/CWECS-Special-Use-Specific-Attachment-to-SUP-Application-Base-Form-Finney-Co-BOCC-Approved-5042026?bidId=#page=2",
+          "label": "Finney wind form · p. 2"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0002_section/066_018_0002_k.pdf",
+          "label": "K.S.A. 66-1802"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf",
+          "label": "K.S.A. 66-1805"
+        },
+        {
+          "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0004_section/066_018_0004_k.pdf",
+          "label": "K.S.A. 66-1804"
+        }
+      ]
     }
   ],
   "records": [
@@ -1228,6 +2746,664 @@
       "text": "Project Helium Development Agreement §6(f) records already filed, including local hiring reports, public job fair notices, second-facility operating notice, deadline adjustments or aggregate employment attestations. No individual payroll records are requested.",
       "project": "Project Helium",
       "note": "The milestone may be ahead. Ask only for records that already exist."
+    },
+    {
+      "id": "L01",
+      "items": [
+        "L-C02"
+      ],
+      "custodian": "finney",
+      "title": "Signed acceptance and date received",
+      "text": "Lone Bison Solar LLC (Resolution 13-2026), executed Applicant Acceptance and Agreement, receipt stamp or transmittal showing county receipt, any waiver or extension under Appendix 2 and latest permit-status determination. Omit the already posted resolution.",
+      "project": "Lone Bison Solar",
+      "from": "2026-07-06",
+      "firstFor": "finney"
+    },
+    {
+      "id": "L02",
+      "items": [
+        "L-C14"
+      ],
+      "custodian": "finney",
+      "title": "Development contract and approvals",
+      "text": "Lone Bison Solar LLC (Resolution 13-2026), final signed development agreement, exhibits, amendments, transfers or guaranties and any county preconstruction compliance checklist or release. If combined, produce the instrument only once.",
+      "project": "Lone Bison Solar",
+      "from": "2026-02-20",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "L03",
+      "items": [
+        "L-C13"
+      ],
+      "custodian": "finney",
+      "title": "Community benefits and county receipts",
+      "text": "Lone Bison Solar LLC (Resolution 13-2026), executed community benefit agreement and rate schedules, cost-benefit determination, exemption notices, payment calculations, tax credits or offsets, and county ledger entries for application fees and contributions received. Omit duplicate exhibits.",
+      "project": "Lone Bison Solar",
+      "from": "2026-02-20"
+    },
+    {
+      "id": "L04",
+      "items": [
+        "L-C15"
+      ],
+      "custodian": "finney",
+      "title": "Removal costs and security",
+      "text": "Lone Bison Solar LLC (Resolution 13-2026), signed decommissioning and financial assurance agreements, approved cost estimate and salvage schedule, instruments naming the beneficiary, and schedules for partial retirement, draws, replacement or release.",
+      "project": "Lone Bison Solar",
+      "from": "2026-02-20",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "L05",
+      "items": [
+        "L-C01",
+        "L-G01",
+        "L-C06"
+      ],
+      "custodian": "fplan",
+      "title": "Current map and milestones",
+      "text": "Lone Bison Solar LLC, most recent approved or submitted boundary, site, perimeter fencing, gate, setback and exception schedule, drainage and 345 kV route exhibits and revised milestone notice referring to GEN-2023-015. Omit the original application.",
+      "project": "Lone Bison Solar",
+      "from": "2026-07-06"
+    },
+    {
+      "id": "L06",
+      "items": [
+        "L-W01"
+      ],
+      "custodian": "fplan",
+      "title": "Pivot use and water-right schedule",
+      "text": "Lone Bison Solar LLC, county-held aquifer impact study, pivot pumping inputs to the billion-gallon estimate, schedule of affected water-right numbers and notices of intended disposition or project use.",
+      "project": "Lone Bison Solar",
+      "from": "2026-02-20"
+    },
+    {
+      "id": "L07",
+      "items": [
+        "L-C12"
+      ],
+      "custodian": "finney",
+      "title": "Economic model corrections",
+      "text": "Lone Bison Solar, native version and any corrected copy of the economic study presented July 6, including schedules for operating employment, annual wages and taxable investment.",
+      "project": "Lone Bison Solar",
+      "from": "2026-02-20"
+    },
+    {
+      "id": "L08",
+      "items": [
+        "L-T03"
+      ],
+      "custodian": "finney",
+      "title": "Road agreement, inspections and bond",
+      "text": "Lone Bison Solar LLC, signed road use and maintenance agreement, route and bridge exhibits, baseline inspection, repair schedule and road security or bond with any amendments.",
+      "project": "Lone Bison Solar",
+      "from": "2026-02-20",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "L09",
+      "items": [
+        "L-U02",
+        "L-E03"
+      ],
+      "custodian": "fplan",
+      "title": "Utility drawings and closure details",
+      "text": "Lone Bison Solar, latest collector burial and decommissioning specifications, crossing profiles, grounding or induction study and any exceptions allowing cable to remain on private or public ground.",
+      "project": "Lone Bison Solar",
+      "from": "2026-02-20"
+    },
+    {
+      "id": "L10",
+      "items": [
+        "L-A02"
+      ],
+      "custodian": "fplan",
+      "title": "Farm access and work-site coordination",
+      "text": "Lone Bison Solar LLC, county-held farm access, aerial application or drift coordination plans and written conditions covering neighboring field operations, crew notification, work stoppages and access restoration. Omit personnel records.",
+      "project": "Lone Bison Solar",
+      "from": "2026-02-20",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "L11",
+      "items": [
+        "L-U02",
+        "L-U03"
+      ],
+      "custodian": "fplan",
+      "title": "811 commitments and private locating",
+      "text": "Lone Bison Solar LLC, county-held utility responsibility and locate exhibits, evidence of Kansas 811 membership by covered operator, private locate terms, as-built delivery and successor obligations, and any project-specific ticket workload or staffing estimates. No new tabulation requested.",
+      "project": "Lone Bison Solar",
+      "from": "2026-02-20",
+      "note": "Separate statutory coverage from proposed contract protections. Request only records the public office holds."
+    },
+    {
+      "id": "S01",
+      "items": [
+        "S-C02"
+      ],
+      "custodian": "finney",
+      "title": "Signed acceptance and date received",
+      "text": "Sherlock Solar LLC (Resolution 15-2026), executed Applicant Acceptance and Agreement, receipt stamp or transmittal showing county receipt, any waiver or extension under Appendix 2 and latest permit-status determination. Omit the already posted resolution.",
+      "project": "Sherlock Solar",
+      "from": "2026-06-01",
+      "firstFor": "finney"
+    },
+    {
+      "id": "S02",
+      "items": [
+        "S-C14"
+      ],
+      "custodian": "finney",
+      "title": "Development contract and approvals",
+      "text": "Sherlock Solar LLC (Resolution 15-2026), final signed development agreement, exhibits, amendments, transfers or guaranties and any county preconstruction compliance checklist or release. If combined, produce the instrument only once.",
+      "project": "Sherlock Solar",
+      "from": "2026-03-13",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "S03",
+      "items": [
+        "S-C13"
+      ],
+      "custodian": "finney",
+      "title": "Community benefits and county receipts",
+      "text": "Sherlock Solar LLC (Resolution 15-2026), executed community benefit agreement and rate schedules, cost-benefit determination, exemption notices, payment calculations, tax credits or offsets, and county ledger entries for application fees and contributions received. Omit duplicate exhibits.",
+      "project": "Sherlock Solar",
+      "from": "2026-03-13"
+    },
+    {
+      "id": "S04",
+      "items": [
+        "S-C15"
+      ],
+      "custodian": "finney",
+      "title": "Removal costs and security",
+      "text": "Sherlock Solar LLC (Resolution 15-2026), signed decommissioning and financial assurance agreements, approved cost estimate and salvage schedule, instruments naming the beneficiary, and schedules for partial retirement, draws, replacement or release.",
+      "project": "Sherlock Solar",
+      "from": "2026-03-13",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "S05",
+      "items": [
+        "S-C06",
+        "S-C03"
+      ],
+      "custodian": "fplan",
+      "title": "Revised boundary, notice and schedule",
+      "text": "Sherlock Solar LLC (FC2026-06), final certified boundary and mailing-radius exhibits after the April 15 revision, certificate of mailing or notice correction, any written finding on notice, and latest phased schedule. Omit private contact lists.",
+      "project": "Sherlock Solar",
+      "from": "2026-03-13"
+    },
+    {
+      "id": "S06",
+      "items": [
+        "S-E01",
+        "S-V02"
+      ],
+      "custodian": "fplan",
+      "title": "Solar crossings, structures and glare",
+      "text": "Sherlock Solar LLC, latest dimensioned utility and structure plan, crossing approvals, final tracker glare study, airport review and any county-held aerial application coordination exhibits.",
+      "project": "Sherlock Solar",
+      "from": "2026-03-13",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "S07",
+      "items": [
+        "S-C12"
+      ],
+      "custodian": "finney",
+      "title": "Shared solar and battery job model",
+      "text": "Home Range, the joint Sherlock Solar and Sherlock Energy Storage economic study presented June 1, native calculation workbook, labor and phasing inputs and any corrections to job-years, onsite peaks and local hiring estimates. One copy of the shared study suffices.",
+      "project": "Sherlock Solar",
+      "from": "2026-03-13",
+      "note": "The builder combines this same scope across the selected Sherlock projects."
+    },
+    {
+      "id": "S08",
+      "items": [
+        "S-T03"
+      ],
+      "custodian": "finney",
+      "title": "Shared haul route, repairs and security",
+      "text": "For the common Sherlock Solar, Sherlock Energy Storage and Sherlock Generation route via US 50, Deerfield, Road 170, Road Aa and Crist Road, county-held route approvals, haul and axle-load schedules, road agreements, pre-haul surveys, intergovernmental allocations and road security. One copy per distinct instrument.",
+      "project": "Sherlock Solar",
+      "from": "2026-03-13",
+      "note": "The builder combines this same scope across the selected Sherlock projects."
+    },
+    {
+      "id": "S09",
+      "items": [
+        "S-E03"
+      ],
+      "custodian": "fplan",
+      "title": "Shared corridor safety studies",
+      "text": "Home Range / Sherlock, latest common interconnection and pipeline route, crossing agreements or review letters, and county-held clearance, interference, induction, grounding and post-installation test summaries. Omit security-sensitive system details.",
+      "project": "Sherlock Solar",
+      "from": "2026-03-13",
+      "note": "The builder combines this same scope across the selected Sherlock projects."
+    },
+    {
+      "id": "S10",
+      "items": [
+        "S-W01"
+      ],
+      "custodian": "fplan",
+      "title": "Sherlock shared water exhibits",
+      "text": "Sherlock Solar and Sherlock Energy Storage, aquifer studies and shared water-right schedules identifying point numbers, existing irrigation and proposed construction, operating and emergency use, rights disposition and any common supply arrangements.",
+      "project": "Sherlock Solar",
+      "from": "2026-03-13",
+      "note": "The builder combines this same scope across the selected Sherlock projects."
+    },
+    {
+      "id": "S11",
+      "items": [
+        "S-A02"
+      ],
+      "custodian": "fplan",
+      "title": "Farm access and work-site coordination",
+      "text": "Sherlock Solar LLC, county-held farm access, aerial application or drift coordination plans and written conditions covering neighboring field operations, crew notification, work stoppages and access restoration. Omit personnel records.",
+      "project": "Sherlock Solar",
+      "from": "2026-03-13",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "S12",
+      "items": [
+        "S-U02",
+        "S-U03"
+      ],
+      "custodian": "fplan",
+      "title": "811 commitments and private locating",
+      "text": "Sherlock Solar LLC, county-held utility responsibility and locate exhibits, evidence of Kansas 811 membership by covered operator, private locate terms, as-built delivery and successor obligations, and any project-specific ticket workload or staffing estimates. No new tabulation requested.",
+      "project": "Sherlock Solar",
+      "from": "2026-03-13",
+      "note": "Separate statutory coverage from proposed contract protections. Request only records the public office holds."
+    },
+    {
+      "id": "B01",
+      "items": [
+        "B-C02"
+      ],
+      "custodian": "finney",
+      "title": "Signed acceptance and date received",
+      "text": "Sherlock Energy Storage LLC (Resolution 16-2026), executed Applicant Acceptance and Agreement, receipt stamp or transmittal showing county receipt, any waiver or extension under Appendix 2 and latest permit-status determination. Omit the already posted resolution.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-06-01",
+      "firstFor": "finney"
+    },
+    {
+      "id": "B02",
+      "items": [
+        "B-C14"
+      ],
+      "custodian": "finney",
+      "title": "Development contract and approvals",
+      "text": "Sherlock Energy Storage LLC (Resolution 16-2026), final signed development agreement, exhibits, amendments, transfers or guaranties and any county preconstruction compliance checklist or release. If combined, produce the instrument only once.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "B03",
+      "items": [
+        "B-C13"
+      ],
+      "custodian": "finney",
+      "title": "Community benefits and county receipts",
+      "text": "Sherlock Energy Storage LLC (Resolution 16-2026), executed community benefit agreement and rate schedules, cost-benefit determination, exemption notices, payment calculations, tax credits or offsets, and county ledger entries for application fees and contributions received. Omit duplicate exhibits.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13"
+    },
+    {
+      "id": "B04",
+      "items": [
+        "B-C15"
+      ],
+      "custodian": "finney",
+      "title": "Removal costs and security",
+      "text": "Sherlock Energy Storage LLC (Resolution 16-2026), signed decommissioning and financial assurance agreements, approved cost estimate and salvage schedule, instruments naming the beneficiary, and schedules for partial retirement, draws, replacement or release.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "B05",
+      "items": [
+        "B-G01",
+        "B-C06"
+      ],
+      "custodian": "fplan",
+      "title": "Final battery specifications and layout",
+      "text": "Sherlock Energy Storage LLC (FC2026-07), most recent approved equipment schedule, power and usable energy ratings, site separation and gate drawing, remote shutdown validation and any design amendment or approval.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "B06",
+      "items": [
+        "B-C10",
+        "B-I02"
+      ],
+      "custodian": "fplan",
+      "title": "Battery emergency response package",
+      "text": "Sherlock Energy Storage, latest site-specific fire response plan and exclusion map, fire authority comments, applicable UL 9540A test summary, emergency supply confirmation and training, equipment or reimbursement commitments. Exclude restricted access codes.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "B07",
+      "items": [
+        "B-F02"
+      ],
+      "custodian": "finney",
+      "title": "Battery tax treatment",
+      "text": "Sherlock Energy Storage LLC, county-held charging-source representations, component classification or fixture determinations and exemption applications or orders used for the battery tax estimate.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13"
+    },
+    {
+      "id": "B08",
+      "items": [
+        "B-C12"
+      ],
+      "custodian": "finney",
+      "title": "Shared solar and battery job model",
+      "text": "Home Range, the joint Sherlock Solar and Sherlock Energy Storage economic study presented June 1, native calculation workbook, labor and phasing inputs and any corrections to job-years, onsite peaks and local hiring estimates. One copy of the shared study suffices.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13",
+      "note": "The builder combines this same scope across the selected Sherlock projects."
+    },
+    {
+      "id": "B09",
+      "items": [
+        "B-T03"
+      ],
+      "custodian": "finney",
+      "title": "Shared haul route, repairs and security",
+      "text": "For the common Sherlock Solar, Sherlock Energy Storage and Sherlock Generation route via US 50, Deerfield, Road 170, Road Aa and Crist Road, county-held route approvals, haul and axle-load schedules, road agreements, pre-haul surveys, intergovernmental allocations and road security. One copy per distinct instrument.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13",
+      "note": "The builder combines this same scope across the selected Sherlock projects."
+    },
+    {
+      "id": "B10",
+      "items": [
+        "B-E03"
+      ],
+      "custodian": "fplan",
+      "title": "Shared corridor safety studies",
+      "text": "Home Range / Sherlock, latest common interconnection and pipeline route, crossing agreements or review letters, and county-held clearance, interference, induction, grounding and post-installation test summaries. Omit security-sensitive system details.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13",
+      "note": "The builder combines this same scope across the selected Sherlock projects."
+    },
+    {
+      "id": "B11",
+      "items": [
+        "B-W01"
+      ],
+      "custodian": "fplan",
+      "title": "Sherlock shared water exhibits",
+      "text": "Sherlock Solar and Sherlock Energy Storage, aquifer studies and shared water-right schedules identifying point numbers, existing irrigation and proposed construction, operating and emergency use, rights disposition and any common supply arrangements.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13",
+      "note": "The builder combines this same scope across the selected Sherlock projects."
+    },
+    {
+      "id": "B12",
+      "items": [
+        "B-A02"
+      ],
+      "custodian": "fplan",
+      "title": "Farm access and work-site coordination",
+      "text": "Sherlock Energy Storage LLC, county-held farm access, aerial application or drift coordination plans and written conditions covering neighboring field operations, crew notification, work stoppages and access restoration. Omit personnel records.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "B13",
+      "items": [
+        "B-U02",
+        "B-U03"
+      ],
+      "custodian": "fplan",
+      "title": "811 commitments and private locating",
+      "text": "Sherlock Energy Storage LLC, county-held utility responsibility and locate exhibits, evidence of Kansas 811 membership by covered operator, private locate terms, as-built delivery and successor obligations, and any project-specific ticket workload or staffing estimates. No new tabulation requested.",
+      "project": "Sherlock Energy Storage",
+      "from": "2026-03-13",
+      "note": "Separate statutory coverage from proposed contract protections. Request only records the public office holds."
+    },
+    {
+      "id": "G01",
+      "items": [
+        "G-C02"
+      ],
+      "custodian": "finney",
+      "title": "Gas decision as amended",
+      "text": "Sherlock Generation LLC (FC2026-27), certified Resolution 50-2026 as adopted with final appendices, December 7 motion, vote and approved minutes or minute extract, applicant acceptance and dated receipt, if received. Omit the pre-vote packet and unchanged application.",
+      "project": "Sherlock Generation",
+      "from": "2026-12-07",
+      "firstFor": "finney"
+    },
+    {
+      "id": "G02",
+      "items": [
+        "G-W01",
+        "G-C08"
+      ],
+      "custodian": "dwr",
+      "title": "Water right 20,898 and allocation",
+      "text": "Division of Water Resources file 20,898 (20898-00), section 3, T25S R34W, Finney County. Please provide the current water-right report, 2025 point approvals and replacement history, change applications and orders for industrial use, historical use calculation, combined limits and the Southwest Kansas IGUCA allocation letter and amendments for this right. Omit routine annual reports already online.",
+      "project": "Sherlock Generation",
+      "from": "2024-01-01",
+      "note": "State file. The county maintains a separate site-impact review.",
+      "firstFor": "finney"
+    },
+    {
+      "id": "G03",
+      "items": [
+        "G-W01",
+        "G-C08",
+        "G-I01"
+      ],
+      "custodian": "fplan",
+      "title": "Plant water and operating scenarios",
+      "text": "Sherlock Generation FC2026-27, current aquifer study, well and supply schedule, revised 13- or 14-unit water balance, turbine schedule, final sound study and county-held amendments to KDHE source 055019. Exclude the posted Supplement 1.",
+      "project": "Sherlock Generation",
+      "from": "2026-07-01"
+    },
+    {
+      "id": "G04",
+      "items": [
+        "G-C12",
+        "G-F02"
+      ],
+      "custodian": "finney",
+      "title": "Gas payroll and tax model",
+      "text": "Sherlock Generation FC2026-27, native FCEDC workbook and corrections for the December 7 packet pp. 170–175, including construction payroll, operating jobs, acreage, taxable classification, exemption period and levy by taxing unit.",
+      "project": "Sherlock Generation",
+      "from": "2026-07-01"
+    },
+    {
+      "id": "G05",
+      "items": [
+        "G-C13",
+        "G-C14"
+      ],
+      "custodian": "finney",
+      "title": "Gas contracts and contributions",
+      "text": "Sherlock Generation LLC, executed development and community benefit agreements and amendments, payment schedule, eligible MW, offsets, guarantees, assignments and related county receipt ledger. Include decisions authorizing any common facilities.",
+      "project": "Sherlock Generation",
+      "from": "2026-07-01",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "G06",
+      "items": [
+        "G-C15"
+      ],
+      "custodian": "finney",
+      "title": "Gas removal and financial assurance",
+      "text": "Sherlock Generation, signed decommissioning terms, cost estimate by phase, approved security and beneficiary, any draw and replenishment schedules and shared asset retirement or release terms.",
+      "project": "Sherlock Generation",
+      "from": "2026-07-01",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "G07",
+      "items": [
+        "G-C16"
+      ],
+      "custodian": "fplan",
+      "title": "Data center intake only",
+      "text": "Acorn Power Properties, Home Range or Sherlock digital infrastructure campus in Finney County, any separate application log entry, date-stamped cover or use checklist, fee receipt, completeness notice or written accessory-use determination. Exclude the four posted energy applications.",
+      "project": "Sherlock Generation",
+      "from": "2026-01-01",
+      "note": "Check for a filing first. A full campus packet is outside this scope."
+    },
+    {
+      "id": "G08",
+      "items": [
+        "G-C10"
+      ],
+      "custodian": "fplan",
+      "title": "Gas emergency response and funding",
+      "text": "Sherlock Generation, latest county-held fire and emergency plan, fire authority review, mutual-aid or training agreements, emergency water and equipment commitments, and cost reimbursement provisions. Exclude sensitive access information.",
+      "project": "Sherlock Generation",
+      "from": "2026-07-01",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "G09",
+      "items": [
+        "G-T03"
+      ],
+      "custodian": "finney",
+      "title": "Shared haul route, repairs and security",
+      "text": "For the common Sherlock Solar, Sherlock Energy Storage and Sherlock Generation route via US 50, Deerfield, Road 170, Road Aa and Crist Road, county-held route approvals, haul and axle-load schedules, road agreements, pre-haul surveys, intergovernmental allocations and road security. One copy per distinct instrument.",
+      "project": "Sherlock Generation",
+      "from": "2026-03-13",
+      "note": "The builder combines this same scope across the selected Sherlock projects."
+    },
+    {
+      "id": "G10",
+      "items": [
+        "G-E03"
+      ],
+      "custodian": "fplan",
+      "title": "Shared corridor safety studies",
+      "text": "Home Range / Sherlock, latest common interconnection and pipeline route, crossing agreements or review letters, and county-held clearance, interference, induction, grounding and post-installation test summaries. Omit security-sensitive system details.",
+      "project": "Sherlock Generation",
+      "from": "2026-03-13",
+      "note": "The builder combines this same scope across the selected Sherlock projects."
+    },
+    {
+      "id": "G11",
+      "items": [
+        "G-A02"
+      ],
+      "custodian": "fplan",
+      "title": "Farm access and work-site coordination",
+      "text": "Sherlock Generation LLC, county-held farm access, aerial application or drift coordination plans and written conditions covering neighboring field operations, crew notification, work stoppages and access restoration. Omit personnel records.",
+      "project": "Sherlock Generation",
+      "from": "2026-07-01",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "G12",
+      "items": [
+        "G-U02",
+        "G-U03"
+      ],
+      "custodian": "fplan",
+      "title": "811 commitments and private locating",
+      "text": "Sherlock Generation LLC, county-held utility responsibility and locate exhibits, evidence of Kansas 811 membership by covered operator, private locate terms, as-built delivery and successor obligations, and any project-specific ticket workload or staffing estimates. No new tabulation requested.",
+      "project": "Sherlock Generation",
+      "from": "2026-07-01",
+      "note": "Separate statutory coverage from proposed contract protections. Request only records the public office holds."
+    },
+    {
+      "id": "W01",
+      "items": [
+        "W-C02"
+      ],
+      "custodian": "fplan",
+      "title": "Triton intake and Finney layout",
+      "text": "Triton Wind Energy LLC or Triton Wind Project, Finney County preapplication meeting notes, intake or withdrawal entry, completeness or waiver decision, latest county-specific site map and capacity schedule, and any permit action. Include the county case number or recorded alias if one appears on those documents.",
+      "project": "Triton Wind",
+      "from": "2025-01-01",
+      "note": "Start here. Identify the site and filing before ordering more extensive exhibits.",
+      "firstFor": "finney"
+    },
+    {
+      "id": "W02",
+      "items": [
+        "W-V01"
+      ],
+      "custodian": "fplan",
+      "title": "Airport, radar and crane review",
+      "text": "Triton Wind, most recent Finney turbine and crane height schedule, airfield and approach map, county-held FAA, airport or military review letters and any adopted aviation mitigation or waiver.",
+      "project": "Triton Wind",
+      "from": "2025-01-01",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "W03",
+      "items": [
+        "W-C06"
+      ],
+      "custodian": "fplan",
+      "title": "Neighbor and land-use review",
+      "text": "Triton Wind, Finney-only receptor and setback maps, shadow and sound studies, written waiver decisions and conditions on access to participating and neighboring fields.",
+      "project": "Triton Wind",
+      "from": "2025-01-01",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "W04",
+      "items": [
+        "W-C13",
+        "W-T03",
+        "W-C15"
+      ],
+      "custodian": "finney",
+      "title": "Finney share, agreements and security",
+      "text": "Triton Wind Energy LLC, county-specific fee receipt, executed payment, road and retirement agreements, route and allocation schedules, bonds and financial assurance filed with Finney County. Exclude non-Finney agreements unless they allocate a Finney obligation.",
+      "project": "Triton Wind",
+      "from": "2025-01-01",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "W05",
+      "items": [
+        "W-A02"
+      ],
+      "custodian": "fplan",
+      "title": "Farm access and work-site coordination",
+      "text": "Triton Wind LLC, county-held farm access, aerial application or drift coordination plans and written conditions covering neighboring field operations, crew notification, work stoppages and access restoration. Omit personnel records.",
+      "project": "Triton Wind",
+      "from": "2025-01-01",
+      "note": "Check after filing or a construction milestone. Skip if the county has not received this material."
+    },
+    {
+      "id": "W06",
+      "items": [
+        "W-U02",
+        "W-U03"
+      ],
+      "custodian": "fplan",
+      "title": "811 commitments and private locating",
+      "text": "Triton Wind LLC, county-held utility responsibility and locate exhibits, evidence of Kansas 811 membership by covered operator, private locate terms, as-built delivery and successor obligations, and any project-specific ticket workload or staffing estimates. No new tabulation requested.",
+      "project": "Triton Wind",
+      "from": "2025-01-01",
+      "note": "Separate statutory coverage from proposed contract protections. Request only records the public office holds."
     }
   ],
   "offices": [
@@ -1277,6 +3453,24 @@
       "email": "kandi@medicinelodge.ks.gov",
       "url": "https://medicinelodge.kansas.gov/government/administration",
       "phone": "620-886-3908"
+    },
+    {
+      "id": "finney",
+      "name": "Finney County Clerk",
+      "address": "PO Box M, Garden City, KS 67846",
+      "url": "https://www.finneycountyks.gov/71/Clerk",
+      "form": "https://www.finneycountyks.gov/DocumentCenter/View/2541/Open-Records-Request-Form",
+      "phone": "620-272-3619",
+      "email": "dmunyan@finneycountyks.gov"
+    },
+    {
+      "id": "fplan",
+      "name": "Finney County Planning and Development",
+      "address": "101 W Maple St, Garden City, KS 67846",
+      "url": "https://www.finneycountyks.gov/886/Planning-and-Development",
+      "form": "https://www.finneycountyks.gov/DocumentCenter/View/2541/Open-Records-Request-Form",
+      "phone": "620-272-3565",
+      "email": "ficoplanning@finneycountyks.gov"
     }
   ],
   "log": [
@@ -1371,6 +3565,40 @@
         "H-G01",
         "H-C13",
         "H-C15"
+      ]
+    },
+    {
+      "id": "finney-dec19",
+      "project": "LSBGW",
+      "office": "finney",
+      "date": "2026-12-19",
+      "status": "Draft",
+      "title": "Finney agreements and project files",
+      "scope": "The December 19 draft sought separate agreements, financial security, contribution schedules, shared costs, tax offsets and related correspondence. It also covered the gas decision and Triton’s early contacts, layout, county share and aviation review.",
+      "result": "No transmission confirmed. The builder offers narrower follow-ups and separate state water records. These choices do not indicate that any request was sent.",
+      "items": [
+        "L-C14",
+        "L-C13",
+        "L-C15",
+        "S-C14",
+        "S-C13",
+        "S-C15",
+        "B-C14",
+        "B-C13",
+        "B-C15",
+        "L-T03",
+        "G-C02",
+        "G-C13",
+        "G-C14",
+        "G-C15",
+        "W-C02",
+        "W-V01",
+        "W-T03",
+        "W-C13",
+        "W-C15",
+        "S-T03",
+        "B-T03",
+        "G-T03"
       ]
     }
   ]

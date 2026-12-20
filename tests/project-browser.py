@@ -1,4 +1,5 @@
 """Run with Playwright and a Chromium installation. No external requests or email."""
+import json
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -7,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = "http://localhost/projects/"
+DATA = json.loads((ROOT / "data/project-records.json").read_text(encoding="utf-8"))
 
 
 def serve(route):
@@ -35,11 +37,50 @@ with sync_playwright() as playwright:
             assert page.evaluate("document.documentElement.scrollWidth") <= width
 
     page.goto(URL)
-    assert page.locator(".issue:visible").count() == 33
+    assert page.locator(".issue:visible").count() == len(DATA["issues"])
     responsive()
+    county = {p["id"] for p in DATA["projects"] if "Finney" in p["county"]}
+    expected = {r["id"] for r in DATA["issues"] if r["id"].split("-")[0] in county}
+    assert set("WLSBG") <= county
+    page.locator("a[data-filter=finney]").click()
+    page.wait_for_selector("a[data-filter=finney][aria-current=true]")
+    assert page.url.endswith("#finney")
+    assert set(page.locator(".issue:visible").evaluate_all("nodes => nodes.map(n=>n.id)")) == expected
+    responsive()
+    page.get_by_text("Copy county link", exact=True).click()
+    page.get_by_text("Link copied", exact=True).wait_for()
+    assert page.evaluate("navigator.clipboard.readText()") == URL + "#finney"
+    page.locator("a[data-view=compare]").click()
+    page.wait_for_selector("#compare:visible")
+    page.select_option("#compare-topic", "U02")
+    page.wait_for_url(URL + "#compare/U02/finney")
+    page.wait_for_selector("#compare-group:visible")
+    assert page.locator("#compare-group").input_value() == "finney"
+    expected_urls = {"#" + k for k in expected if k.endswith("-U02")}
+    assert expected_urls
+    page.wait_for_selector("#matrix a[href='" + next(iter(expected_urls)) + "']")
+    assert {a.get_attribute("href") for a in page.locator("#matrix a").all()} == expected_urls
+    responsive()
+    page.locator("a[data-view=log]").click()
+    page.wait_for_selector("#event-finney-dec19:visible")
+    assert page.locator("#log-project").input_value() == "finney"
+    assert page.locator("#event-finney-dec19 .badge").inner_text() == "Draft"
+    page.locator("a[data-view=builder]").click()
+    page.wait_for_selector("#catalog[open]:visible")
+    assert page.locator("#menu-project").input_value() == "finney"
+    offered = {r["id"] for r in DATA["records"] if expected.intersection(r["items"])}
+    assert set(page.locator("#choices input").evaluate_all("nodes => nodes.map(n=>n.dataset.record)")) == offered
+    responsive()
+    page.goto(URL + "#project/S")
+    page.wait_for_selector("a[data-filter=S][aria-current=true]")
+    assert not page.locator("#focus a[href*='budget']").count()
+    page.set_viewport_size({"width": 390, "height": 860})
+    page.select_option("#project-picker", "W")
+    page.wait_for_selector("#focus a[href$='#triton']")
+    page.set_viewport_size({"width": 1260, "height": 860})
     page.goto(URL + "#H-C03")
     page.wait_for_selector("#H-C03[open]")
-    assert page.locator(".issue:visible").count() == 13
+    assert page.locator(".issue:visible").count() == sum(i["id"].startswith("H-") for i in DATA["issues"])
     page.locator("#H-C03 [data-record=H02]").check()
     page.locator("#H-C03 [data-record=H01]").check()
     page.locator("a[data-filter=P]").click()

@@ -31,6 +31,17 @@ def test_public_review_matches_data():
         assert "gray-county-watch/projects/" in (SOURCE / name).read_text(encoding="utf-8")
 
 
+def test_shared_county_filters_and_draft():
+    d = dataset()
+    counties = reviews.county_groups(d["projects"])
+    assert set("WLSBG") <= set(counties["finney"][1])
+    assert set("PH") <= set(counties["barber"][1])
+    event = next(row for row in d["log"] if row["id"] == "finney-dec19")
+    assert set(event["project"]) == set("WLSBG")
+    assert event["status"] == "Draft" and "reply" not in event
+    assert 'href="#finney" data-filter="finney"' in (SOURCE / reviews.PATH).read_text(encoding="utf-8")
+
+
 def test_unpublished_data_stays_local():
     published = (SOURCE / reviews.PATH).read_text(encoding="utf-8")
     assert "connect-src 'none'" in published and "form-action 'none'" in published
@@ -50,6 +61,7 @@ def test_reject_misleading_or_broken_entries():
         ("log", {"status": "Sent", "date": "2199-01-01"}),
         ("records", {"items": ["unknown"]}),
         ("records", {"custodian": "unknown"}),
+        ("offices", {"form": "javascript:void(0)"}),
         ("issues", {"refs": [{"label": "bad", "url": "javascript:void(0)"}]}),
         ("issues", {"refs": [{"label": "private", "url": "https://mail.google.com/example"}]}),
     ]:
@@ -57,3 +69,25 @@ def test_reject_misleading_or_broken_entries():
         modified[section][0].update(change)
         with pytest.raises(ValueError):
             reviews.verify(modified)
+
+
+def test_finney_water_windows_and_starter():
+    import csv
+    from collections import Counter
+
+    data = dataset()
+    starter = [r for r in data["records"] if r.get("firstFor") == "finney"]
+    assert {r["id"] for r in starter} == {"L01", "S01", "B01", "G01", "W01", "G02"}
+    assert Counter(r["custodian"] for r in starter) == {"finney": 4, "dwr": 1, "fplan": 1}
+    item = next(i for i in data["issues"] if i["id"] == "G-W01")
+    src = next(r["url"] for r in item["refs"] if r["url"].endswith(".csv"))
+    with (SOURCE / "projects" / src.split("/")[-1]).open(encoding="utf-8") as f:
+        points = list(csv.DictReader(f))
+    assert len(points) == len({(r["Use year"], r["KGS point ID"]) for r in points}) == 44
+    assert {r["DWR file"] for r in points} == {"20898-00"}
+    assert Counter(int(r["Use year"]) for r in points) == dict.fromkeys(range(2015, 2026), 4)
+    for start in (2015, 2016):
+        total = sum(float(r["Reported use (AF)"]) for r in points
+                    if start <= int(r["Use year"]) < start + 10)
+        assert f"{total / 10:.1f}" in item["found"]
+        assert f"{1 - 774 / (total / 10):.1%}" in item["found"]

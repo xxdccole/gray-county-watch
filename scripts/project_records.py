@@ -34,6 +34,8 @@ def verify(d):
     covered = set()
     for r in d["offices"]:
         valid(r["url"])
+        if r.get("form"):
+            valid(r["form"])
         if "email" in r:
             check(re.fullmatch(r"[\w.+-]+@[\w.-]+", r["email"]), "Check office address")
     for r in d["issues"]:
@@ -59,6 +61,18 @@ def verify(d):
 
 def display(day):
     return date.fromisoformat(day).strftime("%b %d, %Y").replace(" 0", " ")
+
+
+def county_groups(projects):
+    """Quick filters for counties with multiple projects, including shared footprints."""
+    groups = {}
+    for p in projects:
+        for name in re.split(r"\s*,\s*(?:and\s+)?|\s+and\s+", p["county"]):
+            name = name.strip().removesuffix(" County")
+            if name:
+                groups.setdefault(name, []).append(p["id"])
+    return {name.lower().replace(" ", "-"): (name, ids)
+            for name, ids in sorted(groups.items()) if len(ids) > 1}
 
 
 def build_project_records(config, write):
@@ -119,6 +133,11 @@ def build_project_records(config, write):
     reviewed = display(d["reviewed"])
     n_sent = sum(l["status"] != "Draft" for l in logs)
     totals = {k: sum(i["id"].startswith(k+"-") for i in issues) for k in projects}
+    groups = county_groups(d["projects"])
+    county_filters = "".join(
+        f'<a href="#{e(slug)}" data-filter="{e(slug)}" data-pids="{",".join(ids)}" data-label="{e(name)} County">'
+        f'{e(name)} County <span>{sum(totals[p] for p in ids)}</span></a>' for slug, (name, ids) in groups.items())
+    county_options = "".join(f'<option value="{e(slug)}">{e(name)} County</option>' for slug, (name, _) in groups.items())
     filters = "".join(f'<a href="#project/{p}" data-filter="{p}">{name} <span>{totals[p]}</span></a>' for p, name in names.items())
     p_options = "".join(f'<option value="{p}">{name}</option>' for p, name in names.items())
     topic_options = "".join(f'<option value="{k}">{e(t)}</option>' for k, t in d["topics"].items())
@@ -154,7 +173,10 @@ def build_project_records(config, write):
 <noscript>Public findings and correspondence summaries appear below. Turn on JavaScript for filters, comparison, worksheets and letter drafting.</noscript>
 <section id="analysis" class="view">
 <div class="layout"><div>
-<div class="filters js"><div id="project-filter"><a href="#analysis" data-filter="">All projects <span>{len(issues)}</span></a>{filters}</div>
+<div class="filters js"><div id="project-filter">
+<div class="county-filters"><a href="#analysis" data-filter="">All projects <span>{len(issues)}</span></a>{county_filters}</div>
+<div class="individual-filters">{filters}</div>
+<select id="project-picker" aria-label="Choose one project"><option value="">Choose one project</option>{p_options}</select></div>
 <div class="controls"><input type="search" aria-label="Search findings and records" id="search" placeholder="Search roads, 811, water…">
 <select id="topic" aria-label="Topic"><option value="">All topics</option>{topic_options}</select>
 <select id="step" aria-label="Next step"><option value="">All next steps</option>{step_options}</select></div></div>
@@ -169,17 +191,20 @@ def build_project_records(config, write):
 <div id="picked"></div>
 <a class="primary full" id="open-builder" href="#builder">Browse all records</a>
 <small>Private until you send it. No automatic submission.</small></div>
-<div class="card"><h3>Request activity</h3>
+<div class="card"><h3 id="activity">Request activity</h3>
 <p>{n_sent} sent · {sum(bool(l.get('reply')) for l in logs)} partial replies · {len(logs)-n_sent} drafts</p>
 <a href="#log">View the request log →</a></div>
 <div class="quick"><h4>Quick links</h4>
 <a href="#H-C03">Lone Tree Road ownership</a><a href="#P-T03">Pixley’s $10,000 gravel payment</a>
-<a href="#T-W01">Thresher water supply</a><a href="#compare/U02">Compare Kansas 811 evidence</a></div>
+<a href="#T-W01">Thresher water supply</a>
+<a href="#G-W01">Sherlock water comparison</a><a href="#finney">Finney County projects</a><a id="compare-811" href="#compare/U02">Compare Kansas 811 evidence</a></div>
 </div></aside></div></section>
-<section id="compare" class="view" hidden><h2>Compare projects</h2><p>Each column shows the evidence for the same topic. Only the high-priority findings in this review are included.</p>
-<label>Comparison topic <select id="compare-topic">{topic_options}</select></label><div id="matrix"></div></section>
+<section id="compare" class="view" hidden><h2>Compare projects</h2><p>Compare the evidence for one topic across projects. This review covers high-priority findings only.</p>
+<div class="compare-filters"><label>Comparison topic <select id="compare-topic">{topic_options}</select></label>
+<label>Project group <select id="compare-group"><option value="">All projects</option>{county_options}</select></label></div>
+<div id="matrix"></div><p id="unlisted"></p></section>
 <section id="log" class="view">
-<div class="heading"><h2>Request log</h2><select class="js" id="log-project" aria-label="Filter request log"><option value="">All projects</option>{p_options}</select></div>
+<div class="heading"><h2>Request log</h2><select class="js" id="log-project" aria-label="Filter request log"><option value="">All projects</option>{county_options}{p_options}</select></div>
 <p>This log summarizes reviewed correspondence as of {reviewed}. It omits personal details and private attachments. A related finding can cover more than the original request. Visitors’ letters never appear here.</p>
 <div class="log-columns">{''.join('<div><h3>'+label+'</h3>'+''.join(entry(l) for l in logs if (l['status']=='Draft')==draft)+'</div>' for draft,label in [(False,'Sent requests'),(True,'Drafts · unsent')])}</div></section>
 <section id="builder" class="view" hidden>
@@ -187,7 +212,7 @@ def build_project_records(config, write):
 <p>Choose existing public records. We combine duplicate selections and group them by the office that keeps them. Check the <a href="#log">request log</a> to avoid repeating a request.</p>
 <div class="draft-layout"><div>
 <details class="card" id="catalog"><summary>Browse {len(records)} suggested records</summary>
-<div class="controls"><select aria-label="Filter by project" id="menu-project"><option value="">All projects</option>{p_options}</select><input id="menu-search" type="search" aria-label="Search suggested records" placeholder="Search by office or record"></div>
+<div class="controls"><select aria-label="Filter by project" id="menu-project"><option value="">All projects</option>{county_options}{p_options}</select><input id="menu-search" type="search" aria-label="Search suggested records" placeholder="Search by office or record"></div>
 <div id="choices"></div></details>
 <div id="selection" class="card"></div>
 <details id="custom" class="card"><summary>Add a custom record</summary>
