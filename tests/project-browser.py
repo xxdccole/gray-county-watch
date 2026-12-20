@@ -47,6 +47,23 @@ with sync_playwright() as playwright:
     assert page.url.endswith("#finney")
     assert set(page.locator(".issue:visible").evaluate_all("nodes => nodes.map(n=>n.id)")) == expected
     responsive()
+    outcomes = {i["id"]: i.get("review") for i in DATA["issues"] if i["id"] in expected}
+    assert page.locator("#review-filters").is_visible() == any(outcomes.values())
+    for value in ("resolved", "partial", "open", "later"):
+        ids = {key for key in expected if outcomes[key] == value}
+        control = page.locator('#review-filters button[data-review="' + value + '"]')
+        assert control.locator("b").text_content() == str(len(ids))
+        if ids:
+            control.click()
+            page.wait_for_url(URL + "#finney/" + value)
+            assert control.get_attribute("aria-pressed") == "true"
+            assert set(page.locator(".issue:visible").evaluate_all("nodes => nodes.map(n=>n.id)")) == ids
+            if value == "resolved":
+                assert not page.locator(".issue:visible .finding h4").filter(has_text="Still to verify").count()
+            page.reload()
+            page.wait_for_selector('#review-filters [data-review="' + value + '"][aria-pressed=true]')
+            assert page.locator(".issue:visible").count() == len(ids)
+            page.locator('#review-filters [data-review=""]').click()
     page.get_by_text("Copy county link", exact=True).click()
     page.get_by_text("Link copied", exact=True).wait_for()
     assert page.evaluate("navigator.clipboard.readText()") == URL + "#finney"
@@ -70,6 +87,13 @@ with sync_playwright() as playwright:
     assert page.locator("#menu-project").input_value() == "finney"
     offered = {r["id"] for r in DATA["records"] if expected.intersection(r["items"])}
     assert set(page.locator("#choices input").evaluate_all("nodes => nodes.map(n=>n.dataset.record)")) == offered
+    later = {r["id"] for r in DATA["records"] if r["id"] in offered and r.get("defer")}
+    for timing, ids in (("current", offered - later), ("later", later)):
+        page.select_option("#menu-timing", timing)
+        page.wait_for_url(URL + "#builder/finney/" + timing)
+        assert set(page.locator("#choices input").evaluate_all("nodes => nodes.map(n=>n.dataset.record)")) == ids
+        assert page.locator("#choices .wait").count() == len(ids & later)
+    page.select_option("#menu-timing", "")
     responsive()
     page.goto(URL + "#project/S")
     page.wait_for_selector("a[data-filter=S][aria-current=true]")
@@ -119,6 +143,22 @@ with sync_playwright() as playwright:
         page.locator("a[data-view=" + mode + "]").click()
         page.wait_for_selector("#" + mode + ":visible")
         responsive()
+    page.goto(URL + "#ford")
+    page.wait_for_selector("a[data-filter=ford][aria-current=true]")
+    assert page.locator(".issue:visible").count() == 73
+    responsive()
+    page.locator("#focus a[href^='#selection/']").click()
+    page.wait_for_selector("#builder:visible")
+    assert page.locator("#total").text_content() == "12"
+    page.click("#make")
+    page.wait_for_selector(".letter textarea")
+    assert page.locator(".letter textarea").count() == 3
+    assert "PEC 267409-005" not in " ".join(t.input_value() for t in page.locator(".letter textarea").all())
+    responsive()
+    page.goto(URL + "#log/ford-dec19")
+    page.wait_for_selector("#event-ford-dec19:visible")
+    assert page.locator("#event-ford-dec19 .badge").inner_text() == "Draft"
+    responsive()
     assert not errors, errors
     browser.close()
     print("Review, consolidation, link privacy, reset and mobile checks passed")

@@ -9,6 +9,8 @@ from common import ROOT, asset_version, public_url
 
 PATH = "projects/index.html"
 STAGES = {"R": "Records", "V": "Technical check", "M": "Milestone"}
+REVIEWS = {"resolved": "Resolved", "partial": "Partly answered",
+           "open": "Open", "later": "Revisit later"}
 ASSETS = ["page.css", "worksheet.css", "letters.js", "worksheet.js", "page.js"]
 
 
@@ -41,16 +43,19 @@ def verify(d):
     for r in d["issues"]:
         p, topic = r["id"].split("-")
         check(p in projects and topic in d["topics"] and r["stage"] in STAGES, r["id"])
-        check(r["found"] and r["need"] and r["refs"], r["id"])
+        check("review" not in r or r["review"] in REVIEWS, r["id"])
+        check(r["found"] and (r.get("need") or r.get("review") == "resolved") and r["refs"], r["id"])
         for ref in r["refs"]:
             if ref["url"]:
                 valid(ref["url"])
     for r in d["records"]:
+        check("defer" not in r or isinstance(r["defer"], bool), r["id"])
         check(r["items"] and set(r["items"]) <= issues and r["custodian"] in offices, r["id"])
         check(date.fromisoformat(r["from"]) <= reviewed and r["text"].strip(), r["id"])
         check(all(projects[v.split("-")[0]]["name"] == r["project"] for v in r["items"]), r["id"])
         covered.update(r["items"])
-    check(issues == covered, "No record scope for " + str(issues - covered))
+    required = {r["id"] for r in d["issues"] if r.get("review") != "resolved"}
+    check(required <= covered, "No record scope for " + str(required - covered))
     for r in d["log"]:
         check(set(r["items"]) <= issues and r["office"] in offices, r["id"])
         check(set(r["project"]) == {x.split("-")[0] for x in r["items"]}, "Log projects")
@@ -89,9 +94,10 @@ def build_project_records(config, write):
         return f'<a href="{e(r["url"])}" target="_blank" rel="noopener noreferrer">{e(r["label"])}</a>'
 
     def option(r):
+        wait = '<small class="wait">Wait for milestone</small>' if r.get("defer") else ''
         return f"""<div class="pick">
         <label><input type="checkbox" data-record="{r['id']}"><span><b>{e(r['title'])}</b>
-        <small>{e(offices[r['custodian']])}</small></span></label>
+        <small>{e(offices[r['custodian']])}</small>{wait}</span></label>
         <details><summary>Wording</summary><p>{e(r['text'])}</p>
         <small>From {display(r['from'])} · editable</small>
         {('<p class="note">'+e(r['note'])+'</p>') if r.get('note') else ''}</details></div>"""
@@ -100,18 +106,24 @@ def build_project_records(config, write):
         key = i["id"]
         pid, code = key.split("-")
         area = projects[pid]["county"]
+        state = i.get("review")
+        badge = REVIEWS[state] if state else STAGES[i["stage"]]
+        stage = " · " + STAGES[i["stage"]] if state and state != "resolved" else ""
+        next_label = {"resolved": "Conclusion", "later": "When to revisit"}.get(state, "Still to verify")
+        follow_up = f'<h4>{next_label}</h4><p>{e(i["need"])}</p>' if i.get("need") else ""
+        options = ''.join(option(r) for r in records if key in r['items'])
+        scope = f'<div class="scope js"><h4>Choose records for your own request</h4>{options}</div>' if options else ''
         links = "".join(f'<a href="#log/{l["id"]}">{e(l["status"])} · {display(l["date"])}</a>' for l in logs if key in l["items"])
         return f"""<details class="issue" id="{key}" data-p="{pid}" data-topic="{code}" data-stage="{i['stage']}" {"open" if not n else ""}>
-        <summary><span class="badge {i['stage']}">{STAGES[i['stage']]}</span>
-        <span class="headline"><strong>{e(i['title'])}</strong><small>{names[pid]} · {e(area)} · {key}</small></span>
+        <summary><span class="badge {state or i['stage']}">{badge}</span>
+        <span class="headline"><strong>{e(i['title'])}</strong><small>{names[pid]} · {e(area)} · {key}{stage}</small></span>
         <span class="chevron" aria-hidden="true"></span></summary>
         <div class="finding">
           <h4>What the records show</h4><p>{e(i['found'])}</p>
           <div class="refs">{' '.join(ref(r) for r in i['refs'])}</div>
-          <h4>Still to verify</h4><p>{e(i['need'])}</p>
+          {follow_up}
           {('<div class="related">Request history &nbsp; '+links+'</div>') if links else ''}
-          <div class="scope js"><h4>Choose records for your own request</h4>
-          {''.join(option(r) for r in records if key in r['items'])}</div>
+          {scope}
           <div class="tools js"><button data-share="{key}" class="link">Copy finding link</button>
           <a href="#compare/{code}">Compare this topic</a></div>
         </div></details>"""
@@ -141,7 +153,8 @@ def build_project_records(config, write):
     filters = "".join(f'<a href="#project/{p}" data-filter="{p}">{name} <span>{totals[p]}</span></a>' for p, name in names.items())
     p_options = "".join(f'<option value="{p}">{name}</option>' for p, name in names.items())
     topic_options = "".join(f'<option value="{k}">{e(t)}</option>' for k, t in d["topics"].items())
-    step_options = "".join(f'<option value="{k}">{e(t)} ({sum(i["stage"]==k for i in issues)})</option>' for k, t in STAGES.items())
+    step_options = "".join(f'<option value="{k}">{e(t)}</option>' for k, t in STAGES.items())
+    review_filters = "".join(f'<button type="button" data-review="{k}">{t} <b>0</b></button>' for k, t in REVIEWS.items())
     style, ws_style, letters, worksheet, page = [f"{file}?v={asset_version('projects/'+file)}" for file in ASSETS]
     json_data = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     law = "https://www.kslegislature.gov/b2025_26/laws/045_000_0000_chapter/045_002_0000_article/"
@@ -181,6 +194,9 @@ def build_project_records(config, write):
 <select id="topic" aria-label="Topic"><option value="">All topics</option>{topic_options}</select>
 <select id="step" aria-label="Next step"><option value="">All next steps</option>{step_options}</select></div></div>
 <div id="focus" hidden></div>
+<div id="review-filters" hidden role="group" aria-label="Filter by review status">
+<button type="button" data-review="">All <b>0</b></button>{review_filters}
+<small id="review-coverage"></small></div>
 <div class="summarybar"><span id="number" role="status">{len(issues)} findings</span><div class="js">
 <button id="clear" class="link">Reset filters</button><button id="expand" class="link">Expand all</button><button class="link" data-print>Print</button></div></div>
 <p id="empty" hidden>No matching findings. Change the search or reset the filters.</p>
@@ -197,7 +213,7 @@ def build_project_records(config, write):
 <div class="quick"><h4>Quick links</h4>
 <a href="#H-C03">Lone Tree Road ownership</a><a href="#P-T03">Pixley’s $10,000 gravel payment</a>
 <a href="#T-W01">Thresher water supply</a>
-<a href="#G-W01">Sherlock water comparison</a><a href="#finney">Finney County projects</a><a id="compare-811" href="#compare/U02">Compare Kansas 811 evidence</a></div>
+<a href="#G-W01">Sherlock water comparison</a><a href="#finney">Finney County projects</a><a href="triton.html#finney">Triton study map</a><a href="#ford">Ford County projects</a><a id="compare-811" href="#compare/U02">Compare Kansas 811 evidence</a></div>
 </div></aside></div></section>
 <section id="compare" class="view" hidden><h2>Compare projects</h2><p>Compare the evidence for one topic across projects. This review covers high-priority findings only.</p>
 <div class="compare-filters"><label>Comparison topic <select id="compare-topic">{topic_options}</select></label>
@@ -211,8 +227,10 @@ def build_project_records(config, write):
 <div class="heading"><h2>Build a KORA request</h2><a href="#analysis">Back to findings</a></div>
 <p>Choose existing public records. We combine duplicate selections and group them by the office that keeps them. Check the <a href="#log">request log</a> to avoid repeating a request.</p>
 <div class="draft-layout"><div>
-<details class="card" id="catalog"><summary>Browse {len(records)} suggested records</summary>
-<div class="controls"><select aria-label="Filter by project" id="menu-project"><option value="">All projects</option>{county_options}{p_options}</select><input id="menu-search" type="search" aria-label="Search suggested records" placeholder="Search by office or record"></div>
+<details class="card" id="catalog"><summary id="catalog-label">Browse {len(records)} suggested records</summary>
+<div class="controls"><select aria-label="Filter by project" id="menu-project"><option value="">All projects</option>{county_options}{p_options}</select>
+<select aria-label="Request timing" id="menu-timing"><option value="">Any timing</option><option value="current">Request now</option><option value="later">Revisit later</option></select>
+<input id="menu-search" type="search" aria-label="Search suggested records" placeholder="Search by office or record"></div>
 <div id="choices"></div></details>
 <div id="selection" class="card"></div>
 <details id="custom" class="card"><summary>Add a custom record</summary>

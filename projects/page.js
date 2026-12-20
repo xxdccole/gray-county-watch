@@ -16,8 +16,9 @@
   const group = () => KoraLetters.group([...selected.values()], offices);
   const selected = new Map();
   const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date());
-  let pid = '', related = null, count = 0, timer;
-  const step = {R:'Records',V:'Technical check',M:'Milestone'};
+  let pid = '', related = null, count = 0, timer, review = '';
+  const reviewButtons = all('#review-filters button');
+  const reviewStates = new Set(reviewButtons.map(b=>b.dataset.review));
   const match = (str, query) => query.toLowerCase().trim().split(/\s+/).every(w=>str.toLowerCase().includes(w));
 
   function el(tag, value='', cls='') {
@@ -81,21 +82,48 @@
     $('search').value=$('topic').value=$('step').value='';
     pid=p;
     related=null;
+    review='';
   }
+  function analysisKey() {
+    return (related?'related/'+related.id:project(pid)?'project/'+pid:pid||'analysis')+
+      (review?'/'+review:'');
+  }
+  function reviewCounts(matches) {
+    const assessed=matches.filter(i=>i.review);
+    $('review-filters').hidden=!assessed.length&&!review;
+    for(const button of reviewButtons){
+      const value=button.dataset.review;
+      const count=value?assessed.filter(i=>i.review===value).length:matches.length;
+      button.setAttribute('aria-pressed',String(review===value));
+      button.querySelector('b').textContent=count;
+      button.disabled=!!value && count===0 && review!==value;
+    }
+    const unknown=matches.length-assessed.length;
+    $('review-coverage').textContent=unknown?'All includes '+unknown+' without a review status.':'';
+  }
+  for(const b of reviewButtons) b.onclick=()=>{
+    review=b.dataset.review;
+    history.replaceState(null,'','#'+analysisKey());
+    filter(true);
+  };
   const articleText = new Map(issues.map(i=>[i.id,[$(i.id).textContent,topics[i.id.split('-')[1]],
     ...records.filter(r=>r.items.includes(i.id)).map(r=>r.text)].join(' ')]));
   function filter(first=false) {
-    const list=issues.filter(i=>{
+    const matches=issues.filter(i=>{
       const [p,t]=i.id.split('-');
-      const ok=included(pid,p) && (!related||related.items.includes(i.id)) &&
-        (!$('topic').value||$('topic').value===t) && (!$('step').value||$('step').value===i.stage) &&
+      return included(pid,p) && (!related||related.items.includes(i.id)) &&
+        (!$('topic').value||$('topic').value===t) &&
+        (!$('step').value||(i.review!=='resolved' && $('step').value===i.stage)) &&
         match(articleText.get(i.id),$('search').value);
-      $(i.id).hidden=!ok;
-      return ok;
     });
+    reviewCounts(matches);
+    const list=review?matches.filter(i=>i.review===review):matches;
+    const visible=new Set(list);
+    for(const i of issues) $(i.id).hidden=!visible.has(i);
     if(first) list.forEach((i,k)=>$(i.id).open=k===0);
     $('empty').hidden=!!list.length;
-    $('number').textContent=list.length+' of '+issues.length+' findings';
+    const total=issues.filter(i=>included(pid,i.id.split('-')[0])&&(!related||related.items.includes(i.id))).length;
+    $('number').textContent=list.length+' of '+total+' findings';
     $('project-picker').value=project(pid)?pid:'';
     for(const n of all('[data-filter]')) n.setAttribute('aria-current',String(!related && n.dataset.filter===pid));
     for(const n of all('.issue')) {
@@ -113,13 +141,24 @@
         names.append(a('#project/'+id,project(id).name));
       });
       links.append(a('#log/'+pid,'Request history'),a('#builder/'+pid,'Browse records'),
-        button('Copy county link',()=>share(pid),'link'));
+        button('Copy county link',()=>share(analysisKey()),'link'));
       f.append(el('strong',county.label+' · '+county.ids.length+' projects'),names,links);
-      const first=records.filter(r=>r.firstFor===pid);
+      const countyRecords=records.filter(r=>r.items.some(id=>included(pid,id.split('-')[0])));
+      const first=countyRecords.filter(r=>r.firstFor===pid&&!r.defer);
+      if(countyRecords.some(r=>r.defer)){
+        const timing=el('div','','tools');
+        for(const later of [false,true]){
+          const subset=countyRecords.filter(r=>!!r.defer===later);
+          const count=KoraLetters.group(subset,offices).reduce((n,o)=>n+o.records.length,0);
+          timing.append(a('#builder/'+pid+'/'+(later?'later':'current'),
+            (later?'Revisit later · ':'Request now · ')+count+' record '+(count===1?'description':'descriptions')));
+        }
+        f.append(timing,el('small','A question can need several records. Shared descriptions count once per office. Timing depends on when the record is likely to exist.'));
+      }
       if(first.length) {
         const offices=new Set(first.map(r=>r.custodian)).size;
         const intro=el('p');
-        intro.append(a('#selection/'+first.map(r=>r.id).join(','),'Add the first '+first.length+' records'),
+        intro.append(a('#selection/'+first.map(r=>r.id).join(','),'Start with '+first.length+' selections'),
           ' · '+offices+' offices. Review each selection before sending.');
         f.append(intro);
       }
@@ -128,7 +167,7 @@
       f.append(el('strong',p.name+' · '+p.kind+' · '+p.county),el('p',p.summary));
       if(p.benefit) f.append(a('../budget/projects/#'+p.benefit,'View financial claims'),' · ');
       if(pid==='P') f.append(a('../budget/projects/#pixley-ii','Phase II claims'),' · ');
-      f.append(button('Copy project link',()=>share('project/'+pid),'link'));
+      f.append(button('Copy project link',()=>share(analysisKey()),'link'));
     }
     expandLabel();
   }
@@ -150,7 +189,10 @@
       if(!i){missing.push(p.name);continue;}
       const box=el('div','','card');
       box.append(el('h3',p.name),el('small',p.county+' · '+p.kind));
-      box.append(el('h4','What the records show'),el('p',i.found),el('h4','Still to verify'),el('p',i.need),a('#'+i.id,'Sources and request options →'));
+      if(i.review) box.append($(i.id).querySelector('.badge').cloneNode(true));
+      box.append(el('h4','What the records show'),el('p',i.found));
+      if(i.need) box.append(el('h4',$(i.id).querySelectorAll('.finding>h4')[1].textContent),el('p',i.need));
+      box.append(a('#'+i.id,i.review==='resolved'?'See sources →':'Sources and request options →'));
       root.append(box);
     }
     $('unlisted').textContent=missing.length?'No high-priority finding on this topic was published for '+missing.join(', ')+'.':'';
@@ -202,8 +244,11 @@
         if(added){invalidate();toast(added+' public record selections added. Review each before use.');}
         history.replaceState(null,'','#builder');
       }
-      if(county||counties.has($('menu-project').value)) {
+      const timing=path==='builder'?(scope||arg):'';
+      const targetTiming=['current','later'].includes(timing)?timing:'';
+      if(county||counties.has($('menu-project').value)||targetTiming!==$('menu-timing').value) {
         $('menu-project').value=county;
+        $('menu-timing').value=targetTiming;
         $('menu-search').value='';
         catalog();
       }
@@ -213,6 +258,8 @@
     else {
       view('analysis');reset(project(arg)&&path==='project'?arg:county);
       if(path==='related'&&event) related=event;
+      const status=path==='project'||path==='related'?scope:arg;
+      if(reviewStates.has(status)) review=status;
       filter(true);
     }
     if(target) {
@@ -220,7 +267,7 @@
       const focus=target.querySelector('summary')||target;
       if(!focus.matches('summary')) focus.tabIndex=-1;
       focus.focus({preventScroll:true});
-    } else if(path) document.querySelector('nav').scrollIntoView({block:'start'});
+    } else if(path) $('content').scrollIntoView({block:'start'});
   }
   window.addEventListener('hashchange',route);
   $('search').oninput=()=>filter(true);
@@ -303,8 +350,13 @@
     return true;
   }
   function catalog(){
-    const results=records.filter(r=>r.items.some(id=>included($('menu-project').value,id.split('-')[0]))&&
+    const when=$('menu-timing').value;
+    const results=records.filter(r=>(!when||when===(r.defer?'later':'current'))&&
+      r.items.some(id=>included($('menu-project').value,id.split('-')[0]))&&
       match([r.project,r.title,office(r.custodian).name,r.text,r.items.join(' ')].join(' '),$('menu-search').value));
+    const distinct=KoraLetters.group(results,offices).reduce((n,o)=>n+o.records.length,0);
+    $('catalog-label').textContent='Browse '+results.length+' record option'+(results.length===1?'':'s')+
+      (distinct<results.length?' · '+distinct+' after combining duplicates':'');
     $('choices').replaceChildren();
     for(const r of results) {
       const block=el('div','','choice');
@@ -314,6 +366,7 @@
       const label=el('label');
       const text=el('span',r.title);
       text.append(el('small',r.project+' · '+office(r.custodian).name));
+      if(r.defer)text.append(el('small','Wait for milestone','wait'));
       label.append(check,text);
       const detail=el('details');
       detail.append(el('summary','Wording and evidence'),el('p',r.text));
@@ -324,10 +377,11 @@
     }
     if(!results.length)$('choices').append(el('p','No records match these filters.'));
   }
-  $('menu-project').onchange=()=>{
+  $('menu-project').onchange=$('menu-timing').onchange=()=>{
     const k=$('menu-project').value;
     const county=counties.has(k)?k:'';
-    history.replaceState(null,'',county?'#builder/'+county:'#builder');
+    const timing=$('menu-timing').value;
+    history.replaceState(null,'','#builder'+(county?'/'+county:'')+(timing?'/'+timing:''));
     countyNav(county);catalog();
   };
   $('menu-search').oninput=catalog;
@@ -343,6 +397,7 @@
       const head=el('div','','heading');
       head.append(el('strong',r.title),button('Remove',()=>remove(r.id),'link'));
       card.append(head,el('small',r.project+' · '+(office(r.custodian)?.name||r.officeName)));
+      if(r.defer)card.append(el('small','Wait for milestone','wait'));
       if(r.note)card.append(el('p',r.note,'note'));
       const from=control('date',r.from),scope=control('textarea',r.text,5000);
       scope.rows=4;
@@ -447,7 +502,7 @@
           note.textContent=mail().length>1850?'This letter may be too long for an email link. Copy or download it and send it to '+o.email+'.':'';
         };
         letter.addEventListener('input',update); update();
-      }else if(o.id==='dwr') note.textContent='Copy the letter into the state request form. Complete any required fields there.';
+      }else if(o.id==='dwr'||o.id==='kcc') note.textContent='Copy the letter into the state request form. Complete any required fields there.';
       letter.oninput=()=>{
         print.textContent=letter.value;
         if(letter.value!==body)edits.set(key,{base:body,value:letter.value});
@@ -463,7 +518,7 @@
   $('wipe').onclick=()=>{
     if(!window.confirm('Erase all draft letters, personal details, selections and custom records? Your separate review worksheet will stay open.'))return;
     selected.clear();edits.clear();$('letters').replaceChildren();
-    for(const id of ['sender','email','address','fee','menu-search','menu-project'])$(id).value='';
+    for(const id of ['sender','email','address','fee','menu-search','menu-project','menu-timing'])$(id).value='';
     history.replaceState(null,'','#builder');countyNav('');
     $('custom-fields').replaceChildren();customFields();
     through.value=today;invalidate();basket();renderSelection();catalog();
