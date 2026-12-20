@@ -21,3 +21,26 @@ main{padding:27px 0 58px;min-height:70vh}.skip{position:absolute;left:-200vw;bac
 @media(max-width:630px){.wrap{width:calc(100% - 26px)}.mast{min-height:54px}.brand{font-size:20px;gap:8px}.mast img{width:32px;height:32px}.intro{padding-top:17px}.intro>div{padding-bottom:16px}.intro p{font-size:15px;line-height:1.43}.intro img{display:none}.eyebrow{font-size:10px;letter-spacing:1px}.tabs{display:grid;grid-template-columns:auto auto auto;gap:0 8px;padding:4px 0}.tabs a:not(.primary){text-align:center;padding:8px 0 6px;font-size:14px}.tabs .primary{grid-column:2/4;padding:6px 9px}.tabs a[data-view=worksheet]{font-size:13px}.tabs .primary span{font-size:13px}#content,.issue,.event,#letters{scroll-margin-top:102px}main{padding:16px 0 24px}#project-filter{margin-bottom:8px}.county-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-items:stretch}.individual-filters{display:none}#project-picker{display:block;margin-top:7px;width:100%;padding:7px;height:42px}.compare-filters label{width:100%}#compare-topic{width:100%}#project-filter a{min-height:40px;display:flex;justify-content:center;flex-wrap:wrap;align-content:center;align-items:baseline;column-gap:3px;padding:8px 3px;text-align:center;font-size:13px;border-radius:7px}#project-filter span{margin-left:1px;font-size:11px}.controls{gap:7px}.controls input,.controls select{height:42px;font-size:16px;padding:7px}.controls input{flex-basis:100%}.controls select{width:45%}.summarybar{padding:9px 0;font-size:12px}.summarybar button{font-size:12px;margin-left:9px}.issue>summary{display:grid;grid-template-columns:1fr 16px;gap:6px;padding:13px 14px}.headline{grid-column:1}.chevron{grid-area:1/2/3/3}.headline strong{font-size:17px}.headline small{font-size:12px}.finding{font-size:15px;padding:14px}.scope{padding:12px 10px 2px}.pick label{font-size:14px}.tools{gap:9px 14px}.tools .link,.tools a{font-size:13px}.tools button:not(.link){flex:auto}.pick summary,.choice summary{padding:3px 0}h2{font-size:26px}#catalog select{max-width:100%}#toast{width:max-content;font-size:14px}}
 @media(max-width:365px){#project-filter a{font-size:12px}.summarybar button{font-size:11px;margin-left:6px}.summarybar{font-size:11px}.tabs{gap:2px}.tabs a:not(.primary){font-size:13px}}
 @media print{body{background:white;color:black;font-size:10pt}.wrap{width:100%}.sites,nav,.ready .js,.ready .tools.js,.ready .scope.js,.intro img,.pin,footer,.chevron,.summarybar>div,.skip,#toast{display:none!important}.mast{min-height:0}.brand,.mast a{color:black}.mast img{display:none}.intro,.intro>div,main{padding:4px 0}.intro p{display:none}h1{font-size:21pt}.layout,.log-columns,#matrix{display:block}.issue,.event,.card{box-shadow:none;break-inside:avoid}.issue::details-content{content-visibility:visible;display:block}.issue>summary,.finding{padding:7px 12px}.letter-only :is(header,nav,.intro,footer,#builder>:not(#letters),#letters>:not(.print-one),.letter>label,.letter>a,.letter .tools,.letter small){display:none!important}.letter-only .print-text{display:block!important;white-space:pre-wrap}.letter-only .letter{border:0;padding:0;break-inside:auto}}
+
+/* Filters count only findings matching the chosen project, topic and search. */
+#review-filters{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+#review-filters button{font-size:14px;padding:8px 11px;line-height:1.45}
+#review-filters b{margin-left:5px;font-variant-numeric:tabular-nums}
+#review-filters button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+#review-coverage{flex-basis:100%}
+#review-coverage:empty{display:none}
+.badge.resolved{background:var(--mint);color:#205e46}
+.badge.partial{background:#e7eef8;color:#315078}
+.badge.open{background:#ffefd4;color:#754711}
+.badge.later{background:#eeeaf4;color:#554773}
+#matrix .badge,.wait{margin-top:6px}
+.wait{font-weight:650;color:#704410}
+#catalog .controls>*{flex:1 1 155px;max-width:100%}
+#catalog #menu-search{flex:2 1 180px}
+@media(max-width:630px){
+ #review-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #review-filters button{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;font-size:13px;min-height:40px}
+ #review-filters button:first-child,#review-coverage{grid-column:1/-1}
+ #catalog select{width:100%}
+}
+@media print{#review-filters{display:none}}

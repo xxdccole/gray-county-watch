@@ -61,6 +61,8 @@ def test_reject_misleading_or_broken_entries():
         ("log", {"status": "Sent", "date": "2199-01-01"}),
         ("records", {"items": ["unknown"]}),
         ("records", {"custodian": "unknown"}),
+        ("records", {"defer": "false"}),
+        ("issues", {"review": "assume-approved"}),
         ("offices", {"form": "javascript:void(0)"}),
         ("issues", {"refs": [{"label": "bad", "url": "javascript:void(0)"}]}),
         ("issues", {"refs": [{"label": "private", "url": "https://mail.google.com/example"}]}),
@@ -69,6 +71,22 @@ def test_reject_misleading_or_broken_entries():
         modified[section][0].update(change)
         with pytest.raises(ValueError):
             reviews.verify(modified)
+
+
+def test_only_resolved_issues_can_drop_their_last_request_scope():
+    d = dataset()
+    issue = next(i for i in d["issues"] if i["id"] == "L-G01")
+    for rec in d["records"]:
+        if issue["id"] in rec["items"]:
+            rec["items"].remove(issue["id"])
+    d["records"] = [r for r in d["records"] if r["items"]]
+    for status in ("partial", "open", "later"):
+        issue.update(review=status, need="Additional records.")
+        with pytest.raises(ValueError, match="No record scope"):
+            reviews.verify(d)
+    issue["review"] = "resolved"
+    issue.pop("need")
+    reviews.verify(d)
 
 
 def test_finney_water_windows_and_starter():
@@ -83,11 +101,30 @@ def test_finney_water_windows_and_starter():
     src = next(r["url"] for r in item["refs"] if r["url"].endswith(".csv"))
     with (SOURCE / "projects" / src.split("/")[-1]).open(encoding="utf-8") as f:
         points = list(csv.DictReader(f))
-    assert len(points) == len({(r["Use year"], r["KGS point ID"]) for r in points}) == 44
+    assert len(points) == len({(r["Use year"], r["KGS point ID"]) for r in points}) == 48
     assert {r["DWR file"] for r in points} == {"20898-00"}
-    assert Counter(int(r["Use year"]) for r in points) == dict.fromkeys(range(2015, 2026), 4)
-    for start in (2015, 2016):
+    assert Counter(int(r["Use year"]) for r in points) == dict.fromkeys(range(2014, 2026), 4)
+    for start in (2014, 2015, 2016):
         total = sum(float(r["Reported use (AF)"]) for r in points
                     if start <= int(r["Use year"]) < start + 10)
         assert f"{total / 10:.1f}" in item["found"]
         assert f"{1 - 774 / (total / 10):.1%}" in item["found"]
+
+
+def test_ford_initial_review_and_separate_leads():
+    d = dataset()
+    projects = {p["id"] for p in d["projects"] if p["county"] == "Ford"}
+    assert projects == set("IMOFRUYJXN")
+    issues = {i["id"]: i for i in d["issues"] if i["id"][0] in projects}
+    assert len(issues) == 73
+    log = next(row for row in d["log"] if row["id"] == "ford-dec19")
+    assert log["status"] == "Draft" and set(log["project"]) == projects
+    assert log["scope"].count("GEN-") == 6
+    records = [r for r in d["records"] if r["id"][0] in projects]
+    assert set(i for r in records for i in r["items"]) == {
+        i for i, v in issues.items() if v["review"] != "resolved"}
+    for i in ("U-C02", "Y-C02", "J-C02"):
+        assert issues[i]["review"] != "resolved"
+    assert len([r for r in records if "R-C14" in r["items"]]) == 1
+    assert all("R-C16" not in r["items"] or r.get("defer") for r in records)
+    assert all(r.get("defer") is not True for r in records if r.get("firstFor"))
