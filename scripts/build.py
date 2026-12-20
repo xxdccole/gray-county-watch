@@ -27,6 +27,7 @@ from common import (  # noqa: E402
 from icsutil import event_summary, google_template_url, utc_stamp, vcalendar, vevent  # noqa: E402
 from index_minutes import build_indexes  # noqa: E402
 from book import PDF_NAME, build_book  # noqa: E402
+from project_records import build_project_records  # noqa: E402
 from project_benefits import build_projects  # noqa: E402
 from property_tax import build_property_tax  # noqa: E402
 from budget import build_budget, load_budget  # noqa: E402
@@ -840,6 +841,7 @@ def build_index(archive: list[dict], upcoming: list[dict], config: dict, years: 
         <p>{escape(intro)} Documents go back to January 2018. Summaries are unofficial; the PDFs are the record.</p>
         <div class="actions">
           <a class="btn" href="{escape(public_url('schedule/', config))}">Upcoming schedule &amp; calendars</a>
+          <a class="btn secondary" href="{escape(public_url('projects/', config))}">Project reviews &amp; KORA</a>
           {follow_btn}
           <a class="btn secondary" href="{escape(mailto_href(config))}">Get on the agenda email list</a>
         </div>
@@ -1034,7 +1036,7 @@ def build_feed_and_sitemap(meetings: list[dict], config: dict) -> None:
 """
     write(ROOT / "feed.xml", feed)
     pages = ["index.html", "meetings/index.html", "schedule/index.html", "about/index.html", "topics/index.html", "resolutions/index.html",
-             "book/index.html", "book/all/index.html", *BOOK_PAGES, "kora/index.html", "directory/index.html", *BUDGET_PAGES, "calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"]
+             "book/index.html", "book/all/index.html", *BOOK_PAGES, "projects/index.html", "kora/index.html", "directory/index.html", *BUDGET_PAGES, "calendars/bocc.ics", "calendars/pz.ics", "calendars/all.ics"]
     years = {m["date"][:4] for m in held_archive_meetings(meetings)}
     pages += [f"years/{y}/index.html" for y in sorted(years)]
     pages += [meeting_page_path(m) for m in meetings]
@@ -1070,6 +1072,7 @@ Budget data (JSON): {public_url('data/budget.json', config)}
 Resolutions index: {public_url('resolutions/', config)}
 Minutes Book (every meeting summarized, by year): {public_url('book/', config)}
 Minutes Book PDF: {public_url('book/' + PDF_NAME, config)}
+Project reviews and KORA request log: {public_url('projects/', config)}
 KORA request generator: {public_url('kora/', config)}
 County directory (official contacts): {public_url('directory/', config)}
 """
@@ -1128,6 +1131,7 @@ def main() -> None:
                      if p not in ("book/index.html", "book/all/index.html")]
     build_directory(config, write, html_page)
     build_kora(config, write, html_page)
+    build_project_records(config, write)
     BUDGET_PAGES[:] = build_budget(config, write, html_page)
     BUDGET_PAGES.append(build_property_tax(config, meetings, TODAY, write, html_page))
     BUDGET_PAGES.append(build_projects(config, write, html_page))

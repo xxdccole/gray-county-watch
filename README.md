@@ -21,6 +21,16 @@ This site is unofficial. The county's copy on [grayco.org/meetings](https://www.
 
 Event times are in `America/Chicago`. Event UIDs are stable, and changes bump `SEQUENCE` instead of creating duplicates.
 
+## Project reviews and KORA
+
+[Project reviews](projects/) combines dated evidence with the [request log](projects/#log), a [letter builder](projects/#builder) and a [local worksheet](projects/#worksheet). Share a finding, a project, a topic comparison or a set of published record IDs. The public selection link omits all free text. To exchange working notes, use Save review and send the JSON file privately to a collaborator who can use Open file. Worksheet files can include sensitive material. Keep them outside the repository.
+
+The reviewed public data lives in `data/project-records.json`. Edit that file after checking the underlying record and date. Keep issue, log and scope IDs stable. An issue can have several suggested records and the same record can answer several questions. Keep one scope per office and retain its own start date. Verify office routing on the linked agency pages. Use citations or short document locators for records on file. Never commit original correspondence, worksheet exports, personal contacts or sensitive attachments.
+
+Log entries are editorial summaries. Check the actual sent timestamp before changing Draft to Sent, then add the date and substance of any reply separately. Check for existing coverage before soliciting duplicate records. The site never observes or logs visitor submissions. Letters, manual edits and contact fields stay in that tab until cleared or closed. Requesters choose how to submit.
+
+Run `python scripts/build.py`, `python scripts/check_site.py`, `python -m pytest tests`, `node tests/project-letters.cjs` and `python tests/project-browser.py` (Playwright with Chromium). Review the source, updated public page and manifest together. The public site never loads local review files into the shared data automatically.
+
 ## Solar lease calculator
 
 [Compare a second bid](https://xxdccole.github.io/gray-county-watch/second-bid/) or [review the sources and calculations](https://xxdccole.github.io/gray-county-watch/second-bid/sources/). The standalone `second-bid/` directory is served alongside the generated archive. The model calculates gross nominal rent and the change in generation costs. It does not estimate project profit, a household bill change or a county fiscal benefit.
