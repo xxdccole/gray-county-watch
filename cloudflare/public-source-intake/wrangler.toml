@@ -1,0 +1,15 @@
+name = "gcw-public-source-intake"
+main = "intake.mjs"
+compatibility_date = "2026-12-06"
+workers_dev = false
+preview_urls = false
+
+# PRIVATE R2 only. Provision the bucket before deploying; never enable public access.
+[[r2_buckets]]
+binding = "PUBLIC_SOURCE_ARCHIVE"
+bucket_name = "gcw-public-source-intake"
+
+# Intentionally NO cron trigger until the live acceptance gate in README.md passes.
+# Proposed weekly trigger: Monday 15:00 UTC (9am CST / 10am CDT).
+# [triggers]
+# crons = ["0 15 * * MON"]
