@@ -7314,6 +7314,59 @@
       "text": "The traffic count data, counting method, locations, times and any consultant memo behind the February 11, 2026 count of Lone Tree Road movements shown on slide 7 of Google's June 15, 2026 update, and any later counts covering harvest or overnight periods.",
       "project": "Project Helium",
       "note": "H08 and H13 start May 1 and August 31 and do not reach the February count."
+    },
+    {
+      "id": "H17",
+      "items": [
+        "H-C13",
+        "H-G01",
+        "H-W01"
+      ],
+      "custodian": "commerce",
+      "title": "State data-center sales tax exemption (SB 98) file",
+      "from": "2025-07-01",
+      "text": "For Google’s Project Helium near Sharon, Barber County: any application under the 2025 data center sales tax exemption (SB 98), the approval or review record that precedes an incentive agreement, any executed incentive agreement and certification letter, and the ten-year electricity purchase agreement or plan and the water conservation or water plan submitted for it, from July 1, 2025 through the date of this request.",
+      "project": "Project Helium",
+      "note": "Commerce's SB 98 program requires a ten-year electricity purchase agreement with the retail utility and a water plan before certifying a project. The office may redact parts it treats as exempt; ask for the remainder."
+    },
+    {
+      "id": "F11",
+      "items": [
+        "F-C13",
+        "F-G01",
+        "F-W01"
+      ],
+      "custodian": "commerce",
+      "title": "State data-center sales tax exemption (SB 98) file",
+      "from": "2025-07-01",
+      "text": "For the Stellar Forge data center near Spearville, Ford County: any application under the 2025 data center sales tax exemption (SB 98), the approval or review record that precedes an incentive agreement, any executed incentive agreement and certification letter, and the ten-year electricity purchase agreement or plan and the water conservation or water plan submitted for it, from July 1, 2025 through the date of this request.",
+      "project": "Stellar Forge",
+      "note": "Commerce's SB 98 program requires a ten-year electricity purchase agreement with the retail utility and a water plan before certifying a project. The office may redact parts it treats as exempt; ask for the remainder."
+    },
+    {
+      "id": "U06",
+      "items": [
+        "U-G01",
+        "U-W01"
+      ],
+      "custodian": "commerce",
+      "title": "State data-center sales tax exemption (SB 98) file",
+      "from": "2025-07-01",
+      "text": "For Project Buffalo, Ford County: any application under the 2025 data center sales tax exemption (SB 98), the approval or review record that precedes an incentive agreement, any executed incentive agreement and certification letter, and the ten-year electricity purchase agreement or plan and the water conservation or water plan submitted for it, from July 1, 2025 through the date of this request.",
+      "project": "Project Buffalo",
+      "note": "Commerce's SB 98 program requires a ten-year electricity purchase agreement with the retail utility and a water plan before certifying a project. The office may redact parts it treats as exempt; ask for the remainder."
+    },
+    {
+      "id": "J05",
+      "items": [
+        "J-C13"
+      ],
+      "custodian": "commerce",
+      "title": "State data-center sales tax exemption (SB 98) file",
+      "from": "2025-07-01",
+      "text": "For Project Railhead, Dodge City and Ford County: any application under the 2025 data center sales tax exemption (SB 98), the approval or review record that precedes an incentive agreement, any executed incentive agreement and certification letter, and the ten-year electricity purchase agreement or plan and the water conservation or water plan submitted for it, from July 1, 2025 through the date of this request.",
+      "project": "Project Railhead",
+      "note": "Commerce's SB 98 program requires a ten-year electricity purchase agreement with the retail utility and a water plan before certifying a project. The office may redact parts it treats as exempt; ask for the remainder."
     }
   ],
   "offices": [
@@ -7428,6 +7481,12 @@
       "address": "1500 SW Arrowhead Rd, Topeka, KS 66604-4027",
       "url": "https://kcc.ks.gov/records-information/make-an-open-records-request",
       "form": "https://www.kcc.ks.gov/request-for-records-under-the-kansas-open-records-act"
+    },
+    {
+      "id": "commerce",
+      "name": "Kansas Department of Commerce • Open records",
+      "address": "1000 SW Jackson St, Suite 100, Topeka, KS 66612",
+      "url": "https://www.kansascommerce.gov/contact/kora"
     }
   ],
   "log": [
@@ -7775,5 +7834,7 @@
       "N-C14",
       "N-C15"
     ]
-  }
+  },
+  "claims": [],
+  "claims_note": "Residents claim a record option before sending it, so others don't duplicate it. A claim lasts at most 14 days unless it becomes a sent request. Claims arrive through the GitHub 'KORA claim' issue form or email and are entered by the maintainer; only the label the resident chooses is published."
 }

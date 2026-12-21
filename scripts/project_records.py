@@ -14,6 +14,7 @@ REVIEWS = {"resolved": "Resolved", "partial": "Partly answered",
 # Every finding says what kind of evidence it rests on, when it was true and how it gets answered.
 EVIDENCE = {"documented": "Documented in a record", "calculation": "Calculation from records",
             "inference": "Inference", "proposed": "Proposed terms, not signed", "unresolved": "Unresolved"}
+CLAIMS = {"claimed": "Claimed", "sent": "Sent", "withdrawn": "Withdrawn"}
 PATHS = {"kora": "Kansas Open Records Act request", "public": "Already public, no request needed",
          "non_kora": "Body outside KORA (for example SPP)", "foia": "Federal FOIA request",
          "technical": "Technical check", "milestone": "Wait for a milestone", "none": "Nothing further"}
@@ -32,6 +33,7 @@ def verify(d):
               and not any(h in domain for h in ["dropbox", "mail.google", "drive.google", "chatgpt", "localhost"]), url)
 
     reviewed = date.fromisoformat(d["reviewed"])
+    check(isinstance(d.get("claims"), list), "claims must be a list")
     for k in ("projects", "issues", "offices", "records", "log"):
         check(len({r["id"] for r in d[k]}) == len(d[k]) > 0, "Missing or duplicate " + k)
         for row in d[k]:
@@ -66,6 +68,16 @@ def verify(d):
     # Only findings that are answered by a records request need a request scope.
     required = {r["id"] for r in d["issues"] if r["path"] == "kora"}
     check(required <= covered, "No record scope for " + str(required - covered))
+    record_ids = {r["id"]: r for r in d["records"]}
+    claim_ids = set()
+    for c in d["claims"]:
+        check(c["id"] not in claim_ids and c["records"] and set(c["records"]) <= set(record_ids), c["id"] + " claim records")
+        claim_ids.add(c["id"])
+        check(all(record_ids[x]["custodian"] == c["office"] for x in c["records"]), c["id"] + " claim office")
+        check(c["status"] in CLAIMS and c["label"].strip() and len(c["label"]) <= 60, c["id"] + " claim status or label")
+        start, end = date.fromisoformat(c["claimed"]), date.fromisoformat(c["expires"])
+        check(start <= reviewed and 0 <= (end - start).days <= 14, c["id"] + " claim dates")
+        check(c["status"] != "sent" or c.get("log") in {l["id"] for l in d["log"]}, c["id"] + " sent claim needs a log entry")
     for r in d["log"]:
         check(set(r["items"]) <= issues and r["office"] in offices, r["id"])
         check(set(r["project"]) == {x.split("-")[0] for x in r["items"]}, "Log projects")
@@ -241,7 +253,8 @@ def build_project_records(config, write):
 <details class="card" id="catalog"><summary id="catalog-label">Browse {len(records)} suggested records</summary>
 <div class="controls"><select aria-label="Filter by project" id="menu-project"><option value="">All projects</option>{county_options}{p_options}</select>
 <select aria-label="Request timing" id="menu-timing"><option value="">Any timing</option><option value="current">Request now</option><option value="later">Revisit later</option></select>
-<input id="menu-search" type="search" aria-label="Search suggested records" placeholder="Search by office or record"></div>
+<input id="menu-search" type="search" aria-label="Search suggested records" placeholder="Search by office or record">
+<label class="inline"><input type="checkbox" id="menu-open"> Only records nobody has requested or claimed</label></div>
 <div id="choices"></div></details>
 <div id="selection" class="card"></div>
 <details id="custom" class="card"><summary>Add a custom record</summary>

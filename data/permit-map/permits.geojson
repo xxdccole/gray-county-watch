@@ -4,9 +4,10 @@
   "schema": "gcw-permit-map-v1",
   "as_of": "2026-12-20",
   "spp_queue_as_of": "2026-12-17",
+  "wind_as_of": "2026-12-21",
   "counts": {
-   "pins": 210,
-   "permit": 158,
+   "pins": 267,
+   "permit": 215,
    "request": 52,
    "unlocated_spp": 1
   },
@@ -35,10 +36,11 @@
    "road_vacation": "Road vacation",
    "kcc_siting": "KCC transmission siting permit",
    "spp_interconnection": "SPP generator interconnection",
-   "spp_service_agreement": "SPP service agreement"
+   "spp_service_agreement": "SPP service agreement",
+   "faa_determination": "FAA obstruction studies (wind turbines)"
   },
   "precision": {
-   "site": "Mapped facility (OpenStreetMap)",
+   "site": "Mapped facility (OpenStreetMap or the turbine database)",
    "substation": "Point of interconnection substation (OpenStreetMap)",
    "line_endpoint": "One end of the line named as the point of interconnection",
    "permit_area": "Centre of the permit area (county GIS or the notice's legal description)",
@@ -47,7 +49,9 @@
   },
   "attribution": [
    "Substation and plant points (c) OpenStreetMap contributors, ODbL 1.0",
-   "County points: U.S. Census Bureau 2024 Gazetteer",
+   "County and town points: U.S. Census Bureau 2024 Gazetteer",
+   "Wind projects and FAA study numbers: U.S. Wind Turbine Database (USGS, public domain)",
+   "County permit areas: Ford County GIS",
    "Interconnection queue: Southwest Power Pool GI active queue export"
   ]
  },
@@ -485,7 +489,7 @@
     "in_service": null,
     "source_status": null,
     "location_precision": "site",
-    "location_label": "Mapped facility (OpenStreetMap)",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
     "location_basis": "Iron Star Wind Project (OSM power=plant)",
     "evidence": "documented",
     "as_of": "2026-12-21",
@@ -766,7 +770,7 @@
     "in_service": null,
     "source_status": null,
     "location_precision": "site",
-    "location_label": "Mapped facility (OpenStreetMap)",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
     "location_basis": "Ironwood Wind (OSM power=plant)",
     "evidence": "documented",
     "as_of": "2026-12-21",
@@ -1493,6 +1497,4019 @@
      }
     ],
     "notes": "",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-alexander-2015",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.53414,
+     38.43125
+    ]
+   },
+   "properties": {
+    "id": "faa-alexander-2015",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Alexander: 21 turbines, 20 FAA aeronautical studies (2013)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Rush"
+    ],
+    "capacity_mw": 48.3,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2015; tallest tip 134.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-bloom-2017",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.9555,
+     37.48989
+    ]
+   },
+   "properties": {
+    "id": "faa-bloom-2017",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Bloom: 54 turbines, 54 FAA aeronautical studies (2015–2017)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Clark",
+     "Ford"
+    ],
+    "capacity_mw": 178.2,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2017; tallest tip 150.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-bti-wind-2010",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.26979,
+     37.6069
+    ]
+   },
+   "properties": {
+    "id": "faa-bti-wind-2010",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "BTI Wind: 1 turbines, 1 FAA aeronautical studies (2009)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Kiowa"
+    ],
+    "capacity_mw": 0.07,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2010; tallest tip unknown m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-buckeye-2015",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.45017,
+     38.99666
+    ]
+   },
+   "properties": {
+    "id": "faa-buckeye-2015",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Buckeye: 112 turbines, 112 FAA aeronautical studies (2015)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ellis"
+    ],
+    "capacity_mw": 200.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2015; tallest tip 130.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-buffalo-dunes-2013",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -101.08984,
+     37.63753
+    ]
+   },
+   "properties": {
+    "id": "faa-buffalo-dunes-2013",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Buffalo Dunes: 135 turbines, 135 FAA aeronautical studies (2012)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Grant",
+     "Haskell"
+    ],
+    "capacity_mw": 249.75,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2013; tallest tip 123.4 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-caney-river-2011",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -96.4341,
+     37.42759
+    ]
+   },
+   "properties": {
+    "id": "faa-caney-river-2011",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Caney River: 111 turbines, 111 FAA aeronautical studies (2012)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Elk"
+    ],
+    "capacity_mw": 199.8,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2011; tallest tip 125.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-cedar-bluff-2015",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.73485,
+     38.67129
+    ]
+   },
+   "properties": {
+    "id": "faa-cedar-bluff-2015",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Cedar Bluff: 111 turbines, 111 FAA aeronautical studies (2023)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ness",
+     "Trego"
+    ],
+    "capacity_mw": 198.7,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2015; tallest tip 130.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-central-plains-2009",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -101.15984,
+     38.51856
+    ]
+   },
+   "properties": {
+    "id": "faa-central-plains-2009",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Central Plains: 33 turbines, 33 FAA aeronautical studies (2007)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Wichita"
+    ],
+    "capacity_mw": 99.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2009; tallest tip 125.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-cimarron-bend-i-2016",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.88585,
+     37.37058
+    ]
+   },
+   "properties": {
+    "id": "faa-cimarron-bend-i-2016",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Cimarron Bend I: 99 turbines, 99 FAA aeronautical studies (2015–2018)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Clark"
+    ],
+    "capacity_mw": 200.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2016; tallest tip 135.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-cimarron-bend-ii-2017",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.00813,
+     37.36547
+    ]
+   },
+   "properties": {
+    "id": "faa-cimarron-bend-ii-2017",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Cimarron Bend II: 101 turbines, 101 FAA aeronautical studies (2015–2018)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Clark"
+    ],
+    "capacity_mw": 200.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2017; tallest tip 135.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-cimarron-bend-iii-2020",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.99978,
+     37.41729
+    ]
+   },
+   "properties": {
+    "id": "faa-cimarron-bend-iii-2020",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Cimarron Bend III: 74 turbines, 74 FAA aeronautical studies (2018)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Clark"
+    ],
+    "capacity_mw": 198.84,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2020; tallest tip 152.4 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-cimarron-i-2012",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.27394,
+     37.87257
+    ]
+   },
+   "properties": {
+    "id": "faa-cimarron-i-2012",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Cimarron I: 72 turbines, 72 FAA aeronautical studies (2020)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Gray"
+    ],
+    "capacity_mw": 165.6,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2012; tallest tip 134.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-cimarron-ii-2012",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.38251,
+     37.89855
+    ]
+   },
+   "properties": {
+    "id": "faa-cimarron-ii-2012",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Cimarron II: 57 turbines, 57 FAA aeronautical studies (2025)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Gray"
+    ],
+    "capacity_mw": 131.1,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2012; tallest tip 134.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-cloud-county-community-college-2010",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.66404,
+     39.54859
+    ]
+   },
+   "properties": {
+    "id": "faa-cloud-county-community-college-2010",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Cloud County Community College: 2 turbines, 2 FAA aeronautical studies (2019–2023)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Cloud"
+    ],
+    "capacity_mw": 0.2,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2010; tallest tip unknown m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-cloud-power-2010",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.66431,
+     39.54911
+    ]
+   },
+   "properties": {
+    "id": "faa-cloud-power-2010",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Cloud Power: 1 turbines, 1 FAA aeronautical studies (2013)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Cloud"
+    ],
+    "capacity_mw": 0.35,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2010; tallest tip unknown m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-diamond-vista-2018",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.21674,
+     38.5748
+    ]
+   },
+   "properties": {
+    "id": "faa-diamond-vista-2018",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Diamond Vista: 95 turbines, 95 FAA aeronautical studies (2017)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Marion"
+    ],
+    "capacity_mw": 299.25,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2018; tallest tip 150.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-east-fork-2020",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.91478,
+     39.33131
+    ]
+   },
+   "properties": {
+    "id": "faa-east-fork-2020",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "East Fork: 72 turbines, 72 FAA aeronautical studies (2019)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Thomas"
+    ],
+    "capacity_mw": 195.84,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2020; tallest tip 148.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-elk-river-2005",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -96.55169,
+     37.57968
+    ]
+   },
+   "properties": {
+    "id": "faa-elk-river-2005",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Elk River: 100 turbines, 100 FAA aeronautical studies (2006)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Butler"
+    ],
+    "capacity_mw": 150.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2005; tallest tip 118.6 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-ensign-2012",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.28023,
+     37.61258
+    ]
+   },
+   "properties": {
+    "id": "faa-ensign-2012",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Ensign: 43 turbines, 43 FAA aeronautical studies (2020)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Gray"
+    ],
+    "capacity_mw": 98.9,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2012; tallest tip 134.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-flat-ridge-2-2012",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.25267,
+     37.37116
+    ]
+   },
+   "properties": {
+    "id": "faa-flat-ridge-2-2012",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Flat Ridge 2: 261 turbines, 260 FAA aeronautical studies (2011–2012)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Barber",
+     "Harper",
+     "Kingman"
+    ],
+    "capacity_mw": 470.4,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2012; tallest tip 130.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-flat-ridge-2-expansion-2012",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.23042,
+     37.35393
+    ]
+   },
+   "properties": {
+    "id": "faa-flat-ridge-2-expansion-2012",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Flat Ridge 2 Expansion: 32 turbines, 32 FAA aeronautical studies (2011–2012)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Barber",
+     "Harper"
+    ],
+    "capacity_mw": 470.4,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2012; tallest tip 123.4 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-flat-ridge-3-2021",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.39717,
+     37.45252
+    ]
+   },
+   "properties": {
+    "id": "faa-flat-ridge-3-2021",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Flat Ridge 3: 62 turbines, 62 FAA aeronautical studies (2019–2020)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Kingman"
+    ],
+    "capacity_mw": 128.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2021; tallest tip 152.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-flat-ridge-4-2025",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.05795,
+     37.37035
+    ]
+   },
+   "properties": {
+    "id": "faa-flat-ridge-4-2025",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Flat Ridge 4: 30 turbines, 30 FAA aeronautical studies (2022–2025)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Harper",
+     "Kingman"
+    ],
+    "capacity_mw": 135.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2025; tallest tip 180.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-flat-ridge-5-2025",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.02363,
+     37.39333
+    ]
+   },
+   "properties": {
+    "id": "faa-flat-ridge-5-2025",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Flat Ridge 5: 34 turbines, 34 FAA aeronautical studies (2022–2025)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Harper",
+     "Kingman"
+    ],
+    "capacity_mw": 153.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2025; tallest tip 180.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-flat-ridge-wind-farm-2009",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.48129,
+     37.37297
+    ]
+   },
+   "properties": {
+    "id": "faa-flat-ridge-wind-farm-2009",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Flat Ridge Wind Farm: 40 turbines, 40 FAA aeronautical studies (2011–2017)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Barber"
+    ],
+    "capacity_mw": 100.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2009; tallest tip 135.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-fort-hays-state-university-2013",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.40448,
+     38.87534
+    ]
+   },
+   "properties": {
+    "id": "faa-fort-hays-state-university-2013",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Fort Hays State University: 2 turbines, 2 FAA aeronautical studies (2012)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ellis"
+    ],
+    "capacity_mw": 4.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2013; tallest tip 130.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-gray-county-wind-farm-montezuma-2001",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.38286,
+     37.61025
+    ]
+   },
+   "properties": {
+    "id": "faa-gray-county-wind-farm-montezuma-2001",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Gray County Wind Farm Montezuma: 170 turbines, 170 FAA aeronautical studies (2001–2002)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Gray"
+    ],
+    "capacity_mw": 112.2,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2001; tallest tip 88.4 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-greensburg-2010",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.3439,
+     37.54989
+    ]
+   },
+   "properties": {
+    "id": "faa-greensburg-2010",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Greensburg: 10 turbines, 10 FAA aeronautical studies (2009)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Kiowa"
+    ],
+    "capacity_mw": 12.5,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2010; tallest tip 103.9 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-high-banks-wind-project-2023",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.46277,
+     39.82939
+    ]
+   },
+   "properties": {
+    "id": "faa-high-banks-wind-project-2023",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "High Banks Wind Project: 233 turbines, 232 FAA aeronautical studies (2022)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Republic",
+     "Washington"
+    ],
+    "capacity_mw": 643.44,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2023; tallest tip 177.4 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-irish-creek-wind-2021",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -96.49363,
+     39.67648
+    ]
+   },
+   "properties": {
+    "id": "faa-irish-creek-wind-2021",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Irish Creek Wind: 108 turbines, 108 FAA aeronautical studies (2020)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Marshall"
+    ],
+    "capacity_mw": 301.66,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2021; tallest tip 152.4 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-iron-star-2021",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.01436,
+     37.65262
+    ]
+   },
+   "properties": {
+    "id": "faa-iron-star-2021",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Iron Star: 62 turbines, 62 FAA aeronautical studies (2020)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [
+     {
+      "project": "I",
+      "basis": "Same project name in the U.S. Wind Turbine Database"
+     }
+    ],
+    "counties": [
+     "Ford"
+    ],
+    "capacity_mw": 115.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2021; tallest tip 182.6 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-ironwood-i-2012",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.76228,
+     37.81427
+    ]
+   },
+   "properties": {
+    "id": "faa-ironwood-i-2012",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Ironwood I: 73 turbines, 73 FAA aeronautical studies (2025)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [
+     {
+      "project": "N",
+      "basis": "Same name; the GCW finding concerns a laydown yard, and the database shows 2025 FAA studies for this project"
+     }
+    ],
+    "counties": [
+     "Ford"
+    ],
+    "capacity_mw": 167.9,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2012; tallest tip 130.5 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-jayhawk-2021",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.00499,
+     37.69945
+    ]
+   },
+   "properties": {
+    "id": "faa-jayhawk-2021",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Jayhawk: 70 turbines, 70 FAA aeronautical studies (2020)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Bourbon",
+     "Crawford"
+    ],
+    "capacity_mw": 197.4,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2021; tallest tip 177.4 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-kingman-wind-energy-center-2016",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.27077,
+     37.55617
+    ]
+   },
+   "properties": {
+    "id": "faa-kingman-wind-energy-center-2016",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Kingman Wind Energy Center: 120 turbines, 120 FAA aeronautical studies (2024)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Kingman"
+    ],
+    "capacity_mw": 206.55,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2016; tallest tip 131.4 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-marshall-wind-energy-2016",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -96.37153,
+     39.85018
+    ]
+   },
+   "properties": {
+    "id": "faa-marshall-wind-energy-2016",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Marshall Wind Energy: 36 turbines, 36 FAA aeronautical studies (2015)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Marshall"
+    ],
+    "capacity_mw": 72.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2016; tallest tip 150.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-meridian-way-2008",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.5487,
+     39.41774
+    ]
+   },
+   "properties": {
+    "id": "faa-meridian-way-2008",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Meridian Way: 35 turbines, 34 FAA aeronautical studies (2007)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Cloud"
+    ],
+    "capacity_mw": 105.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2008; tallest tip 125.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-meridian-way-ii-2008",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.74421,
+     39.42364
+    ]
+   },
+   "properties": {
+    "id": "faa-meridian-way-ii-2008",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Meridian Way II: 32 turbines, 32 FAA aeronautical studies (2007)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Cloud"
+    ],
+    "capacity_mw": 96.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2008; tallest tip 125.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-neosho-ridge-2021",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.38545,
+     37.49973
+    ]
+   },
+   "properties": {
+    "id": "faa-neosho-ridge-2021",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Neosho Ridge: 138 turbines, 138 FAA aeronautical studies (2019)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Neosho"
+    ],
+    "capacity_mw": 301.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2021; tallest tip 182.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-ninnescah-2016",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.60998,
+     37.58754
+    ]
+   },
+   "properties": {
+    "id": "faa-ninnescah-2016",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Ninnescah: 121 turbines, 121 FAA aeronautical studies (2015–2024)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Pratt"
+    ],
+    "capacity_mw": 208.27,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2016; tallest tip 131.4 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-post-rock-2012",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.33308,
+     38.84524
+    ]
+   },
+   "properties": {
+    "id": "faa-post-rock-2012",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Post Rock: 134 turbines, 134 FAA aeronautical studies (2011)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ellsworth",
+     "Lincoln"
+    ],
+    "capacity_mw": 201.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2012; tallest tip 121.3 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-prairie-queen-2019",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.24389,
+     37.97857
+    ]
+   },
+   "properties": {
+    "id": "faa-prairie-queen-2019",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Prairie Queen: 59 turbines, 59 FAA aeronautical studies (2017–2018)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Allen"
+    ],
+    "capacity_mw": 199.28,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2019; tallest tip 180.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-pratt-wind-energy-center-2018",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.86955,
+     37.56067
+    ]
+   },
+   "properties": {
+    "id": "faa-pratt-wind-energy-center-2018",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Pratt Wind Energy Center: 106 turbines, 106 FAA aeronautical studies (2017–2018)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Pratt"
+    ],
+    "capacity_mw": 243.8,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2018; tallest tip 138.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-reading-wind-facility-2020",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -96.00967,
+     38.48921
+    ]
+   },
+   "properties": {
+    "id": "faa-reading-wind-facility-2020",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Reading Wind Facility: 62 turbines, 62 FAA aeronautical studies (2018–2019)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Lyon",
+     "Osage"
+    ],
+    "capacity_mw": 200.13,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2020; tallest tip 167.6 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-shooting-star-2012",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.45061,
+     37.51496
+    ]
+   },
+   "properties": {
+    "id": "faa-shooting-star-2012",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Shooting Star: 65 turbines, 65 FAA aeronautical studies (2012–2022)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Kiowa"
+    ],
+    "capacity_mw": 104.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2012; tallest tip 121.3 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-slate-creek-2015",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.29491,
+     37.12307
+    ]
+   },
+   "properties": {
+    "id": "faa-slate-creek-2015",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Slate Creek: 75 turbines, 75 FAA aeronautical studies (2014)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Sumner"
+    ],
+    "capacity_mw": 150.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2015; tallest tip 135.0 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-smoky-hills-2008",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.11472,
+     38.88532
+    ]
+   },
+   "properties": {
+    "id": "faa-smoky-hills-2008",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Smoky Hills: 56 turbines, 56 FAA aeronautical studies (2019)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Lincoln"
+    ],
+    "capacity_mw": 112.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2008; tallest tip 130.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-smoky-hills-ii-2008",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -98.2434,
+     38.88661
+    ]
+   },
+   "properties": {
+    "id": "faa-smoky-hills-ii-2008",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Smoky Hills II: 99 turbines, 99 FAA aeronautical studies (2019)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ellsworth",
+     "Lincoln"
+    ],
+    "capacity_mw": 148.5,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2008; tallest tip 125.6 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-soldier-creek-wind-energy-center-2020",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -96.01095,
+     39.65697
+    ]
+   },
+   "properties": {
+    "id": "faa-soldier-creek-wind-energy-center-2020",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Soldier Creek Wind Energy Center: 120 turbines, 120 FAA aeronautical studies (2019)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Nemaha"
+    ],
+    "capacity_mw": 300.96,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2020; tallest tip 148.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-solomon-forks-2019",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -101.11006,
+     39.30939
+    ]
+   },
+   "properties": {
+    "id": "faa-solomon-forks-2019",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Solomon Forks: 105 turbines, 104 FAA aeronautical studies (2017–2019)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Thomas"
+    ],
+    "capacity_mw": 275.63,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2019; tallest tip 145.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-spearville-2006",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.75979,
+     37.87442
+    ]
+   },
+   "properties": {
+    "id": "faa-spearville-2006",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Spearville: 67 turbines, 67 FAA aeronautical studies (2006–2008)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ford"
+    ],
+    "capacity_mw": 100.5,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2006; tallest tip 118.6 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-spearville-3-2012",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.84624,
+     37.84068
+    ]
+   },
+   "properties": {
+    "id": "faa-spearville-3-2012",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Spearville 3: 63 turbines, 63 FAA aeronautical studies (2011–2012)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ford"
+    ],
+    "capacity_mw": 100.8,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2012; tallest tip 121.3 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-spearville-ii-2010",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.71118,
+     37.8723
+    ]
+   },
+   "properties": {
+    "id": "faa-spearville-ii-2010",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Spearville II: 32 turbines, 32 FAA aeronautical studies (2007–2009)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ford"
+    ],
+    "capacity_mw": 48.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2010; tallest tip 118.6 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-sunflower-wind-ks-2023",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.05586,
+     38.23929
+    ]
+   },
+   "properties": {
+    "id": "faa-sunflower-wind-ks-2023",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Sunflower Wind (KS): 76 turbines, 76 FAA aeronautical studies (2019–2022)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Marion"
+    ],
+    "capacity_mw": 200.03,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2023; tallest tip 153.6 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-waverly-2015",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.59237,
+     38.35128
+    ]
+   },
+   "properties": {
+    "id": "faa-waverly-2015",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Waverly: 95 turbines, 95 FAA aeronautical studies (2014)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Coffey"
+    ],
+    "capacity_mw": 199.0,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2015; tallest tip 136.9 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-western-plains-2017",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.64593,
+     37.86482
+    ]
+   },
+   "properties": {
+    "id": "faa-western-plains-2017",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Western Plains: 122 turbines, 122 FAA aeronautical studies (2016)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ford"
+    ],
+    "capacity_mw": 280.6,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2017; tallest tip 134.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-western-plains-smokey-hills-energy-2021",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -100.73264,
+     39.12167
+    ]
+   },
+   "properties": {
+    "id": "faa-western-plains-smokey-hills-energy-2021",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Western Plains/Smokey Hills Energy: 1 turbines, 1 FAA aeronautical studies (2020)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Gove"
+    ],
+    "capacity_mw": 2.72,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2021; tallest tip 138.1 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "faa-wild-plains-wind-2025",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.25671,
+     37.27807
+    ]
+   },
+   "properties": {
+    "id": "faa-wild-plains-wind-2025",
+    "layer": "permit",
+    "type": "faa_determination",
+    "type_label": "FAA obstruction studies (wind turbines)",
+    "authority": "Federal Aviation Administration",
+    "docket": null,
+    "title": "Wild Plains Wind: 109 turbines, 109 FAA aeronautical studies (2021–2023)",
+    "status": "in_service",
+    "status_label": "In service",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Sumner"
+    ],
+    "capacity_mw": 307.24,
+    "technology": "Wind",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": null,
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Mean position of the project's turbines (USWTDB)",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "U.S. Wind Turbine Database",
+      "url": "https://energy.usgs.gov/uswtdb/"
+     },
+     {
+      "label": "FAA obstruction evaluations (search by ASN)",
+      "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"
+     }
+    ],
+    "notes": "Year online 2025; tallest tip 177.4 m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.",
     "county_gis": null
    }
   },

@@ -34,12 +34,16 @@ TYPES = {
     "county_land_use": "County land-use permit", "county_agreement": "County agreement",
     "road_vacation": "Road vacation", "kcc_siting": "KCC transmission siting permit",
     "spp_interconnection": "SPP generator interconnection", "spp_service_agreement": "SPP service agreement",
+    "faa_determination": "FAA obstruction studies (wind turbines)",
 }
+# A built wind project whose name matches a GCW project is a lead, not a link.
+WIND_CANDIDATES = {"Iron Star": ("I", "Same project name in the U.S. Wind Turbine Database"),
+                   "Ironwood I": ("N", "Same name; the GCW finding concerns a laydown yard, and the database shows 2025 FAA studies for this project")}
 # Layer "permit" = a decision or signed agreement; "request" = still in study or awaiting signature.
 REQUEST_STATUSES = {"study", "pending", "filed", "under_review", "unknown"}
 EVIDENCE = {"documented", "calculation", "inference", "proposed", "unresolved"}
 PRECISION = {
-    "site": "Mapped facility (OpenStreetMap)",
+    "site": "Mapped facility (OpenStreetMap or the turbine database)",
     "substation": "Point of interconnection substation (OpenStreetMap)",
     "line_endpoint": "One end of the line named as the point of interconnection",
     "permit_area": "Centre of the permit area (county GIS or the notice's legal description)",
@@ -247,6 +251,26 @@ def build():
                      "sources": [{"label": "Ford County zoning map, case " + case, "url": ford_meta["map"]}],
                      "ford_gis": {k: fp[k] for k in ("zoning_board_date", "zoning_board_result", "bocc_date", "bocc_result")},
                      "notes": fp["notes"], "_where": (lat, lon, "permit_area", "Ford County GIS, case " + fp["case"])})
+    wind_lines = (SRC / "uswtdb-ks-projects.csv").read_text(encoding="utf-8").splitlines()
+    wind_date = re.search(r"fetched (\d{4}-\d{2}-\d{2})", wind_lines[0]).group(1)
+    for w in read_csv(SRC / "uswtdb-ks-projects.csv"):
+        if w["project"].startswith("unknown") or not int(w["asn_count"]):
+            continue
+        name = w["project"][:-1] if w["project"].endswith(")") and "(" not in w["project"] else w["project"]
+        span = w["asn_first_year"] if w["asn_first_year"] == w["asn_last_year"] else f'{w["asn_first_year"]}–{w["asn_last_year"]}'
+        cand = WIND_CANDIDATES.get(w["project"])
+        pins.append({
+            "id": "faa-" + re.sub(r"[^a-z0-9]+", "-", (w["project"] + " " + w["year"]).lower()).strip("-"),
+            "type": "faa_determination", "segment": "SITE", "authority": "Federal Aviation Administration",
+            "title": f'{name}: {w["turbines"]} turbines, {w["asn_count"]} FAA aeronautical studies ({span})',
+            "status": "in_service", "status_date": None, "counties": w["counties"].split("; "),
+            "capacity_mw": float(w["capacity_mw"]) if w["capacity_mw"] else None, "technology": "Wind",
+            "candidate_projects": [{"project": cand[0], "basis": cand[1]}] if cand else [],
+            "evidence": "documented", "as_of": wind_date,
+            "sources": [{"label": "U.S. Wind Turbine Database", "url": "https://energy.usgs.gov/uswtdb/"},
+                        {"label": "FAA obstruction evaluations (search by ASN)", "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"}],
+            "notes": f'Year online {w["year"] or "unknown"}; tallest tip {w["max_tip_m"] or "unknown"} m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.',
+            "_where": (float(w["lat"]), float(w["lon"]), "site", "Mean position of the project's turbines (USWTDB)")})
     spp, unlocated, spp_date = spp_rows(site_table, counties)
     pins += spp
 
@@ -297,14 +321,16 @@ def build():
                       "properties": props})
     feats.sort(key=lambda f: (f["properties"]["project_id"] is None, f["properties"]["project_id"] or "", f["id"]))
     meta = {
-        "schema": "gcw-permit-map-v1", "as_of": records["reviewed"], "spp_queue_as_of": spp_date,
+        "schema": "gcw-permit-map-v1", "as_of": records["reviewed"], "spp_queue_as_of": spp_date, "wind_as_of": wind_date,
         "counts": {"pins": len(feats), "permit": sum(f["properties"]["layer"] == "permit" for f in feats),
                    "request": sum(f["properties"]["layer"] == "request" for f in feats),
                    "unlocated_spp": len(unlocated)},
         "unlocated_spp": unlocated,
         "statuses": STATUS, "types": TYPES, "precision": PRECISION,
         "attribution": ["Substation and plant points (c) OpenStreetMap contributors, ODbL 1.0",
-                        "County points: U.S. Census Bureau 2024 Gazetteer",
+                        "County and town points: U.S. Census Bureau 2024 Gazetteer",
+                        "Wind projects and FAA study numbers: U.S. Wind Turbine Database (USGS, public domain)",
+                        "County permit areas: Ford County GIS",
                         "Interconnection queue: Southwest Power Pool GI active queue export"],
     }
     geo = {"type": "FeatureCollection", "metadata": meta, "features": feats}

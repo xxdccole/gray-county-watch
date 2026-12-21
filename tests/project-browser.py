@@ -69,6 +69,15 @@ with sync_playwright() as playwright:
     assert page.evaluate("navigator.clipboard.readText()") == URL + "#finney"
     page.locator("a[data-view=compare]").click()
     page.wait_for_selector("#compare:visible")
+    page.goto(URL + "#builder")
+    page.wait_for_selector("#choices .choice")
+    page.locator("#catalog").evaluate("d => d.open = true")
+    assert page.locator("#choices .wait", has_text="Already requested").count() >= 13
+    before = page.locator("#choices .choice").count()
+    page.check("#menu-open")
+    after = page.locator("#choices .choice").count()
+    assert 0 < after <= before - 13
+    page.uncheck("#menu-open")
     page.goto(URL + "#compare/ZZ9")
     page.wait_for_selector("#compare:visible")
     assert "ZZ9" in page.locator("#unlisted").inner_text()

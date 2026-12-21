@@ -144,3 +144,17 @@ def test_non_records_paths_need_no_request_scope():
         reviews.verify(d)
     issue["path"] = "technical"
     reviews.verify(d)
+
+
+def test_claim_rules():
+    d = dataset()
+    rec = d["records"][0]
+    good = {"id": "c1", "records": [rec["id"]], "office": rec["custodian"], "label": "A Gray County resident",
+            "claimed": "2026-12-10", "expires": "2026-12-24", "status": "claimed"}
+    d["claims"] = [dict(good)]
+    reviews.verify(d)
+    for change in ({"expires": "2026-12-30"}, {"office": "nowhere"}, {"status": "sent"}, {"label": " "},
+                   {"records": ["NOPE"]}):
+        d["claims"] = [dict(good, **change)]
+        with pytest.raises(ValueError):
+            reviews.verify(d)
