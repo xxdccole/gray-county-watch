@@ -7,15 +7,16 @@
 | File | What it is |
 |---|---|
 | `permits.geojson` | One point per permit, decision, signed agreement or interconnection request. `metadata` holds counts, status and type labels, precision labels and attribution. |
+| `routes.geojson` | Lines and areas for analysis segments (not pins): traced gen-tie and KCC routes, the KCC 660 ft allowance, CUP land and Ford County permit areas. Each feature states its `kind`, `segment_id`, `accuracy` and `source`. Optional layer, off by default. |
 | `segments.json` | Analysis segments: each GCW project split into SITE, COL, TIE, POI, ROAD, WATER, MONEY. Each segment lists its worksheet codes, its GCW findings and its pins. |
 | `sections.json` | The review framework's sections (S01–S20) and question codes, read from `projects/worksheet.js`. |
-| `sources/` | Inputs. Edit these, then run `python -B scripts/permit_map.py`. Never hand-edit the three outputs. |
+| `sources/` | Inputs. Edit these, then run `python -B scripts/permit_map.py`. `ford-county-cup.geojson` is refreshed by `python -B scripts/fetch_ford_gis.py` (network). Never hand-edit the outputs. |
 
 `scripts/update_site.py` rebuilds them; `tests/test_permit_map.py` fails if an output is stale or a row breaks a rule.
 
 ## Identifiers (stable; safe for links)
 
-- Pin: `properties.id`, e.g. `T-county`, `kcc-24-GBEE-790-STG`, `spp-GEN-2023-015`. Link form: `#pin/<id>`.
+- Pin: `properties.id`, e.g. `ford-ZC2025-05`, `T-county`, `kcc-24-GBEE-790-STG`, `spp-GEN-2023-015`. Link form: `#pin/<id>`.
 - Segment: `<project>.<segment>`, e.g. `T.TIE`. Pins without a GCW project carry the bare segment (`POI`). A line split into parts adds a part number: `X.TIE.1` (Meade–Dodge City), `X.TIE.2` (Bucklin–Dodge City), `X.TIE.3` (HVDC main line).
 - Section: `S01`–`S20`; question codes such as `C13`, `E01`, `A02` (same codes as GCW findings, e.g. finding `T-C02`).
 - Finding links: `../projects/#<finding id>`.
@@ -24,7 +25,7 @@
 
 - Popup header: `title`, `status_label`, `status_date`, `authority`, `docket`.
 - Project line: `project_name` and `segment_id`, or "No GCW project linked". Show `candidate_projects[].basis` as an unverified lead, never as a link.
-- Location line: `location_label` and `location_basis`. **County pins (`location_precision: "county"`) must look different** (hollow marker or dashed ring) and say "county, exact site not mapped". `line_endpoint` pins mark one end of a line, not the generator.
+- Location line: `location_label` and `location_basis`. **County and town pins (`location_precision: "county"` or `"town"`) must look different** (hollow marker or dashed ring) and say "county, exact site not mapped". `line_endpoint` pins mark one end of a line, not the generator.
 - Evidence line: `evidence` and `as_of`.
 - `sources[]` as links; `notes` as plain text. Text is data: render with `textContent`, never `innerHTML`.
 
@@ -45,6 +46,6 @@
 
 ## What is not in the data yet
 
-- Gen-tie routes. Kansas siting permits (K.S.A. 66-1,177 and 66-1,178) apply only to an electric public utility's lines of 230 kV or more and at least 5 miles. A merchant generator's tie line is usually permitted through the county permit and private easements, so its route sits in county exhibits, not a KCC docket.
+- Gen-tie routes outside Thresher. Kansas siting permits (K.S.A. 66-1,177 and 66-1,178) apply only to an electric public utility's lines of 230 kV or more and at least 5 miles. A merchant generator's tie line is usually permitted through the county permit and private easements, so its route sits in county exhibits, not a KCC docket. Thresher's four gen-tie legs (about 27 miles, Gray County to the Meade line) are traced from the applicant's June 2026 maps; accuracy is stated per feature.
 - EIA-860M planned generators: eia.gov refused automated downloads from both the cloud workspace and vm-chris on 2026-12-20. Add by hand download.
 - `metadata.unlocated_spp`: queue rows whose substation could not be matched; they are listed, not mapped.

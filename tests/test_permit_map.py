@@ -53,3 +53,19 @@ def test_rejects_bad_curated_rows(monkeypatch):
         with pytest.raises(ValueError):
             permit_map.build()
         monkeypatch.setattr(Path, "read_text", real)
+
+
+def test_county_context_is_not_a_substation():
+    sites, counties = permit_map.sites()
+    where = permit_map.locate("Chanute NW Neosho Cnty By Tioga Sub", "Chanute", sites, counties)
+    assert where is None or where[2] != "substation" or "Neosho" not in where[3]
+    assert permit_map.locate("Clark County 345kV", "Clark", sites, counties)[2] == "substation"
+
+
+def test_routes_name_their_segment_kind_and_accuracy():
+    routes = json.loads((permit_map.DIR / "routes.geojson").read_text(encoding="utf-8"))
+    kinds = routes["metadata"]["kinds"]
+    for r in routes["features"]:
+        p = r["properties"]
+        assert p["kind"] in kinds and p["accuracy"] and p["source"] and p["segment_id"]
+    assert any(r["properties"]["segment_id"] == "T.TIE" and r["properties"]["kind"] == "route" for r in routes["features"])

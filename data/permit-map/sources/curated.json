@@ -1,6 +1,6 @@
 {
  "note": "Hand-entered permit pins. Each pin names its source, its status as of the date given and the GCW findings it relies on. County decisions repeat what the linked C02 finding documents; the finding governs if they differ.",
- "as_of": "2026-12-20",
+ "as_of": "2026-12-21",
  "permits": [
   {
    "id": "T-county",
@@ -19,7 +19,8 @@
     "T-C14"
    ],
    "evidence": "documented",
-   "notes": "No commission action was attached to the Dec 15 calendar at review."
+   "notes": "No commission action was attached to the Dec 15 calendar at review.",
+   "area": "T.SITE"
   },
   {
    "id": "H-agreements",
@@ -208,7 +209,8 @@
    "findings": [
     "M-C02"
    ],
-   "evidence": "documented"
+   "evidence": "documented",
+   "ford_case": "ZC2025-04"
   },
   {
    "id": "O-county",
@@ -224,7 +226,8 @@
    "findings": [
     "O-C02"
    ],
-   "evidence": "documented"
+   "evidence": "documented",
+   "ford_case": "ZC2026-02"
   },
   {
    "id": "F-county",
@@ -242,7 +245,8 @@
     "F-C02"
    ],
    "evidence": "documented",
-   "notes": "Conditioned on a road agreement, approved Feb 17, 2026."
+   "notes": "Conditioned on a road agreement, approved Feb 17, 2026. Ford County GIS case ZC2025-09 \"Data Center\" carries the same Dec 15, 2025 commission date; the case-to-resolution link is by date and use.",
+   "ford_case": "ZC2025-09"
   },
   {
    "id": "R-county",
@@ -455,7 +459,7 @@
    "counties": [
     "Reno"
    ],
-   "site": "reno",
+   "site": "reno county",
    "voltage_kv": 345,
    "evidence": "documented",
    "sources": [

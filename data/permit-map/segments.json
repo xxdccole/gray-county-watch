@@ -33,7 +33,8 @@
    ],
    "pins": [
     "T-county"
-   ]
+   ],
+   "routes": 68
   },
   {
    "id": "T.COL",
@@ -52,7 +53,8 @@
    "findings": [
     "T-U02"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 4
   },
   {
    "id": "T.TIE",
@@ -69,7 +71,8 @@
     "A02"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 60
   },
   {
    "id": "T.POI",
@@ -85,7 +88,8 @@
    "findings": [
     "T-C08"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "T.ROAD",
@@ -103,7 +107,8 @@
    "findings": [
     "T-C07"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "T.WATER",
@@ -120,7 +125,8 @@
     "T-C08",
     "T-W01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "T.MONEY",
@@ -140,7 +146,8 @@
     "T-C14",
     "T-C15"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "P.SITE",
@@ -164,7 +171,8 @@
     "P-C06",
     "P-C10"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "P.COL",
@@ -184,7 +192,8 @@
     "P-E01",
     "P-U02"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "P.TIE",
@@ -203,7 +212,8 @@
    "findings": [
     "P-E01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "P.POI",
@@ -219,7 +229,8 @@
    "findings": [
     "P-E01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "P.ROAD",
@@ -237,7 +248,8 @@
    "findings": [
     "P-T03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "P.WATER",
@@ -251,7 +263,8 @@
     "C08"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "P.MONEY",
@@ -271,7 +284,8 @@
     "P-C14",
     "P-C15"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "H.SITE",
@@ -297,7 +311,8 @@
    ],
    "pins": [
     "H-agreements"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "H.COL",
@@ -314,7 +329,8 @@
     "A03"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "H.TIE",
@@ -331,7 +347,8 @@
     "A02"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "H.POI",
@@ -348,7 +365,8 @@
     "H-C08",
     "H-G01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "H.ROAD",
@@ -369,7 +387,8 @@
    ],
    "pins": [
     "H-road"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "H.WATER",
@@ -386,7 +405,8 @@
     "H-C08",
     "H-W01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "H.MONEY",
@@ -406,7 +426,8 @@
     "H-C14",
     "H-C15"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "L.SITE",
@@ -433,7 +454,8 @@
    ],
    "pins": [
     "L-county"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "L.COL",
@@ -453,7 +475,8 @@
     "L-U02",
     "L-U03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "L.TIE",
@@ -473,7 +496,8 @@
     "L-A02",
     "L-E03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "L.POI",
@@ -489,7 +513,8 @@
    "findings": [
     "L-G01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "L.ROAD",
@@ -507,7 +532,8 @@
    "findings": [
     "L-T03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "L.WATER",
@@ -523,7 +549,8 @@
    "findings": [
     "L-W01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "L.MONEY",
@@ -543,7 +570,8 @@
     "L-C14",
     "L-C15"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "S.SITE",
@@ -569,7 +597,8 @@
    ],
    "pins": [
     "S-county"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "S.COL",
@@ -590,7 +619,8 @@
     "S-U02",
     "S-U03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "S.TIE",
@@ -612,7 +642,8 @@
     "S-E03",
     "S-V02"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "S.POI",
@@ -628,7 +659,8 @@
    "findings": [
     "S-E01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "S.ROAD",
@@ -646,7 +678,8 @@
    "findings": [
     "S-T03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "S.WATER",
@@ -662,7 +695,8 @@
    "findings": [
     "S-W01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "S.MONEY",
@@ -682,7 +716,8 @@
     "S-C14",
     "S-C15"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "B.SITE",
@@ -709,7 +744,8 @@
    ],
    "pins": [
     "B-county"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "B.COL",
@@ -729,7 +765,8 @@
     "B-U02",
     "B-U03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "B.TIE",
@@ -749,7 +786,8 @@
     "B-A02",
     "B-E03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "B.POI",
@@ -765,7 +803,8 @@
    "findings": [
     "B-G01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "B.ROAD",
@@ -783,7 +822,8 @@
    "findings": [
     "B-T03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "B.WATER",
@@ -799,7 +839,8 @@
    "findings": [
     "B-W01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "B.MONEY",
@@ -820,7 +861,8 @@
     "B-C15",
     "B-F02"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "G.SITE",
@@ -847,7 +889,8 @@
    ],
    "pins": [
     "G-county"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "G.COL",
@@ -867,7 +910,8 @@
     "G-U02",
     "G-U03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "G.TIE",
@@ -887,7 +931,8 @@
     "G-A02",
     "G-E03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "G.POI",
@@ -903,7 +948,8 @@
    "findings": [
     "G-C08"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "G.ROAD",
@@ -921,7 +967,8 @@
    "findings": [
     "G-T03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "G.WATER",
@@ -938,7 +985,8 @@
     "G-C08",
     "G-W01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "G.MONEY",
@@ -959,7 +1007,8 @@
     "G-C15",
     "G-F02"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "W.SITE",
@@ -985,7 +1034,8 @@
    ],
    "pins": [
     "W-county"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "W.COL",
@@ -1005,7 +1055,8 @@
     "W-U02",
     "W-U03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "W.TIE",
@@ -1024,7 +1075,8 @@
    "findings": [
     "W-A02"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "W.POI",
@@ -1038,7 +1090,8 @@
     "E01"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "W.ROAD",
@@ -1056,7 +1109,8 @@
    "findings": [
     "W-T03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "W.WATER",
@@ -1070,7 +1124,8 @@
     "C08"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "W.MONEY",
@@ -1089,7 +1144,8 @@
     "W-C13",
     "W-C15"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "I.SITE",
@@ -1114,7 +1170,8 @@
    ],
    "pins": [
     "I-county"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "I.COL",
@@ -1134,7 +1191,8 @@
     "I-E01",
     "I-U02"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "I.TIE",
@@ -1153,7 +1211,8 @@
    "findings": [
     "I-E01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "I.POI",
@@ -1170,7 +1229,8 @@
     "I-E01",
     "I-G01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "I.ROAD",
@@ -1188,7 +1248,8 @@
    "findings": [
     "I-T03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "I.WATER",
@@ -1202,7 +1263,8 @@
     "C08"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "I.MONEY",
@@ -1222,7 +1284,8 @@
     "I-C15",
     "I-F02"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "M.SITE",
@@ -1245,7 +1308,8 @@
    "findings": [],
    "pins": [
     "M-county"
-   ]
+   ],
+   "routes": 1
   },
   {
    "id": "M.COL",
@@ -1264,7 +1328,8 @@
    "findings": [
     "M-E01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "M.TIE",
@@ -1283,7 +1348,8 @@
    "findings": [
     "M-E01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "M.POI",
@@ -1299,7 +1365,8 @@
    "findings": [
     "M-E01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "M.ROAD",
@@ -1317,7 +1384,8 @@
    "findings": [
     "M-T03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "M.WATER",
@@ -1331,7 +1399,8 @@
     "C08"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "M.MONEY",
@@ -1351,7 +1420,8 @@
     "M-C15",
     "M-F02"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "O.SITE",
@@ -1376,7 +1446,8 @@
    ],
    "pins": [
     "O-county"
-   ]
+   ],
+   "routes": 1
   },
   {
    "id": "O.COL",
@@ -1393,7 +1464,8 @@
     "A03"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "O.TIE",
@@ -1410,7 +1482,8 @@
     "A02"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "O.POI",
@@ -1424,7 +1497,8 @@
     "E01"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "O.ROAD",
@@ -1442,7 +1516,8 @@
    "findings": [
     "O-T03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "O.WATER",
@@ -1456,7 +1531,8 @@
     "C08"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "O.MONEY",
@@ -1476,7 +1552,8 @@
     "O-C14",
     "O-C15"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "F.SITE",
@@ -1503,7 +1580,8 @@
    ],
    "pins": [
     "F-county"
-   ]
+   ],
+   "routes": 1
   },
   {
    "id": "F.COL",
@@ -1520,7 +1598,8 @@
     "A03"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "F.TIE",
@@ -1537,7 +1616,8 @@
     "A02"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "F.POI",
@@ -1553,7 +1633,8 @@
    "findings": [
     "F-G01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "F.ROAD",
@@ -1571,7 +1652,8 @@
    "findings": [
     "F-T03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "F.WATER",
@@ -1587,7 +1669,8 @@
    "findings": [
     "F-W01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "F.MONEY",
@@ -1606,7 +1689,8 @@
     "F-C13",
     "F-C15"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "R.SITE",
@@ -1633,7 +1717,8 @@
    ],
    "pins": [
     "R-county"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "R.COL",
@@ -1650,7 +1735,8 @@
     "A03"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "R.TIE",
@@ -1669,7 +1755,8 @@
    "findings": [
     "R-A02"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "R.POI",
@@ -1685,7 +1772,8 @@
    "findings": [
     "R-C08"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "R.ROAD",
@@ -1701,7 +1789,8 @@
     "C11"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "R.WATER",
@@ -1718,7 +1807,8 @@
     "R-C08",
     "R-W01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "R.MONEY",
@@ -1737,7 +1827,8 @@
     "R-C13",
     "R-C14"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "U.SITE",
@@ -1763,7 +1854,8 @@
    ],
    "pins": [
     "U-county"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "U.COL",
@@ -1780,7 +1872,8 @@
     "A03"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "U.TIE",
@@ -1797,7 +1890,8 @@
     "A02"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "U.POI",
@@ -1813,7 +1907,8 @@
    "findings": [
     "U-G01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "U.ROAD",
@@ -1829,7 +1924,8 @@
     "C11"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "U.WATER",
@@ -1845,7 +1941,8 @@
    "findings": [
     "U-W01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "U.MONEY",
@@ -1861,7 +1958,8 @@
     "F02"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "Y.SITE",
@@ -1888,7 +1986,8 @@
    ],
    "pins": [
     "Y-county"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "Y.COL",
@@ -1905,7 +2004,8 @@
     "A03"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "Y.TIE",
@@ -1922,7 +2022,8 @@
     "A02"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "Y.POI",
@@ -1936,7 +2037,8 @@
     "E01"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "Y.ROAD",
@@ -1952,7 +2054,8 @@
     "C11"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "Y.WATER",
@@ -1966,7 +2069,8 @@
     "C08"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "Y.MONEY",
@@ -1985,7 +2089,8 @@
     "Y-C14",
     "Y-C15"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "J.SITE",
@@ -2011,7 +2116,8 @@
    ],
    "pins": [
     "J-county"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "J.COL",
@@ -2028,7 +2134,8 @@
     "A03"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "J.TIE",
@@ -2045,7 +2152,8 @@
     "A02"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "J.POI",
@@ -2061,7 +2169,8 @@
    "findings": [
     "J-C08"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "J.ROAD",
@@ -2077,7 +2186,8 @@
     "C11"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "J.WATER",
@@ -2093,7 +2203,8 @@
    "findings": [
     "J-C08"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "J.MONEY",
@@ -2111,7 +2222,8 @@
    "findings": [
     "J-C13"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "X.SITE",
@@ -2132,7 +2244,8 @@
     "I01"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "X.COL",
@@ -2151,7 +2264,8 @@
    "findings": [
     "X-E01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "X.TIE",
@@ -2175,7 +2289,8 @@
     "kcc-13-GBEE-803-MIS",
     "kcc-24-GBEE-790-STG-bucklin",
     "kcc-24-GBEE-790-STG-meade"
-   ]
+   ],
+   "routes": 8
   },
   {
    "id": "X.POI",
@@ -2191,7 +2306,8 @@
    "findings": [
     "X-E01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "X.ROAD",
@@ -2210,7 +2326,8 @@
     "X-C07",
     "X-T03"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "X.WATER",
@@ -2224,7 +2341,8 @@
     "C08"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "X.MONEY",
@@ -2243,7 +2361,8 @@
     "X-C13",
     "X-C14"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "N.SITE",
@@ -2268,7 +2387,8 @@
    ],
    "pins": [
     "N-county"
-   ]
+   ],
+   "routes": 0
   },
   {
    "id": "N.COL",
@@ -2285,7 +2405,8 @@
     "A03"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "N.TIE",
@@ -2302,7 +2423,8 @@
     "A02"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "N.POI",
@@ -2318,7 +2440,8 @@
    "findings": [
     "N-G01"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "N.ROAD",
@@ -2334,7 +2457,8 @@
     "C11"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "N.WATER",
@@ -2348,7 +2472,8 @@
     "C08"
    ],
    "findings": [],
-   "pins": []
+   "pins": [],
+   "routes": 0
   },
   {
    "id": "N.MONEY",
@@ -2367,7 +2492,8 @@
     "N-C14",
     "N-C15"
    ],
-   "pins": []
+   "pins": [],
+   "routes": 0
   }
  ]
 }
