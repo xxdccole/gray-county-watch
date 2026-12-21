@@ -1,0 +1,50 @@
+# Kansas permit map: data contract (gcw-permit-map-v1)
+
+[R3 claude-opus-5-5 2026-12-20] Data by Claude. UI to be built separately (ChatGPT). The UI reads these files and never edits them.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `permits.geojson` | One point per permit, decision, signed agreement or interconnection request. `metadata` holds counts, status and type labels, precision labels and attribution. |
+| `segments.json` | Analysis segments: each GCW project split into SITE, COL, TIE, POI, ROAD, WATER, MONEY. Each segment lists its worksheet codes, its GCW findings and its pins. |
+| `sections.json` | The review framework's sections (S01–S20) and question codes, read from `projects/worksheet.js`. |
+| `sources/` | Inputs. Edit these, then run `python -B scripts/permit_map.py`. Never hand-edit the three outputs. |
+
+`scripts/update_site.py` rebuilds them; `tests/test_permit_map.py` fails if an output is stale or a row breaks a rule.
+
+## Identifiers (stable; safe for links)
+
+- Pin: `properties.id`, e.g. `T-county`, `kcc-24-GBEE-790-STG`, `spp-GEN-2023-015`. Link form: `#pin/<id>`.
+- Segment: `<project>.<segment>`, e.g. `T.TIE`. Pins without a GCW project carry the bare segment (`POI`). A line split into parts adds a part number: `X.TIE.1` (Meade–Dodge City), `X.TIE.2` (Bucklin–Dodge City), `X.TIE.3` (HVDC main line).
+- Section: `S01`–`S20`; question codes such as `C13`, `E01`, `A02` (same codes as GCW findings, e.g. finding `T-C02`).
+- Finding links: `../projects/#<finding id>`.
+
+## Pin properties the UI must show
+
+- Popup header: `title`, `status_label`, `status_date`, `authority`, `docket`.
+- Project line: `project_name` and `segment_id`, or "No GCW project linked". Show `candidate_projects[].basis` as an unverified lead, never as a link.
+- Location line: `location_label` and `location_basis`. **County pins (`location_precision: "county"`) must look different** (hollow marker or dashed ring) and say "county, exact site not mapped". `line_endpoint` pins mark one end of a line, not the generator.
+- Evidence line: `evidence` and `as_of`.
+- `sources[]` as links; `notes` as plain text. Text is data: render with `textContent`, never `innerHTML`.
+
+## Layers and filters
+
+- `layer`: `permit` (decision or signed agreement) on by default; `request` (study, pending, under review, not yet identified) off by default, toggle on.
+- Filters: `status`, `type`, `project_id`, `segment`, county, `technology`, capacity range, section code.
+- Many pins share a point (same substation or county). Cluster and spiderfy; never offset pins by guesswork.
+- Colors by `status` (keep the GRRR traffic-map look: simple pins, cluster counts, side list that follows the map view). Provide a list view of the same filtered pins for phone and screen-reader users.
+
+## Rules the UI must keep
+
+1. No pin is moved, merged or linked to a project by the UI.
+2. Show `metadata.as_of` and `metadata.spp_queue_as_of` on the map.
+3. Show `metadata.attribution` on the map (OpenStreetMap ODbL; Census; SPP).
+4. Base tiles: any tile service whose terms allow this use, with its attribution.
+5. No analytics, no form, no request is sent from the map.
+
+## What is not in the data yet
+
+- Gen-tie routes. Kansas siting permits (K.S.A. 66-1,177 and 66-1,178) apply only to an electric public utility's lines of 230 kV or more and at least 5 miles. A merchant generator's tie line is usually permitted through the county permit and private easements, so its route sits in county exhibits, not a KCC docket.
+- EIA-860M planned generators: eia.gov refused automated downloads from both the cloud workspace and vm-chris on 2026-12-20. Add by hand download.
+- `metadata.unlocated_spp`: queue rows whose substation could not be matched; they are listed, not mapped.

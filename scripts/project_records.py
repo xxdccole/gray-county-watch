@@ -10,7 +10,13 @@ from common import ROOT, asset_version, public_url
 PATH = "projects/index.html"
 STAGES = {"R": "Records", "V": "Technical check", "M": "Milestone"}
 REVIEWS = {"resolved": "Resolved", "partial": "Partly answered",
-           "open": "Open", "later": "Revisit later"}
+           "open": "Open", "later": "Revisit later", "unassessed": "Not yet assessed"}
+# Every finding says what kind of evidence it rests on, when it was true and how it gets answered.
+EVIDENCE = {"documented": "Documented in a record", "calculation": "Calculation from records",
+            "inference": "Inference", "proposed": "Proposed terms, not signed", "unresolved": "Unresolved"}
+PATHS = {"kora": "Kansas Open Records Act request", "public": "Already public, no request needed",
+         "non_kora": "Body outside KORA (for example SPP)", "foia": "Federal FOIA request",
+         "technical": "Technical check", "milestone": "Wait for a milestone", "none": "Nothing further"}
 ASSETS = ["page.css", "worksheet.css", "letters.js", "worksheet.js", "page.js"]
 
 
@@ -43,7 +49,10 @@ def verify(d):
     for r in d["issues"]:
         p, topic = r["id"].split("-")
         check(p in projects and topic in d["topics"] and r["stage"] in STAGES, r["id"])
-        check("review" not in r or r["review"] in REVIEWS, r["id"])
+        check(r.get("review") in REVIEWS, r["id"] + " review")
+        check(r.get("evidence") in EVIDENCE and r.get("path") in PATHS, r["id"] + " evidence or path")
+        check(date.fromisoformat(r["as_of"]) <= reviewed, r["id"] + " as_of")
+        check((r["path"] == "none") == (r["review"] == "resolved"), r["id"] + " path")
         check(r["found"] and (r.get("need") or r.get("review") == "resolved") and r["refs"], r["id"])
         for ref in r["refs"]:
             if ref["url"]:
@@ -54,7 +63,8 @@ def verify(d):
         check(date.fromisoformat(r["from"]) <= reviewed and r["text"].strip(), r["id"])
         check(all(projects[v.split("-")[0]]["name"] == r["project"] for v in r["items"]), r["id"])
         covered.update(r["items"])
-    required = {r["id"] for r in d["issues"] if r.get("review") != "resolved"}
+    # Only findings that are answered by a records request need a request scope.
+    required = {r["id"] for r in d["issues"] if r["path"] == "kora"}
     check(required <= covered, "No record scope for " + str(required - covered))
     for r in d["log"]:
         check(set(r["items"]) <= issues and r["office"] in offices, r["id"])
@@ -107,19 +117,20 @@ def build_project_records(config, write):
         pid, code = key.split("-")
         area = projects[pid]["county"]
         state = i.get("review")
-        badge = REVIEWS[state] if state else STAGES[i["stage"]]
-        stage = " · " + STAGES[i["stage"]] if state and state != "resolved" else ""
+        badge = REVIEWS[state]
+        stage = " · " + STAGES[i["stage"]] if state != "resolved" else ""
         next_label = {"resolved": "Conclusion", "later": "When to revisit"}.get(state, "Still to verify")
         follow_up = f'<h4>{next_label}</h4><p>{e(i["need"])}</p>' if i.get("need") else ""
         options = ''.join(option(r) for r in records if key in r['items'])
         scope = f'<div class="scope js"><h4>Choose records for your own request</h4>{options}</div>' if options else ''
         links = "".join(f'<a href="#log/{l["id"]}">{e(l["status"])} · {display(l["date"])}</a>' for l in logs if key in l["items"])
         return f"""<details class="issue" id="{key}" data-p="{pid}" data-topic="{code}" data-stage="{i['stage']}" {"open" if not n else ""}>
-        <summary><span class="badge {state or i['stage']}">{badge}</span>
+        <summary><span class="badge {state}">{badge}</span>
         <span class="headline"><strong>{e(i['title'])}</strong><small>{names[pid]} · {e(area)} · {key}{stage}</small></span>
         <span class="chevron" aria-hidden="true"></span></summary>
         <div class="finding">
           <h4>What the records show</h4><p>{e(i['found'])}</p>
+          <p class="meta" data-evidence="{i['evidence']}" data-path="{i['path']}">{EVIDENCE[i['evidence']]} · as of {display(i['as_of'])} · Next: {PATHS[i['path']]}</p>
           <div class="refs">{' '.join(ref(r) for r in i['refs'])}</div>
           {follow_up}
           {('<div class="related">Request history &nbsp; '+links+'</div>') if links else ''}
@@ -216,7 +227,7 @@ def build_project_records(config, write):
 <a href="#G-W01">Sherlock water comparison</a><a href="#finney">Finney County projects</a><a href="triton.html#finney">Triton study map</a><a href="#ford">Ford County projects</a><a id="compare-811" href="#compare/U02">Compare Kansas 811 evidence</a></div>
 </div></aside></div></section>
 <section id="compare" class="view" hidden><h2>Compare projects</h2><p>Compare the evidence for one topic across projects. This review covers high-priority findings only.</p>
-<div class="compare-filters"><label>Comparison topic <select id="compare-topic">{topic_options}</select></label>
+<div class="compare-filters"><label>Comparison topic <select id="compare-topic"><option value="">Choose a topic</option>{topic_options}</select></label>
 <label>Project group <select id="compare-group"><option value="">All projects</option>{county_options}</select></label></div>
 <div id="matrix"></div><p id="unlisted"></p></section>
 <section id="log" class="view">

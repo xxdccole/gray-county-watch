@@ -1,0 +1,528 @@
+{
+ "note": "Hand-entered permit pins. Each pin names its source, its status as of the date given and the GCW findings it relies on. County decisions repeat what the linked C02 finding documents; the finding governs if they differ.",
+ "as_of": "2026-12-20",
+ "permits": [
+  {
+   "id": "T-county",
+   "project": "T",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Gray County Commission",
+   "title": "Thresher Solar conditional use permit",
+   "status": "under_review",
+   "status_date": "2026-12-15",
+   "counties": [
+    "Gray"
+   ],
+   "findings": [
+    "T-C02",
+    "T-C14"
+   ],
+   "evidence": "documented",
+   "notes": "No commission action was attached to the Dec 15 calendar at review."
+  },
+  {
+   "id": "H-agreements",
+   "project": "H",
+   "segment": "SITE",
+   "type": "county_agreement",
+   "authority": "Barber County Commission",
+   "title": "Project Helium development, road and maintenance, and decommissioning agreements",
+   "status": "approved",
+   "status_date": "2026-08-31",
+   "counties": [
+    "Barber"
+   ],
+   "findings": [
+    "H-C02",
+    "H-C14",
+    "H-C15"
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "label": "Development agreement",
+     "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf"
+    },
+    {
+     "label": "Road use agreement",
+     "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/road_use_agreement_-_barber_county_-_helium.pdf"
+    },
+    {
+     "label": "Decommissioning agreement",
+     "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/decommissioning_agreement_-_barber_county_-_helium.pdf"
+    },
+    {
+     "label": "August 2026 minutes",
+     "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/august_2026_minutes.pdf#page=4"
+    }
+   ],
+   "notes": "Vote reported 2-0 with one abstention."
+  },
+  {
+   "id": "H-road",
+   "project": "H",
+   "segment": "ROAD",
+   "type": "road_vacation",
+   "authority": "Barber County Commission",
+   "title": "Lone Tree Road vacation, Resolution 2026-5",
+   "status": "conditional",
+   "status_date": "2026-06-22",
+   "deadline": "2026-12-19",
+   "counties": [
+    "Barber"
+   ],
+   "findings": [
+    "H-C03",
+    "H-C07"
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "label": "Resolution 2026-5",
+     "url": "https://www.kcnonline.com/wp/2026/07/02/barber-county-resolution-no-2026-5/"
+    }
+   ],
+   "notes": "Vacation is conditioned on Google becoming record owner on both sides within 180 days; that period ended Dec 19, 2026. Whether the condition was met is unverified."
+  },
+  {
+   "id": "L-county",
+   "project": "L",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Finney County Commission",
+   "title": "Lone Bison Solar special use permit, Resolution 13-2026",
+   "status": "approved_conditions",
+   "status_date": "2026-07-06",
+   "counties": [
+    "Finney"
+   ],
+   "findings": [
+    "L-C02"
+   ],
+   "evidence": "documented",
+   "notes": "Signed applicant acceptance is a separate condition."
+  },
+  {
+   "id": "S-county",
+   "project": "S",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Finney County Commission",
+   "title": "Sherlock Solar special use permit",
+   "status": "approved_conditions",
+   "status_date": "2026-06-01",
+   "counties": [
+    "Finney"
+   ],
+   "findings": [
+    "S-C02"
+   ],
+   "evidence": "documented",
+   "notes": "Executed acceptance is a separate condition."
+  },
+  {
+   "id": "B-county",
+   "project": "B",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Finney County Commission",
+   "title": "Sherlock Energy Storage special use permit",
+   "status": "approved_conditions",
+   "status_date": "2026-06-01",
+   "counties": [
+    "Finney"
+   ],
+   "findings": [
+    "B-C02"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "id": "G-county",
+   "project": "G",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Finney County Commission",
+   "title": "Sherlock Generation permit vote",
+   "status": "approved",
+   "status_date": "2026-12-07",
+   "counties": [
+    "Finney"
+   ],
+   "findings": [
+    "G-C02"
+   ],
+   "evidence": "documented",
+   "notes": "The adopted conditions are still to be confirmed."
+  },
+  {
+   "id": "W-county",
+   "project": "W",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Finney, Gray and Haskell counties",
+   "title": "Triton Wind county filings",
+   "status": "unknown",
+   "counties": [
+    "Finney",
+    "Gray",
+    "Haskell"
+   ],
+   "findings": [
+    "W-C02"
+   ],
+   "evidence": "unresolved",
+   "notes": "No county filing identified yet."
+  },
+  {
+   "id": "I-county",
+   "project": "I",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Ford County Commission",
+   "title": "Iron Star Wind conditional use permit, Resolution 2020-12",
+   "status": "approved",
+   "status_date": "2020-08-17",
+   "counties": [
+    "Ford"
+   ],
+   "site": "iron star wind",
+   "findings": [
+    "I-C02"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "id": "M-county",
+   "project": "M",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Ford County Commission",
+   "title": "Mako Wind zoning case ZC2025-04, Resolution 2025-14",
+   "status": "approved",
+   "status_date": "2025-06-02",
+   "counties": [
+    "Ford"
+   ],
+   "findings": [
+    "M-C02"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "id": "O-county",
+   "project": "O",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Ford County Commission",
+   "title": "Boot Hill Energy Storage, Resolution 2026-13",
+   "status": "approved",
+   "counties": [
+    "Ford"
+   ],
+   "findings": [
+    "O-C02"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "id": "F-county",
+   "project": "F",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Ford County Commission",
+   "title": "Stellar Forge data center, Resolution 2025-27",
+   "status": "approved_conditions",
+   "status_date": "2025-12-15",
+   "counties": [
+    "Ford"
+   ],
+   "findings": [
+    "F-C02"
+   ],
+   "evidence": "documented",
+   "notes": "Conditioned on a road agreement, approved Feb 17, 2026."
+  },
+  {
+   "id": "R-county",
+   "project": "R",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Ford County Commission",
+   "title": "Saddle Ridge Energy Center conditional use",
+   "status": "under_review",
+   "counties": [
+    "Ford"
+   ],
+   "findings": [
+    "R-C02"
+   ],
+   "evidence": "documented",
+   "notes": "Hearing scheduled; decision not verified."
+  },
+  {
+   "id": "U-county",
+   "project": "U",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Ford County Planning Commission",
+   "title": "Project Buffalo data center, zoning case 2026-16",
+   "status": "under_review",
+   "status_date": "2026-12-10",
+   "counties": [
+    "Ford"
+   ],
+   "findings": [
+    "U-C02"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "id": "Y-county",
+   "project": "Y",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Ford County Planning Commission",
+   "title": "Stockyard Station Energy Storage, zoning case 2026-17",
+   "status": "under_review",
+   "status_date": "2026-12-10",
+   "counties": [
+    "Ford"
+   ],
+   "findings": [
+    "Y-C02"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "id": "J-county",
+   "project": "J",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Ford County Planning Commission",
+   "title": "Project Railhead, zoning case 2026-18",
+   "status": "under_review",
+   "status_date": "2026-12-10",
+   "counties": [
+    "Ford"
+   ],
+   "findings": [
+    "J-C02"
+   ],
+   "evidence": "documented"
+  },
+  {
+   "id": "N-county",
+   "project": "N",
+   "segment": "SITE",
+   "type": "county_land_use",
+   "authority": "Ford County Commission",
+   "title": "Ironwood laydown yard, Resolution 2024-35",
+   "status": "approved",
+   "counties": [
+    "Ford"
+   ],
+   "site": "ironwood wind",
+   "findings": [
+    "N-C02"
+   ],
+   "evidence": "documented",
+   "notes": "Covers a transmission laydown yard, not turbine repowering."
+  },
+  {
+   "id": "kcc-24-GBEE-790-STG-meade",
+   "project": "X",
+   "segment": "TIE",
+   "type": "kcc_siting",
+   "authority": "Kansas Corporation Commission",
+   "docket": "24-GBEE-790-STG",
+   "title": "Grain Belt Express AC collector: Meade–Dodge City 345 kV line",
+   "status": "approved_conditions",
+   "status_date": "2024-09-26",
+   "counties": [
+    "Ford",
+    "Meade",
+    "Gray"
+   ],
+   "voltage_kv": 345,
+   "findings": [
+    "X-C02",
+    "X-E01"
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "label": "KCC release, Sept 26, 2024",
+     "url": "https://kcc.ks.gov/news-9-26-24"
+    },
+    {
+     "label": "KCC release, modified route, Apr 10, 2025",
+     "url": "https://kcc.ks.gov/news-4-10-25"
+    }
+   ],
+   "notes": "Approved Sept 26, 2024 as a 46-mile route through Ford, Meade and Gray counties; a modified route 12 miles shorter was approved Apr 10, 2025. Pin is at a county, not the route. Easements taken by eminent domain return to landowners if no generator interconnection agreement is executed within five years.",
+   "part": "1"
+  },
+  {
+   "id": "kcc-24-GBEE-790-STG-bucklin",
+   "project": "X",
+   "segment": "TIE",
+   "type": "kcc_siting",
+   "authority": "Kansas Corporation Commission",
+   "docket": "24-GBEE-790-STG",
+   "title": "Grain Belt Express AC collector: Bucklin–Dodge City 345 kV line",
+   "status": "approved_conditions",
+   "status_date": "2024-09-26",
+   "counties": [
+    "Ford"
+   ],
+   "voltage_kv": 345,
+   "findings": [
+    "X-C02",
+    "X-E01"
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "label": "KCC release, Sept 26, 2024",
+     "url": "https://kcc.ks.gov/news-9-26-24"
+    },
+    {
+     "label": "KCC release, modified route, Apr 10, 2025",
+     "url": "https://kcc.ks.gov/news-4-10-25"
+    }
+   ],
+   "notes": "About 16 miles in Ford County. Pin is at the county, not the route.",
+   "part": "2"
+  },
+  {
+   "id": "kcc-13-GBEE-803-MIS",
+   "project": "X",
+   "segment": "TIE",
+   "part": "3",
+   "type": "kcc_siting",
+   "authority": "Kansas Corporation Commission",
+   "docket": "13-GBEE-803-MIS",
+   "title": "Grain Belt Express HVDC main line siting permit (370 miles in Kansas)",
+   "status": "approved",
+   "status_date": "2013-11-07",
+   "counties": [
+    "Ford"
+   ],
+   "findings": [
+    "X-C02"
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "label": "KCC Grain Belt presentation, Jan 2025",
+     "url": "https://kcc.ks.gov/images/PDFs/presentations-and-legislative-testimony/2025_KCC_Grain%20Belt%20Express%20Presentation_House.pdf"
+    }
+   ],
+   "notes": "Statewide line; pinned at Ford County where the GCW review starts. Pin is not the route."
+  },
+  {
+   "id": "kcc-wolf-creek-blackberry",
+   "segment": "TIE",
+   "type": "kcc_siting",
+   "authority": "Kansas Corporation Commission",
+   "title": "Wolf Creek to Blackberry 345 kV line",
+   "status": "approved",
+   "status_date": "2023-05-24",
+   "counties": [
+    "Coffey"
+   ],
+   "site": "wolf creek",
+   "voltage_kv": 345,
+   "evidence": "documented",
+   "sources": [
+    {
+     "label": "KCC release, May 24, 2023",
+     "url": "https://kcc.ks.gov/news-5-24-23"
+    }
+   ],
+   "notes": "Network transmission identified by SPP to relieve west-to-east congestion. Docket number to be added."
+  },
+  {
+   "id": "kcc-mcnew-reno",
+   "type": "kcc_siting",
+   "segment": "TIE",
+   "authority": "Kansas Corporation Commission",
+   "title": "Evergy McNew gas plant 15-mile 345 kV line to Reno County substation",
+   "status": "approved_conditions",
+   "status_date": "2026-04-09",
+   "counties": [
+    "Reno"
+   ],
+   "site": "reno",
+   "voltage_kv": 345,
+   "evidence": "documented",
+   "sources": [
+    {
+     "label": "KCC release, Apr 9, 2026",
+     "url": "https://www.kcc.ks.gov/news-4-9-26"
+    },
+    {
+     "label": "Evergy project page",
+     "url": "https://bcg.evergy.com/partner-with-us/transmission-projects/mcnew"
+    }
+   ],
+   "notes": "Docket number to be added from the KCC docket search."
+  },
+  {
+   "id": "kcc-26-EKCE-148-STG",
+   "type": "kcc_siting",
+   "segment": "TIE",
+   "authority": "Kansas Corporation Commission",
+   "docket": "26-EKCE-148-STG",
+   "title": "Evergy Buffalo Flats to Delaware 345 kV line (133 miles)",
+   "status": "approved_in_part",
+   "status_date": "2026-05-12",
+   "counties": [
+    "Sedgwick",
+    "Sumner",
+    "Cowley",
+    "Chautauqua"
+   ],
+   "site": "buffalo flats",
+   "voltage_kv": 345,
+   "evidence": "documented",
+   "sources": [
+    {
+     "label": "KCC release, May 12, 2026",
+     "url": "https://www.kcc.ks.gov/news-5-12-26"
+    }
+   ],
+   "notes": "Network transmission, not a generator tie. Included because it is a Kansas 345 kV siting decision."
+  },
+  {
+   "id": "spp-sa-4267",
+   "type": "spp_service_agreement",
+   "segment": "POI",
+   "authority": "Southwest Power Pool",
+   "title": "Thresher Wind LLC service agreement 4267",
+   "status": "executed",
+   "status_date": "2024-05-20",
+   "counties": [
+    "Gray",
+    "Meade",
+    "Seward"
+   ],
+   "candidate_projects": [
+    {
+     "project": "T",
+     "basis": "The Thresher Solar application proposes connecting through the Thresher Wind facilities; the agreement's quantity and delivery point were blank."
+    }
+   ],
+   "evidence": "documented",
+   "sources": [
+    {
+     "label": "SPP quarterly contract reports (on file in the GCW review)",
+     "url": ""
+    }
+   ],
+   "notes": "Pin is at the county, not a substation. Quantity and point of interconnection are unverified."
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+# Substation points for interconnection pins. Source: OpenStreetMap power=substation features in Kansas, fetched 2026-12-20 via Overpass. (c) OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright). A point marks the mapped substation, not the generator or its gen-tie route.
+key,name,lat,lon,kv
+6th street,6th Street Substation,38.9737,-95.2377,115
+87th street,87th Street Substation,38.9727,-94.8796,345
+atlantic,Atlantic Substation,38.9133,-94.9928,345
+benton,Benton Substation,37.7911,-97.169,345
+buffalo flats,Buffalo Flats Substation,37.7119,-97.6685,345
+burns,Burns Substation,38.0623,-96.7885,345
+caney river,Caney River Substation,37.4552,-96.4236,345
+centerville,Centerville Substation,38.2186,-95.0416,161
+circle,Circle Substation,38.0949,-97.8714,230
+clark county,Clark County Substation,37.4674,-99.8768,345
+clifton,Clifton Substation,39.6123,-97.277,115
+creswell,Creswell Substation,37.0844,-97.1352,138
+elm creek,Elm Creek 345kV Substation,39.5049,-97.5476,345
+finney,Finney Substation,37.915,-100.9753,345
+flat ridge,Flat Ridge Substation,37.3111,-98.4606,138
+gordon evans,Gordon Evans Gen Substation,37.7879,-97.52,138
+great bend,Great Bend Substation,38.4067,-98.8708,230
+holcomb,Holcomb Substation,37.9264,-100.9719,345
+ironwood,Ironwood Substation,37.8536,-99.7384,345
+jeffrey,Jeffrey Substation,39.2825,-96.117,345
+johns manville,Johns Manville Substation,38.3886,-97.6109,115
+knob hill,Knob Hill Substation,39.8204,-96.6412,115
+knoll,Knoll Substation,38.9285,-99.3535,230
+lacygne,La Cygne Substation,38.3479,-94.6413,345
+lang,Lang Substation,38.4431,-96.0637,345
+latham,Latham Substation,37.5002,-96.5612,345
+marmaton,Marmaton Substation,37.8339,-95.1611,161
+midian,Midian Substation,37.8238,-96.9243,138
+mingo,Mingo Substation,39.3091,-100.9204,345
+murray gill,Murray Gill Substation,37.5944,-97.4139,138
+nearman,Nearman Substation,39.1684,-94.6963,161
+nekoma,Nekoma Substation,38.4943,-99.4363,115
+neosho,Neosho 345kV Substation,37.3045,-95.1171,345
+neosho ridge,Neosho Ridge Substation,37.3906,-95.3642,345
+ninnescah,Ninnescah Substation,37.5863,-98.5797,345
+paola,Paola Substation,38.5333,-94.9039,161
+post rock,Post Rock Substation,38.9336,-99.3625,345
+quindaro,Quindaro Power Station,39.1506,-94.6383,161
+reno,Reno County Substation,38.1135,-97.7907,345
+rice county,New Rice County Substation,38.4334,-98.3412,230
+riverton,Riverton Substation,37.073,-94.7021,161
+russell,Russell Substation,38.8924,-98.7959,115
+saxman,Saxman Substation,38.2901,-98.1919,115
+setab,Setab Substation,38.486,-100.9689,345
+shooting star,Shooting Star Substation,37.5197,-99.4472,115
+smoky hills,Smokey Hills Substation,38.8589,-98.219,230
+south hays,South Hays Substation,38.8285,-99.3009,230
+spearville,Spearville Substation,37.8641,-99.7557,345
+stranger creek,Stranger Creek Substation,39.2622,-95.0323,345
+summit,Summit Substation,38.7276,-97.5409,345
+sumner,Sumner County Substation,37.3049,-97.2128,138
+swissvale,Swissvale Substation,38.8422,-95.5905,345
+tecumseh hill,Tecumseh Hill Substation,39.0534,-95.5647,230
+thistle,Thistle Substation,37.2934,-98.4653,345
+union ridge,Union Ridge Substation,38.7053,-97.0404,230
+viola,Viola Substation,37.3312,-97.6767,345
+waverly,Waverly Switching Station,38.2662,-95.5878,345
+west gardner,West Gardner Substation,38.788,-94.9887,345
+wichita,Wichita 345kV Substation,37.7929,-97.5197,345
+wild plains,Wild Plains Substation,37.2839,-97.2152,345
+wolf creek,Wolf Creek Substation,38.2432,-95.6874,345
+emporia,Emporia Energy Center Substation,38.4449,-96.0651,345
+iron star,Iron Star Substation,37.6493,-99.9802,345
+saddle,Saddle Substation,37.6485,-99.887,345
+iron star wind,Iron Star Wind Project (OSM power=plant),37.6487,-100.0314,
+ironwood wind,Ironwood Wind (OSM power=plant),37.8168,-99.772,

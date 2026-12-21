@@ -69,6 +69,12 @@ with sync_playwright() as playwright:
     assert page.evaluate("navigator.clipboard.readText()") == URL + "#finney"
     page.locator("a[data-view=compare]").click()
     page.wait_for_selector("#compare:visible")
+    page.goto(URL + "#compare/ZZ9")
+    page.wait_for_selector("#compare:visible")
+    assert "ZZ9" in page.locator("#unlisted").inner_text()
+    assert page.locator("#matrix .card").count() == 0
+    page.goto(URL + "#compare/C13/finney")
+    page.wait_for_selector("#matrix .card")
     page.select_option("#compare-topic", "U02")
     page.wait_for_url(URL + "#compare/U02/finney")
     page.wait_for_selector("#compare-group:visible")

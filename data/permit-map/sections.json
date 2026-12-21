@@ -1,0 +1,486 @@
+{
+ "schema": "gcw-permit-map-v1",
+ "source": "projects/worksheet.js",
+ "sections": [
+  {
+   "id": "S01",
+   "title": "Core review",
+   "codes": [
+    {
+     "code": "C01",
+     "title": "Project and alternatives",
+     "question": "What exactly changes, where and for how long?"
+    },
+    {
+     "code": "C02",
+     "title": "Authority and decisions",
+     "question": "Who can approve, condition, inspect or stop each part of the project?"
+    },
+    {
+     "code": "C03",
+     "title": "Timing and public process",
+     "question": "What starts each deadline, and who gets notice or a chance to respond?"
+    },
+    {
+     "code": "C04",
+     "title": "Site control and access rights",
+     "question": "Does the applicant control every location it needs to build, operate and repair the project?"
+    },
+    {
+     "code": "C05",
+     "title": "Without the project",
+     "question": "What is likely to happen here if the proposal does not proceed?"
+    },
+    {
+     "code": "C06",
+     "title": "Neighbors and compatibility",
+     "question": "How would existing activities affect new users, and how would the project affect its neighbors?"
+    },
+    {
+     "code": "C07",
+     "title": "Access and travel",
+     "question": "Can people, deliveries and emergency responders still reach affected places safely?"
+    },
+    {
+     "code": "C08",
+     "title": "Water, utilities and services",
+     "question": "Which shared systems gain demand, and how much capacity remains at the busiest time?"
+    },
+    {
+     "code": "C09",
+     "title": "Site and environmental risks",
+     "question": "Which site conditions or off-site impacts need a separate technical or permit review?"
+    },
+    {
+     "code": "C10",
+     "title": "Safety and emergencies",
+     "question": "How could a failure affect workers, neighbors or public services during any phase?"
+    },
+    {
+     "code": "C11",
+     "title": "Construction and disruptions",
+     "question": "How will residents reach their homes and businesses keep operating during construction, shutdowns or a phased opening?"
+    },
+    {
+     "code": "C12",
+     "title": "Local economic change",
+     "question": "Who receives the benefits and who bears the costs compared with the baseline?"
+    },
+    {
+     "code": "C13",
+     "title": "Public costs and revenues",
+     "question": "What is the change in public finances over construction, operation and closure?"
+    },
+    {
+     "code": "C14",
+     "title": "Binding commitments",
+     "question": "Which assurances can be enforced, by whom and against which owner?"
+    },
+    {
+     "code": "C15",
+     "title": "Retirement and long-term responsibility",
+     "question": "What happens if a phase stalls, ownership changes or only part of the site closes?"
+    },
+    {
+     "code": "C16",
+     "title": "Effects after compliance",
+     "question": "If all binding requirements are met, which costs, benefits and restrictions remain?"
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "title": "Discretionary zoning · Golden factors",
+   "codes": [
+    {
+     "code": "Z01",
+     "title": "Neighborhood character",
+     "question": "What defines this area, and what evidence supports the study boundary?"
+    },
+    {
+     "code": "Z02",
+     "title": "Nearby zoning and uses",
+     "question": "What do neighboring districts allow, and what activities actually occur there?"
+    },
+    {
+     "code": "Z03",
+     "title": "Suitability under current restrictions",
+     "question": "Can the site reasonably support the uses allowed today?"
+    },
+    {
+     "code": "Z04",
+     "title": "Impact of changing restrictions",
+     "question": "How could removing or changing the restriction harm nearby property?"
+    },
+    {
+     "code": "Z05",
+     "title": "Time vacant as zoned",
+     "question": "For how long has the property been vacant under its current zoning, and why?"
+    },
+    {
+     "code": "Z06",
+     "title": "Public gain and owner hardship",
+     "question": "What public benefit comes from retaining the restriction, and what hardship does it impose on the owner?"
+    },
+    {
+     "code": "Z07",
+     "title": "Staff recommendations",
+     "question": "What do planning, engineering and other professional reviewers recommend?"
+    },
+    {
+     "code": "Z08",
+     "title": "Plan consistency",
+     "question": "How does the change fit the adopted comprehensive plan and applicable local standards?"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "title": "Plats and public improvements",
+   "codes": [
+    {
+     "code": "P01",
+     "title": "Platting and legal lots",
+     "question": "Does the project require a subdivision plat, replat, lot split or other recorded instrument?"
+    },
+    {
+     "code": "P02",
+     "title": "Public improvement review",
+     "question": "Does a utility, public building, street or other improvement require a plan review?"
+    },
+    {
+     "code": "P03",
+     "title": "Dedications and maintenance",
+     "question": "Who accepts the land and who assumes responsibility for the infrastructure?"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "title": "Housing and neighborhoods",
+   "codes": [
+    {
+     "code": "H01",
+     "title": "By-right housing",
+     "question": "Does this housing proposal qualify for Kansas by-right review?"
+    },
+    {
+     "code": "H02",
+     "title": "Housing choice and displacement",
+     "question": "Who can afford, access and remain in the homes when each phase opens?"
+    },
+    {
+     "code": "H03",
+     "title": "Neighborhood operations",
+     "question": "Can ordinary daily access and shared facilities work through buildout?"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "title": "Commerce, institutions and events",
+   "codes": [
+    {
+     "code": "B01",
+     "title": "Occupancy and public access",
+     "question": "Which use, occupancy, licensing, accessibility and life safety standards apply?"
+    },
+    {
+     "code": "B02",
+     "title": "Peak use and special populations",
+     "question": "What happens at shift change, dismissal, visiting hours or a sold-out event?"
+    },
+    {
+     "code": "B03",
+     "title": "Hours and nearby uses",
+     "question": "How will customers, employees, outdoor operations or late events affect neighbors?"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "title": "Reuse, demolition and contamination",
+   "codes": [
+    {
+     "code": "R01",
+     "title": "Site history and old hazards",
+     "question": "Could previous activity expose new users or block construction?"
+    },
+    {
+     "code": "R02",
+     "title": "Demolition and occupied work",
+     "question": "How will hazardous materials and disruptions be handled while people remain nearby?"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "title": "Transportation and freight",
+   "codes": [
+    {
+     "code": "T01",
+     "title": "Road and rail authority",
+     "question": "Who permits each entrance, crossing, utility placement and temporary closure?"
+    },
+    {
+     "code": "T02",
+     "title": "Safety at intersections",
+     "question": "What sight distance, stopping distance and crossing time are actually available?"
+    },
+    {
+     "code": "T03",
+     "title": "Heavy loads and repair",
+     "question": "Can roads, bridges, ditches and local operations handle peak deliveries and future upkeep?"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "title": "Excavation and buried networks",
+   "codes": [
+    {
+     "code": "U01",
+     "title": "Locates and private lines",
+     "question": "Which facilities need a locate before work, and who finds private or unmapped lines?"
+    },
+    {
+     "code": "U02",
+     "title": "Kansas 811 obligations",
+     "question": "Who maintains Kansas 811 membership, coverage, contacts and locate service through ownership changes?"
+    },
+    {
+     "code": "U03",
+     "title": "Added locate workload",
+     "question": "Will additional Kansas 811 tickets exceed the capacity of the call center, operators or field crews?"
+    },
+    {
+     "code": "U04",
+     "title": "Cover and crossing access",
+     "question": "Will buried infrastructure remain protected during normal work, erosion or future grade changes?"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "title": "Water and wastewater",
+   "codes": [
+    {
+     "code": "W01",
+     "title": "Water supply and rights",
+     "question": "Is the proposed source physically reliable and legally available in a dry year?"
+    },
+    {
+     "code": "W02",
+     "title": "Wastewater and reuse",
+     "question": "Where will sanitary sewage, process water, brine, cooling water or pumped groundwater go?"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "title": "Drainage, floodplains and waterways",
+   "codes": [
+    {
+     "code": "D01",
+     "title": "Runoff and drainage",
+     "question": "How do runoff volume, timing, velocity and flow paths change at each boundary?"
+    },
+    {
+     "code": "D02",
+     "title": "Floodplain, dam and wetland review",
+     "question": "Which distinct flood, stream, impoundment or fill approvals might be needed?"
+    },
+    {
+     "code": "D03",
+     "title": "Construction stormwater",
+     "question": "What area will be disturbed across the entire common plan of development?"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "title": "Habitat, heritage and consultation",
+   "codes": [
+    {
+     "code": "N01",
+     "title": "Ecology and open space",
+     "question": "Could the footprint, corridor or timing affect habitat, species or public access?"
+    },
+    {
+     "code": "N02",
+     "title": "Historic and cultural sites",
+     "question": "Which preservation, consultation or discovery procedures apply?"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "title": "Farms, ranches and livestock",
+   "codes": [
+    {
+     "code": "A01",
+     "title": "Farming and local authority",
+     "question": "Which practices predate this project, and what can each party continue lawfully?"
+    },
+    {
+     "code": "A02",
+     "title": "Spray passes and occupants",
+     "question": "Would people at a new workplace, home, path or easement interrupt covered spraying?"
+    },
+    {
+     "code": "A03",
+     "title": "Farm access and irrigation",
+     "question": "Can operators still move machinery, service a pump and operate a complete irrigation cycle?"
+    },
+    {
+     "code": "A04",
+     "title": "Feedlots and seasonal work",
+     "question": "Could odors, livestock traffic, dust, burning or a new occupied building constrain either use?"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "title": "Airspace and visibility",
+   "codes": [
+    {
+     "code": "V01",
+     "title": "Airport and crane screening",
+     "question": "What do actual elevations and runway distances show for permanent and temporary structures?"
+    },
+    {
+     "code": "V02",
+     "title": "Aerial work and glare",
+     "question": "Can pilots make approaches, turns and field-edge pull-ups, and can drivers see safely?"
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "title": "Electric lines and substations",
+   "codes": [
+    {
+     "code": "E01",
+     "title": "Line classification and routing",
+     "question": "Which route, ownership, notice and wire safety rules cover each segment?"
+    },
+    {
+     "code": "E02",
+     "title": "Clearance through the seasons",
+     "question": "Can equipment, traffic and maintenance work stay clear as conductors heat, swing, ice or fail?"
+    },
+    {
+     "code": "E03",
+     "title": "Induction and ground faults",
+     "question": "Could fences, pivots, gates, vehicles, pipes or parallel circuits expose people or animals to voltage?"
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "title": "Generation, storage and large loads",
+   "codes": [
+    {
+     "code": "G01",
+     "title": "Resource demand and grid effects",
+     "question": "Can the electrical system serve or accept the project under normal and peak conditions?"
+    },
+    {
+     "code": "G02",
+     "title": "Technology-specific impacts",
+     "question": "What operating limits follow from the technology and its actual location?"
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "title": "Industry, air emissions and process hazards",
+   "codes": [
+    {
+     "code": "I01",
+     "title": "Air, noise and vibration",
+     "question": "How do startup, shutdown, upset and continuous operations affect air and sound nearby?"
+    },
+    {
+     "code": "I02",
+     "title": "Hazards, fires and response",
+     "question": "Which releases, fires or equipment failures could extend outside the site?"
+    },
+    {
+     "code": "I03",
+     "title": "Workplace and neighbor claims",
+     "question": "How will both operators manage a risk that originates across a property boundary?"
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "title": "Mining, oil, gas and pipelines",
+   "codes": [
+    {
+     "code": "M01",
+     "title": "Mineral rights and legacy hazards",
+     "question": "Who holds surface and mineral rights, and what existing hazards remain?"
+    },
+    {
+     "code": "M02",
+     "title": "Extraction and reclamation",
+     "question": "How would blasting, hauling, dewatering and phased reclamation affect adjacent land?"
+    },
+    {
+     "code": "M03",
+     "title": "Pipelines and crossings",
+     "question": "What fluid, pressure, failure path or access restriction matters at each crossing?"
+    }
+   ]
+  },
+  {
+   "id": "S18",
+   "title": "Solid and hazardous waste",
+   "codes": [
+    {
+     "code": "S01",
+     "title": "Materials and destinations",
+     "question": "Which waste streams and volumes will the site accept, generate, store or ship?"
+    },
+    {
+     "code": "S02",
+     "title": "Containment and aftercare",
+     "question": "What could migrate from the site in operation or after closure?"
+    }
+   ]
+  },
+  {
+   "id": "S19",
+   "title": "Telecom and wireless",
+   "codes": [
+    {
+     "code": "L01",
+     "title": "Wireless process",
+     "question": "What kind of facility or modification is proposed, and which approvals and timelines apply?"
+    },
+    {
+     "code": "L02",
+     "title": "Network continuity and removal",
+     "question": "Could work disrupt existing services, emergency communications or other pole users?"
+    }
+   ]
+  },
+  {
+   "id": "S20",
+   "title": "Public finance and incentives",
+   "codes": [
+    {
+     "code": "F01",
+     "title": "Incentive authority",
+     "question": "Which financing tools, exemptions or public commitments are actually proposed?"
+    },
+    {
+     "code": "F02",
+     "title": "Net benefit and performance",
+     "question": "Does the proposal still improve public finances if growth falls short or the project closes early?"
+    }
+   ]
+  }
+ ]
+}

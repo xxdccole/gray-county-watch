@@ -177,12 +177,19 @@
     $('expand').textContent=visible.every(n=>n.open)?'Collapse all':'Expand all';
   }
   function compare(code,county) {
-    const t=Object.hasOwn(topics, code)?code:'C13';
-    $('compare-topic').value=t;
-    $('compare-group').value=county;
     const root=$('matrix');
     const missing=[];
     root.replaceChildren();
+    // An unknown code is reported, never filed under another topic.
+    if(!Object.hasOwn(topics, code)) {
+      $('compare-topic').value='';
+      $('compare-group').value=county;
+      $('unlisted').textContent=code?'No topic has the code '+code+'. Choose a topic above.':'Choose a topic above.';
+      return;
+    }
+    const t=code;
+    $('compare-topic').value=t;
+    $('compare-group').value=county;
     for(const p of projects) {
       if(!included(county,p.id)) continue;
       const i=indexed.get(p.id+'-'+t);
