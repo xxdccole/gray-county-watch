@@ -2,5 +2,7 @@
   "uswtdb": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.KS",
   "faa": "https://www.fws.gov/sites/default/files/documents/2026-12/faa_wind_turbine_update_excel_202611.zip",
   "faa_file": "Master112026.xlsx",
+  "uspvdb": "https://energy.usgs.gov/uspvdb/assets/data/uspvdbGeoJSON.zip",
+  "uspvdb_file": "uspvdb_v4_0_20260414.geojson",
   "as_of": "2026-12-22"
 }

@@ -11,6 +11,8 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 URL = "http://localhost/projects/wind-map.html"
 D = json.loads((ROOT / "data/wind-map/ks-wind.js").read_text(encoding="utf-8")[len("window.KS_WIND="):-2])
+S = json.loads((ROOT / "data/wind-map/ks-solar.js").read_text(encoding="utf-8")[len("window.KS_SOLAR="):-2])
+SHOWN = len(D["projects"]) + sum(1 for p in S["projects"] if p["status"] != "iq")
 tiles = []
 
 
@@ -37,7 +39,7 @@ with sync_playwright() as pw:
     page.on("console", lambda m: m.type == "error" and "ERR_FAILED" not in m.text and errors.append(m.text))
     page.goto(URL)
     page.wait_for_selector("#list li")
-    assert page.locator("#list li").count() == len(D["projects"])
+    assert page.locator("#list li").count() == SHOWN
     assert any("World_Imagery" in t for t in tiles), "aerial tiles requested"
     page.fill("#q", "Thresher")
     page.locator("#list li", has_text="Thresher Wind").first.click()
@@ -45,7 +47,13 @@ with sync_playwright() as pw:
     page.locator('input[data-k="op"]').uncheck()
     shown = page.locator("#list li").count()
     page.fill("#q", "")
-    assert page.locator("#list li").count() < len(D["projects"]) and shown >= 1
+    assert page.locator("#list li").count() < SHOWN and shown >= 1
+    page.locator('input[data-s="iq"]').check()
+    assert page.locator("#list li").count() > SHOWN - 120
+    page.fill("#q", "Thresher Solar")
+    page.locator("#list li", has_text="Thresher Solar").first.click()
+    assert page.url.endswith("#local-thresher-solar")
+    page.fill("#q", "")
     for w in (360, 1280):
         page.set_viewport_size({"width": w, "height": 900})
         assert page.evaluate("document.documentElement.scrollWidth") <= w
@@ -54,4 +62,4 @@ with sync_playwright() as pw:
     page.wait_for_selector("#list li.on")
     assert not errors, errors
     browser.close()
-print("Wind map checks passed")
+print("Wind and solar map checks passed")

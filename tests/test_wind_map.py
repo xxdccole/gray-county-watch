@@ -38,3 +38,16 @@ def test_projects_and_privacy():
     for q in d["pts"]:
         if q[8] in ("small", "cluster"):
             assert q[7] == ""
+
+
+def test_solar_layer():
+    s = json.loads((ROOT / "data/wind-map/ks-solar.js").read_text(encoding="utf-8")[len("window.KS_SOLAR="):-2])
+    before = (ROOT / "data/wind-map/ks-solar.js").read_bytes()
+    subprocess.run([sys.executable, "-B", str(ROOT / "scripts/solar_map.py")], check=True, capture_output=True)
+    assert (ROOT / "data/wind-map/ks-solar.js").read_bytes() == before
+    ids = {p["id"] for p in s["projects"]}
+    assert {f["properties"]["project_id"] for f in s["features"]} == ids
+    assert sum(p["n"] for p in s["projects"]) == len(s["features"])
+    names = {p["name"] for p in s["projects"]}
+    assert {"Thresher Solar", "Boot Hill Energy Storage", "Pixley Solar Energy"} <= names
+    assert all(f["properties"]["status"] == "iq" for f in s["features"] if f["properties"]["project_id"].startswith("spp-"))

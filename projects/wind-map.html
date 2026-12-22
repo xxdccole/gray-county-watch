@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Kansas wind map • every turbine and FAA study | Gray County Watch</title>
-<meta name="description" content="Every Kansas wind turbine, met tower and FAA-studied wind structure with coordinates, grouped by project, on an aerial map.">
+<title>Kansas wind and solar map | Gray County Watch</title>
+<meta name="description" content="Every Kansas wind turbine, solar array and storage site we have coordinates for, grouped by project, on an aerial map.">
 <link rel="stylesheet" href="../js/vendor/leaflet/leaflet.css">
 <style>
 *{box-sizing:border-box}
@@ -20,12 +20,13 @@ h1{font:600 clamp(32px,4.5vw,52px)/1.1 var(--serif);color:var(--pine);margin:.15
 .lead{font-size:17px;max-width:90ch}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;margin-top:16px}
 #map{height:min(78vh,820px);min-height:460px;border:1px solid var(--line);border-radius:10px}
-aside{background:white;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;max-height:min(78vh,820px);min-height:460px}
+aside{background:white;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;max-height:min(78vh,820px);min-height:460px;overflow:auto}
 aside label{font-size:12px;font-weight:750;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
 aside input[type=search]{width:100%;font:16px system-ui;padding:8px 10px;border:1px solid #bdcbbe;border-radius:7px;margin:4px 0 10px}
-.filters{display:grid;gap:3px;font-size:14px;margin-bottom:8px}
+.filters{display:grid;gap:2px;font-size:13px;margin-bottom:6px}
+.filters h3{margin:6px 0 2px;font:700 13px system-ui;color:var(--pine)}.filters span.sq{display:inline-block;width:11px;height:11px;margin:0 6px 0 2px;vertical-align:-1px;border:1px solid #0006}
 .filters span.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 6px 0 2px;vertical-align:-1px;border:1px solid #0006}
-#list{overflow:auto;flex:1;border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
+#list{overflow:auto;flex:1 0 260px;min-height:260px;border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
 #list li{padding:7px 6px;border-bottom:1px solid #eef1ec;cursor:pointer;font-size:14px;line-height:1.3}
 #list li:hover,#list li.on{background:#eef5ec}#list b{color:var(--pine)}#list small{display:block;color:var(--muted)}
 #count{font-size:13px;color:var(--muted);margin:2px 0 6px}
@@ -38,15 +39,16 @@ button{background:white;color:var(--pine);border:1px solid #bdcbbe;border-radius
 </head>
 <body><header><div><a class="brand" href="../">Gray County Watch</a><a href="./">Project reviews</a></div></header>
 <main>
-<div class="eyebrow">Kansas &nbsp; / &nbsp; wind projects</div>
-<h1>Kansas wind map</h1>
-<p class="lead">Every Kansas wind turbine, met tower and FAA-studied wind structure we have coordinates for, grouped by project, over aerial imagery. Operating turbines come from the U.S. Wind Turbine Database; proposed and approved structures come from the FAA's obstruction study file.</p>
+<div class="eyebrow">Kansas &nbsp; / &nbsp; wind, solar and storage</div>
+<h1>Kansas wind and solar map</h1>
+<p class="lead">Every Kansas wind turbine, met tower, solar array and storage site we have coordinates for, grouped by project, over aerial imagery. Turn the wind and solar layers on or off below the search box.</p>
 <div class="workspace">
-  <div id="map" role="region" aria-label="Map of Kansas wind projects"></div>
+  <div id="map" role="region" aria-label="Map of Kansas wind, solar and storage projects"></div>
   <aside>
     <label for="q">Find a project</label>
     <input id="q" type="search" placeholder="Name or county" autocomplete="off">
     <div class="filters" id="filters"></div>
+    <div class="filters" id="sfilters"></div>
     <div id="count"></div>
     <ul id="list"></ul>
     <p style="margin:8px 0 0"><button id="all" type="button">Show all of Kansas</button></p>
@@ -59,10 +61,14 @@ button{background:white;color:var(--pine);border:1px solid #bdcbbe;border-radius
   <li>An FAA study within 2 km of an existing project is grouped with that project; the popup says "within 2 km". That grouping is an inference, not a filing.</li>
   <li>The FAA withholds the sponsor while it studies a case. Those studies are grouped when they lie within 3 km of each other and are labeled "Unnamed FAA filing".</li>
   <li>Small turbines whose sponsor is a person or farm are grouped by county without the sponsor's name.</li>
-  <li>Imagery: Esri World Imagery. Map data download: <a href="../data/wind-map/ks-wind.geojson">ks-wind.geojson</a>.</li>
+  <li>Solar arrays: outlines from the USGS <a href="https://energy.usgs.gov/uspvdb/">Large-Scale Solar Photovoltaic Database</a>. Solar and battery plants not in that database: EIA-860M plant locations (October 2026).</li>
+  <li>Thresher Solar and Boot Hill Energy Storage: county permit records (conditional use permit land, equipment and transmission corridor).</li>
+  <li>Grid interconnection requests (off by default) are drawn where the project would connect to the grid, a substation or line. That is not where the project would be built.</li>
+  <li>Imagery: Esri World Imagery. Map data downloads: <a href="../data/wind-map/ks-wind.geojson">ks-wind.geojson</a>, <a href="../data/wind-map/ks-solar.geojson">ks-solar.geojson</a>.</li>
 </ul>
 </main>
 <script src="../js/vendor/leaflet/leaflet.js"></script>
 <script src="../data/wind-map/ks-wind.js"></script>
+<script src="../data/wind-map/ks-solar.js"></script>
 <script src="../js/wind-map.js"></script>
 </body></html>

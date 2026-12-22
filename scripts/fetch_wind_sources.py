@@ -1,7 +1,8 @@
-"""Fetch the two public sources for the Kansas wind map.
+"""Fetch the public sources for the Kansas wind and solar map.
 
 Purpose: download (1) every Kansas turbine in the U.S. Wind Turbine Database (USGS) and (2) the FAA wind
-turbine study file that the U.S. Fish and Wildlife Service republishes monthly, and save trimmed Kansas
+turbine study file that the U.S. Fish and Wildlife Service republishes monthly, (3) the USGS Large-Scale Solar
+Photovoltaic Database (USPVDB) polygons, and save trimmed Kansas
 copies in data/wind-map/sources/. scripts/wind_map.py builds the map from these files without network.
 Usage: python scripts/fetch_wind_sources.py [--faa-url URL]
 Stamp: [R3 claude-opus-5-5 2026-12-22]
@@ -20,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "wind-map" / "sources"
 USWTDB = "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.KS"
+USPVDB = "https://energy.usgs.gov/uspvdb/assets/data/uspvdbGeoJSON.zip"
 FAA = "https://www.fws.gov/sites/default/files/documents/2026-12/faa_wind_turbine_update_excel_202611.zip"
 USWTDB_COLS = ["case_id", "faa_asn", "p_name", "p_year", "p_tnum", "p_cap", "t_county", "t_manu", "t_model",
                "t_cap", "t_hh", "t_rd", "t_ttlh", "t_retrofit", "t_retro_yr", "xlong", "ylat"]
@@ -59,7 +61,22 @@ def main() -> int:
         w = csv.DictWriter(f, FAA_COLS, lineterminator="\n")
         w.writeheader()
         w.writerows(sorted(keep, key=lambda r: r["ASN"]))
-    (OUT / "SOURCES.json").write_text(json.dumps({"uswtdb": USWTDB, "faa": a.faa_url, "faa_file": name,
+    zp = zipfile.ZipFile(io.BytesIO(get(USPVDB)))
+    gname = next(n for n in zp.namelist() if n.lower().endswith(".geojson"))
+    g = json.loads(zp.read(gname))
+
+    def rnd(c):
+        return [round(c[0], 6), round(c[1], 6)] if isinstance(c[0], (int, float)) else [rnd(x) for x in c]
+    keep_pv = ["case_id", "eia_id", "p_county", "p_name", "p_year", "p_cap_ac", "p_cap_dc", "p_tech_pri", "p_battery",
+               "p_axis", "p_type", "p_agrivolt", "p_img_date", "xlong", "ylat"]
+    feats = [{"type": "Feature", "properties": {k: f["properties"].get(k) for k in keep_pv},
+              "geometry": {"type": f["geometry"]["type"], "coordinates": rnd(f["geometry"]["coordinates"])}}
+             for f in g["features"] if f["properties"].get("p_state") == "KS"]
+    feats.sort(key=lambda f: f["properties"]["case_id"])
+    (OUT / "uspvdb-ks.geojson").write_text(json.dumps({"type": "FeatureCollection", "source": USPVDB, "file": gname,
+                                                       "features": feats}, separators=(",", ":")) + "\n",
+                                           encoding="utf-8")
+    (OUT / "SOURCES.json").write_text(json.dumps({"uswtdb": USWTDB, "faa": a.faa_url, "faa_file": name, "uspvdb": USPVDB, "uspvdb_file": gname,
                                                   "as_of": __import__("datetime").date.today().isoformat()},
                                                  indent=2) + "\n", encoding="utf-8")
     print(f"uswtdb {len(rows)} turbines; faa {len(keep)} Kansas studies from {name}")
