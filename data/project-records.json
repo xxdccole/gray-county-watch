@@ -5479,6 +5479,19 @@
       "project": "Thresher Solar"
     },
     {
+      "id": "T11",
+      "items": [
+        "T-C02",
+        "T-C14"
+      ],
+      "custodian": "grayatty",
+      "title": "County attorney: energy agreement records",
+      "from": "2024-01-01",
+      "text": "Non-privileged records of the county attorney on Thresher Solar, Thresher Wind and Cimarron Energy Storage county agreements: engagement terms and invoices for this work, and drafts, comments and correspondence exchanged with the developers or their counsel.",
+      "project": "Thresher Solar",
+      "note": "Communications between the county and its attorney may be withheld as privileged. Ask for what was exchanged with the developers."
+    },
+    {
       "id": "P01",
       "items": [
         "P-T03"
@@ -7377,6 +7390,11 @@
       "email": "arogers@grayco.org",
       "url": "https://www.grayco.org/county-clerk/page/open-records",
       "phone": "620-855-3618"
+    },
+    {
+      "id": "grayatty",
+      "name": "Gray County Attorney",
+      "url": "https://www.grayco.org/"
     },
     {
       "id": "barber",

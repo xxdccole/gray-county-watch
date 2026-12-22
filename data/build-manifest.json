@@ -1,5 +1,5 @@
 {
- "inputs": "f55add1e4e193bac22c9b5e76e641a08c34f37748ceaadb3e3754e04f9197ea8",
+ "inputs": "efc32c18408844b3faba0836e5b56d57d746ece926b1fd88321200269197b8ad",
  "outputs": {
   "about/index.html": "ebbbb6b0b30457f9726601fc6ef2447a689bce7bf780947711811ad8021191cd",
   "book/2018/index.html": "ad6e7c72c55fecef969dd8a237f73d206be3db287866eb70fc276373b74875e6",
@@ -12,7 +12,7 @@
   "book/2025/index.html": "3a570d9ef93affab4d04c5fadbdf680c42a36b52583d803d3cb71bffa25608c7",
   "book/2026/index.html": "76bcf14e95a4358bbb95b877cc5bc80733aaa4c75ac303a1513e189b671ec128",
   "book/all/index.html": "26e9c0e9fd2143c7ced24585da35400253cd5d3bcf5fcc5e34b6ea613af1abe6",
-  "book/index.html": "b57525c068dbf0cad2cd73eaccd159e8de7ed4ea07bd6a46aa5af47fb7656d7e",
+  "book/index.html": "19e12cd81b487440fcd0406fefd6f8c09969a1cea9f4b228ac15635dd1f58856",
   "budget/actions/index.html": "220d3eaddcffe6837dc48ebaa6597904ff606226ae80fffa9cbc97b281bcce15",
   "budget/index.html": "08d7e24d400d8c1c5e0ebbc4d658b01d2fefecfa1427d00fa995a8b910979bae",
   "budget/projects/index.html": "f1147e52439546ca699884d041d7bc67e91c94075e8712c0d837fb5543df55b3",
@@ -585,7 +585,7 @@
   "meetings/2027-12-15/index.html": "8caa2d6daccc52e89dd53788e9a85ca7750e2cf6ac63696cbee0c5800116f169",
   "meetings/2027-12-31/event.ics": "c629401130111b9b9e6f3f8b16c350fe9ae9aac250e2d51ec093429475ca8354",
   "meetings/2027-12-31/index.html": "5f51121f6dd6f59cfa7899f0bd21fdabbcfa17033fa4dcd66574c714414809c4",
-  "meetings/index.html": "f862a586594c480bfd9704706e1ec4b7a84884bbf3b5f5d523c153de663e1a06",
+  "meetings/index.html": "b0cf23f3f2a1efd0ebd58fe391797f4d9d580e14df34020d7829a12db65b2a11",
   "meetings/pz/2027-01-13/event.ics": "a38aa80fd155f74511e73ba8fa6caad06bf868a5cdcbc754adc1ff864637959a",
   "meetings/pz/2027-01-13/index.html": "ca29c5c5af1b80c5ecd125c3147d780885ceca4e986b40a2f9329b1e4e489bf8",
   "meetings/pz/2027-02-10/event.ics": "31edefd8254156a451827d76bcbb9c715ffac62631249d756b6d4eeb5fcc1f60",
@@ -610,7 +610,7 @@
   "meetings/pz/2027-11-10/index.html": "67350e215ea5058c2893dc457bb6be408b289ad3791a0cd07eff7f7051117e6b",
   "meetings/pz/2027-12-08/event.ics": "a12e0360be135d483c50a16f9c17af5bcd4c194ad81c898507d77807d120b577",
   "meetings/pz/2027-12-08/index.html": "d14793e369fa15f77faafc953192a165ab3790a5dc60d94970397f090a6a4afd",
-  "projects/index.html": "59c8b0960bcbf8d9983b2ac82e108ca759d6d2e2b79fdcd57c2506af299c80c7",
+  "projects/index.html": "76e89eb14a36292f47965f77118c99e3b1b35afa3532c4c5468597825c07667c",
   "resolutions/index.html": "a3f0d93e940e3dee932416d74e65e3831de7e66d0be67c3d021f776b3d27c902",
   "schedule/index.html": "e218324a87465bacb86fa271746ee4cafd3dae6ea390ece5c19569e59462ff6b",
   "sitemap.xml": "f8870a371975d9bf037f220b7d537f840b040ce11e4ecb57ec36b40ecb703ada",
