@@ -158,3 +158,16 @@ def test_claim_rules():
         d["claims"] = [dict(good, **change)]
         with pytest.raises(ValueError):
             reviews.verify(d)
+
+
+def test_log_records_must_be_options_of_the_same_office():
+    d = dataset()
+    entry = d["log"][0]
+    other = next(r for r in d["records"] if r["custodian"] != entry["office"])
+    entry["records"] = [other["id"]]
+    with pytest.raises(ValueError, match="record options"):
+        reviews.verify(d)
+    same = next((r for r in d["records"] if r["custodian"] == entry["office"]), None)
+    if same:
+        entry["records"] = [same["id"]]
+        reviews.verify(d)

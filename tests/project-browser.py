@@ -72,11 +72,11 @@ with sync_playwright() as playwright:
     page.goto(URL + "#builder")
     page.wait_for_selector("#choices .choice")
     page.locator("#catalog").evaluate("d => d.open = true")
-    assert page.locator("#choices .wait", has_text="Already requested").count() >= 13
+    named = {x for entry in DATA["log"] for x in entry.get("records", [])}
+    assert page.locator("#choices .wait", has_text="Already requested").count() == len(named)
     before = page.locator("#choices .choice").count()
     page.check("#menu-open")
-    after = page.locator("#choices .choice").count()
-    assert 0 < after <= before - 13
+    assert page.locator("#choices .choice").count() == before - len(named)
     page.uncheck("#menu-open")
     page.goto(URL + "#compare/ZZ9")
     page.wait_for_selector("#compare:visible")

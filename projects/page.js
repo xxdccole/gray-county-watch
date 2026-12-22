@@ -356,9 +356,10 @@
     invalidate();basket();renderSelection();toast('Added to your request');
     return true;
   }
-  // A sent request from the same office that covers every finding of a record option, or a live claim on it.
+  // A sent request that names the record option, or a live claim on it.
   const CLAIM='https://github.com/xxdccole/gray-county-watch/issues/new?template=kora-claim.yml&title=';
-  const requested=r=>log.find(l=>l.status!=='Draft'&&l.office===r.custodian&&r.items.every(i=>l.items.includes(i)));
+  // Only a log entry that names the record option counts; shared finding IDs do not show the same records were asked for.
+  const requested=r=>log.find(l=>l.status!=='Draft'&&(l.records||[]).includes(r.id));
   const claimed=r=>(claims||[]).find(c=>c.status==='claimed'&&c.records.includes(r.id)&&c.expires>=today);
   function catalog(){
     const when=$('menu-timing').value;

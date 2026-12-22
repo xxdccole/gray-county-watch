@@ -80,6 +80,9 @@ def verify(d):
         check(c["status"] != "sent" or c.get("log") in {l["id"] for l in d["log"]}, c["id"] + " sent claim needs a log entry")
     for r in d["log"]:
         check(set(r["items"]) <= issues and r["office"] in offices, r["id"])
+        named = r.get("records", [])
+        check(isinstance(named, list) and all(x in record_ids and record_ids[x]["custodian"] == r["office"] for x in named),
+              r["id"] + " records must be record options of the same office")
         check(set(r["project"]) == {x.split("-")[0] for x in r["items"]}, "Log projects")
         check(r["status"] in ("Draft", "Sent", "Partial reply", "Replied"), "Status")
         check(("reply" in r) == (r["status"] in ("Partial reply", "Replied")), "Reply status")
