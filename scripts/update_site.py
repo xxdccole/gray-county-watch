@@ -23,6 +23,7 @@ SCRIPTS = (
     "permit_map.py",
     "wind_map.py",
     "solar_map.py",
+    "asset_map.py",
     "build.py",
     "book_pdf.py",
     "check_site.py",

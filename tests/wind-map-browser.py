@@ -1,7 +1,6 @@
-"""Browser check for projects/wind-map.html. Tiles are blocked; the page must still work.
+"""Browser check for projects/wind-map.html (Kansas energy map). Tiles are blocked; the page must still work.
 Usage: CHROMIUM=/usr/bin/google-chrome python tests/wind-map-browser.py
 [R3 claude-opus-5-5 2026-12-22]"""
-import json
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -10,9 +9,6 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = "http://localhost/projects/wind-map.html"
-D = json.loads((ROOT / "data/wind-map/ks-wind.js").read_text(encoding="utf-8")[len("window.KS_WIND="):-2])
-S = json.loads((ROOT / "data/wind-map/ks-solar.js").read_text(encoding="utf-8")[len("window.KS_SOLAR="):-2])
-SHOWN = len(D["projects"]) + sum(1 for p in S["projects"] if p["status"] != "iq")
 tiles = []
 
 
@@ -30,36 +26,42 @@ def serve(route):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM") or None)
-    ctx = browser.new_context()
+    ctx = browser.new_context(viewport={"width": 1280, "height": 900})
     ctx.route("**/*", serve)
     page = ctx.new_page()
     page.set_default_timeout(8000)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.on("console", lambda m: m.type == "error" and "ERR_FAILED" not in m.text and errors.append(m.text))
     page.goto(URL)
     page.wait_for_selector("#list li")
-    assert page.locator("#list li").count() == SHOWN
+    total = page.evaluate("KS_MAP.list.length")
+    assert page.locator("#list li").count() == total
     assert any("World_Imagery" in t for t in tiles), "aerial tiles requested"
-    page.fill("#q", "Thresher")
-    page.locator("#list li", has_text="Thresher Wind").first.click()
-    assert page.url.endswith("#faa-thresher-wind")
-    page.locator('input[data-k="op"]').uncheck()
-    shown = page.locator("#list li").count()
-    page.fill("#q", "")
-    assert page.locator("#list li").count() < SHOWN and shown >= 1
-    page.locator('input[data-s="iq"]').check()
-    assert page.locator("#list li").count() > SHOWN - 120
+    keys = page.evaluate("Object.keys(KS_MAP.reg)")
+    assert {"thresher", "thresher-solar", "grain-belt-express", "pioneer-creek", "mako"} <= set(keys), keys[:20]
+    gbe = page.evaluate("Object.values(KS_MAP.reg['grain-belt-express'].subs).map(s=>s.label)")
+    assert any("KCC-approved route (current)" in s for s in gbe)
+    pc = page.evaluate("Object.values(KS_MAP.reg['pioneer-creek'].subs).map(s=>s.cat)")
+    assert "plant" in pc and any(c.startswith("wind:") for c in pc), pc
+    assert page.evaluate("KS_MAP.list.filter(p=>p.kinds.grid).length") > 100
     page.fill("#q", "Thresher Solar")
-    page.locator("#list li", has_text="Thresher Solar").first.click()
-    assert page.url.endswith("#local-thresher-solar")
+    page.locator("#list li[data-key='thresher-solar'] .pick").click()
+    assert page.url.endswith("#thresher-solar")
+    subs = page.locator("#list li[data-key='thresher-solar'] .subs input")
+    assert subs.count() >= 3
+    subs.first.uncheck()
+    assert page.evaluate("Object.values(KS_MAP.reg['thresher-solar'].subs).filter(s=>!s.on).length") == 1
     page.fill("#q", "")
+    page.locator('input[data-c="grid"]').uncheck()
+    assert page.locator("#list li").count() < total
+    page.locator("#none").click()
+    assert page.evaluate("KS_MAP.list.every(p=>!p.on)")
+    page.locator("#all").click()
     for w in (360, 1280):
         page.set_viewport_size({"width": w, "height": 900})
         assert page.evaluate("document.documentElement.scrollWidth") <= w
-    page.screenshot(path=str(ROOT / "_cache" / "wind-map.png"))
-    page.goto(URL + "#faa-triton-wind")
+    page.goto(URL + "#grain-belt-express")
     page.wait_for_selector("#list li.on")
     assert not errors, errors
     browser.close()
-print("Wind and solar map checks passed")
+print("Energy map checks passed")

@@ -50,4 +50,16 @@ def test_solar_layer():
     assert sum(p["n"] for p in s["projects"]) == len(s["features"])
     names = {p["name"] for p in s["projects"]}
     assert {"Thresher Solar", "Boot Hill Energy Storage", "Pixley Solar Energy"} <= names
-    assert all(f["properties"]["status"] == "iq" for f in s["features"] if f["properties"]["project_id"].startswith("spp-"))
+    assert not any(f["properties"]["project_id"].startswith("spp-") for f in s["features"])
+
+
+def test_asset_layer():
+    before = (ROOT / "data/wind-map/ks-assets.js").read_bytes()
+    subprocess.run([sys.executable, "-B", str(ROOT / "scripts/asset_map.py")], check=True, capture_output=True)
+    assert (ROOT / "data/wind-map/ks-assets.js").read_bytes() == before
+    a = json.loads(before.decode("utf-8")[len("window.KS_ASSETS="):-2])
+    subs = {(f["properties"]["project"], f["properties"]["sub"]) for f in a["features"]}
+    assert ("Grain Belt Express", "Meade-Dodge City 345 kV AC collector: KCC-approved route (current)") in subs
+    grid = [f for f in a["features"] if f["properties"]["cat"] == "grid"]
+    assert grid and all(f["properties"]["precision"] for f in grid)
+    assert all(f["properties"]["cat"] in a["cats"] for f in a["features"])

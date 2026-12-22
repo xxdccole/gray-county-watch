@@ -1,181 +1,210 @@
-/* Kansas wind and solar map. Data: data/wind-map/ks-wind.js (scripts/wind_map.py), ks-solar.js (scripts/solar_map.py). [R3 claude-opus-5-5 2026-12-22] */
+/* Kansas energy map: wind, solar, storage, transmission and grid requests, each project with its own sublayers.
+   Data: data/wind-map/ks-wind.js (scripts/wind_map.py), ks-solar.js (solar_map.py), ks-assets.js (asset_map.py).
+   [R3 claude-opus-5-5 2026-12-22] */
 (function () {
   'use strict';
-  var D = window.KS_WIND, P = D.projects, pts = D.pts;
-  var COLOR = { op: '#2f80ed', bf: '#16a085', ap: '#f2c94c', ex: '#9b9b9b', pr: '#eb5757' };
-  var GROUP = { id: 'same project record', near: 'within 2 km of this project', sponsor: 'FAA sponsor name',
-    cluster: 'unnamed FAA studies within 3 km of each other', small: 'small sponsor, grouped by county' };
-  var SHORT = { op: 'operating', bf: 'built (FAA)', ap: 'approved, not built', ex: 'expired', pr: 'proposed' };
-  var on = { op: true, bf: true, ap: true, ex: true, pr: true }, sel = -1;
-  var S = window.KS_SOLAR, SC = { op: '#ff9f1c', uc: '#ffd60a', lp: '#e76f51', iq: '#c77dff' };
-  var son = { op: true, uc: true, lp: true, iq: false }, ssel = -1;
-
-  var map = L.map('map', { preferCanvas: true, zoomSnap: 0.5 }).fitBounds([[36.99, -102.05], [40.0, -94.6]]);
-  var esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
-  var aerial = L.tileLayer(esri + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19,
-    attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }).addTo(map);
-  var labels = L.tileLayer(esri + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19,
-    attribution: 'Labels &copy; Esri' }).addTo(map);
-  L.control.layers({ 'Aerial': aerial }, { 'Place names and boundaries': labels }, { collapsed: true }).addTo(map);
-
-  var renderer = L.canvas({ padding: 0.5 });
-  var layer = L.layerGroup().addTo(map), outlines = L.layerGroup().addTo(map), solar = L.layerGroup().addTo(map);
+  var W = window.KS_WIND, S = window.KS_SOLAR, A = window.KS_ASSETS;
+  var KS = [[36.99, -102.05], [40.0, -94.6]];
+  var CAT = {}, ORDER = [];
+  function cat(k, label, color, group, on) { CAT[k] = { label: label, color: color, group: group, on: on !== false }; ORDER.push(k); }
+  var WC = { op: '#2f80ed', bf: '#16a085', ap: '#f2c94c', ex: '#9b9b9b', pr: '#eb5757' };
+  Object.keys(W.status).forEach(function (k) { cat('wind:' + k, W.status[k], WC[k], 'Wind'); });
+  var SCOL = { op: '#ff9f1c', uc: '#ffd60a', lp: '#e76f51' };
+  Object.keys(S.status).forEach(function (k) { cat('solar:' + k, S.status[k], SCOL[k], 'Solar and storage'); });
+  var ACOL = { grid: '#c77dff', line: '#00e5ff', permit: '#ff70a6', plant: '#cfd8dc' };
+  Object.keys(A.cats).forEach(function (k) { cat(k, A.cats[k], ACOL[k], 'Grid, transmission and other records'); });
+  cat('outline', 'Wind project outlines', '#ffffff', 'Grid, transmission and other records');
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function popup(q) {
-    var p = P[q[2]];
-    return '<b>' + esc(p.name) + '</b><br>' + esc(D.kind[q[3]]) + ' &middot; ' + esc(D.status[q[4]]) +
-      (q[5] ? '<br>FAA study ' + esc(q[5]) : '') + (q[6] ? '<br>Height ' + q[6] + ' ft' : '') +
-      (q[7] ? '<br>' + esc(q[7]) : '') + '<br><small>Grouped by: ' + esc(GROUP[q[8]]) + '</small>';
+  function key(name) {
+    return String(name).toLowerCase().replace(/\b(llc|l\.l\.c|inc|farm|project|energy center|co)\b/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+wind$/, '').replace(/\s+/g, '-');
   }
+
+  var map = L.map('map', { preferCanvas: true, zoomSnap: 0.5 }).fitBounds(KS);
+  var esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+  var aerial = L.tileLayer(esri + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics' }).addTo(map);
+  var labels = L.tileLayer(esri + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Labels &copy; Esri' }).addTo(map);
+  L.control.layers({ 'Aerial': aerial }, { 'Place names and boundaries': labels }, { collapsed: true }).addTo(map);
+  var R = L.canvas({ padding: 0.5 });
+
+  var REG = {}, LIST = [];
+  function proj(name) {
+    var k = key(name);
+    if (!REG[k]) { REG[k] = { key: k, name: name, kinds: {}, subs: {}, order: [], on: true, open: false, bounds: L.latLngBounds([]), facts: [] }; LIST.push(REG[k]); }
+    return REG[k];
+  }
+  function sub(p, sk, label, c) {
+    if (!p.subs[sk]) { p.subs[sk] = { label: label, cat: c, layer: L.layerGroup(), n: 0, on: true }; p.order.push(sk); }
+    return p.subs[sk];
+  }
+
+  // wind
+  var markers = [];
+  var KINDLAB = { t: 'Turbines', m: 'Met towers', a: 'Aircraft detection lighting' };
+  var SHORT = { op: 'operating', bf: 'built (FAA)', ap: 'approved, not built', ex: 'approval expired', pr: 'proposed' };
+  var GROUP = { id: 'same project record', near: 'within 2 km of this project', sponsor: 'FAA sponsor name',
+    cluster: 'unnamed FAA studies within 3 km of each other', small: 'small sponsor, grouped by county' };
+  var hullPts = {};
+  W.pts.forEach(function (q) {
+    var wp = W.projects[q[2]], p = proj(wp.name);
+    p.kinds.wind = 1;
+    var s = sub(p, q[3] + ':' + q[4], KINDLAB[q[3]] + ': ' + SHORT[q[4]], 'wind:' + q[4]);
+    var m = L.circleMarker([q[1], q[0]], { renderer: R, radius: 3.5, color: q[3] === 't' ? '#00000080' : '#ffffff', weight: q[3] === 't' ? 0.6 : 2,
+      fillColor: WC[q[4]], fillOpacity: 0.92 });
+    m._k = q[3];
+    m.bindPopup(function () {
+      return '<b>' + esc(wp.name) + '</b><br>' + esc(W.kind[q[3]]) + ' &middot; ' + esc(W.status[q[4]]) + (q[5] ? '<br>FAA study ' + esc(q[5]) : '') +
+        (q[6] ? '<br>Height ' + q[6] + ' ft' : '') + (q[7] ? '<br>' + esc(q[7]) : '') + '<br><small>Grouped by: ' + esc(GROUP[q[8]]) + '</small>';
+    });
+    s.layer.addLayer(m); s.n++; markers.push(m);
+    p.bounds.extend([q[1], q[0]]);
+    (hullPts[p.key] = hullPts[p.key] || []).push([q[0], q[1]]);
+    if (!p._w) { p._w = 1; p.facts.push((wp.counties || []).slice(0, 3).join(', ') + (wp.year ? ' · ' + wp.year : '') + (wp.mw ? ' · ' + wp.mw + ' MW' : '')); }
+  });
   function hull(xy) {
     if (xy.length < 3) return xy;
     xy = xy.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
-    function cross(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+    function cr(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
     var lo = [], up = [], i;
-    for (i = 0; i < xy.length; i++) { while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], xy[i]) <= 0) lo.pop(); lo.push(xy[i]); }
-    for (i = xy.length - 1; i >= 0; i--) { while (up.length >= 2 && cross(up[up.length - 2], up[up.length - 1], xy[i]) <= 0) up.pop(); up.push(xy[i]); }
+    for (i = 0; i < xy.length; i++) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], xy[i]) <= 0) lo.pop(); lo.push(xy[i]); }
+    for (i = xy.length - 1; i >= 0; i--) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], xy[i]) <= 0) up.pop(); up.push(xy[i]); }
     return lo.slice(0, -1).concat(up.slice(0, -1));
   }
-  var byProj = P.map(function () { return []; });
-  pts.forEach(function (q) { byProj[q[2]].push(q); });
-
-  function draw() {
-    layer.clearLayers(); outlines.clearLayers();
-    var z = map.getZoom();
-    byProj.forEach(function (list, i) {
-      var shown = list.filter(function (q) { return on[q[4]]; });
-      if (!shown.length) return;
-      var h = hull(shown.map(function (q) { return [q[0], q[1]]; }));
-      var b = P[i].bbox, span = Math.hypot((b[2] - b[0]) * 88, (b[3] - b[1]) * 111);  // km, rough at Kansas latitude
-      if (h.length >= 3 && span < 60) {
-        L.polygon(h.map(function (c) { return [c[1], c[0]]; }), { renderer: renderer, color: i === sel ? '#ffd166' : '#ffffff',
-          weight: i === sel ? 3 : 1, opacity: i === sel ? 1 : 0.55, fill: i === sel, fillOpacity: 0.06, interactive: false })
-          .bindTooltip(esc(P[i].name), { permanent: false, className: 'plabel', sticky: true }).addTo(outlines);
-      }
-      shown.forEach(function (q) {
-        var big = i === sel;
-        L.circleMarker([q[1], q[0]], { renderer: renderer, radius: (q[3] === 't' ? (z < 9 ? 2.5 : 3.5) : (z < 9 ? 3 : 5.5)) + (big ? 1.5 : 0),
-          color: q[3] === 't' ? '#00000080' : '#ffffff', weight: q[3] === 't' ? 0.6 : 2,
-          fillColor: COLOR[q[4]], fillOpacity: 0.92 }).bindPopup(function () { return popup(q); }).addTo(layer);
-      });
-    });
-  }
-
-  var filters = document.getElementById('filters');
-  filters.innerHTML = '<h3>Wind</h3>';
-  Object.keys(D.status).forEach(function (k) {
-    var n = pts.filter(function (q) { return q[4] === k; }).length;
-    var lab = document.createElement('label');
-    lab.style.cssText = 'text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:#22372d';
-    lab.innerHTML = '<input type="checkbox" checked data-k="' + k + '"><span class="dot" style="background:' + COLOR[k] + '"></span>' +
-      esc(D.status[k]) + ' (' + n.toLocaleString() + ')';
-    filters.appendChild(lab);
+  Object.keys(hullPts).forEach(function (k) {
+    var p = REG[k], b = p.bounds, span = b.getSouthWest().distanceTo(b.getNorthEast()) / 1000, h = hull(hullPts[k]);
+    if (h.length < 3 || span > 60) return;
+    var s = sub(p, 'outline', 'Project outline (drawn around its points)', 'outline');
+    s.layer.addLayer(L.polygon(h.map(function (c) { return [c[1], c[0]]; }), { renderer: R, color: '#ffffff', weight: 1.2, opacity: 0.7, fill: false, interactive: false }));
+    s.n = 1;
   });
-  var mt = document.createElement('div');
-  mt.style.cssText = 'font-size:13px;color:#506357';
-  mt.textContent = 'Small dots: turbines. Larger white-ringed dots: met towers and aircraft-detection equipment.';
-  filters.appendChild(mt);
-  filters.addEventListener('change', function (e) { if (e.target.dataset.k) { on[e.target.dataset.k] = e.target.checked; draw(); list(); } });
 
-  var sfeat = S.projects.map(function () { return []; }), sidx = {};
-  S.projects.forEach(function (p, j) { sidx[p.id] = j; });
-  S.features.forEach(function (f) { sfeat[sidx[f.properties.project_id]].push(f); });
-  var sbox = sfeat.map(function (fs) { if (!fs.length) return null; var b = L.geoJSON({ type: 'FeatureCollection', features: fs }).getBounds(); return b.isValid() ? b : null; });
-  function spop(f, p) {
-    var q = f.properties;
-    return '<b>' + esc(p.name) + '</b><br>' + esc(p.tech.join(' + ')) + (p.mw ? ' &middot; ' + p.mw + ' MW' : '') +
-      '<br>' + esc(S.status[q.status]) + '<br>' + esc(q.kind) + (q.detail ? '<br>' + esc(q.detail) : '') +
-      (q.basis ? '<br><small>' + esc(q.basis) + '</small>' : '') + '<br><small>Source: ' + esc(p.source) + '</small>';
-  }
-  function sdraw() {
-    solar.clearLayers();
+  // solar and storage
+  var SP = {};
+  S.projects.forEach(function (x) { SP[x.id] = x; });
+  S.features.forEach(function (f) {
+    var sp = SP[f.properties.project_id], p = proj(sp.name), st = f.properties.status;
+    p.kinds.solar = 1;
+    var s = sub(p, 's:' + f.properties.kind + ':' + st, f.properties.kind, 'solar:' + st), c = SCOL[st];
+    var lay = L.geoJSON(f, { renderer: R, style: { color: c, weight: 2, fillColor: c, fillOpacity: 0.35 },
+      pointToLayer: function (g, ll) { return L.circleMarker(ll, { renderer: R, radius: 6, color: '#3b1f00', weight: 1.5, fillColor: c, fillOpacity: 0.95 }); } });
+    lay.bindPopup('<b>' + esc(sp.name) + '</b><br>' + esc(sp.tech.join(' + ')) + (sp.mw ? ' &middot; ' + sp.mw + ' MW' : '') + '<br>' + esc(S.status[st]) +
+      '<br>' + esc(f.properties.kind) + (f.properties.detail ? '<br>' + esc(f.properties.detail) : '') +
+      (f.properties.basis ? '<br><small>' + esc(f.properties.basis) + '</small>' : '') + '<br><small>Source: ' + esc(sp.source) + '</small>');
+    s.layer.addLayer(lay); s.n++;
+    p.bounds.extend(lay.getBounds());
+    if (!p._s) { p._s = 1; p.facts.push(sp.tech.join(' + ') + (sp.mw ? ' · ' + sp.mw + ' MW' : '') + ' · ' + sp.counties.join(', ')); }
+  });
+
+  // grid requests, transmission, permits, plants
+  A.features.forEach(function (f) {
+    var q = f.properties, p = proj(q.project), c = ACOL[q.cat];
+    p.kinds[q.cat] = 1;
+    var s = sub(p, 'a:' + q.sub, q.sub, q.cat);
+    var lay = L.geoJSON(f, { renderer: R,
+      style: { color: c, weight: /allowance|permit area/i.test(q.sub) ? 1.5 : 3, dashArray: /superseded/i.test(q.sub) ? '6 6' : null,
+        fillColor: c, fillOpacity: /allowance/i.test(q.sub) ? 0.15 : 0.25 },
+      pointToLayer: function (g, ll) {
+        return q.cat === 'grid' ? L.circleMarker(ll, { renderer: R, radius: 6, color: '#2a0040', weight: 2, fillColor: c, fillOpacity: 0.9 })
+          : L.circleMarker(ll, { renderer: R, radius: 6, color: '#111', weight: 1.5, fillColor: c, fillOpacity: 0.95 });
+      } });
+    lay.bindPopup('<b>' + esc(q.project) + '</b><br>' + esc(q.sub) + (q.detail && q.detail !== q.project ? '<br>' + esc(q.detail) : '') +
+      (q.mw ? '<br>' + esc(q.mw) + ' MW' : '') + (q.status ? '<br>' + esc(q.status) + (q.date ? ' (' + esc(q.date) + ')' : '') : '') +
+      (q.precision ? '<br><small>Location: ' + esc(q.precision) + '</small>' : '') + (q.basis ? '<br><small>' + esc(q.basis) + '</small>' : ''));
+    s.layer.addLayer(lay); s.n++;
+    p.bounds.extend(lay.getBounds());
+    if (q.cat === 'grid' && !p._g) { p._g = 1; p.facts.push((q.mw ? q.mw + ' MW ' : '') + (q.tech || '') + ' request'); }
+  });
+  LIST.sort(function (a, b) { return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1; });
+
+  var centres = L.layerGroup().addTo(map);
+  function visible(p, sk) { var s = p.subs[sk]; return p.on && s.on && CAT[s.cat].on; }
+  function refresh() {
+    centres.clearLayers();
     var z = map.getZoom();
-    S.projects.forEach(function (p, j) {
-      if (!son[p.status]) return;
-      var hot = j === ssel, c = SC[p.status];
-      sfeat[j].forEach(function (f) {
-        if (f.geometry.type === 'Point') {
-          L.circleMarker([f.geometry.coordinates[1], f.geometry.coordinates[0]], { renderer: renderer, radius: hot ? 8 : 6,
-            color: '#3b1f00', weight: 1.5, fillColor: c, fillOpacity: 0.95 }).bindPopup(spop(f, p)).addTo(solar);
-        } else {
-          L.geoJSON(f, { renderer: renderer, style: { color: hot ? '#ffffff' : c, weight: hot ? 3 : 2, fillColor: c, fillOpacity: 0.35 },
-            pointToLayer: function (g, ll) { return L.circleMarker(ll, { renderer: renderer, radius: 5, color: '#3b1f00', weight: 1, fillColor: c, fillOpacity: 0.95 }); }
-          }).bindPopup(spop(f, p)).addTo(solar);
+    LIST.forEach(function (p) {
+      p.order.forEach(function (sk) {
+        var s = p.subs[sk], v = visible(p, sk);
+        if (v && !map.hasLayer(s.layer)) s.layer.addTo(map);
+        if (!v && map.hasLayer(s.layer)) map.removeLayer(s.layer);
+        if (v && z < 12 && s.cat.indexOf('solar:') === 0 && s.label.indexOf('Plant location') < 0 && p.bounds.isValid()) {
+          centres.addLayer(L.circleMarker(p.bounds.getCenter(), { renderer: R, radius: 6, color: '#3b1f00', weight: 1.5, fillColor: CAT[s.cat].color, fillOpacity: 0.95 })
+            .bindPopup('<b>' + esc(p.name) + '</b><br>' + esc(s.label) + '<br><small>Zoom in to see the outline.</small>'));
         }
       });
-      if (z < 12 && sbox[j] && sfeat[j].some(function (f) { return f.geometry.type !== 'Point'; })) {
-        L.circleMarker(sbox[j].getCenter(), { renderer: renderer, radius: hot ? 8 : 6, color: '#3b1f00', weight: 1.5, fillColor: c,
-          fillOpacity: 0.95 }).bindPopup('<b>' + esc(p.name) + '</b><br>' + esc(p.tech.join(' + ')) + (p.mw ? ' &middot; ' + p.mw + ' MW' : '') +
-          '<br>' + esc(S.status[p.status]) + '<br><small>Zoom in to see the outline.</small>').addTo(solar);
-      }
     });
   }
-  var sf = document.getElementById('sfilters');
-  sf.innerHTML = '<h3>Solar and storage</h3>';
-  Object.keys(S.status).forEach(function (k) {
-    var n = S.projects.filter(function (p) { return p.status === k; }).length;
-    var lab = document.createElement('label');
-    lab.style.cssText = 'text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:#22372d';
-    lab.innerHTML = '<input type="checkbox"' + (son[k] ? ' checked' : '') + ' data-s="' + k + '"><span class="sq" style="background:' + SC[k] + '"></span>' +
-      esc(S.status[k]) + ' (' + n + ')';
-    sf.appendChild(lab);
+  function sizes(small) { markers.forEach(function (m) { m.setRadius(m._k === 't' ? (small ? 2.5 : 3.5) : (small ? 3 : 5.5)); }); }
+  var lastSmall = map.getZoom() < 9;
+  sizes(lastSmall);
+  map.on('zoomend', function () {
+    var small = map.getZoom() < 9;
+    if (small !== lastSmall) { sizes(small); lastSmall = small; }
+    refresh();
   });
-  sf.addEventListener('change', function (e) { if (e.target.dataset.s) { son[e.target.dataset.s] = e.target.checked; sdraw(); list(); } });
-  map.on('zoomend', function () { sdraw(); });
 
-  var q = document.getElementById('q'), ul = document.getElementById('list'), count = document.getElementById('count');
+  // global layer filters
+  var box = document.getElementById('filters'), grp = '';
+  ORDER.forEach(function (k) {
+    var c = CAT[k];
+    if (c.group !== grp) { grp = c.group; box.insertAdjacentHTML('beforeend', '<h3>' + esc(grp) + '</h3>'); }
+    var n = 0;
+    LIST.forEach(function (p) { p.order.forEach(function (sk) { if (p.subs[sk].cat === k) n += p.subs[sk].n; }); });
+    box.insertAdjacentHTML('beforeend', '<label class="f"><input type="checkbox"' + (c.on ? ' checked' : '') + ' data-c="' + k + '"><span class="dot" style="background:' + c.color +
+      '"></span>' + esc(c.label) + ' (' + n.toLocaleString() + ')</label>');
+  });
+  box.addEventListener('change', function (e) { var k = e.target.dataset.c; if (k) { CAT[k].on = e.target.checked; refresh(); list(); } });
+
+  // project list with sublayers
+  var q = document.getElementById('q'), ul = document.getElementById('list'), count = document.getElementById('count'), sel = null;
+  function shows(p) { return p.order.some(function (sk) { return CAT[p.subs[sk].cat].on; }); }
+  function select(p) {
+    sel = p.key; p.on = true; p.open = true; refresh(); list();
+    var li = ul.querySelector('li.on'); if (li) li.scrollIntoView({ block: 'nearest' });
+    if (p.bounds.isValid()) map.fitBounds(p.bounds, { padding: [30, 30], maxZoom: 15 });
+    history.replaceState(null, '', '#' + p.key);
+  }
   function list() {
     var t = q.value.trim().toLowerCase(), n = 0;
     ul.innerHTML = '';
-    P.forEach(function (p, i) {
-      var shown = byProj[i].filter(function (x) { return on[x[4]]; }).length;
-      if (!shown) return;
-      if (t && (p.name + ' ' + p.counties.join(' ')).toLowerCase().indexOf(t) < 0) return;
+    LIST.forEach(function (p) {
+      if (!shows(p)) return;
+      var text = (p.name + ' ' + p.facts.join(' ') + ' ' + Object.keys(p.kinds).join(' ') + ' ' + p.order.map(function (sk) { return p.subs[sk].label; }).join(' ')).toLowerCase();
+      if (t && text.indexOf(t) < 0) return;
       n++;
       var li = document.createElement('li');
-      if (i === sel) li.className = 'on';
-      var st = Object.keys(p.status_counts).map(function (k) { return p.status_counts[k] + ' ' + SHORT[k]; }).join(', ');
-      li.innerHTML = '<b>' + esc(p.name) + '</b><small>' + esc(p.counties.slice(0, 3).join(', ')) + ' &middot; ' +
-        shown + ' structures' + (p.year ? ' &middot; ' + esc(p.year) : '') + (p.mw ? ' &middot; ' + p.mw + ' MW' : '') +
-        '</small><small>' + esc(st) + '</small>';
-      li.tabIndex = 0;
-      li.onclick = li.onkeydown = function (e) {
-        if (e.type === 'keydown' && e.key !== 'Enter') return;
-        sel = i; ssel = -1; draw(); sdraw(); list();
-        var b = p.bbox; map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { padding: [30, 30], maxZoom: 14 });
-        if (location.hash !== '#' + p.id) history.replaceState(null, '', '#' + p.id);
-      };
+      li.dataset.key = p.key;
+      if (p.key === sel) li.className = 'on';
+      li.innerHTML = '<div class="row"><input type="checkbox" class="pon" aria-label="Show ' + esc(p.name) + '"' + (p.on ? ' checked' : '') + '>' +
+        '<button type="button" class="pick">' + esc(p.name) + '</button><button type="button" class="exp" aria-expanded="' + p.open + '" aria-label="Layers in ' + esc(p.name) + '">' + (p.open ? '&#9662;' : '&#9656;') + '</button></div>' +
+        '<small>' + esc(p.facts.join(' | ')) + (p.facts.length ? ' · ' : '') + p.order.length + ' layer' + (p.order.length > 1 ? 's' : '') + '</small>';
+      if (p.open) {
+        var d = document.createElement('div'); d.className = 'subs';
+        p.order.forEach(function (sk) {
+          var s = p.subs[sk];
+          var lab = document.createElement('label');
+          lab.innerHTML = '<input type="checkbox"' + (s.on ? ' checked' : '') + (CAT[s.cat].on ? '' : ' disabled') + '><span class="dot" style="background:' + CAT[s.cat].color + '"></span>' +
+            esc(s.label) + ' (' + s.n.toLocaleString() + ')';
+          lab.firstChild.onchange = function (e) { s.on = e.target.checked; refresh(); };
+          d.appendChild(lab);
+        });
+        li.appendChild(d);
+      }
+      li.querySelector('.pon').onchange = function (e) { p.on = e.target.checked; refresh(); };
+      li.querySelector('.pick').onclick = function () { select(p); };
+      li.querySelector('.exp').onclick = function () { p.open = !p.open; list(); };
       ul.appendChild(li);
     });
-    S.projects.forEach(function (p, j) {
-      if (!son[p.status]) return;
-      if (t && (p.name + ' ' + p.counties.join(' ') + ' solar storage battery').toLowerCase().indexOf(t) < 0) return;
-      n++;
-      var li = document.createElement('li');
-      if (j === ssel) li.className = 'on';
-      li.innerHTML = '<b>' + esc(p.name) + '</b><small>' + esc(p.tech.join(' + ')) + ' &middot; ' + esc(p.counties.join(', ')) +
-        (p.mw ? ' &middot; ' + p.mw + ' MW' : '') + (p.year ? ' &middot; ' + esc(p.year) : '') + '</small><small>' + esc(S.status[p.status]) + '</small>';
-      li.tabIndex = 0;
-      li.onclick = li.onkeydown = function (e) {
-        if (e.type === 'keydown' && e.key !== 'Enter') return;
-        ssel = j; sel = -1; draw(); sdraw(); list();
-        var b = sbox[j]; if (b) map.fitBounds(b, { padding: [40, 40], maxZoom: 15 });
-        history.replaceState(null, '', '#' + p.id);
-      };
-      ul.appendChild(li);
-    });
-    count.textContent = n + ' of ' + (P.length + S.projects.length) + ' projects';
+    count.textContent = n + ' of ' + LIST.length + ' projects';
   }
   q.addEventListener('input', list);
-  document.getElementById('all').onclick = function () { sel = -1; ssel = -1; draw(); sdraw(); list(); map.fitBounds([[36.99, -102.05], [40.0, -94.6]]); history.replaceState(null, '', location.pathname); };
-  var lastZ = map.getZoom();
-  map.on('zoomend', function () { var z = map.getZoom(); if ((z < 9) !== (lastZ < 9)) draw(); lastZ = z; });
-  draw(); sdraw(); list();
-  var sstart = S.projects.findIndex(function (p) { return '#' + p.id === location.hash; });
-  if (sstart >= 0) { ssel = sstart; sdraw(); list(); if (sbox[sstart]) map.fitBounds(sbox[sstart], { padding: [40, 40], maxZoom: 15 }); }
-  var start = P.findIndex(function (p) { return '#' + p.id === location.hash; });
-  if (start >= 0) { sel = start; draw(); list(); var b = P[start].bbox; map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { padding: [30, 30], maxZoom: 14 }); }
-  document.getElementById('notes').insertAdjacentHTML('beforeend', '<li>Data as of ' + esc(D.generated) + '. Not shown: ' +
-    Object.keys(D.skipped).map(function (k) { return D.skipped[k].toLocaleString() + ' ' + esc(k); }).join('; ') + '.</li>');
+  document.getElementById('all').onclick = function () { sel = null; LIST.forEach(function (p) { p.on = true; }); refresh(); list(); map.fitBounds(KS); history.replaceState(null, '', location.pathname); };
+  document.getElementById('none').onclick = function () { LIST.forEach(function (p) { p.on = false; }); refresh(); list(); };
+  refresh(); list();
+  function fromHash() { var h = decodeURIComponent(location.hash.slice(1)); if (h && REG[h] && h !== sel) select(REG[h]); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  document.getElementById('notes').insertAdjacentHTML('beforeend', '<li>Data as of ' + esc(W.generated) + '. Wind studies not shown: ' +
+    Object.keys(W.skipped).map(function (k) { return W.skipped[k].toLocaleString() + ' ' + esc(k); }).join('; ') + '.</li>');
+  window.KS_MAP = { reg: REG, list: LIST, cat: CAT, refresh: refresh };
 })();

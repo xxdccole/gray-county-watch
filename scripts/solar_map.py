@@ -11,8 +11,7 @@ Sources and rules
   the plant is not already a USPVDB outline (matched by EIA plant ID). Canceled or postponed plants are left off.
 - County permit records: Thresher Solar CUP land, equipment and transmission corridor, and Boot Hill Energy Storage
   permit area, from data/permit-map/routes.geojson (built by scripts/permit_map.py).
-- SPP interconnection requests for solar and storage (data/permit-map/permits.geojson): drawn at the grid connection
-  point (substation or line), which is not the project site. Off by default on the page.
+- Grid connection requests are in the asset layer (scripts/asset_map.py), not here.
 """
 from __future__ import annotations
 
@@ -29,7 +28,6 @@ STATUS = {
     "op": "Operating",
     "uc": "Under construction or approved (EIA)",
     "lp": "County permit record (proposed or approved)",
-    "iq": "Grid interconnection request (shown at the connection point, not the site)",
 }
 LOCAL = {"T.SITE": "Thresher Solar", "T.TIE": "Thresher Solar", "T.COL": "Thresher Solar",
          "O.SITE": "Boot Hill Energy Storage"}
@@ -98,22 +96,6 @@ def build() -> dict:
         p["counties"].add("Ford" if "Boot Hill" in name else "Gray")
         add(pid, f["geometry"], {"kind": q.get("layer") or q.get("kind"), "status": "lp",
                                  "detail": q.get("name"), "basis": (q.get("source") or "")[:160]})
-    permits = json.loads((PM / "permits.geojson").read_text(encoding="utf-8"))
-    for f in permits["features"]:
-        q = f["properties"]
-        tech = (q.get("technology") or "") + " " + (q.get("title") or "")
-        if not q["id"].startswith("spp-") or not any(w in tech for w in ("Solar", "Battery", "Storage")):
-            continue
-        if q.get("location_precision") not in ("substation", "line_endpoint") or not f.get("geometry"):
-            continue
-        pid = q["id"]
-        p = proj(pid, q["title"].split(":")[0] + " (" + ("storage" if "Battery" in tech or "Storage" in tech
-                                                         else "solar") + ")", "SPP queue", status="iq")
-        p["mw"] += float(q.get("capacity_mw") or 0)
-        p["tech"].add("Battery" if "Battery" in tech or "Storage" in tech else "Solar")
-        p["counties"].update(q.get("counties") or [])
-        add(pid, f["geometry"], {"kind": "Grid connection point", "status": "iq", "detail": q["title"],
-                                 "basis": q.get("location_label") or q.get("location_precision")})
     plist = []
     for p in projects.values():
         plist.append({"id": p["id"], "name": p["name"], "source": p["source"], "status": p["status"],
@@ -128,7 +110,7 @@ def main() -> int:
     meta = json.loads((WM / "sources" / "SOURCES.json").read_text(encoding="utf-8"))
     out = {"type": "FeatureCollection", "name": "gcw-ks-solar-v1", "generated": meta["as_of"], "status": STATUS,
            "sources": {"uspvdb": meta.get("uspvdb"), "eia860m": "data/permit-map/sources/eia860m-ks.csv",
-                       "county": "data/permit-map/routes.geojson", "spp": "data/permit-map/permits.geojson"},
+                       "county": "data/permit-map/routes.geojson"},
            "projects": d["projects"], "features": d["features"]}
     text = json.dumps(out, separators=(",", ":"))
     (WM / "ks-solar.geojson").write_text(text + "\n", encoding="utf-8")
