@@ -87,16 +87,17 @@
     "segment_id": "B.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "B-C02"
@@ -155,16 +156,17 @@
     "segment_id": "F.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "F-C02"
@@ -232,16 +234,17 @@
     "segment_id": "G.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "G-C02"
@@ -300,16 +303,19 @@
     "segment_id": "H.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
+     "C14",
+     "C15",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "H-C02",
@@ -394,11 +400,12 @@
     "segment_id": "H.ROAD",
     "segment": "ROAD",
     "sections": [
+     "C03",
+     "C07",
+     "C11",
      "T01",
      "T02",
-     "T03",
-     "C07",
-     "C11"
+     "T03"
     ],
     "findings": [
      "H-C03",
@@ -466,16 +473,17 @@
     "segment_id": "I.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "I-C02"
@@ -534,16 +542,17 @@
     "segment_id": "J.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "J-C02"
@@ -602,16 +611,17 @@
     "segment_id": "L.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "L-C02"
@@ -670,16 +680,17 @@
     "segment_id": "M.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "M-C02"
@@ -747,16 +758,17 @@
     "segment_id": "N.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "N-C02"
@@ -815,16 +827,17 @@
     "segment_id": "O.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "O-C02"
@@ -892,16 +905,17 @@
     "segment_id": "R.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "R-C02"
@@ -960,16 +974,17 @@
     "segment_id": "S.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "S-C02"
@@ -1028,16 +1043,18 @@
     "segment_id": "T.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
+     "C14",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "T-C02",
@@ -1101,16 +1118,17 @@
     "segment_id": "U.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "U-C02"
@@ -1169,16 +1187,17 @@
     "segment_id": "W.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "W-C02"
@@ -1239,12 +1258,13 @@
     "segment_id": "X.TIE.3",
     "segment": "TIE",
     "sections": [
+     "A02",
+     "C02",
+     "C04",
      "E01",
      "E02",
      "E03",
-     "C04",
-     "V02",
-     "A02"
+     "V02"
     ],
     "findings": [
      "X-C02"
@@ -1307,12 +1327,13 @@
     "segment_id": "X.TIE.2",
     "segment": "TIE",
     "sections": [
+     "A02",
+     "C02",
+     "C04",
      "E01",
      "E02",
      "E03",
-     "C04",
-     "V02",
-     "A02"
+     "V02"
     ],
     "findings": [
      "X-C02",
@@ -1384,12 +1405,13 @@
     "segment_id": "X.TIE.1",
     "segment": "TIE",
     "sections": [
+     "A02",
+     "C02",
+     "C04",
      "E01",
      "E02",
      "E03",
-     "C04",
-     "V02",
-     "A02"
+     "V02"
     ],
     "findings": [
      "X-C02",
@@ -1463,16 +1485,17 @@
     "segment_id": "Y.SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
+     "C02",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [
      "Y-C02"
@@ -1531,16 +1554,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -1597,16 +1620,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -1663,16 +1686,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -1729,16 +1752,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -1795,16 +1818,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -1861,16 +1884,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -1927,16 +1950,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -1993,16 +2016,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2059,16 +2082,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2125,16 +2148,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2191,16 +2214,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2257,16 +2280,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2323,16 +2346,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2389,16 +2412,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2455,16 +2478,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2521,16 +2544,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2587,16 +2610,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2653,16 +2676,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2719,16 +2742,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [
@@ -2790,16 +2813,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2856,16 +2879,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2926,16 +2949,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -2997,16 +3020,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3067,16 +3090,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3137,16 +3160,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3208,16 +3231,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3278,16 +3301,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3349,16 +3372,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3419,16 +3442,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3489,16 +3512,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3559,16 +3582,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3629,16 +3652,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3699,16 +3722,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3769,16 +3792,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3839,16 +3862,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3909,16 +3932,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -3979,16 +4002,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4049,16 +4072,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4119,16 +4142,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4189,16 +4212,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4261,16 +4284,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4332,16 +4355,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4402,16 +4425,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4473,16 +4496,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4544,16 +4567,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4614,16 +4637,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4684,16 +4707,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4754,16 +4777,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4824,16 +4847,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4895,16 +4918,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -4965,16 +4988,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [
@@ -5040,16 +5063,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [
@@ -5115,16 +5138,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5186,16 +5209,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5256,16 +5279,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5326,16 +5349,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5396,16 +5419,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5466,16 +5489,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5536,16 +5559,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5606,16 +5629,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5677,16 +5700,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5747,16 +5770,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5817,16 +5840,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5888,16 +5911,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -5958,16 +5981,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6028,16 +6051,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6098,16 +6121,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6169,16 +6192,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6239,16 +6262,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6309,16 +6332,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6379,16 +6402,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6449,16 +6472,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6519,16 +6542,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6589,16 +6612,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6659,16 +6682,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6729,16 +6752,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6799,16 +6822,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6869,16 +6892,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -6940,16 +6963,16 @@
     "segment_id": "SITE",
     "segment": "SITE",
     "sections": [
+     "A01",
+     "A02",
      "C01",
      "C04",
      "C06",
      "C09",
      "C10",
-     "Z01",
-     "A01",
-     "A02",
      "G02",
-     "I01"
+     "I01",
+     "Z01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7011,12 +7034,12 @@
     "segment_id": "TIE",
     "segment": "TIE",
     "sections": [
+     "A02",
+     "C04",
      "E01",
      "E02",
      "E03",
-     "C04",
-     "V02",
-     "A02"
+     "V02"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7076,12 +7099,12 @@
     "segment_id": "TIE",
     "segment": "TIE",
     "sections": [
+     "A02",
+     "C04",
      "E01",
      "E02",
      "E03",
-     "C04",
-     "V02",
-     "A02"
+     "V02"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7142,12 +7165,12 @@
     "segment_id": "TIE",
     "segment": "TIE",
     "sections": [
+     "A02",
+     "C04",
      "E01",
      "E02",
      "E03",
-     "C04",
-     "V02",
-     "A02"
+     "V02"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7204,9 +7227,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7263,9 +7286,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7322,9 +7345,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7381,9 +7404,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7440,9 +7463,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7499,9 +7522,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7558,9 +7581,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7617,9 +7640,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7676,9 +7699,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7735,9 +7758,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7794,9 +7817,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7853,9 +7876,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7912,9 +7935,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -7971,9 +7994,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8030,9 +8053,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8089,9 +8112,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8148,9 +8171,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8207,9 +8230,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8266,9 +8289,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8325,9 +8348,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8384,9 +8407,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8443,9 +8466,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8502,9 +8525,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8561,9 +8584,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8620,9 +8643,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8679,9 +8702,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8738,9 +8761,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8797,9 +8820,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8856,9 +8879,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8915,9 +8938,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -8974,9 +8997,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9033,9 +9056,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9092,9 +9115,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9151,9 +9174,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9210,9 +9233,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9269,9 +9292,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9328,9 +9351,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9387,9 +9410,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9446,9 +9469,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9505,9 +9528,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9564,9 +9587,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9623,9 +9646,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9682,9 +9705,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9741,9 +9764,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9800,9 +9823,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9859,9 +9882,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9918,9 +9941,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -9977,9 +10000,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10036,9 +10059,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10095,9 +10118,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10154,9 +10177,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10213,9 +10236,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10272,9 +10295,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10331,9 +10354,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10390,9 +10413,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10449,9 +10472,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10508,9 +10531,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10567,9 +10590,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10626,9 +10649,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10685,9 +10708,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10744,9 +10767,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10803,9 +10826,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10862,9 +10885,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10921,9 +10944,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -10980,9 +11003,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11039,9 +11062,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11098,9 +11121,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11157,9 +11180,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11216,9 +11239,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11275,9 +11298,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11334,9 +11357,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11393,9 +11416,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11452,9 +11475,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11511,9 +11534,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11570,9 +11593,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11629,9 +11652,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11688,9 +11711,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11747,9 +11770,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11806,9 +11829,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11865,9 +11888,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11924,9 +11947,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -11983,9 +12006,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12042,9 +12065,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12101,9 +12124,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12160,9 +12183,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12219,9 +12242,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12278,9 +12301,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12337,9 +12360,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12396,9 +12419,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12455,9 +12478,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12514,9 +12537,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12573,9 +12596,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12632,9 +12655,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12691,9 +12714,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12750,9 +12773,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12809,9 +12832,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12868,9 +12891,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12927,9 +12950,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -12986,9 +13009,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13045,9 +13068,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13104,9 +13127,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13163,9 +13186,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13222,9 +13245,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13281,9 +13304,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13340,9 +13363,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13399,9 +13422,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13458,9 +13481,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13517,9 +13540,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13576,9 +13599,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13635,9 +13658,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13694,9 +13717,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13753,9 +13776,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13812,9 +13835,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13871,9 +13894,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13930,9 +13953,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -13989,9 +14012,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14048,9 +14071,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14107,9 +14130,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14166,9 +14189,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14225,9 +14248,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14284,9 +14307,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14343,9 +14366,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14402,9 +14425,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14461,9 +14484,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14520,9 +14543,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14579,9 +14602,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14638,9 +14661,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14697,9 +14720,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14756,9 +14779,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14815,9 +14838,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14874,9 +14897,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14933,9 +14956,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -14992,9 +15015,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15051,9 +15074,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15110,9 +15133,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15169,9 +15192,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15228,9 +15251,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15287,9 +15310,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15346,9 +15369,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15405,9 +15428,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15464,9 +15487,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15523,9 +15546,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15582,9 +15605,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15641,9 +15664,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15700,9 +15723,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15759,9 +15782,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15818,9 +15841,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15877,9 +15900,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15936,9 +15959,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -15995,9 +16018,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16054,9 +16077,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16113,9 +16136,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16172,9 +16195,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16231,9 +16254,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16290,9 +16313,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16349,9 +16372,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16408,9 +16431,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16467,9 +16490,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16526,9 +16549,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16585,9 +16608,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16644,9 +16667,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16703,9 +16726,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16762,9 +16785,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16821,9 +16844,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16880,9 +16903,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16939,9 +16962,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -16998,9 +17021,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17057,9 +17080,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17116,9 +17139,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17175,9 +17198,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17234,9 +17257,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17293,9 +17316,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17352,9 +17375,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17411,9 +17434,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17470,9 +17493,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17529,9 +17552,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17588,9 +17611,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17647,9 +17670,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17706,9 +17729,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17765,9 +17788,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17824,9 +17847,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17883,9 +17906,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -17942,9 +17965,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -18001,9 +18024,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [],
@@ -18060,9 +18083,9 @@
     "segment_id": "POI",
     "segment": "POI",
     "sections": [
-     "G01",
      "C08",
-     "E01"
+     "E01",
+     "G01"
     ],
     "findings": [],
     "candidate_projects": [

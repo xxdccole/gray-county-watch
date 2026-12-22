@@ -131,7 +131,7 @@
         var s = p.subs[sk], v = visible(p, sk);
         if (v && !map.hasLayer(s.layer)) s.layer.addTo(map);
         if (!v && map.hasLayer(s.layer)) map.removeLayer(s.layer);
-        if (v && z < 12 && s.cat.indexOf('solar:') === 0 && s.label.indexOf('Plant location') < 0 && p.bounds.isValid()) {
+        if (v && z < 12 && s.cat.indexOf('solar:') === 0 && s.label.indexOf('Plant location') < 0 && p.bounds.isValid() && s.layer.getLayers().length) {
           centres.addLayer(L.circleMarker(p.bounds.getCenter(), { renderer: R, radius: 6, color: '#3b1f00', weight: 1.5, fillColor: CAT[s.cat].color, fillOpacity: 0.95 })
             .bindPopup('<b>' + esc(p.name) + '</b><br>' + esc(s.label) + '<br><small>Zoom in to see the outline.</small>'));
         }
@@ -202,6 +202,9 @@
     sel = p.key; p.on = true; p.open = true; refresh(); list();
     var li = ul.querySelector('li.on'); if (li) li.scrollIntoView({ block: 'nearest' });
     if (p.bounds.isValid()) map.fitBounds(p.bounds, { padding: [30, 30], maxZoom: 15 });
+    // a project with one record (e.g. a grid request sharing a substation with others): open that record
+    var recs = []; p.order.forEach(function (sk) { if (visible(p, sk)) recs = recs.concat(p.subs[sk].layer.getLayers()); });
+    if (recs.length === 1 && recs[0].openPopup) { var r = recs[0]; if (r.bringToFront) r.bringToFront(); r.openPopup(); }
     history.replaceState(null, '', '#' + p.key);
   }
   function list() {
@@ -264,6 +267,7 @@
       var show = !i.y || i.y <= YEAR, has = i.g.hasLayer(i.l);
       if (show && !has) i.g.addLayer(i.l); else if (!show && has) i.g.removeLayer(i.l);
     });
+    refresh();  // solar overview dots follow the timeline too
   });
   refresh(); list();
   function fromHash() { var h = decodeURIComponent(location.hash.slice(1)); if (h && REG[h] && h !== sel) select(REG[h]); }

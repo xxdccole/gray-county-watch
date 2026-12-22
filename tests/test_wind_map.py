@@ -85,3 +85,10 @@ def test_context_layer():
     gray = next(p for p in counties if p["label"] == "Gray County")
     assert gray["detail"].startswith("Gray County Watch:") and gray["links"][0]["u"].startswith("https://www.grayco.org/")
     assert all(l["u"].startswith("http") and " " not in l["u"] for p in counties for l in p.get("links", []))
+
+
+def test_units_and_decided_reminders():
+    d = load()
+    by = {q[5]: q for q in d["pts"] if q[5]}
+    assert by["2012-WTE-625-OE"][6] == 427  # USGS 130.1 m tip height, shown in feet
+    assert by["2010-WTE-12251-OE"][4] == "ex"  # Reminder with a 2010 No Hazard determination, expired 2012

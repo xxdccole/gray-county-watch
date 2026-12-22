@@ -67,6 +67,10 @@ with sync_playwright() as pw:
     page.locator('input[data-x="lepc"]').check()
     assert page.evaluate("KS_MAP.ctx.lepc.on")
     assert page.evaluate("['rules_block','rules_regs','rules_none','rules_unk'].reduce((n,k)=>n+KS_MAP.ctx[k].n,0)") == 105
+    # timeline: a 2025 solar plant has no overview dot in 2001 (zoom < 12)
+    page.evaluate("var t=document.getElementById('year'); t.value=2001; t.dispatchEvent(new Event('input'))")
+    assert page.evaluate("(function(){var p=KS_MAP.reg['pixley-solar-energy'];return Object.keys(p.subs).reduce(function(n,k){return n+p.subs[k].layer.getLayers().length},0)})()") == 0
+    page.evaluate("var t=document.getElementById('year'); t.value=t.max; t.dispatchEvent(new Event('input'))")
     page.locator("#none").click()
     assert page.evaluate("KS_MAP.list.every(p=>!p.on)")
     page.locator("#all").click()

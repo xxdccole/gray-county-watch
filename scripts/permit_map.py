@@ -338,7 +338,7 @@ def build():
             "status_label": STATUS[p["status"]], "status_date": p.get("status_date"), "deadline": p.get("deadline"),
             "project_id": pid, "project_name": projects[pid]["name"] if pid else None,
             "segment_id": (f"{pid}.{p['segment']}" if pid else p["segment"]) + (f".{p['part']}" if p.get("part") else ""),
-            "segment": p["segment"], "sections": SEGMENTS[p["segment"]][1],
+            "segment": p["segment"], "sections": sorted(set(SEGMENTS[p["segment"]][1]) | {f.split("-", 1)[1] for f in p.get("findings", []) if "-" in f}),
             "findings": p.get("findings", []), "candidate_projects": p.get("candidate_projects", []),
             "counties": p.get("counties") or [p.get("counties_text", "")],
             "capacity_mw": p.get("capacity_mw"), "technology": p.get("technology"),

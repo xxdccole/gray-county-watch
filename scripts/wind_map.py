@@ -114,7 +114,7 @@ def build(today: date) -> dict:
         p["counties"][r["t_county"].replace(" County", "")] += 1
         p["status"]["op"] += 1
         p["kinds"]["t"] += 1
-        pt = {"x": x, "y": y, "pid": pid, "k": "t", "s": "op", "asn": r["faa_asn"] or "", "h": num(r["t_ttlh"]),
+        pt = {"x": x, "y": y, "pid": pid, "k": "t", "s": "op", "asn": r["faa_asn"] or "", "h": round(num(r["t_ttlh"]) * 3.28084) if num(r["t_ttlh"]) else None,
               "info": " ".join(v for v in (r["t_manu"], r["t_model"]) if v), "m": "id",
               "yr": int(r["p_year"]) if (r["p_year"] or "").isdigit() else 0}
         points.append(pt)
@@ -139,8 +139,8 @@ def build(today: date) -> dict:
         kind = "m" if "MET" in st else "a" if "ADLS" in st else "t"
         if r["DtBuilt"]:
             s = "bf"
-        elif r["STATUS"] in PENDING:
-            s = "pr"
+        elif r["STATUS"] in PENDING and not (r["STATUS"] == "Reminder" and r["DETERMINATION"] and r["CompDate"]):
+            s = "pr"  # a Reminder with a completed determination is decided, not pending
         elif r["ExpDate"] and r["ExpDate"][:10] < today.isoformat():
             s = "ex"
         else:
