@@ -5,10 +5,11 @@
   "as_of": "2026-12-20",
   "spp_queue_as_of": "2026-12-17",
   "wind_as_of": "2026-12-21",
+  "eia_month": "October 2026",
   "counts": {
-   "pins": 267,
-   "permit": 215,
-   "request": 52,
+   "pins": 287,
+   "permit": 224,
+   "request": 63,
    "unlocated_spp": 1
   },
   "unlocated_spp": [
@@ -23,6 +24,7 @@
    "conditional": "Conditional action, condition not yet confirmed",
    "denied": "Denied",
    "executed": "Agreement executed",
+   "construction": "Under construction",
    "in_service": "In service",
    "study": "In study",
    "pending": "Agreement pending",
@@ -37,7 +39,8 @@
    "kcc_siting": "KCC transmission siting permit",
    "spp_interconnection": "SPP generator interconnection",
    "spp_service_agreement": "SPP service agreement",
-   "faa_determination": "FAA obstruction studies (wind turbines)"
+   "faa_determination": "FAA obstruction studies (wind turbines)",
+   "eia_planned": "Planned generator reported to EIA"
   },
   "precision": {
    "site": "Mapped facility (OpenStreetMap or the turbine database)",
@@ -52,6 +55,7 @@
    "County and town points: U.S. Census Bureau 2024 Gazetteer",
    "Wind projects and FAA study numbers: U.S. Wind Turbine Database (USGS, public domain)",
    "County permit areas: Ford County GIS",
+   "Planned and canceled generators: EIA-860M (U.S. Energy Information Administration)",
    "Interconnection queue: Southwest Power Pool GI active queue export"
   ]
  },
@@ -1497,6 +1501,1331 @@
      }
     ],
     "notes": "",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-1239-natural-gas-fired-combustion-turbine",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -94.6987,
+     37.07262
+    ]
+   },
+   "properties": {
+    "id": "eia-1239-natural-gas-fired-combustion-turbine",
+    "layer": "permit",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 1239",
+    "title": "Riverton: 27.0 MW Natural Gas Fired Combustion Turbine (Empire District Electric Co)",
+    "status": "construction",
+    "status_label": "Under construction",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Cherokee"
+    ],
+    "capacity_mw": 27.0,
+    "technology": "Natural Gas Fired Combustion Turbine",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": "12/2026",
+    "source_status": "(TS) Construction complete, but not yet in commercial operation",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "2 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-1263-petroleum-liquids",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.63204,
+     39.83277
+    ]
+   },
+   "properties": {
+    "id": "eia-1263-petroleum-liquids",
+    "layer": "permit",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 1263",
+    "title": "Belleville: 6.0 MW Petroleum Liquids (City of Belleville - (KS))",
+    "status": "construction",
+    "status_label": "Under construction",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Republic"
+    ],
+    "capacity_mw": 6.0,
+    "technology": "Petroleum Liquids",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": "3/2027",
+    "source_status": "(V) Under construction, more than 50 percent complete",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "2 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-1267-petroleum-liquids",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.45472,
+     37.68333
+    ]
+   },
+   "properties": {
+    "id": "eia-1267-petroleum-liquids",
+    "layer": "permit",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 1267",
+    "title": "Chanute 1: 6.6 MW Petroleum Liquids (City of Chanute (KS))",
+    "status": "construction",
+    "status_label": "Under construction",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Neosho"
+    ],
+    "capacity_mw": 6.6,
+    "technology": "Petroleum Liquids",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": "12/2026",
+    "source_status": "(V) Under construction, more than 50 percent complete",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "3 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-1272-petroleum-liquids-canceled",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -101.0584,
+     39.39441
+    ]
+   },
+   "properties": {
+    "id": "eia-1272-petroleum-liquids-canceled",
+    "layer": "request",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 1272",
+    "title": "Colby City of: 3.0 MW Petroleum Liquids (City of Colby - (KS))",
+    "status": "withdrawn",
+    "status_label": "Withdrawn",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Thomas"
+    ],
+    "capacity_mw": 3.0,
+    "technology": "Petroleum Liquids",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": "Canceled or Postponed",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "Listed by EIA as canceled or postponed. 1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-1291-petroleum-liquids",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.42557,
+     37.92308
+    ]
+   },
+   "properties": {
+    "id": "eia-1291-petroleum-liquids",
+    "layer": "permit",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 1291",
+    "title": "Iola: 8.0 MW Petroleum Liquids (City of Iola - (KS))",
+    "status": "construction",
+    "status_label": "Under construction",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Allen"
+    ],
+    "capacity_mw": 8.0,
+    "technology": "Petroleum Liquids",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": "12/2026",
+    "source_status": "(U) Under construction, less than or equal to 50 percent complete",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "4 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-1332-petroleum-liquids-canceled",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.011,
+     37.2354
+    ]
+   },
+   "properties": {
+    "id": "eia-1332-petroleum-liquids-canceled",
+    "layer": "request",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 1332",
+    "title": "West 14th Street: 1.6 MW Petroleum Liquids (City of Winfield - (KS))",
+    "status": "withdrawn",
+    "status_label": "Withdrawn",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Cowley"
+    ],
+    "capacity_mw": 1.6,
+    "technology": "Petroleum Liquids",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": "Canceled or Postponed",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "Listed by EIA as canceled or postponed. 1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-58767-onshore-wind-turbine-canceled",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.41416,
+     39.00387
+    ]
+   },
+   "properties": {
+    "id": "eia-58767-onshore-wind-turbine-canceled",
+    "layer": "request",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 58767",
+    "title": "Buckeye Wind Energy Center: 175.8 MW Onshore Wind Turbine (Invenergy Services LLC)",
+    "status": "withdrawn",
+    "status_label": "Withdrawn",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ellis"
+    ],
+    "capacity_mw": 175.8,
+    "technology": "Onshore Wind Turbine",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": "Canceled or Postponed",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "Listed by EIA as canceled or postponed. 2 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-58976-onshore-wind-turbine-canceled",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.00306,
+     38.24306
+    ]
+   },
+   "properties": {
+    "id": "eia-58976-onshore-wind-turbine-canceled",
+    "layer": "request",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 58976",
+    "title": "Sunwind Doyle Wind: 200.0 MW Onshore Wind Turbine (Sunwind Energy Solutions, LLLP)",
+    "status": "withdrawn",
+    "status_label": "Withdrawn",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Marion"
+    ],
+    "capacity_mw": 200.0,
+    "technology": "Onshore Wind Turbine",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": "Canceled or Postponed",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "Listed by EIA as canceled or postponed. 1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-6064-conventional-steam-coal-canceled",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -94.6975,
+     39.1681
+    ]
+   },
+   "properties": {
+    "id": "eia-6064-conventional-steam-coal-canceled",
+    "layer": "request",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 6064",
+    "title": "Nearman Creek: 261.0 MW Conventional Steam Coal (City of Kansas City - (KS))",
+    "status": "withdrawn",
+    "status_label": "Withdrawn",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Wyandotte"
+    ],
+    "capacity_mw": 261.0,
+    "technology": "Conventional Steam Coal",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": "Canceled or Postponed",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "Listed by EIA as canceled or postponed. 1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-6064-natural-gas-fired-combustion-turbine-canceled",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -94.6975,
+     39.1681
+    ]
+   },
+   "properties": {
+    "id": "eia-6064-natural-gas-fired-combustion-turbine-canceled",
+    "layer": "request",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 6064",
+    "title": "Nearman Creek: 55.0 MW Natural Gas Fired Combustion Turbine (City of Kansas City - (KS))",
+    "status": "withdrawn",
+    "status_label": "Withdrawn",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Wyandotte"
+    ],
+    "capacity_mw": 55.0,
+    "technology": "Natural Gas Fired Combustion Turbine",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": "Canceled or Postponed",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "Listed by EIA as canceled or postponed. 1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-60807-onshore-wind-turbine-canceled",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.75551,
+     37.95723
+    ]
+   },
+   "properties": {
+    "id": "eia-60807-onshore-wind-turbine-canceled",
+    "layer": "request",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 60807",
+    "title": "Salt Springs Wind Farm: 200.0 MW Onshore Wind Turbine (Capital Power Corporation)",
+    "status": "withdrawn",
+    "status_label": "Withdrawn",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ford"
+    ],
+    "capacity_mw": 200.0,
+    "technology": "Onshore Wind Turbine",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": "Canceled or Postponed",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "Listed by EIA as canceled or postponed. 1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-65948-onshore-wind-turbine",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.55649,
+     39.37679
+    ]
+   },
+   "properties": {
+    "id": "eia-65948-onshore-wind-turbine",
+    "layer": "request",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 65948",
+    "title": "Plum Nellie Wind Farm LLC: 201.6 MW Onshore Wind Turbine (Plum Nellie Wind Farm LLC)",
+    "status": "under_review",
+    "status_label": "Under review",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Cloud"
+    ],
+    "capacity_mw": 201.6,
+    "technology": "Onshore Wind Turbine",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": "10/2027",
+    "source_status": "(P) Planned for installation, but regulatory approvals not initiated",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-68294-natural-gas-fired-combined-cycle",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.67,
+     37.33148
+    ]
+   },
+   "properties": {
+    "id": "eia-68294-natural-gas-fired-combined-cycle",
+    "layer": "permit",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 68294",
+    "title": "Viola Generating Station: 765.0 MW Natural Gas Fired Combined Cycle (Evergy Kansas Central, Inc)",
+    "status": "approved",
+    "status_label": "Approved",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Sumner"
+    ],
+    "capacity_mw": 765.0,
+    "technology": "Natural Gas Fired Combined Cycle",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": "1/2029",
+    "source_status": "(T) Regulatory approvals received. Not under construction",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-68295-natural-gas-fired-combined-cycle",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.92166,
+     38.00595
+    ]
+   },
+   "properties": {
+    "id": "eia-68295-natural-gas-fired-combined-cycle",
+    "layer": "permit",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 68295",
+    "title": "McNew Generating Station: 765.0 MW Natural Gas Fired Combined Cycle (Evergy Kansas Central, Inc)",
+    "status": "approved",
+    "status_label": "Approved",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Reno"
+    ],
+    "capacity_mw": 765.0,
+    "technology": "Natural Gas Fired Combined Cycle",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": "1/2030",
+    "source_status": "(T) Regulatory approvals received. Not under construction",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-68633-batteries-canceled",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -94.9659,
+     37.94093
+    ]
+   },
+   "properties": {
+    "id": "eia-68633-batteries-canceled",
+    "layer": "request",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 68633",
+    "title": "Kingbird Solar Energy LLC: 300.0 MW Batteries (Kingbird Solar Energy LLC)",
+    "status": "withdrawn",
+    "status_label": "Withdrawn",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Bourbon"
+    ],
+    "capacity_mw": 300.0,
+    "technology": "Batteries",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": "Canceled or Postponed",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "Listed by EIA as canceled or postponed. 1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-68633-solar-photovoltaic-canceled",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -94.9659,
+     37.94093
+    ]
+   },
+   "properties": {
+    "id": "eia-68633-solar-photovoltaic-canceled",
+    "layer": "request",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 68633",
+    "title": "Kingbird Solar Energy LLC: 300.0 MW Solar Photovoltaic (Kingbird Solar Energy LLC)",
+    "status": "withdrawn",
+    "status_label": "Withdrawn",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Bourbon"
+    ],
+    "capacity_mw": 300.0,
+    "technology": "Solar Photovoltaic",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": "Canceled or Postponed",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "Listed by EIA as canceled or postponed. 1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-69631-solar-photovoltaic",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.64868,
+     37.50222
+    ]
+   },
+   "properties": {
+    "id": "eia-69631-solar-photovoltaic",
+    "layer": "permit",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 69631",
+    "title": "Sunflower Sky Energy Center: 65.0 MW Solar Photovoltaic (Evergy Missouri West)",
+    "status": "construction",
+    "status_label": "Under construction",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Wilson"
+    ],
+    "capacity_mw": 65.0,
+    "technology": "Solar Photovoltaic",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": "5/2027",
+    "source_status": "(V) Under construction, more than 50 percent complete",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-70299-onshore-wind-turbine",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.80556,
+     37.73505
+    ]
+   },
+   "properties": {
+    "id": "eia-70299-onshore-wind-turbine",
+    "layer": "permit",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 70299",
+    "title": "Pioneer Creek Wind, LLC: 252.0 MW Onshore Wind Turbine (NextEra Energy Resources, LLC)",
+    "status": "construction",
+    "status_label": "Under construction",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Ford"
+    ],
+    "capacity_mw": 252.0,
+    "technology": "Onshore Wind Turbine",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": "3/2027",
+    "source_status": "(V) Under construction, more than 50 percent complete",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-70366-batteries",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -99.977,
+     37.704
+    ]
+   },
+   "properties": {
+    "id": "eia-70366-batteries",
+    "layer": "permit",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 70366",
+    "title": "Boot Hill Energy Storage: 75.0 MW Batteries (Boot Hill Energy Storage LLC)",
+    "status": "approved",
+    "status_label": "Approved",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [
+     {
+      "project": "O",
+      "basis": "Same plant name in EIA-860M"
+     }
+    ],
+    "counties": [
+     "Ford"
+    ],
+    "capacity_mw": 75.0,
+    "technology": "Batteries",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": "12/2028",
+    "source_status": "(T) Regulatory approvals received. Not under construction",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "1 generator row(s). EIA status is what the owner reported, not a permit decision.",
+    "county_gis": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "eia-7928-natural-gas-fired-combustion-turbine-canceled",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -94.90263,
+     38.53216
+    ]
+   },
+   "properties": {
+    "id": "eia-7928-natural-gas-fired-combustion-turbine-canceled",
+    "layer": "request",
+    "type": "eia_planned",
+    "type_label": "Planned generator reported to EIA",
+    "authority": "U.S. Energy Information Administration (reported by the owner)",
+    "docket": "EIA plant 7928",
+    "title": "Osawatomie: 639.1 MW Natural Gas Fired Combustion Turbine (Evergy Metro)",
+    "status": "withdrawn",
+    "status_label": "Withdrawn",
+    "status_date": null,
+    "deadline": null,
+    "project_id": null,
+    "project_name": null,
+    "segment_id": "SITE",
+    "segment": "SITE",
+    "sections": [
+     "C01",
+     "C04",
+     "C06",
+     "C09",
+     "C10",
+     "Z01",
+     "A01",
+     "A02",
+     "G02",
+     "I01"
+    ],
+    "findings": [],
+    "candidate_projects": [],
+    "counties": [
+     "Miami"
+    ],
+    "capacity_mw": 639.1,
+    "technology": "Natural Gas Fired Combustion Turbine",
+    "voltage_kv": null,
+    "poi": null,
+    "transmission_owner": null,
+    "requested": null,
+    "in_service": null,
+    "source_status": "Canceled or Postponed",
+    "location_precision": "site",
+    "location_label": "Mapped facility (OpenStreetMap or the turbine database)",
+    "location_basis": "Plant coordinates reported to EIA",
+    "evidence": "documented",
+    "as_of": "2026-12-21",
+    "sources": [
+     {
+      "label": "EIA-860M, October 2026",
+      "url": "https://www.eia.gov/electricity/data/eia860m/"
+     }
+    ],
+    "notes": "Listed by EIA as canceled or postponed. 7 generator row(s). EIA status is what the owner reported, not a permit decision.",
     "county_gis": null
    }
   },

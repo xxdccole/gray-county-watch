@@ -1,7 +1,7 @@
 """Build the Kansas permit map data: one pin per permit, decision or interconnection request.
 
 Usage: python -B scripts/permit_map.py [--check]
-Inputs (data/permit-map/sources/): curated.json, spp-gi-active-ks.csv, sites.csv,
+Inputs (data/permit-map/sources/): curated.json, spp-gi-active-ks.csv, sites.csv, eia860m-ks.csv,
 ks-county-centroids.csv, ford-county-cup.geojson (scripts/fetch_ford_gis.py),
 thresher-cup-map-v5.geojson; data/project-records.json; projects/worksheet.js (analysis sections).
 Outputs (data/permit-map/): permits.geojson (pins), routes.geojson (lines and areas by segment),
@@ -26,7 +26,7 @@ STATUS = {
     "filed": "Application filed", "under_review": "Under review", "approved": "Approved",
     "approved_conditions": "Approved with conditions", "approved_in_part": "Approved in part",
     "conditional": "Conditional action, condition not yet confirmed", "denied": "Denied",
-    "executed": "Agreement executed", "in_service": "In service", "study": "In study",
+    "executed": "Agreement executed", "construction": "Under construction", "in_service": "In service", "study": "In study",
     "pending": "Agreement pending", "suspended": "Suspended", "withdrawn": "Withdrawn",
     "unknown": "Not yet identified",
 }
@@ -35,12 +35,17 @@ TYPES = {
     "road_vacation": "Road vacation", "kcc_siting": "KCC transmission siting permit",
     "spp_interconnection": "SPP generator interconnection", "spp_service_agreement": "SPP service agreement",
     "faa_determination": "FAA obstruction studies (wind turbines)",
+    "eia_planned": "Planned generator reported to EIA",
 }
+EIA_STATUS = {"(P)": "under_review", "(L)": "under_review", "(T)": "approved", "(U)": "construction",
+              "(V)": "construction", "(TS)": "construction", "(OT)": "unknown"}
+# A plant reported to EIA under a GCW project's name is a lead for that project, not a link.
+EIA_CANDIDATES = {"Boot Hill Energy Storage": ("O", "Same plant name in EIA-860M")}
 # A built wind project whose name matches a GCW project is a lead, not a link.
 WIND_CANDIDATES = {"Iron Star": ("I", "Same project name in the U.S. Wind Turbine Database"),
                    "Ironwood I": ("N", "Same name; the GCW finding concerns a laydown yard, and the database shows 2025 FAA studies for this project")}
 # Layer "permit" = a decision or signed agreement; "request" = still in study or awaiting signature.
-REQUEST_STATUSES = {"study", "pending", "filed", "under_review", "unknown"}
+REQUEST_STATUSES = {"study", "pending", "filed", "under_review", "unknown", "withdrawn"}
 EVIDENCE = {"documented", "calculation", "inference", "proposed", "unresolved"}
 PRECISION = {
     "site": "Mapped facility (OpenStreetMap or the turbine database)",
@@ -271,6 +276,37 @@ def build():
                         {"label": "FAA obstruction evaluations (search by ASN)", "url": "https://oeaaa.faa.gov/oeaaa/external/portal.jsp"}],
             "notes": f'Year online {w["year"] or "unknown"}; tallest tip {w["max_tip_m"] or "unknown"} m. ASNs are as the database lists them; a later ASN year can mean a re-study or repowering.',
             "_where": (float(w["lat"]), float(w["lon"]), "site", "Mean position of the project's turbines (USWTDB)")})
+    eia_lines = (SRC / "eia860m-ks.csv").read_text(encoding="utf-8").splitlines()
+    eia_month = re.search(r"Inventory, (\w+ \d{4})", eia_lines[0]).group(1)
+    eia_date = re.search(r"on (\d{4}-\d{2}-\d{2})", eia_lines[0]).group(1)
+    plants = {}
+    for r in read_csv(SRC / "eia860m-ks.csv"):
+        if r["sheet"] not in ("Planned", "Canceled or Postponed"):
+            continue
+        key = (r["sheet"], r["Plant ID"], r["Technology"])
+        g = plants.setdefault(key, {"r": r, "mw": 0.0, "units": 0})
+        g["mw"] += float(r["Nameplate Capacity (MW)"] or 0)
+        g["units"] += 1
+    for (sheet, pid, tech), g in sorted(plants.items()):
+        r = g["r"]
+        code = r["Status"].split(" ")[0] if r["Status"] else ""
+        status = "withdrawn" if sheet != "Planned" else EIA_STATUS.get(code, "unknown")
+        cand = EIA_CANDIDATES.get(r["Plant Name"])
+        when = f'{r["Planned Operation Month"]}/{r["Planned Operation Year"]}' if r["Planned Operation Year"] else "no date"
+        pins.append({
+            "id": "eia-" + pid + "-" + re.sub(r"[^a-z0-9]+", "-", tech.lower()).strip("-") + ("-canceled" if sheet != "Planned" else ""),
+            "type": "eia_planned", "segment": "SITE", "authority": "U.S. Energy Information Administration (reported by the owner)",
+            "docket": "EIA plant " + pid,
+            "title": f'{r["Plant Name"]}: {round(g["mw"], 1)} MW {tech} ({r["Entity Name"]})',
+            "status": status, "status_date": None, "status_text": r["Status"] or sheet,
+            "counties": [r["County"]], "capacity_mw": round(g["mw"], 1), "technology": tech,
+            "in_service": when if sheet == "Planned" else None,
+            "candidate_projects": [{"project": cand[0], "basis": cand[1]}] if cand else [],
+            "evidence": "documented", "as_of": eia_date,
+            "sources": [{"label": f"EIA-860M, {eia_month}", "url": "https://www.eia.gov/electricity/data/eia860m/"}],
+            "notes": ("Listed by EIA as canceled or postponed. " if sheet != "Planned" else "") +
+                     f'{g["units"]} generator row(s). EIA status is what the owner reported, not a permit decision.',
+            "_where": (float(r["Latitude"]), float(r["Longitude"]), "site", "Plant coordinates reported to EIA")})
     spp, unlocated, spp_date = spp_rows(site_table, counties)
     pins += spp
 
@@ -321,7 +357,7 @@ def build():
                       "properties": props})
     feats.sort(key=lambda f: (f["properties"]["project_id"] is None, f["properties"]["project_id"] or "", f["id"]))
     meta = {
-        "schema": "gcw-permit-map-v1", "as_of": records["reviewed"], "spp_queue_as_of": spp_date, "wind_as_of": wind_date,
+        "schema": "gcw-permit-map-v1", "as_of": records["reviewed"], "spp_queue_as_of": spp_date, "wind_as_of": wind_date, "eia_month": eia_month,
         "counts": {"pins": len(feats), "permit": sum(f["properties"]["layer"] == "permit" for f in feats),
                    "request": sum(f["properties"]["layer"] == "request" for f in feats),
                    "unlocated_spp": len(unlocated)},
@@ -331,6 +367,7 @@ def build():
                         "County and town points: U.S. Census Bureau 2024 Gazetteer",
                         "Wind projects and FAA study numbers: U.S. Wind Turbine Database (USGS, public domain)",
                         "County permit areas: Ford County GIS",
+                        "Planned and canceled generators: EIA-860M (U.S. Energy Information Administration)",
                         "Interconnection queue: Southwest Power Pool GI active queue export"],
     }
     geo = {"type": "FeatureCollection", "metadata": meta, "features": feats}

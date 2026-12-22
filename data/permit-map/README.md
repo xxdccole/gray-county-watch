@@ -10,7 +10,7 @@
 | `routes.geojson` | Lines and areas for analysis segments (not pins): traced gen-tie and KCC routes, the KCC 660 ft allowance, CUP land and Ford County permit areas. Each feature states its `kind`, `segment_id`, `accuracy` and `source`. Optional layer, off by default. |
 | `segments.json` | Analysis segments: each GCW project split into SITE, COL, TIE, POI, ROAD, WATER, MONEY. Each segment lists its worksheet codes, its GCW findings and its pins. |
 | `sections.json` | The review framework's sections (S01–S20) and question codes, read from `projects/worksheet.js`. |
-| `sources/` | Inputs. `uswtdb-ks-projects.csv` is refreshed by `python -B scripts/fetch_uswtdb.py` (network). Edit these, then run `python -B scripts/permit_map.py`. `ford-county-cup.geojson` is refreshed by `python -B scripts/fetch_ford_gis.py` (network). Never hand-edit the outputs. |
+| `sources/` | Inputs. `eia860m-ks.csv` comes from EIA's monthly generator file, downloaded by hand (eia.gov refuses scripted downloads); refresh by saving the new month into Dropbox `energy projects` and re-running the extract. `uswtdb-ks-projects.csv` is refreshed by `python -B scripts/fetch_uswtdb.py` (network). Edit these, then run `python -B scripts/permit_map.py`. `ford-county-cup.geojson` is refreshed by `python -B scripts/fetch_ford_gis.py` (network). Never hand-edit the outputs. |
 
 `scripts/update_site.py` rebuilds them; `tests/test_permit_map.py` fails if an output is stale or a row breaks a rule.
 
@@ -39,7 +39,7 @@
 ## Rules the UI must keep
 
 1. No pin is moved, merged or linked to a project by the UI.
-2. Show `metadata.as_of`, `metadata.spp_queue_as_of` and `metadata.wind_as_of` on the map.
+2. Show `metadata.as_of`, `metadata.spp_queue_as_of`, `metadata.wind_as_of` and `metadata.eia_month` on the map.
 3. Show `metadata.attribution` on the map (OpenStreetMap ODbL; Census; SPP).
 4. Base tiles: any tile service whose terms allow this use, with its attribution.
 5. No analytics, no form, no request is sent from the map.
@@ -47,5 +47,4 @@
 ## What is not in the data yet
 
 - Gen-tie routes outside Thresher. Kansas siting permits (K.S.A. 66-1,177 and 66-1,178) apply only to an electric public utility's lines of 230 kV or more and at least 5 miles. A merchant generator's tie line is usually permitted through the county permit and private easements, so its route sits in county exhibits, not a KCC docket. Thresher's four gen-tie legs (about 27 miles, Gray County to the Meade line) are traced from the applicant's June 2026 maps; accuracy is stated per feature.
-- EIA-860M planned generators: eia.gov refused automated downloads from both the cloud workspace and vm-chris on 2026-12-20. Add by hand download.
 - `metadata.unlocated_spp`: queue rows whose substation could not be matched; they are listed, not mapped.
