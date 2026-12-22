@@ -1,0 +1,40 @@
+"""Data checks for the Kansas wind map. [R3 claude-opus-5-5 2026-12-22]"""
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+JS = ROOT / "data/wind-map/ks-wind.js"
+
+
+def load():
+    return json.loads(JS.read_text(encoding="utf-8")[len("window.KS_WIND="):-2])
+
+
+def test_rebuild_matches_committed():
+    before = JS.read_bytes()
+    subprocess.run([sys.executable, "-B", str(ROOT / "scripts/wind_map.py")], check=True, capture_output=True)
+    assert JS.read_bytes() == before
+
+
+def test_every_point_accounted_for():
+    d = load()
+    us = list(csv.DictReader((ROOT / "data/wind-map/sources/uswtdb-ks-turbines.csv").open(encoding="utf-8")))
+    faa = list(csv.DictReader((ROOT / "data/wind-map/sources/faa-ks-wind.csv").open(encoding="utf-8")))
+    assert sum(1 for q in d["pts"] if q[4] == "op") == len(us)
+    assert len(d["pts"]) - len(us) + sum(d["skipped"].values()) == len(faa)
+    asns = [q[5] for q in d["pts"] if q[5] and q[4] != "op"]  # USGS itself repeats 2 ASNs
+    assert len(asns) == len(set(asns))
+    assert all(-102.1 < q[0] < -94.5 and 36.9 < q[1] < 40.1 for q in d["pts"])
+    assert sum(p["n"] for p in d["projects"]) == len(d["pts"])
+
+
+def test_projects_and_privacy():
+    d = load()
+    names = {p["name"] for p in d["projects"]}
+    assert "Thresher Wind" in names and "Triton Wind" in names
+    for q in d["pts"]:
+        if q[8] in ("small", "cluster"):
+            assert q[7] == ""

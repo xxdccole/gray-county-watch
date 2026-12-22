@@ -1,0 +1,6 @@
+{
+  "uswtdb": "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.KS",
+  "faa": "https://www.fws.gov/sites/default/files/documents/2026-12/faa_wind_turbine_update_excel_202611.zip",
+  "faa_file": "Master112026.xlsx",
+  "as_of": "2026-12-22"
+}
