@@ -165,16 +165,19 @@
     map.createPane('ctx').style.zIndex = 350;
     var RC = L.canvas({ pane: 'ctx', padding: 0.3 });
     var CCOL = { tx345: '#ff3b30', tx230: '#ff9f0a', tx115: '#ffd60a', subs: '#ffffff', apt: '#64d2ff', apt_priv: '#9fb3c8', apt_mil: '#0a84ff',
-      mtr: '#bf5af2', sua: '#bf5af2', lepc: '#a2845e', whcr: '#30d158' };
+      mtr: '#bf5af2', sua: '#bf5af2', lepc: '#a2845e', whcr: '#30d158',
+      rules_block: '#ff453a', rules_regs: '#32d74b', rules_none: '#8e8e93', rules_unk: '#5e5ce6', tallgrass: '#ffcc00' };
     Object.keys(C.layers).forEach(function (k) { CTX[k] = { label: C.layers[k].label, group: C.layers[k].group, on: C.layers[k].on, layer: L.layerGroup(), n: 0 }; });
     C.features.forEach(function (f) {
       var q = f.properties, k = q.layer, c = CCOL[k], t = CTX[k];
-      var area = k === 'sua' || k === 'lepc' || k === 'whcr';
+      var rules = k.indexOf('rules_') === 0, area = rules || k === 'sua' || k === 'lepc' || k === 'whcr' || k === 'tallgrass';
       var lay = L.geoJSON(f, { renderer: RC, pane: 'ctx',
         style: { color: c, weight: area ? 1 : k === 'mtr' ? 1.5 : k === 'tx345' ? 2.5 : 1.8, opacity: 0.85, dashArray: k === 'mtr' ? '8 6' : null,
-          fillColor: c, fillOpacity: k === 'whcr' ? 0.08 : area ? 0.15 : 0 },
+          fillColor: c, fillOpacity: k === 'whcr' ? 0.08 : rules ? 0.3 : area ? 0.15 : 0 },
         pointToLayer: function (g, ll) { return L.circleMarker(ll, { renderer: RC, pane: 'ctx', radius: k === 'subs' ? 4 : 5, color: '#000', weight: 1, fillColor: c, fillOpacity: 0.9 }); } });
-      lay.bindPopup('<b>' + esc(q.label) + '</b>' + (q.detail ? '<br>' + esc(q.detail) : '') + '<br><small>Source: ' + esc(q.source) + '</small>');
+      lay.bindPopup('<b>' + esc(q.label) + '</b>' + (q.detail ? '<br>' + q.detail.split(' | ').map(esc).join('<br>') : '') +
+        (q.links ? '<br>' + q.links.map(function (l) { return '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>'; }).join(' · ') : '') +
+        '<br><small>Source: ' + esc(q.source) + '</small>', { maxWidth: 340 });
       t.layer.addLayer(lay); t.n++;
     });
     var cg = '';

@@ -1,0 +1,17 @@
+{
+  "note": "Gray County Watch notes on county rules, from records this site has read. Each note links its record. Where a note exists it is shown above the KU atlas entry, which may be older. [R3 claude-opus-5-5 2026-12-22]",
+  "counties": {
+    "Gray County": {
+      "note": "Gray County zoning lists solar as a conditional use (Article 14, section 14-104.4); approval is discretionary (section 14-101). Article 24 lists agreement terms for large projects: removal, restoration and financial security.",
+      "link": "https://www.grayco.org/planning-zoning"
+    },
+    "Ford County": {
+      "note": "Ford County Zoning Regulations, amended 2025, with wind and solar provisions.",
+      "link": "https://www.fordcounty.net/DocumentCenter/View/17920/Ford-County-Zoning-Regulations-Amended-2025"
+    },
+    "Finney County": {
+      "note": "Finney County zoning regulations were amended in 2026 (signed amendment).",
+      "link": "https://www.finneycountyks.gov/DocumentCenter/View/7961/07-2026-Amend-Zoning-Regs---SIGNED"
+    }
+  }
+}

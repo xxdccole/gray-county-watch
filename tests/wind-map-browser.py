@@ -65,6 +65,7 @@ with sync_playwright() as pw:
     assert page.evaluate("KS_MAP.ctx.tx345.n") > 0 and page.evaluate("KS_MAP.ctx.lepc.on") is False
     page.locator('input[data-x="lepc"]').check()
     assert page.evaluate("KS_MAP.ctx.lepc.on")
+    assert page.evaluate("['rules_block','rules_regs','rules_none','rules_unk'].reduce((n,k)=>n+KS_MAP.ctx[k].n,0)") == 105
     page.locator("#none").click()
     assert page.evaluate("KS_MAP.list.every(p=>!p.on)")
     page.locator("#all").click()

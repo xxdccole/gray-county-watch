@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "wind-map" / "sources"
 KS = "-102.06,36.99,-94.58,40.01"
+KU = "https://services2.arcgis.com/ZOdjAzAQ2B0f85zi/arcgis/rest/services/"  # KU Kansas Energy Transition Atlas
 FAA = "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/"
 LAYERS = {
     "transmission": (
@@ -29,6 +30,9 @@ LAYERS = {
             "IDENT,NAME,MTR_TYPE,ROUTETYPE,UPPER_VAL,UPPER_UOM,LOWER_VAL,LOWER_UOM,WIDTHLEFT,WIDTHRIGHT", 0.0004),
     "sua": (FAA + "Special_Use_Airspace/FeatureServer/0", "1=1",
             "NAME,TYPE_CODE,UPPER_DESC,UPPER_VAL,UPPER_UOM,LOWER_DESC,LOWER_VAL,LOWER_UOM,CONT_AGENT,TIMESOFUSE", 0.0005),
+    "ku_wind": (KU + "Legal_Policy_Regulations/FeatureServer/1", "1=1", "*", 0.002),
+    "ku_solar": (KU + "KansasSolarRegulations_E/FeatureServer/0", "1=1", "*", 0.002),
+    "tallgrass": (KU + "TallgrassPrairieHeartland/FeatureServer/1", "1=1", "Name,Link", 0.002),
     "lepc": ("https://ags.wafwa-gis.org/arcgis/rest/services/SGP-CHAT/LPC_EOR/FeatureServer/1", "1=1", "*", 0.001),
 }
 WHCR = "https://www.sciencebase.gov/catalog/file/get/5a314a72e4b08e6a89d707e0?facet=WHCR_corridors"

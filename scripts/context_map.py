@@ -11,6 +11,7 @@ Privacy: private-use airfields are shown with their FAA identifier only; their n
 from __future__ import annotations
 
 import csv
+import re
 import json
 import sys
 from pathlib import Path
@@ -27,6 +28,11 @@ LAYERS = {  # key: (label, group, default on)
     "apt_mil": ("Military airfields", "Aviation", True),
     "mtr": ("Military training routes (center line)", "Aviation", False),
     "sua": ("Special use airspace (MOA, restricted, alert)", "Aviation", False),
+    "rules_block": ("Counties that block wind or solar (moratorium or ban)", "County rules", False),
+    "rules_regs": ("Counties with wind or solar rules or agreements", "County rules", False),
+    "rules_none": ("Counties with no wind or solar rules found", "County rules", False),
+    "rules_unk": ("Counties not yet reviewed", "County rules", False),
+    "tallgrass": ("Tallgrass Prairie Heartland (state wind moratorium area)", "County rules", False),
     "lepc": ("Lesser prairie-chicken estimated occupied range (2022)", "Wildlife", False),
     "whcr": ("Whooping crane migration corridor (50, 75, 95 percent)", "Wildlife", False),
 }
@@ -37,6 +43,7 @@ SOURCES = {
     "mtr": "FAA Aeronautical Information Services, MTR_Segment",
     "sua": "FAA Aeronautical Information Services, Special_Use_Airspace",
     "lepc": "WAFWA Lesser Prairie-Chicken Interstate Working Group, estimated occupied range (updated 4/20/2022)",
+    "ku": "University of Kansas, Kansas Energy Transition Atlas (county entries dated Oct-Nov 2024; solar layer updated Apr 2025)",
     "whcr": "USGS ScienceBase, Map of whooping crane migration corridor (Pearse et al.)",
 }
 
@@ -46,8 +53,73 @@ def load(name):
     return json.loads(p.read_text(encoding="utf-8"))["features"] if p.exists() else []
 
 
-def feat(geom, layer, label, detail="", src=""):
-    return {"type": "Feature", "geometry": geom, "properties": {"layer": layer, "label": label, "detail": detail, "source": src}}
+def feat(geom, layer, label, detail="", src="", links=None):
+    p = {"layer": layer, "label": label, "detail": detail, "source": src}
+    if links:
+        p["links"] = links
+    return {"type": "Feature", "geometry": geom, "properties": p}
+
+
+def dist(v, unit="m"):
+    """KU atlas distances are meters or multiples of tip height (H); show feet."""
+    if v in (None, ""):
+        return ""
+    t = str(v).strip()
+    try:
+        return f"{float(t) * 3.28084:,.0f} ft" if unit == "m" else f"{float(t):,.0f} ft"
+    except ValueError:
+        t = re.sub(r"([0-9.]+)\s*(?:meters|m)\b", lambda m: f"{float(m.group(1)) * 3.28084:,.0f} ft", t)
+        return re.sub(r"([0-9.]*)H\b", lambda m: (m.group(1) or "1") + " x tip height", t).replace("  ", " ").strip()
+
+
+def county_rules():
+    gcw = json.loads((SRC / "county-rules-gcw.json").read_text(encoding="utf-8"))["counties"]
+    solar = {f["properties"]["Name"]: f["properties"] for f in load("ku_solar")}
+    out = []
+    for f in sorted(load("ku_wind"), key=lambda f: f["properties"]["NAME"]):
+        w, name = f["properties"], f["properties"]["NAME"]
+        s = solar.get(name, {})
+        wf = (w.get("Legal_or_Policy_Framework") or "").strip()
+        sp, sb = (s.get("Presence_of_Regulation") or "").strip(), (s.get("EnablingorBlocking") or "").strip()
+        if "oratorium" in wf or sb == "Blocking":
+            layer = "rules_block"
+        elif wf or sp.startswith("Yes"):
+            layer = "rules_regs"
+        elif not wf and sp == "No":
+            layer = "rules_none"
+        else:
+            layer = "rules_unk"
+        parts, links = [], []
+        if name in gcw:
+            parts.append("Gray County Watch: " + gcw[name]["note"])
+            links.append({"t": "County record", "u": gcw[name]["link"]})
+        wind = [wf or "no wind framework recorded"]
+        for lab, key in (("height limit", "Height__M"), ("property line setback", "Property_line_Setbacks_M"), ("road setback", "Road_Setbacks_M"),
+                         ("structure setback", "Structure_Setbacks_M"), ("transmission line setback", "Transmission_Line_Setback_M")):
+            if dist(w.get(key)):
+                wind.append(f"{lab} {dist(w.get(key))}")
+        if w.get("Sound_Db"):
+            wind.append(f"sound {w['Sound_Db']:g} dB")
+        if w.get("Ditance_from_Settlement_in_Mile"):
+            wind.append(f"{w['Ditance_from_Settlement_in_Mile']} mi from towns")
+        parts.append("KU atlas, wind: " + "; ".join(wind))
+        sol = [s.get("LagalandPolicyFrameworkSolar") or ("regulation: " + sp.lower() if sp else "no solar entry")]
+        if sb:
+            sol.append(sb.lower())
+        for lab, key in (("height limit", "Maximum_height_in_feet"), ("property line setback", "Minimum_setback_from_property_l"),
+                         ("road setback", "Minimum_setback_from_public_rig"), ("residence setback", "Minimum_distance_or_setback_fro")):
+            if s.get(key) not in (None, ""):
+                sol.append(f"{lab} {dist(s.get(key), 'ft')}")
+        parts.append("KU atlas, solar: " + "; ".join(sol))
+        for t, u in (("Wind rule (KU source)", w.get("Link")), ("Solar rule (KU source)", s.get("Link_to_the_Regulation"))):
+            u = str(u or "").split(" & ")[0].strip()
+            if u.startswith("http") and all(l["u"] != u for l in links):
+                links.append({"t": t, "u": u})
+        out.append(feat(f["geometry"], layer, name, " | ".join(parts), SOURCES["ku"], links))
+    for f in load("tallgrass"):
+        out.append(feat(f["geometry"], "tallgrass", "Tallgrass Prairie Heartland", "Area covered by the Tallgrass Heartland wind moratorium",
+                        SOURCES["ku"], [{"t": "Background", "u": f["properties"]["Link"]}] if f["properties"].get("Link") else None))
+    return out
 
 
 def build():
@@ -85,6 +157,7 @@ def build():
         t = {"A": "Alert area", "R": "Restricted area", "M": "Military operations area", "W": "Warning area"}.get(q.get("TYPE_CODE"), q.get("TYPE_CODE"))
         out.append(feat(f["geometry"], "sua", f"{q.get('NAME')} ({t})",
                         f"{q.get('LOWER_VAL')}-{q.get('UPPER_VAL')} {q.get('UPPER_UOM') or ''}; {q.get('TIMESOFUSE') or ''}".strip("; "), SOURCES["sua"]))
+    out += county_rules()
     for f in load("lepc"):
         out.append(feat(f["geometry"], "lepc", "Lesser prairie-chicken estimated occupied range",
                         f"{f['properties'].get('ecoregion')} ecoregion", SOURCES["lepc"]))

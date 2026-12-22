@@ -76,3 +76,8 @@ def test_context_layer():
     priv = [f["properties"] for f in c["features"] if f["properties"]["layer"] == "apt_priv"]
     assert priv and all(p["label"].startswith("Private-use ") and not p["detail"] for p in priv)
     assert all(f["properties"]["source"] for f in c["features"])
+    counties = [f["properties"] for f in c["features"] if f["properties"]["layer"].startswith("rules_")]
+    assert len(counties) == 105 and len({p["label"] for p in counties}) == 105
+    gray = next(p for p in counties if p["label"] == "Gray County")
+    assert gray["detail"].startswith("Gray County Watch:") and gray["links"][0]["u"].startswith("https://www.grayco.org/")
+    assert all(l["u"].startswith("http") and " " not in l["u"] for p in counties for l in p.get("links", []))
