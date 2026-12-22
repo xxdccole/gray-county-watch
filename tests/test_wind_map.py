@@ -63,6 +63,10 @@ def test_asset_layer():
     grid = [f for f in a["features"] if f["properties"]["cat"] == "grid"]
     assert grid and all(f["properties"]["precision"] for f in grid)
     assert all(f["properties"]["cat"] in a["cats"] for f in a["features"])
+    hv = [f for f in a["features"] if f["properties"]["sub"].startswith("Phase 1 HVDC main line")]
+    assert len(hv) == 1 and "energy.gov" in hv[0]["properties"]["basis"] and "1 km" in hv[0]["properties"]["precision"]
+    xs = [c[0] for part in hv[0]["geometry"]["coordinates"] for c in part]
+    assert -100.0 < min(xs) and max(xs) < -91.9  # Ford County, Kansas to Callaway County, Missouri
 
 
 def test_context_layer():

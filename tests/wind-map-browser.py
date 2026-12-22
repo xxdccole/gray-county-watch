@@ -41,6 +41,7 @@ with sync_playwright() as pw:
     assert {"thresher", "thresher-solar", "grain-belt-express", "pioneer-creek", "mako"} <= set(keys), keys[:20]
     gbe = page.evaluate("Object.values(KS_MAP.reg['grain-belt-express'].subs).map(s=>s.label)")
     assert any("KCC-approved route (current)" in s for s in gbe)
+    assert any(s.startswith("Phase 1 HVDC main line") for s in gbe)
     pc = page.evaluate("Object.values(KS_MAP.reg['pioneer-creek'].subs).map(s=>s.cat)")
     assert "plant" in pc and any(c.startswith("wind:") for c in pc), pc
     assert page.evaluate("KS_MAP.list.filter(p=>p.kinds.grid).length") > 100

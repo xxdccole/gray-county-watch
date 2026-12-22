@@ -6,6 +6,7 @@ Usage: python scripts/asset_map.py   (no network; reads data/permit-map/*.geojso
 Stamp: [R3 claude-opus-5-5 2026-12-22]
 
 Included
+- Grain Belt Express Phase 1 HVDC main line, traced from the DOE final EIS overview map (scripts/trace_gbe_hvdc.py).
 - Grain Belt Express: KCC-approved Meade-Dodge City 345 kV AC collector route (current and September 2024 routes,
   660 ft allowance) from the Thresher CUP map, plus the KCC siting records. This is the line Thresher would tie into.
 - County permit areas and sites from Ford County GIS (Mako Wind, substations, data center) and other site-level records.
@@ -68,6 +69,15 @@ def build():
                       "properties": {"project": name, "sub": sub, "cat": "line" if head == "X" else "permit",
                                      "detail": q.get("name"), "basis": (q.get("source") or "")[:200],
                                      "precision": "drawn from source map"}})
+    trace = PM / "sources" / "gbe-hvdc-feis-trace.geojson"
+    if trace.exists():  # scripts/trace_gbe_hvdc.py
+        t = json.loads(trace.read_text(encoding="utf-8"))
+        feats.append({"type": "Feature",
+                      "geometry": {"type": "MultiLineString", "coordinates": [f["geometry"]["coordinates"] for f in t["features"]]},
+                      "properties": {"project": "Grain Belt Express", "sub": "Phase 1 HVDC main line: traced from DOE final EIS map",
+                                     "cat": "line", "detail": "Proposed +/-600 kV HVDC line, Ford County, Kansas to Callaway County, Missouri",
+                                     "basis": f"{t['source_title']} (DOE/EIS-0554, July 2025), PDF page {t['source_page']}: {t['source']}",
+                                     "precision": "traced from a 1:2,300,000 PDF map; about +/- 1 km, not a survey"}})
     permits = json.loads((PM / "permits.geojson").read_text(encoding="utf-8"))
     for f in permits["features"]:
         q = f["properties"]
