@@ -3,7 +3,9 @@
    [R3 claude-opus-5-5 2026-12-22] */
 (function () {
   'use strict';
-  var W = window.KS_WIND, S = window.KS_SOLAR, A = window.KS_ASSETS;
+  var W = window.KS_WIND, S = window.KS_SOLAR, A = window.KS_ASSETS, RV = window.KS_REVIEWS || {};
+  var CLAIM = 'https://github.com/xxdccole/gray-county-watch/issues/new?template=kora-claim.yml&title=';
+  var ITEMS = [], YEAR = 9999;
   var KS = [[36.99, -102.05], [40.0, -94.6]];
   var CAT = {}, ORDER = [];
   function cat(k, label, color, group, on) { CAT[k] = { label: label, color: color, group: group, on: on !== false }; ORDER.push(k); }
@@ -55,9 +57,10 @@
     m._k = q[3];
     m.bindPopup(function () {
       return '<b>' + esc(wp.name) + '</b><br>' + esc(W.kind[q[3]]) + ' &middot; ' + esc(W.status[q[4]]) + (q[5] ? '<br>FAA study ' + esc(q[5]) : '') +
-        (q[6] ? '<br>Height ' + q[6] + ' ft' : '') + (q[7] ? '<br>' + esc(q[7]) : '') + '<br><small>Grouped by: ' + esc(GROUP[q[8]]) + '</small>';
+        (q[6] ? '<br>Height ' + q[6] + ' ft' : '') + (q[7] ? '<br>' + esc(q[7]) : '') + (q[9] ? '<br>' + (q[4] === 'op' ? 'Online ' : 'Filed or built ') + q[9] : '') +
+        '<br><small>Grouped by: ' + esc(GROUP[q[8]]) + '</small>' + (RV[p.key] ? '<br><a href="' + RV[p.key].review + '">Gray County Watch review and records</a>' : '');
     });
-    s.layer.addLayer(m); s.n++; markers.push(m);
+    s.layer.addLayer(m); s.n++; markers.push(m); ITEMS.push({ l: m, g: s.layer, y: q[9] || 0 });
     p.bounds.extend([q[1], q[0]]);
     (hullPts[p.key] = hullPts[p.key] || []).push([q[0], q[1]]);
     if (!p._w) { p._w = 1; p.facts.push((wp.counties || []).slice(0, 3).join(', ') + (wp.year ? ' · ' + wp.year : '') + (wp.mw ? ' · ' + wp.mw + ' MW' : '')); }
@@ -88,10 +91,11 @@
     var s = sub(p, 's:' + f.properties.kind + ':' + st, f.properties.kind, 'solar:' + st), c = SCOL[st];
     var lay = L.geoJSON(f, { renderer: R, style: { color: c, weight: 2, fillColor: c, fillOpacity: 0.35 },
       pointToLayer: function (g, ll) { return L.circleMarker(ll, { renderer: R, radius: 6, color: '#3b1f00', weight: 1.5, fillColor: c, fillOpacity: 0.95 }); } });
+    ITEMS.push({ l: lay, g: null, y: parseInt(sp.year, 10) || 0 });
     lay.bindPopup('<b>' + esc(sp.name) + '</b><br>' + esc(sp.tech.join(' + ')) + (sp.mw ? ' &middot; ' + sp.mw + ' MW' : '') + '<br>' + esc(S.status[st]) +
       '<br>' + esc(f.properties.kind) + (f.properties.detail ? '<br>' + esc(f.properties.detail) : '') +
       (f.properties.basis ? '<br><small>' + esc(f.properties.basis) + '</small>' : '') + '<br><small>Source: ' + esc(sp.source) + '</small>');
-    s.layer.addLayer(lay); s.n++;
+    s.layer.addLayer(lay); s.n++; ITEMS[ITEMS.length - 1].g = s.layer;
     p.bounds.extend(lay.getBounds());
     if (!p._s) { p._s = 1; p.facts.push(sp.tech.join(' + ') + (sp.mw ? ' · ' + sp.mw + ' MW' : '') + ' · ' + sp.counties.join(', ')); }
   });
@@ -111,7 +115,7 @@
     lay.bindPopup('<b>' + esc(q.project) + '</b><br>' + esc(q.sub) + (q.detail && q.detail !== q.project ? '<br>' + esc(q.detail) : '') +
       (q.mw ? '<br>' + esc(q.mw) + ' MW' : '') + (q.status ? '<br>' + esc(q.status) + (q.date ? ' (' + esc(q.date) + ')' : '') : '') +
       (q.precision ? '<br><small>Location: ' + esc(q.precision) + '</small>' : '') + (q.basis ? '<br><small>' + esc(q.basis) + '</small>' : ''));
-    s.layer.addLayer(lay); s.n++;
+    s.layer.addLayer(lay); s.n++; ITEMS.push({ l: lay, g: s.layer, y: parseInt(String(q.date || '').slice(0, 4), 10) || 0 });
     p.bounds.extend(lay.getBounds());
     if (q.cat === 'grid' && !p._g) { p._g = 1; p.facts.push((q.mw ? q.mw + ' MW ' : '') + (q.tech || '') + ' request'); }
   });
@@ -178,6 +182,19 @@
       li.innerHTML = '<div class="row"><input type="checkbox" class="pon" aria-label="Show ' + esc(p.name) + '"' + (p.on ? ' checked' : '') + '>' +
         '<button type="button" class="pick">' + esc(p.name) + '</button><button type="button" class="exp" aria-expanded="' + p.open + '" aria-label="Layers in ' + esc(p.name) + '">' + (p.open ? '&#9662;' : '&#9656;') + '</button></div>' +
         '<small>' + esc(p.facts.join(' | ')) + (p.facts.length ? ' · ' : '') + p.order.length + ' layer' + (p.order.length > 1 ? 's' : '') + '</small>';
+      var rv = RV[p.key];
+      if (rv) li.querySelector('small').insertAdjacentHTML('afterend', '<small class="rv"><a href="' + rv.review + '">Gray County Watch review</a> · ' +
+        rv.records.length + ' record requests, ' + rv.records.filter(function (r) { return r.sent; }).length + ' sent, ' +
+        rv.records.filter(function (r) { return r.claimed; }).length + ' claimed</small>');
+      if (p.open && rv) {
+        var rd = document.createElement('div'); rd.className = 'recs';
+        rd.innerHTML = (rv.log.length ? '<p>' + rv.log.map(function (l) { return esc(l.date + ' ' + l.office + ': ' + l.title + ' (' + l.status + ')'); }).join('<br>') + '</p>' : '') +
+          '<ul>' + rv.records.slice(0, 6).map(function (r) {
+            return '<li>' + esc(r.title) + ' <span>(' + esc(r.office) + ')</span> ' + (r.sent ? '<em>sent ' + esc(r.sent) + '</em>' : r.claimed ? '<em>claimed</em>' :
+              '<a href="' + CLAIM + encodeURIComponent('KORA claim: ' + r.id + ' ' + r.title) + '">claim</a>') + '</li>';
+          }).join('') + '</ul>' + (rv.records.length > 6 ? '<a href="' + rv.review + '">All ' + rv.records.length + ' record requests</a>' : '');
+        li.appendChild(rd);
+      }
       if (p.open) {
         var d = document.createElement('div'); d.className = 'subs';
         p.order.forEach(function (sk) {
@@ -200,11 +217,23 @@
   q.addEventListener('input', list);
   document.getElementById('all').onclick = function () { sel = null; LIST.forEach(function (p) { p.on = true; }); refresh(); list(); map.fitBounds(KS); history.replaceState(null, '', location.pathname); };
   document.getElementById('none').onclick = function () { LIST.forEach(function (p) { p.on = false; }); refresh(); list(); };
+  // timeline
+  var ys = ITEMS.map(function (i) { return i.y; }).filter(function (y) { return y > 1990; });
+  var ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys), tl = document.getElementById('year'), tv = document.getElementById('yearv');
+  tl.min = ymin; tl.max = ymax; tl.value = ymax; tv.textContent = ymax + ' (all)';
+  tl.addEventListener('input', function () {
+    YEAR = +tl.value; tv.textContent = YEAR + (YEAR === ymax ? ' (all)' : '');
+    ITEMS.forEach(function (i) {
+      if (!i.g) return;
+      var show = !i.y || i.y <= YEAR, has = i.g.hasLayer(i.l);
+      if (show && !has) i.g.addLayer(i.l); else if (!show && has) i.g.removeLayer(i.l);
+    });
+  });
   refresh(); list();
   function fromHash() { var h = decodeURIComponent(location.hash.slice(1)); if (h && REG[h] && h !== sel) select(REG[h]); }
   window.addEventListener('hashchange', fromHash);
   fromHash();
   document.getElementById('notes').insertAdjacentHTML('beforeend', '<li>Data as of ' + esc(W.generated) + '. Wind studies not shown: ' +
     Object.keys(W.skipped).map(function (k) { return W.skipped[k].toLocaleString() + ' ' + esc(k); }).join('; ') + '.</li>');
-  window.KS_MAP = { reg: REG, list: LIST, cat: CAT, refresh: refresh };
+  window.KS_MAP = { reg: REG, list: LIST, cat: CAT, refresh: refresh, reviews: RV };
 })();

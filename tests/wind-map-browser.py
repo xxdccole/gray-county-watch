@@ -44,9 +44,16 @@ with sync_playwright() as pw:
     pc = page.evaluate("Object.values(KS_MAP.reg['pioneer-creek'].subs).map(s=>s.cat)")
     assert "plant" in pc and any(c.startswith("wind:") for c in pc), pc
     assert page.evaluate("KS_MAP.list.filter(p=>p.kinds.grid).length") > 100
+    assert page.locator("#list li[data-key='thresher-solar'] .rv a").count() == 1
+    total_wind = page.evaluate("KS_MAP.reg['thresher'].subs['t:pr'].layer.getLayers().length")
+    page.evaluate("(()=>{const t=document.getElementById('year');t.value=t.min;t.dispatchEvent(new Event('input'))})()")
+    assert page.evaluate("KS_MAP.reg['thresher'].subs['t:pr'].layer.getLayers().length") == 0 < total_wind
+    page.evaluate("(()=>{const t=document.getElementById('year');t.value=t.max;t.dispatchEvent(new Event('input'))})()")
+    assert page.evaluate("KS_MAP.reg['thresher'].subs['t:pr'].layer.getLayers().length") == total_wind
     page.fill("#q", "Thresher Solar")
     page.locator("#list li[data-key='thresher-solar'] .pick").click()
     assert page.url.endswith("#thresher-solar")
+    assert page.locator("#list li[data-key='thresher-solar'] .recs li").count() >= 1
     subs = page.locator("#list li[data-key='thresher-solar'] .subs input")
     assert subs.count() >= 3
     subs.first.uncheck()

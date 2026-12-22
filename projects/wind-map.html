@@ -31,6 +31,7 @@ aside input[type=search]{width:100%;font:16px system-ui;padding:8px 10px;border:
 #list .row{display:flex;align-items:center;gap:6px}#list .pick{flex:1;text-align:left;border:0;padding:2px 0;background:none;font:700 14px system-ui;color:var(--pine)}
 #list .exp{border:1px solid #d3dcd2;padding:1px 7px;font-size:12px}#list small{margin-left:22px}
 #list .subs{display:grid;gap:2px;margin:4px 0 2px 22px;font-size:13px}#list .subs label{text-transform:none;letter-spacing:0;font-weight:500;color:#22372d;font-size:13px}
+#list .recs{margin:4px 0 2px 22px;font-size:13px}#list .recs ul{margin:2px 0;padding-left:16px}#list .recs span{color:var(--muted)}#list .recs p{margin:2px 0;color:var(--muted)}
 .filters summary{font-size:12px;font-weight:750;color:var(--muted);letter-spacing:1px;text-transform:uppercase;cursor:pointer}
 .filters label.f{text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;color:#22372d;display:block}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 6px 0 2px;vertical-align:-1px;border:1px solid #0006}
@@ -53,6 +54,8 @@ button{background:white;color:var(--pine);border:1px solid #bdcbbe;border-radius
   <aside>
     <label for="q">Find a project</label>
     <input id="q" type="search" placeholder="Name or county" autocomplete="off">
+    <label for="year" style="display:block;margin-top:2px">Timeline: through <span id="yearv"></span></label>
+    <input id="year" type="range" step="1" style="width:100%">
     <details class="filters" open><summary>Layers</summary><div id="filters"></div></details>
     <div id="count"></div>
     <ul id="list"></ul>
@@ -71,6 +74,8 @@ button{background:white;color:var(--pine);border:1px solid #bdcbbe;border-radius
   <li>Grid connection requests (Southwest Power Pool queue) are drawn where the project would connect to the grid, a substation or a line. That is not where the project would be built. Requests located only to a county or town are not drawn.</li>
   <li>Grain Belt Express: the Kansas Corporation Commission's current and September 2024 routes for the Meade-Dodge City 345 kV AC collector, with the 660 ft route allowance, as drawn on the Thresher CUP map. This is the line Thresher would tie into. The main HVDC line is not drawn: no public GIS of its route was found.</li>
   <li>Other records: county permit areas from Ford County GIS, other planned or recent plants of every fuel at their EIA location, and Kansas Corporation Commission line siting records at their substation ends.</li>
+  <li>Timeline: operating turbines by their online year (USGS), FAA studies by build date or filing date, solar by online year, grid requests by their latest status date. Records with no date always show.</li>
+  <li>Projects with a Gray County Watch review link to it, with the records requests that have been sent or claimed. Unclaimed requests have a "claim" link so two people do not ask for the same records.</li>
   <li>Imagery: Esri World Imagery. Map data downloads: <a href="../data/wind-map/ks-wind.geojson">ks-wind.geojson</a>, <a href="../data/wind-map/ks-solar.geojson">ks-solar.geojson</a>, <a href="../data/wind-map/ks-assets.geojson">ks-assets.geojson</a>.</li>
 </ul>
 </main>
@@ -78,5 +83,6 @@ button{background:white;color:var(--pine);border:1px solid #bdcbbe;border-radius
 <script src="../data/wind-map/ks-wind.js"></script>
 <script src="../data/wind-map/ks-solar.js"></script>
 <script src="../data/wind-map/ks-assets.js"></script>
+<script src="../data/wind-map/ks-reviews.js"></script>
 <script src="../js/wind-map.js"></script>
 </body></html>

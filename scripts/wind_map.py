@@ -115,7 +115,8 @@ def build(today: date) -> dict:
         p["status"]["op"] += 1
         p["kinds"]["t"] += 1
         pt = {"x": x, "y": y, "pid": pid, "k": "t", "s": "op", "asn": r["faa_asn"] or "", "h": num(r["t_ttlh"]),
-              "info": " ".join(v for v in (r["t_manu"], r["t_model"]) if v), "m": "id"}
+              "info": " ".join(v for v in (r["t_manu"], r["t_model"]) if v), "m": "id",
+              "yr": int(r["p_year"]) if (r["p_year"] or "").isdigit() else 0}
         points.append(pt)
         built_pts.append((x, y, pid))
     grid = Grid(built_pts)
@@ -164,7 +165,8 @@ def build(today: date) -> dict:
         p["sponsors"][r["SponsorName"].strip()] += 1
         points.append({"x": x, "y": y, "pid": pid, "k": kind, "s": s, "asn": r["ASN"],
                        "h": num(r["AglDet"]) or num(r["AglProposed"]), "info": r["SponsorName"].strip(), "m": match,
-                       "st": r["STATUS"], "exp": r["ExpDate"][:10], "built": r["DtBuilt"][:10]})
+                       "st": r["STATUS"], "exp": r["ExpDate"][:10], "built": r["DtBuilt"][:10],
+                       "yr": int((r["DtBuilt"] or r["EntDate"] or "0")[:4] or 0)})
     # cluster unnamed studies (single linkage, 3 km)
     parent = list(range(len(unnamed)))
 
@@ -197,7 +199,8 @@ def build(today: date) -> dict:
             p["status"][s] += 1
             p["kinds"][kind] += 1
             points.append({"x": x, "y": y, "pid": pid, "k": kind, "s": s, "asn": r["ASN"],
-                           "h": num(r["AglDet"]) or num(r["AglProposed"]), "info": "", "m": "cluster"})
+                           "h": num(r["AglDet"]) or num(r["AglProposed"]), "info": "", "m": "cluster",
+                           "yr": int((r["DtBuilt"] or r["EntDate"] or "0")[:4] or 0)})
     # small sponsor groups: show by county, no sponsor name
     for pid, p in list(projects.items()):
         biz = any(BUSINESS.search(n) for n in p["sponsors"])
@@ -232,7 +235,7 @@ def write(d: dict, today: date) -> None:
     feats = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(q["x"], 5), round(q["y"], 5)]},
               "properties": {"project": d["projects"][idx[q["pid"]]]["name"], "project_id": q["pid"],
                              "kind": KIND[q["k"]], "status": STATUS[q["s"]], "faa_asn": q["asn"] or None,
-                             "height_ft": q["h"], "detail": q["info"] or None,
+                             "height_ft": q["h"], "detail": q["info"] or None, "year": q.get("yr") or None,
                              "grouping": {"id": "same project record", "near": "within 2 km of this project",
                                           "sponsor": "grouped by FAA sponsor",
                                           "cluster": "unnamed FAA studies within 3 km of each other",
@@ -243,7 +246,7 @@ def write(d: dict, today: date) -> None:
     compact = {"generated": today.isoformat(), "sources": meta, "status": STATUS, "kind": KIND,
                "skipped": d["skipped"], "projects": d["projects"],
                "pts": [[round(q["x"], 5), round(q["y"], 5), idx[q["pid"]], q["k"], q["s"], q["asn"],
-                        int(q["h"]) if q["h"] else 0, q["info"], q["m"]] for q in d["points"]]}
+                        int(q["h"]) if q["h"] else 0, q["info"], q["m"], q.get("yr") or 0] for q in d["points"]]}
     (OUT / "ks-wind.js").write_text("window.KS_WIND=" + json.dumps(compact, separators=(",", ":")) + ";\n",
                                     encoding="utf-8")
 
