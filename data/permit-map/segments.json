@@ -1,0 +1,2499 @@
+{
+ "schema": "gcw-permit-map-v1",
+ "segment_types": {
+  "SITE": "Generation, storage or load site",
+  "COL": "Collection system and buried lines",
+  "TIE": "Generator tie or transmission line",
+  "POI": "Point of interconnection and grid service",
+  "ROAD": "Roads, access and haul routes",
+  "WATER": "Water supply and discharge",
+  "MONEY": "Public finance, incentives and security"
+ },
+ "segments": [
+  {
+   "id": "T.SITE",
+   "project_id": "T",
+   "project_name": "Thresher Solar",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "T-C06"
+   ],
+   "pins": [
+    "T-county"
+   ],
+   "routes": 68
+  },
+  {
+   "id": "T.COL",
+   "project_id": "T",
+   "project_name": "Thresher Solar",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [
+    "T-U02"
+   ],
+   "pins": [],
+   "routes": 4
+  },
+  {
+   "id": "T.TIE",
+   "project_id": "T",
+   "project_name": "Thresher Solar",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 60
+  },
+  {
+   "id": "T.POI",
+   "project_id": "T",
+   "project_name": "Thresher Solar",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "T-C08"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "T.ROAD",
+   "project_id": "T",
+   "project_name": "Thresher Solar",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "T-C07"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "T.WATER",
+   "project_id": "T",
+   "project_name": "Thresher Solar",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [
+    "T-C08",
+    "T-W01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "T.MONEY",
+   "project_id": "T",
+   "project_name": "Thresher Solar",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "T-C13",
+    "T-C14",
+    "T-C15"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "P.SITE",
+   "project_id": "P",
+   "project_name": "Pixley Solar I & II",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "P-C06",
+    "P-C10"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "P.COL",
+   "project_id": "P",
+   "project_name": "Pixley Solar I & II",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [
+    "P-E01",
+    "P-U02"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "P.TIE",
+   "project_id": "P",
+   "project_name": "Pixley Solar I & II",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [
+    "P-E01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "P.POI",
+   "project_id": "P",
+   "project_name": "Pixley Solar I & II",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "P-E01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "P.ROAD",
+   "project_id": "P",
+   "project_name": "Pixley Solar I & II",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "P-T03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "P.WATER",
+   "project_id": "P",
+   "project_name": "Pixley Solar I & II",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "P.MONEY",
+   "project_id": "P",
+   "project_name": "Pixley Solar I & II",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "P-C13",
+    "P-C14",
+    "P-C15"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "H.SITE",
+   "project_id": "H",
+   "project_name": "Project Helium",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "H-C06",
+    "H-I01"
+   ],
+   "pins": [
+    "H-agreements"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "H.COL",
+   "project_id": "H",
+   "project_name": "Project Helium",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "H.TIE",
+   "project_id": "H",
+   "project_name": "Project Helium",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "H.POI",
+   "project_id": "H",
+   "project_name": "Project Helium",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "H-C08",
+    "H-G01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "H.ROAD",
+   "project_id": "H",
+   "project_name": "Project Helium",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "H-C07",
+    "H-T03"
+   ],
+   "pins": [
+    "H-road"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "H.WATER",
+   "project_id": "H",
+   "project_name": "Project Helium",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [
+    "H-C08",
+    "H-W01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "H.MONEY",
+   "project_id": "H",
+   "project_name": "Project Helium",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "H-C13",
+    "H-C14",
+    "H-C15"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "L.SITE",
+   "project_id": "L",
+   "project_name": "Lone Bison Solar",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "L-A02",
+    "L-C01",
+    "L-C06"
+   ],
+   "pins": [
+    "L-county"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "L.COL",
+   "project_id": "L",
+   "project_name": "Lone Bison Solar",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [
+    "L-U02",
+    "L-U03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "L.TIE",
+   "project_id": "L",
+   "project_name": "Lone Bison Solar",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [
+    "L-A02",
+    "L-E03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "L.POI",
+   "project_id": "L",
+   "project_name": "Lone Bison Solar",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "L-G01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "L.ROAD",
+   "project_id": "L",
+   "project_name": "Lone Bison Solar",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "L-T03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "L.WATER",
+   "project_id": "L",
+   "project_name": "Lone Bison Solar",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [
+    "L-W01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "L.MONEY",
+   "project_id": "L",
+   "project_name": "Lone Bison Solar",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "L-C13",
+    "L-C14",
+    "L-C15"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "S.SITE",
+   "project_id": "S",
+   "project_name": "Sherlock Solar",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "S-A02",
+    "S-C06"
+   ],
+   "pins": [
+    "S-county"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "S.COL",
+   "project_id": "S",
+   "project_name": "Sherlock Solar",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [
+    "S-E01",
+    "S-U02",
+    "S-U03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "S.TIE",
+   "project_id": "S",
+   "project_name": "Sherlock Solar",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [
+    "S-A02",
+    "S-E01",
+    "S-E03",
+    "S-V02"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "S.POI",
+   "project_id": "S",
+   "project_name": "Sherlock Solar",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "S-E01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "S.ROAD",
+   "project_id": "S",
+   "project_name": "Sherlock Solar",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "S-T03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "S.WATER",
+   "project_id": "S",
+   "project_name": "Sherlock Solar",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [
+    "S-W01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "S.MONEY",
+   "project_id": "S",
+   "project_name": "Sherlock Solar",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "S-C13",
+    "S-C14",
+    "S-C15"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "B.SITE",
+   "project_id": "B",
+   "project_name": "Sherlock Energy Storage",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "B-A02",
+    "B-C06",
+    "B-C10"
+   ],
+   "pins": [
+    "B-county"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "B.COL",
+   "project_id": "B",
+   "project_name": "Sherlock Energy Storage",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [
+    "B-U02",
+    "B-U03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "B.TIE",
+   "project_id": "B",
+   "project_name": "Sherlock Energy Storage",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [
+    "B-A02",
+    "B-E03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "B.POI",
+   "project_id": "B",
+   "project_name": "Sherlock Energy Storage",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "B-G01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "B.ROAD",
+   "project_id": "B",
+   "project_name": "Sherlock Energy Storage",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "B-T03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "B.WATER",
+   "project_id": "B",
+   "project_name": "Sherlock Energy Storage",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [
+    "B-W01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "B.MONEY",
+   "project_id": "B",
+   "project_name": "Sherlock Energy Storage",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "B-C13",
+    "B-C14",
+    "B-C15",
+    "B-F02"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "G.SITE",
+   "project_id": "G",
+   "project_name": "Sherlock Generation",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "G-A02",
+    "G-C10",
+    "G-I01"
+   ],
+   "pins": [
+    "G-county"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "G.COL",
+   "project_id": "G",
+   "project_name": "Sherlock Generation",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [
+    "G-U02",
+    "G-U03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "G.TIE",
+   "project_id": "G",
+   "project_name": "Sherlock Generation",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [
+    "G-A02",
+    "G-E03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "G.POI",
+   "project_id": "G",
+   "project_name": "Sherlock Generation",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "G-C08"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "G.ROAD",
+   "project_id": "G",
+   "project_name": "Sherlock Generation",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "G-T03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "G.WATER",
+   "project_id": "G",
+   "project_name": "Sherlock Generation",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [
+    "G-C08",
+    "G-W01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "G.MONEY",
+   "project_id": "G",
+   "project_name": "Sherlock Generation",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "G-C13",
+    "G-C14",
+    "G-C15",
+    "G-F02"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "W.SITE",
+   "project_id": "W",
+   "project_name": "Triton Wind",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "W-A02",
+    "W-C06"
+   ],
+   "pins": [
+    "W-county"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "W.COL",
+   "project_id": "W",
+   "project_name": "Triton Wind",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [
+    "W-U02",
+    "W-U03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "W.TIE",
+   "project_id": "W",
+   "project_name": "Triton Wind",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [
+    "W-A02"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "W.POI",
+   "project_id": "W",
+   "project_name": "Triton Wind",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "W.ROAD",
+   "project_id": "W",
+   "project_name": "Triton Wind",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "W-T03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "W.WATER",
+   "project_id": "W",
+   "project_name": "Triton Wind",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "W.MONEY",
+   "project_id": "W",
+   "project_name": "Triton Wind",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "W-C13",
+    "W-C15"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "I.SITE",
+   "project_id": "I",
+   "project_name": "Iron Star Wind",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "I-C01"
+   ],
+   "pins": [
+    "I-county"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "I.COL",
+   "project_id": "I",
+   "project_name": "Iron Star Wind",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [
+    "I-E01",
+    "I-U02"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "I.TIE",
+   "project_id": "I",
+   "project_name": "Iron Star Wind",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [
+    "I-E01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "I.POI",
+   "project_id": "I",
+   "project_name": "Iron Star Wind",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "I-E01",
+    "I-G01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "I.ROAD",
+   "project_id": "I",
+   "project_name": "Iron Star Wind",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "I-T03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "I.WATER",
+   "project_id": "I",
+   "project_name": "Iron Star Wind",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "I.MONEY",
+   "project_id": "I",
+   "project_name": "Iron Star Wind",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "I-C13",
+    "I-C15",
+    "I-F02"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "M.SITE",
+   "project_id": "M",
+   "project_name": "Mako Wind",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [],
+   "pins": [
+    "M-county"
+   ],
+   "routes": 1
+  },
+  {
+   "id": "M.COL",
+   "project_id": "M",
+   "project_name": "Mako Wind",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [
+    "M-E01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "M.TIE",
+   "project_id": "M",
+   "project_name": "Mako Wind",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [
+    "M-E01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "M.POI",
+   "project_id": "M",
+   "project_name": "Mako Wind",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "M-E01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "M.ROAD",
+   "project_id": "M",
+   "project_name": "Mako Wind",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "M-T03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "M.WATER",
+   "project_id": "M",
+   "project_name": "Mako Wind",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "M.MONEY",
+   "project_id": "M",
+   "project_name": "Mako Wind",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "M-C13",
+    "M-C15",
+    "M-F02"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "O.SITE",
+   "project_id": "O",
+   "project_name": "Boot Hill Energy Storage",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "O-C01"
+   ],
+   "pins": [
+    "O-county"
+   ],
+   "routes": 1
+  },
+  {
+   "id": "O.COL",
+   "project_id": "O",
+   "project_name": "Boot Hill Energy Storage",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "O.TIE",
+   "project_id": "O",
+   "project_name": "Boot Hill Energy Storage",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "O.POI",
+   "project_id": "O",
+   "project_name": "Boot Hill Energy Storage",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "O.ROAD",
+   "project_id": "O",
+   "project_name": "Boot Hill Energy Storage",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "O-T03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "O.WATER",
+   "project_id": "O",
+   "project_name": "Boot Hill Energy Storage",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "O.MONEY",
+   "project_id": "O",
+   "project_name": "Boot Hill Energy Storage",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "O-C13",
+    "O-C14",
+    "O-C15"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "F.SITE",
+   "project_id": "F",
+   "project_name": "Stellar Forge",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "F-C01",
+    "F-C10",
+    "F-I01"
+   ],
+   "pins": [
+    "F-county"
+   ],
+   "routes": 1
+  },
+  {
+   "id": "F.COL",
+   "project_id": "F",
+   "project_name": "Stellar Forge",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "F.TIE",
+   "project_id": "F",
+   "project_name": "Stellar Forge",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "F.POI",
+   "project_id": "F",
+   "project_name": "Stellar Forge",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "F-G01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "F.ROAD",
+   "project_id": "F",
+   "project_name": "Stellar Forge",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "F-T03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "F.WATER",
+   "project_id": "F",
+   "project_name": "Stellar Forge",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [
+    "F-W01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "F.MONEY",
+   "project_id": "F",
+   "project_name": "Stellar Forge",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "F-C13",
+    "F-C15"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "R.SITE",
+   "project_id": "R",
+   "project_name": "Saddle Ridge Energy Center",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "R-A02",
+    "R-C01",
+    "R-I01"
+   ],
+   "pins": [
+    "R-county"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "R.COL",
+   "project_id": "R",
+   "project_name": "Saddle Ridge Energy Center",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "R.TIE",
+   "project_id": "R",
+   "project_name": "Saddle Ridge Energy Center",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [
+    "R-A02"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "R.POI",
+   "project_id": "R",
+   "project_name": "Saddle Ridge Energy Center",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "R-C08"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "R.ROAD",
+   "project_id": "R",
+   "project_name": "Saddle Ridge Energy Center",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "R.WATER",
+   "project_id": "R",
+   "project_name": "Saddle Ridge Energy Center",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [
+    "R-C08",
+    "R-W01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "R.MONEY",
+   "project_id": "R",
+   "project_name": "Saddle Ridge Energy Center",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "R-C13",
+    "R-C14"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "U.SITE",
+   "project_id": "U",
+   "project_name": "Project Buffalo",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "U-C01",
+    "U-C06"
+   ],
+   "pins": [
+    "U-county"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "U.COL",
+   "project_id": "U",
+   "project_name": "Project Buffalo",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "U.TIE",
+   "project_id": "U",
+   "project_name": "Project Buffalo",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "U.POI",
+   "project_id": "U",
+   "project_name": "Project Buffalo",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "U-G01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "U.ROAD",
+   "project_id": "U",
+   "project_name": "Project Buffalo",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "U.WATER",
+   "project_id": "U",
+   "project_name": "Project Buffalo",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [
+    "U-W01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "U.MONEY",
+   "project_id": "U",
+   "project_name": "Project Buffalo",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "Y.SITE",
+   "project_id": "Y",
+   "project_name": "Stockyard Station Energy Storage",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "Y-C01",
+    "Y-C06",
+    "Y-C10"
+   ],
+   "pins": [
+    "Y-county"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "Y.COL",
+   "project_id": "Y",
+   "project_name": "Stockyard Station Energy Storage",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "Y.TIE",
+   "project_id": "Y",
+   "project_name": "Stockyard Station Energy Storage",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "Y.POI",
+   "project_id": "Y",
+   "project_name": "Stockyard Station Energy Storage",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "Y.ROAD",
+   "project_id": "Y",
+   "project_name": "Stockyard Station Energy Storage",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "Y.WATER",
+   "project_id": "Y",
+   "project_name": "Stockyard Station Energy Storage",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "Y.MONEY",
+   "project_id": "Y",
+   "project_name": "Stockyard Station Energy Storage",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "Y-C14",
+    "Y-C15"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "J.SITE",
+   "project_id": "J",
+   "project_name": "Project Railhead",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "J-C01",
+    "J-C06"
+   ],
+   "pins": [
+    "J-county"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "J.COL",
+   "project_id": "J",
+   "project_name": "Project Railhead",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "J.TIE",
+   "project_id": "J",
+   "project_name": "Project Railhead",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "J.POI",
+   "project_id": "J",
+   "project_name": "Project Railhead",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "J-C08"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "J.ROAD",
+   "project_id": "J",
+   "project_name": "Project Railhead",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "J.WATER",
+   "project_id": "J",
+   "project_name": "Project Railhead",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [
+    "J-C08"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "J.MONEY",
+   "project_id": "J",
+   "project_name": "Project Railhead",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "J-C13"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "X.SITE",
+   "project_id": "X",
+   "project_name": "Grain Belt Express",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "X.COL",
+   "project_id": "X",
+   "project_name": "Grain Belt Express",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [
+    "X-E01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "X.TIE",
+   "project_id": "X",
+   "project_name": "Grain Belt Express",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [
+    "X-E01",
+    "X-E03"
+   ],
+   "pins": [
+    "kcc-13-GBEE-803-MIS",
+    "kcc-24-GBEE-790-STG-bucklin",
+    "kcc-24-GBEE-790-STG-meade"
+   ],
+   "routes": 8
+  },
+  {
+   "id": "X.POI",
+   "project_id": "X",
+   "project_name": "Grain Belt Express",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "X-E01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "X.ROAD",
+   "project_id": "X",
+   "project_name": "Grain Belt Express",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [
+    "X-C07",
+    "X-T03"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "X.WATER",
+   "project_id": "X",
+   "project_name": "Grain Belt Express",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "X.MONEY",
+   "project_id": "X",
+   "project_name": "Grain Belt Express",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "X-C13",
+    "X-C14"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "N.SITE",
+   "project_id": "N",
+   "project_name": "Ironwood Wind",
+   "segment": "SITE",
+   "label": "Generation, storage or load site",
+   "sections": [
+    "C01",
+    "C04",
+    "C06",
+    "C09",
+    "C10",
+    "Z01",
+    "A01",
+    "A02",
+    "G02",
+    "I01"
+   ],
+   "findings": [
+    "N-C01"
+   ],
+   "pins": [
+    "N-county"
+   ],
+   "routes": 0
+  },
+  {
+   "id": "N.COL",
+   "project_id": "N",
+   "project_name": "Ironwood Wind",
+   "segment": "COL",
+   "label": "Collection system and buried lines",
+   "sections": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "E01",
+    "A03"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "N.TIE",
+   "project_id": "N",
+   "project_name": "Ironwood Wind",
+   "segment": "TIE",
+   "label": "Generator tie or transmission line",
+   "sections": [
+    "E01",
+    "E02",
+    "E03",
+    "C04",
+    "V02",
+    "A02"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "N.POI",
+   "project_id": "N",
+   "project_name": "Ironwood Wind",
+   "segment": "POI",
+   "label": "Point of interconnection and grid service",
+   "sections": [
+    "G01",
+    "C08",
+    "E01"
+   ],
+   "findings": [
+    "N-G01"
+   ],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "N.ROAD",
+   "project_id": "N",
+   "project_name": "Ironwood Wind",
+   "segment": "ROAD",
+   "label": "Roads, access and haul routes",
+   "sections": [
+    "T01",
+    "T02",
+    "T03",
+    "C07",
+    "C11"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "N.WATER",
+   "project_id": "N",
+   "project_name": "Ironwood Wind",
+   "segment": "WATER",
+   "label": "Water supply and discharge",
+   "sections": [
+    "W01",
+    "W02",
+    "C08"
+   ],
+   "findings": [],
+   "pins": [],
+   "routes": 0
+  },
+  {
+   "id": "N.MONEY",
+   "project_id": "N",
+   "project_name": "Ironwood Wind",
+   "segment": "MONEY",
+   "label": "Public finance, incentives and security",
+   "sections": [
+    "C13",
+    "C14",
+    "C15",
+    "F01",
+    "F02"
+   ],
+   "findings": [
+    "N-C14",
+    "N-C15"
+   ],
+   "pins": [],
+   "routes": 0
+  }
+ ]
+}

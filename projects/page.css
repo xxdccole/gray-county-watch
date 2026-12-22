@@ -44,3 +44,6 @@ main{padding:27px 0 58px;min-height:70vh}.skip{position:absolute;left:-200vw;bac
  #catalog select{width:100%}
 }
 @media print{#review-filters{display:none}}
+.badge.unassessed{background:#ecedea;color:#4a4f47}
+.finding .meta{color:var(--muted);font-size:13px;margin:.2em 0 .6em}
+.controls label.inline{display:flex;gap:6px;align-items:center;font-size:14px}

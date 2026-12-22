@@ -1,0 +1,367 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "source": "https://services7.arcgis.com/QfD34vvHtHcH5kGh/arcgis/rest/services",
+  "map": "https://experience.arcgis.com/experience/dd828e7f486b41aebe5a6dd3c934504f",
+  "fetched": "2026-12-21",
+  "layers": [
+   "Conditional_Use__view/FeatureServer/0",
+   "ConditionalUse2025_view/FeatureServer/0",
+   "Conditional_Use_2026_view/FeatureServer/1",
+   "Conditional_Use_2027_view/FeatureServer/0"
+  ],
+  "filter": "wind|solar|substation|storage|battery|energy|electric|transmission|data center|generat|power",
+  "note": "Result codes from the layers' coded-value domains. Street addresses dropped."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -99.7391694629798,
+       37.854917933661
+      ],
+      [
+       -99.7373163004768,
+       37.8549494379564
+      ],
+      [
+       -99.7373384679913,
+       37.8540918181751
+      ],
+      [
+       -99.7391561629295,
+       37.8540603135779
+      ],
+      [
+       -99.7391694629798,
+       37.854917933661
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "case": "ZC2024-015 Ironwood Electric Substation Updated Development Plan",
+    "layer": "Conditional_Use__view",
+    "application_date": "2024-07-30",
+    "zoning_board_date": "2024-08-26",
+    "zoning_board_result": "Approve",
+    "bocc_date": "2024-09-16",
+    "bocc_result": "Approve",
+    "section_township_range": "S 28 T25S R22W",
+    "notes": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -99.5583514238415,
+       37.5871896564666
+      ],
+      [
+       -99.5572306690912,
+       37.5711410205855
+      ],
+      [
+       -99.5566901411104,
+       37.5415902789452
+      ],
+      [
+       -99.5565482773992,
+       37.5351781109126
+      ],
+      [
+       -99.5656278797134,
+       37.5345031170604
+      ],
+      [
+       -99.5660534918017,
+       37.5421527200941
+      ],
+      [
+       -99.6115934194705,
+       37.5415902789452
+      ],
+      [
+       -99.6115933985157,
+       37.5274152556355
+      ],
+      [
+       -99.6025137857241,
+       37.5273027446825
+      ],
+      [
+       -99.6022300478244,
+       37.5197641263422
+      ],
+      [
+       -99.6209567596843,
+       37.5196516038501
+      ],
+      [
+       -99.6205311371186,
+       37.5119996804687
+      ],
+      [
+       -99.6296107499102,
+       37.5119996804687
+      ],
+      [
+       -99.629289413936,
+       37.4897725776401
+      ],
+      [
+       -99.6654659804362,
+       37.4896600130531
+      ],
+      [
+       -99.6651113106809,
+       37.4821175935419
+      ],
+      [
+       -99.7110059028663,
+       37.4822864600046
+      ],
+      [
+       -99.7108640339165,
+       37.4746870019741
+      ],
+      [
+       -99.756687691627,
+       37.4746307026206
+      ],
+      [
+       -99.7566167545327,
+       37.4785712639359
+      ],
+      [
+       -99.7658382362741,
+       37.4786838483489
+      ],
+      [
+       -99.7661219741739,
+       37.4898288655854
+      ],
+      [
+       -99.7752015817267,
+       37.4896600078573
+      ],
+      [
+       -99.7753434506766,
+       37.5045174760143
+      ],
+      [
+       -99.784848665079,
+       37.5047425654271
+      ],
+      [
+       -99.7858417503474,
+       37.5416482007683
+      ],
+      [
+       -99.7667603818288,
+       37.5414794644042
+      ],
+      [
+       -99.7668313189231,
+       37.5489034076252
+      ],
+      [
+       -99.7576098371818,
+       37.5489596447523
+      ],
+      [
+       -99.7581063863643,
+       37.5788166575618
+      ],
+      [
+       -99.739592491026,
+       37.5788728762641
+      ],
+      [
+       -99.7395215591704,
+       37.5938249873941
+      ],
+      [
+       -99.7215751396315,
+       37.5939936010697
+      ],
+      [
+       -99.7215751396315,
+       37.6011875172003
+      ],
+      [
+       -99.7034868511428,
+       37.6014123158719
+      ],
+      [
+       -99.7037705890425,
+       37.6088302868118
+      ],
+      [
+       -99.6855007144794,
+       37.6086285486806
+      ],
+      [
+       -99.6857610459145,
+       37.6161199720755
+      ],
+      [
+       -99.5946698959624,
+       37.6164132777631
+      ],
+      [
+       -99.5943861266305,
+       37.5867399725068
+      ],
+      [
+       -99.5583514238415,
+       37.5871896564666
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "case": "ZC2025-04 Mako Wind Project",
+    "layer": "ConditionalUse2025_view",
+    "application_date": "2025-03-20",
+    "zoning_board_date": "2025-04-28",
+    "zoning_board_result": "Approve",
+    "bocc_date": "2025-06-02",
+    "bocc_result": "Approve",
+    "section_township_range": "T28S R21W/T29S R21W/ T28S 22W/T29S R22W",
+    "notes": "Zoomed in areas are available on request. Too much information for website to hold."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -99.9260368502026,
+       37.7498722105506
+      ],
+      [
+       -99.9243876256249,
+       37.7499076777881
+      ],
+      [
+       -99.9244053572791,
+       37.7476200416263
+      ],
+      [
+       -99.92607231744,
+       37.7476555088637
+      ],
+      [
+       -99.9260368502026,
+       37.7498722105506
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "case": "ZC2025-05 Victory Electric Substation",
+    "layer": "ConditionalUse2025_view",
+    "application_date": "2025-04-29",
+    "zoning_board_date": "2025-05-28",
+    "zoning_board_result": "Approve",
+    "bocc_date": "2025-06-16",
+    "bocc_result": "Approve",
+    "section_township_range": "Sec 34 T26S R24W",
+    "notes": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -99.7560720849659,
+       37.8596533771233
+      ],
+      [
+       -99.7530993031986,
+       37.8596533771233
+      ],
+      [
+       -99.7531365561743,
+       37.8578503367644
+      ],
+      [
+       -99.7561316897926,
+       37.857857787163
+      ],
+      [
+       -99.7560720849659,
+       37.8596533771233
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "case": "ZC2025-09 Data Center",
+    "layer": "ConditionalUse2025_view",
+    "application_date": "2025-10-22",
+    "zoning_board_date": "2025-11-24",
+    "zoning_board_result": "Approve",
+    "bocc_date": "2025-12-15",
+    "bocc_result": null,
+    "section_township_range": "Section 20 T25s R22w",
+    "notes": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -99.9787686424776,
+       37.7070131231976
+      ],
+      [
+       -99.969679952847,
+       37.7070131231976
+      ],
+      [
+       -99.9698547353399,
+       37.6920785834027
+      ],
+      [
+       -99.9792929899563,
+       37.6923390695619
+      ],
+      [
+       -99.9787686424776,
+       37.7070131231976
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "case": "ZC2026-02 Battery Boot Hill Energy Storage",
+    "layer": "Conditional_Use_2026_view",
+    "application_date": "2025-12-17",
+    "zoning_board_date": "2026-02-23",
+    "zoning_board_result": "Approve",
+    "bocc_date": "2026-03-16",
+    "bocc_result": "Approve",
+    "section_township_range": "Sec 17 T27s R24w",
+    "notes": ""
+   }
+  }
+ ]
+}

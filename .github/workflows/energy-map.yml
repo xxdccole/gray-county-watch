@@ -1,0 +1,65 @@
+name: Refresh Kansas energy map
+# Monthly: newest FAA wind study file, USGS turbine and solar databases, SPP queue; rebuild the map and permit data,
+# test, then publish. The change report (data/wind-map/changes.md) lists FAA studies added or dropped.
+# [R3 claude-opus-5-5 2026-12-22]
+on:
+  schedule:
+    - cron: "23 13 9 * *"
+  workflow_dispatch:
+    inputs:
+      faa_url:
+        description: "FAA file URL (leave as auto to find the newest)"
+        default: auto
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gcw-site-publish
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          pip install -r requirements.txt pytest openpyxl playwright pyshp pyproj
+          python -m playwright install --with-deps chromium
+      - name: Fetch public sources
+        run: |
+          python scripts/fetch_wind_sources.py --faa-url "${{ github.event.inputs.faa_url || 'auto' }}"
+          python scripts/fetch_context_layers.py || echo "::warning::a context layer could not be refreshed; the saved copy stays"
+      - name: Rebuild and test
+        run: |
+          python scripts/permit_map.py
+          python scripts/wind_map.py
+          python scripts/solar_map.py
+          python scripts/asset_map.py
+          python scripts/map_links.py
+          python scripts/context_map.py
+          python scripts/build.py
+          python scripts/check_site.py
+          python -m pytest tests/test_wind_map.py tests/test_permit_map.py -q
+          python tests/wind-map-browser.py
+      - name: Change report
+        run: cat data/wind-map/changes.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish verified changes only
+        env:
+          GH_TOKEN: ${{ secrets.GCW_PUBLISH_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          git add data/wind-map data/permit-map projects/wind-map.html
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Kansas energy map data" -m "$(head -c 3000 data/wind-map/changes.md)"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main

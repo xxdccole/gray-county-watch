@@ -4,7 +4,7 @@
   document.documentElement.classList.add('ready');
   const $ = id => document.getElementById(id);
   const all = selector => [...document.querySelectorAll(selector)];
-  const {issues, projects, topics, records, offices, log} = JSON.parse($('data').textContent);
+  const {issues, projects, topics, records, offices, log, claims} = JSON.parse($('data').textContent);
   const indexed = new Map(issues.map(i=>[i.id,i]));
   const menu = new Map(records.map(r=>[r.id,r]));
   const project = id => projects.find(p=>p.id===id);
@@ -177,12 +177,19 @@
     $('expand').textContent=visible.every(n=>n.open)?'Collapse all':'Expand all';
   }
   function compare(code,county) {
-    const t=Object.hasOwn(topics, code)?code:'C13';
-    $('compare-topic').value=t;
-    $('compare-group').value=county;
     const root=$('matrix');
     const missing=[];
     root.replaceChildren();
+    // An unknown code is reported, never filed under another topic.
+    if(!Object.hasOwn(topics, code)) {
+      $('compare-topic').value='';
+      $('compare-group').value=county;
+      $('unlisted').textContent=code?'No topic has the code '+code+'. Choose a topic above.':'Choose a topic above.';
+      return;
+    }
+    const t=code;
+    $('compare-topic').value=t;
+    $('compare-group').value=county;
     for(const p of projects) {
       if(!included(county,p.id)) continue;
       const i=indexed.get(p.id+'-'+t);
@@ -349,9 +356,16 @@
     invalidate();basket();renderSelection();toast('Added to your request');
     return true;
   }
+  // A sent request that names the record option, or a live claim on it.
+  const CLAIM='https://github.com/xxdccole/gray-county-watch/issues/new?template=kora-claim.yml&title=';
+  // Only a log entry that names the record option counts; shared finding IDs do not show the same records were asked for.
+  const requested=r=>log.find(l=>l.status!=='Draft'&&(l.records||[]).includes(r.id));
+  const claimed=r=>(claims||[]).find(c=>c.status==='claimed'&&c.records.includes(r.id)&&c.expires>=today);
   function catalog(){
     const when=$('menu-timing').value;
+    const open=$('menu-open').checked;
     const results=records.filter(r=>(!when||when===(r.defer?'later':'current'))&&
+      (!open||(!requested(r)&&!claimed(r)))&&
       r.items.some(id=>included($('menu-project').value,id.split('-')[0]))&&
       match([r.project,r.title,office(r.custodian).name,r.text,r.items.join(' ')].join(' '),$('menu-search').value));
     const distinct=KoraLetters.group(results,offices).reduce((n,o)=>n+o.records.length,0);
@@ -367,11 +381,16 @@
       const text=el('span',r.title);
       text.append(el('small',r.project+' · '+office(r.custodian).name));
       if(r.defer)text.append(el('small','Wait for milestone','wait'));
+      const prior=requested(r),hold=claimed(r);
+      if(prior)text.append(el('small','Already requested · '+prior.status+' · '+prior.date,'wait'));
+      else if(hold)text.append(el('small','Claimed by '+hold.label+' until '+hold.expires,'wait'));
       label.append(check,text);
       const detail=el('details');
       detail.append(el('summary','Wording and evidence'),el('p',r.text));
       if(r.note)detail.append(el('p',r.note,'note'));
       for(const id of r.items)detail.append(a('#'+id,id+' · '+indexed.get(id).title),el('br'));
+      if(prior)detail.append(a('#log/'+prior.id,'See the earlier request'));
+      else if(!hold)detail.append(a(CLAIM+encodeURIComponent('KORA claim: '+r.id+' · '+r.title),'Claim this request so others don\u2019t repeat it'));
       block.append(label,detail);
       $('choices').append(block);
     }
@@ -384,7 +403,7 @@
     history.replaceState(null,'','#builder'+(county?'/'+county:'')+(timing?'/'+timing:''));
     countyNav(county);catalog();
   };
-  $('menu-search').oninput=catalog;
+  $('menu-search').oninput=$('menu-open').onchange=catalog;
   function renderSelection() {
     const root=$('selection');
     root.replaceChildren(el('h3','Selected records ('+selected.size+')'));

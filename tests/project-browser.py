@@ -69,6 +69,21 @@ with sync_playwright() as playwright:
     assert page.evaluate("navigator.clipboard.readText()") == URL + "#finney"
     page.locator("a[data-view=compare]").click()
     page.wait_for_selector("#compare:visible")
+    page.goto(URL + "#builder")
+    page.wait_for_selector("#choices .choice")
+    page.locator("#catalog").evaluate("d => d.open = true")
+    named = {x for entry in DATA["log"] for x in entry.get("records", [])}
+    assert page.locator("#choices .wait", has_text="Already requested").count() == len(named)
+    before = page.locator("#choices .choice").count()
+    page.check("#menu-open")
+    assert page.locator("#choices .choice").count() == before - len(named)
+    page.uncheck("#menu-open")
+    page.goto(URL + "#compare/ZZ9")
+    page.wait_for_selector("#compare:visible")
+    assert "ZZ9" in page.locator("#unlisted").inner_text()
+    assert page.locator("#matrix .card").count() == 0
+    page.goto(URL + "#compare/C13/finney")
+    page.wait_for_selector("#matrix .card")
     page.select_option("#compare-topic", "U02")
     page.wait_for_url(URL + "#compare/U02/finney")
     page.wait_for_selector("#compare-group:visible")

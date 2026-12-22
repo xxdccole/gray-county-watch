@@ -199,7 +199,11 @@
           "label": "Art. 18 p. 2",
           "url": "https://www.grayco.org/media/141#page=2"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "T-C03",
@@ -228,7 +232,11 @@
           "label": "§14-105",
           "url": "https://www.grayco.org/media/121#page=8"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "T-C06",
@@ -249,7 +257,11 @@
           "label": "May 15 p. 1",
           "url": "https://www.grayco.org/media/1701#page=1"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "T-C07",
@@ -278,7 +290,11 @@
           "label": "Traffic studies",
           "url": "https://www.grayco.org/media/151#page=6"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "T-C08",
@@ -295,7 +311,11 @@
           "label": "Nov 16",
           "url": "https://www.grayco.org/media/1851#page=1"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "T-C13",
@@ -316,7 +336,11 @@
           "label": "K.S.A. 79-201",
           "url": "https://www.kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_002_0000_article/079_002_0001_section/079_002_0001_k/"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "T-C14",
@@ -337,7 +361,11 @@
           "label": "July 7 permit application pp. 18–21",
           "url": ""
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "T-C15",
@@ -358,7 +386,11 @@
           "label": "July 7 permit application pp. 19–21",
           "url": ""
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "T-U02",
@@ -383,7 +415,11 @@
           "label": "July 7 permit application pp. 13–14",
           "url": ""
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "T-W01",
@@ -404,7 +440,11 @@
           "label": "State permit guidance",
           "url": "https://www.agriculture.ks.gov/divisions-programs/division-of-water-resources/water-appropriation/temporary-and-term-permits"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "P-T03",
@@ -429,7 +469,11 @@
           "label": "Signed county packet II pp. 4–8",
           "url": ""
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "P-C03",
@@ -454,7 +498,11 @@
           "label": "Signed county packet II pp. 23, 29–31",
           "url": ""
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "P-C13",
@@ -483,7 +531,11 @@
           "label": "EIA plant 68498",
           "url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "P-C14",
@@ -508,7 +560,11 @@
           "label": "PSO p. 16",
           "url": "https://docs.aep.com/docs/investors/fercfilings/docs/2025/PSO%202025%20FF1_compressed.pdf#page=16"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "P-C15",
@@ -533,7 +589,11 @@
           "label": "AEP pp. 138–139",
           "url": "https://www.sec.gov/Archives/edgar/data/6879/000000490426000072/aep-20260930.htm"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "P-E01",
@@ -566,7 +626,11 @@
           "label": "27-EKCE-0149-PRE",
           "url": "https://kcc-connect.kcc.ks.gov/s/case/500cr0000112K3EAAU/27ekce0149pre?tabset-d4b00=18331"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "P-U02",
@@ -591,7 +655,11 @@
           "label": "Signed county packet II packet and p. 34",
           "url": ""
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "P-C06",
@@ -604,7 +672,11 @@
           "label": "Signed county packet II pp. 34–35",
           "url": ""
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "P-C10",
@@ -621,7 +693,11 @@
           "label": "Evergy p. 37",
           "url": "https://www.sec.gov/Archives/edgar/data/54476/000171126926000117/evrg-20260930.htm"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "P-I02",
@@ -638,7 +714,11 @@
           "label": "Evergy p. 37",
           "url": "https://www.sec.gov/Archives/edgar/data/54476/000171126926000117/evrg-20260930.htm"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "H-C03",
@@ -671,7 +751,11 @@
           "label": "Treasurer search",
           "url": "https://ks294.cichosting.com/TTP/tax/Search/search_tax.aspx"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "H-C02",
@@ -704,7 +788,11 @@
           "label": "Hearing lead",
           "url": "https://suedatacenters.org/lawsuits/barber-county-google-project-helium-development-agreement"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "H-C13",
@@ -725,7 +813,11 @@
           "label": "County valuation scenarios",
           "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/project_helium_-_valuation_tax_and_pilot_projections_summary_comparison__4.8.26_-c-c.pdf"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "H-C14",
@@ -742,7 +834,11 @@
           "label": "Road p. 6",
           "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/road_use_agreement_-_barber_county_-_helium.pdf#page=6"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "H-C15",
@@ -755,7 +851,11 @@
           "label": "Cleanup pp. 3–6",
           "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/decommissioning_agreement_-_barber_county_-_helium.pdf#page=3"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "H-T03",
@@ -780,7 +880,11 @@
           "label": "Nov 10 minutes",
           "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/november_2026_minutes.pdf#page=1"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "H-W01",
@@ -801,7 +905,11 @@
           "label": "Nov 2 city minutes",
           "url": "https://medicinelodge.kansas.gov/_files/ugd/4cf782_c350c00f2f464e12a92adcc21724193c.pdf#page=2"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "H-G01",
@@ -818,7 +926,11 @@
           "label": "Southern Pioneer index 18, comparison only",
           "url": "https://www.southernpioneer.net/wp-content/uploads/2026/04/2026-SPEC-Rates-and-Tariffs-Complete-KCC-Approved-20260323.pdf"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "H-C06",
@@ -831,7 +943,11 @@
           "label": "Development §6(c), pp. 4–6",
           "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=4"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "H-C07",
@@ -856,7 +972,11 @@
           "label": "Road pp. 3–4",
           "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/road_use_agreement_-_barber_county_-_helium.pdf#page=3"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "H-C08",
@@ -877,7 +997,11 @@
           "label": "Nov 2 city minutes",
           "url": "https://medicinelodge.kansas.gov/_files/ugd/4cf782_c350c00f2f464e12a92adcc21724193c.pdf#page=2"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "H-I01",
@@ -898,7 +1022,11 @@
           "label": "C-weighted comparison",
           "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/20260605_-_project_helium_-_acoustic_study_preliminary_results_-_db_c__-_nr.pdf"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "H-C12",
@@ -911,7 +1039,11 @@
           "label": "Development §6(f), pp. 7–8",
           "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/development_agreement_-_barber_county_-_helium.pdf#page=7"
         }
-      ]
+      ],
+      "review": "unassessed",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "L-C02",
@@ -945,7 +1077,10 @@
           "label": "County permit guidance"
         }
       ],
-      "review": "open"
+      "review": "open",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "L-C14",
@@ -979,7 +1114,10 @@
           "label": "Res. 13-2026 & exhibits · pp. 4–9"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "L-C13",
@@ -1017,7 +1155,10 @@
           "label": "Res. 13-2026 & exhibits · p. 68"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "L-C15",
@@ -1055,7 +1196,10 @@
           "label": "Res. 15-2026 & exhibits · p. 9"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "L-C01",
@@ -1097,7 +1241,10 @@
           "url": "https://www.finneycountyks.gov/DocumentCenter/View/8162/13-2026-Finney-County-Lone-Bison-Solar-SUP-Resolution-with-exhibits---signed#page=24"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "L-G01",
@@ -1143,7 +1290,10 @@
           "label": "SPP queue • GEN-2023-015"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "L-W01",
@@ -1177,7 +1327,10 @@
           "label": "Res. 13-2026 & exhibits · pp. 24–26"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "L-C12",
@@ -1207,7 +1360,10 @@
           "label": "July 6 board packet · pp. 194–195"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "L-C06",
@@ -1249,7 +1405,10 @@
           "label": "Res. 13-2026 & exhibits · pp. 205–206"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "L-T03",
@@ -1279,7 +1438,10 @@
           "label": "Res. 13-2026 & exhibits · pp. 6–8"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "L-U02",
@@ -1321,7 +1483,10 @@
           "label": "K.S.A. 66-1805"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "L-E03",
@@ -1351,7 +1516,10 @@
           "label": "OSHA grounding guidance"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "L-A02",
@@ -1393,7 +1561,10 @@
           "label": "OSHA hazard controls"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "L-U03",
@@ -1431,7 +1602,10 @@
           "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf#page=2"
         }
       ],
-      "review": "open"
+      "review": "open",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "S-C02",
@@ -1465,7 +1639,10 @@
           "label": "County permit guidance"
         }
       ],
-      "review": "open"
+      "review": "open",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "S-C14",
@@ -1495,7 +1672,10 @@
           "label": "Res. 15-2026 & exhibits · pp. 4–9"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "S-C13",
@@ -1521,7 +1701,10 @@
           "label": "Res. 15-2026 & exhibits · p. 30"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "S-C15",
@@ -1543,7 +1726,10 @@
           "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=14"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "S-C06",
@@ -1585,7 +1771,10 @@
           "label": "Res. 15-2026 & exhibits · p. 11"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "S-C03",
@@ -1615,7 +1804,10 @@
           "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=14"
         }
       ],
-      "review": "resolved"
+      "review": "resolved",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "none"
     },
     {
       "id": "S-E01",
@@ -1641,7 +1833,10 @@
           "label": "Res. 15-2026 & exhibits · pp. 73–74"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "S-V02",
@@ -1675,7 +1870,10 @@
           "label": "Res. 15-2026 & exhibits · pp. 82–83"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "S-C12",
@@ -1697,7 +1895,10 @@
           "label": "June 1 board packet · pp. 338–341"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "S-T03",
@@ -1727,7 +1928,10 @@
           "label": "Gas application · p. 96"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "S-E03",
@@ -1761,7 +1965,10 @@
           "label": "OSHA grounding guidance"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "S-W01",
@@ -1803,7 +2010,10 @@
           "label": "KDA allocation notice"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "S-A02",
@@ -1841,7 +2051,10 @@
           "label": "OSHA hazard controls"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "S-U02",
@@ -1875,7 +2088,10 @@
           "label": "Res. 15-2026 & exhibits · pp. 1–17"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "S-U03",
@@ -1913,7 +2129,10 @@
           "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf#page=2"
         }
       ],
-      "review": "open"
+      "review": "open",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "B-C02",
@@ -1951,7 +2170,10 @@
           "label": "County permit guidance"
         }
       ],
-      "review": "open"
+      "review": "open",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "B-C14",
@@ -1977,7 +2199,10 @@
           "label": "Res. 16-2026 & exhibits · pp. 4–9"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "B-C13",
@@ -2007,7 +2232,10 @@
           "url": "https://www.finneycountyks.gov/DocumentCenter/View/8161/Resolution-15-2026---Finney-County-Triple-Oak-CSECS-SUP#page=30"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "B-C15",
@@ -2037,7 +2265,10 @@
           "label": "Res. 16-2026 & exhibits · pp. 8–9"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "B-G01",
@@ -2067,7 +2298,10 @@
           "label": "Gas application · p. 22"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "B-C06",
@@ -2109,7 +2343,10 @@
           "label": "Res. 15-2026 & exhibits · p. 11"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "B-C10",
@@ -2139,7 +2376,10 @@
           "label": "Res. 16-2026 & exhibits · p. 11"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "B-I02",
@@ -2173,7 +2413,10 @@
           "label": "Res. 16-2026 & exhibits · pp. 80–84"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "B-C12",
@@ -2207,7 +2450,10 @@
           "label": "Res. 16-2026 & exhibits · pp. 138–141"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "B-F02",
@@ -2241,7 +2487,10 @@
           "label": "June 1 board packet · pp. 522–524"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "B-T03",
@@ -2275,7 +2524,10 @@
           "label": "Gas application · p. 96"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "B-E03",
@@ -2313,7 +2565,10 @@
           "label": "OSHA grounding guidance"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "B-W01",
@@ -2359,7 +2614,10 @@
           "label": "KDA allocation notice"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "B-A02",
@@ -2397,7 +2655,10 @@
           "label": "OSHA hazard controls"
         }
       ],
-      "review": "open"
+      "review": "open",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "B-U02",
@@ -2427,7 +2688,10 @@
           "label": "Res. 16-2026 & exhibits · pp. 1–17"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "B-U03",
@@ -2473,7 +2737,10 @@
           "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf#page=2"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "G-C02",
@@ -2515,7 +2782,10 @@
           "label": "Dec 7 board packet · pp. 47–66"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "G-W01",
@@ -2549,7 +2819,10 @@
           "label": "Gas supplement 1 · p. 3"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "G-C08",
@@ -2587,7 +2860,10 @@
           "label": "2026 Kansas laws, ch. 19"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "G-I01",
@@ -2629,7 +2905,10 @@
           "label": "Draft gas conditions · p. 5"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "G-C12",
@@ -2655,7 +2934,10 @@
           "label": "Dec 7 board packet · pp. 170–171"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "G-F02",
@@ -2689,7 +2971,10 @@
           "label": "Dec 7 board packet · pp. 171–175"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "G-C13",
@@ -2719,7 +3004,10 @@
           "label": "Dec 7 board packet · p. 224"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "G-C14",
@@ -2749,7 +3037,10 @@
           "label": "Gas application · pp. 21–22"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "G-C15",
@@ -2779,7 +3070,10 @@
           "label": "Draft gas conditions · pp. 7–8"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "G-C16",
@@ -2809,7 +3103,10 @@
           "label": "Sponsor overview"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "G-C10",
@@ -2847,7 +3144,10 @@
           "label": "Res. 16-2026 & exhibits · p. 84"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "G-T03",
@@ -2877,7 +3177,10 @@
           "label": "Res. 16-2026 & exhibits · pp. 135–136"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "G-E03",
@@ -2919,7 +3222,10 @@
           "label": "OSHA grounding guidance"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "G-A02",
@@ -2961,7 +3267,10 @@
           "label": "OSHA hazard controls"
         }
       ],
-      "review": "open"
+      "review": "open",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "G-U02",
@@ -2991,7 +3300,10 @@
           "label": "Gas application · pp. 28–31"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "G-U03",
@@ -3037,7 +3349,10 @@
           "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf#page=2"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "W-C02",
@@ -3079,7 +3394,10 @@
           "label": "County minutes archive"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "W-V01",
@@ -3145,7 +3463,10 @@
           "url": "https://xxdccole.github.io/gray-county-watch/projects/Triton-Runway-Screen.csv"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "W-C06",
@@ -3183,7 +3504,10 @@
           "label": "Article 36 · pp. 10–13"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "W-T03",
@@ -3213,7 +3537,10 @@
           "label": "County base form · pp. 9–13"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "W-C13",
@@ -3243,7 +3570,10 @@
           "label": "Triton ¶42 • p. 17"
         }
       ],
-      "review": "open"
+      "review": "open",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "W-C15",
@@ -3273,7 +3603,10 @@
           "label": "County application index"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "W-A02",
@@ -3311,7 +3644,10 @@
           "label": "OSHA hazard controls"
         }
       ],
-      "review": "partial"
+      "review": "partial",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "W-U02",
@@ -3337,7 +3673,10 @@
           "label": "K.S.A. 66-1805"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "W-U03",
@@ -3375,7 +3714,10 @@
           "url": "https://www.kslegislature.gov/media/statute/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k.pdf#page=2"
         }
       ],
-      "review": "later"
+      "review": "later",
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "I-C02",
@@ -3389,7 +3731,10 @@
           "label": "Ford County · Aug 17, 2020 · Resolution 2020-12",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_08172020-325#page=2"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "none"
     },
     {
       "id": "I-G01",
@@ -3411,7 +3756,10 @@
           "label": "FAA via USFWS · Nov 2026 ZIP · rows 110236–110297 and 110932",
           "url": "https://www.fws.gov/sites/default/files/documents/2026-12/faa_wind_turbine_update_excel_202611.zip"
         }
-      ]
+      ],
+      "evidence": "calculation",
+      "as_of": "2026-12-20",
+      "path": "none"
     },
     {
       "id": "I-C13",
@@ -3433,7 +3781,10 @@
           "label": "ENGIE · Iron Star operations",
           "url": "https://www.engie-na.com/project/iron-star/"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "I-T03",
@@ -3455,7 +3806,10 @@
           "label": "Ford County · Jan 3, 2023 · closeout request",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_01032023-430#page=2"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "I-F02",
@@ -3473,7 +3827,10 @@
           "label": "Ford County · Jan 3, 2022 · liaison extension",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_01032022-381#page=2"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "I-E01",
@@ -3499,7 +3856,10 @@
           "label": "Wanzek · construction scope",
           "url": "https://wanzek.com/projects?slug=iron-star"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "I-C15",
@@ -3517,7 +3877,10 @@
           "label": "Ford County · Aug 17, 2020 · Resolution 2020-12",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_08172020-325#page=2"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "I-U02",
@@ -3539,7 +3902,10 @@
           "label": "K.S.A. 66-1805",
           "url": "https://www.kslegislature.gov/b2025_26/laws/066_000_0000_chapter/066_018_0000_article/066_018_0005_section/066_018_0005_k"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "I-V01",
@@ -3557,7 +3923,10 @@
           "label": "K.S.A. 66-1289",
           "url": "https://www.kslegislature.gov/b2025_26/laws/066_000_0000_chapter/066_012_0000_article/066_012_0089_section/066_012_0089_k"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "I-C01",
@@ -3579,7 +3948,10 @@
           "label": "FAA via USFWS · Nov 2026 ZIP · rows 110236–110297 and 110932",
           "url": "https://www.fws.gov/sites/default/files/documents/2026-12/faa_wind_turbine_update_excel_202611.zip"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "M-C02",
@@ -3605,7 +3977,10 @@
           "label": "June 2, 2025 · four separate agreement votes",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_06022025-545#page=3"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "M-C03",
@@ -3631,7 +4006,10 @@
           "label": "Mako plan · construction schedule",
           "url": "https://services7.arcgis.com/QfD34vvHtHcH5kGh/arcgis/rest/services/ConditionalUse2025_view/FeatureServer/0/1/attachments/30#page=10"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "M-C13",
@@ -3653,7 +4031,10 @@
           "label": "Mako · contribution reporting",
           "url": "https://services7.arcgis.com/QfD34vvHtHcH5kGh/arcgis/rest/services/ConditionalUse2025_view/FeatureServer/0/1/attachments/30#page=21"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "M-F02",
@@ -3675,7 +4056,10 @@
           "label": "Model assumptions · 40 years",
           "url": "https://services7.arcgis.com/QfD34vvHtHcH5kGh/arcgis/rest/services/ConditionalUse2025_view/FeatureServer/0/1/attachments/30#page=28"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "M-T03",
@@ -3701,7 +4085,10 @@
           "label": "Transportation · pp. 21–22",
           "url": "https://services7.arcgis.com/QfD34vvHtHcH5kGh/arcgis/rest/services/ConditionalUse2025_view/FeatureServer/0/1/attachments/30#page=21"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "M-C15",
@@ -3723,7 +4110,10 @@
           "label": "Ford County §29-107 · agreement subjects",
           "url": "https://www.fordcounty.net/DocumentCenter/View/17920/Ford-County-Zoning-Regulations-Amended-2025#page=177"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "M-E01",
@@ -3749,7 +4139,10 @@
           "label": "Ford County §29-105 · collection lines",
           "url": "https://www.fordcounty.net/DocumentCenter/View/17920/Ford-County-Zoning-Regulations-Amended-2025#page=174"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "O-C02",
@@ -3771,7 +4164,10 @@
           "label": "Mar 16 commission minutes, p. 26",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_03162026-578#page=2"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "O-C01",
@@ -3793,7 +4189,10 @@
           "label": "OpenKansas • meeting summaries",
           "url": "https://fordcounty.myopenkansas.org/development/boot-hill-energy-storage"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "O-C03",
@@ -3815,7 +4214,10 @@
           "label": "OpenKansas • meeting summaries",
           "url": "https://fordcounty.myopenkansas.org/development/boot-hill-energy-storage"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "none"
     },
     {
       "id": "O-T03",
@@ -3833,7 +4235,10 @@
           "label": "Apr 7 solar report, p. 33",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_04072026-581#page=2"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "O-C14",
@@ -3851,7 +4256,10 @@
           "label": "OpenKansas • meeting summaries",
           "url": "https://fordcounty.myopenkansas.org/development/boot-hill-energy-storage"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "O-C13",
@@ -3865,7 +4273,10 @@
           "label": "Dec 21 agenda, 2026-47 G.1–3",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12212026-614#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "O-C15",
@@ -3879,7 +4290,10 @@
           "label": "Dec 21 agenda, 2026-47 G.1–3",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12212026-614#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "F-C02",
@@ -3905,7 +4319,10 @@
           "label": "Nov 16, 2026 minutes • 2026-33",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_11162026-610"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "F-C01",
@@ -3923,7 +4340,10 @@
           "label": "Nov 16, 2026 minutes • 2026-33",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_11162026-610"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "F-I01",
@@ -3941,7 +4361,10 @@
           "label": "Nov 16, 2026 minutes • 2026-33",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_11162026-610"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "F-T03",
@@ -3959,7 +4382,10 @@
           "label": "Mar 2, 2026 minutes • road condition report",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_03022026-577#page=3"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "F-C13",
@@ -3977,7 +4403,10 @@
           "label": "Mar 2, 2026 minutes • road condition report",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_03022026-577#page=3"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "F-C15",
@@ -3999,7 +4428,10 @@
           "label": "Feb 17, 2026 minutes • two Stellar Forge agreements",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_02172026-575#page=2"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "F-C10",
@@ -4017,7 +4449,10 @@
           "label": "Oct 5, 2026 minutes • p. 105",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_10052026-603"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "F-C12",
@@ -4035,7 +4470,10 @@
           "label": "Ford County notice • ZC 2025-09",
           "url": "https://fordcounty.net/DocumentCenter/View/24476/ZC2025-09-Data-Center#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "F-G01",
@@ -4053,7 +4491,10 @@
           "label": "Ford County notice • ZC 2025-09",
           "url": "https://fordcounty.net/DocumentCenter/View/24476/ZC2025-09-Data-Center#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "F-W01",
@@ -4067,7 +4508,10 @@
           "label": "Oct 26, 2026 zoning minutes • case 2026-09",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_10262026-605#page=2"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "R-C01",
@@ -4089,7 +4533,10 @@
           "label": "Ford zoning agenda, Dec 10, items 3 and 4c–e",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "R-C02",
@@ -4115,7 +4562,10 @@
           "label": "Reimbursement agreement form, PDF pp. 129–131",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=129"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "R-C03",
@@ -4129,7 +4579,10 @@
           "label": "Ford zoning agenda, Nov 9, item 4a",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_11092026-607"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "R-C13",
@@ -4151,7 +4604,10 @@
           "label": "PEC Exhibit A, exclusions and fees, PDF p. 135",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=135"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "none"
     },
     {
       "id": "R-C14",
@@ -4177,7 +4633,10 @@
           "label": "PEC Supplement 1, project 267409-005, PDF p. 132",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=132"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "R-W01",
@@ -4195,7 +4654,10 @@
           "label": "Dodge City engineer, Dec 7, PDF pp. 126–127",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=126"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "R-C08",
@@ -4213,7 +4675,10 @@
           "label": "PEC Exhibit A, hydraulics, wastewater and rights, PDF p. 134",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=134"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "R-A02",
@@ -4235,7 +4700,10 @@
           "label": "PEC Exhibit A, exclusions and fees, PDF p. 135",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=135"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "R-I01",
@@ -4253,7 +4721,10 @@
           "label": "PEC Exhibit A, exclusions and fees, PDF p. 135",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=135"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "R-C16",
@@ -4275,7 +4746,10 @@
           "label": "PEC Exhibit A, hydraulics, wastewater and rights, PDF p. 134",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=134"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "milestone"
     },
     {
       "id": "U-C02",
@@ -4289,7 +4763,10 @@
           "label": "Dec 10, 2026 zoning agenda • item 4(c)",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "U-C01",
@@ -4303,7 +4780,10 @@
           "label": "Dec 10, 2026 zoning agenda • item 4(c)",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "U-C06",
@@ -4321,7 +4801,10 @@
           "label": "Dec 10, 2026 zoning agenda • item 4(c)",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "U-W01",
@@ -4335,7 +4818,10 @@
           "label": "Dec 10, 2026 zoning agenda • item 4(c)",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "U-G01",
@@ -4349,7 +4835,10 @@
           "label": "Dec 10, 2026 zoning agenda • item 4(c)",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "Y-C02",
@@ -4367,7 +4856,10 @@
           "label": "Dec 21 agenda, 2026-47 G.1–3",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12212026-614#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "Y-C01",
@@ -4381,7 +4873,10 @@
           "label": "Dec 10 zoning agenda, 4d",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "Y-C06",
@@ -4399,7 +4894,10 @@
           "label": "Dec 10 zoning agenda, 4d",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "Y-C10",
@@ -4413,7 +4911,10 @@
           "label": "Dec 10 zoning agenda, 4d",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "Y-C14",
@@ -4431,7 +4932,10 @@
           "label": "Dec 10 zoning agenda, 4d",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "Y-C15",
@@ -4449,7 +4953,10 @@
           "label": "Dec 10 zoning agenda, 4d",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "J-C01",
@@ -4471,7 +4978,10 @@
           "label": "Reimbursement agreement form, PDF pp. 129–131",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=129"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "none"
     },
     {
       "id": "J-C02",
@@ -4489,7 +4999,10 @@
           "label": "Reimbursement agreement form, PDF pp. 129–131",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=129"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "J-C06",
@@ -4507,7 +5020,10 @@
           "label": "Ford zoning agenda, Dec 10, items 3 and 4c–e",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Agenda/_12102026-613"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "J-C08",
@@ -4525,7 +5041,10 @@
           "label": "PEC Exhibit A, hydraulics, wastewater and rights, PDF p. 134",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=134"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "J-C13",
@@ -4547,7 +5066,10 @@
           "label": "PEC Exhibit A, exclusions and fees, PDF p. 135",
           "url": "https://www.dodgecity.org/ArchiveCenter/ViewFile/Item/3543#page=135"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "X-C02",
@@ -4565,7 +5087,10 @@
           "label": "Ford County minutes · Oct. 19, 2026 · executive session",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_10192026-604"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "X-E01",
@@ -4583,7 +5108,10 @@
           "label": "KCC siting order · Sept. 26, 2024 · ¶¶18(3), 40–42",
           "url": "https://estar.kcc.ks.gov/estar/ViewFile.aspx/Order_Granting_Siting_Permit_with_Conditions.pdf?Id=cbe11137-262b-4d9d-b789-8a0aefb7e38d"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "X-C07",
@@ -4601,7 +5129,10 @@
           "label": "KCC route modification · Apr. 10, 2025 · ¶¶1–2, 11–12, 23–25 and map",
           "url": "https://estar.kcc.ks.gov/estar/ViewFile.aspx/20250410102317546.pdf?Id=4560a87d-6cc2-410a-8239-5d3ecc7f61a3"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "X-T03",
@@ -4615,7 +5146,10 @@
           "label": "Ford County minutes · Aug. 3, 2026 · engineer’s Grain Belt update",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_08032026-596"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "X-C13",
@@ -4633,7 +5167,10 @@
           "label": "KCC route modification · Apr. 10, 2025 · ¶¶1–2, 11–12, 23–25 and map",
           "url": "https://estar.kcc.ks.gov/estar/ViewFile.aspx/20250410102317546.pdf?Id=4560a87d-6cc2-410a-8239-5d3ecc7f61a3"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "X-C14",
@@ -4651,7 +5188,10 @@
           "label": "KCC route modification · Apr. 10, 2025 · ¶¶1–2, 11–12, 23–25 and map",
           "url": "https://estar.kcc.ks.gov/estar/ViewFile.aspx/20250410102317546.pdf?Id=4560a87d-6cc2-410a-8239-5d3ecc7f61a3"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "X-V01",
@@ -4669,7 +5209,10 @@
           "label": "FAA Central Region · Part 77 notice tests",
           "url": "https://www.faa.gov/airports/central/engineering/part77"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "X-E03",
@@ -4691,7 +5234,10 @@
           "label": "PHMSA · recommended practice ND13 · pipeline crossings and parallel utilities",
           "url": "https://primis.phmsa.dot.gov/stakeholder-comms/pipa/pipa-practice-ND13/"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "technical"
     },
     {
       "id": "N-C01",
@@ -4721,7 +5267,10 @@
           "label": "Duke · October 2012 completion",
           "url": "https://news.duke-energy.com/releases/duke-energy-sumitomo-to-dedicate-second-kansas-wind-farm"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "none"
     },
     {
       "id": "N-G01",
@@ -4743,7 +5292,10 @@
           "label": "Duke · completed capacity",
           "url": "https://news.duke-energy.com/releases/duke-energy-sumitomo-to-dedicate-second-kansas-wind-farm"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "none"
     },
     {
       "id": "N-C02",
@@ -4761,7 +5313,10 @@
           "label": "ITC amendment · purpose and size, pp. 1–2",
           "url": "https://services7.arcgis.com/QfD34vvHtHcH5kGh/arcgis/rest/services/2024_Conditional_Use__2_view/FeatureServer/0/11/attachments/44#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "none"
     },
     {
       "id": "N-C14",
@@ -4779,7 +5334,10 @@
           "label": "EIA-860 · ownership rows 3049–3050",
           "url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     },
     {
       "id": "N-C15",
@@ -4797,7 +5355,10 @@
           "label": "ITC yard approval",
           "url": "https://services7.arcgis.com/QfD34vvHtHcH5kGh/arcgis/rest/services/2024_Conditional_Use__2_view/FeatureServer/0/11/attachments/65#page=1"
         }
-      ]
+      ],
+      "evidence": "documented",
+      "as_of": "2026-12-20",
+      "path": "kora"
     }
   ],
   "records": [
@@ -4916,6 +5477,19 @@
       "from": "2026-07-01",
       "text": "Thresher Solar county-filed Kansas 811 compliance certifications, operator assignment notices and locate-service workload estimates for buried lines. Exclude exact utility maps, individual locate tickets and personal contact details.",
       "project": "Thresher Solar"
+    },
+    {
+      "id": "T11",
+      "items": [
+        "T-C02",
+        "T-C14"
+      ],
+      "custodian": "grayatty",
+      "title": "County attorney: energy agreement records",
+      "from": "2024-01-01",
+      "text": "Non-privileged records of the county attorney on Thresher Solar, Thresher Wind and Cimarron Energy Storage county agreements: engagement terms and invoices for this work, and drafts, comments and correspondence exchanged with the developers or their counsel.",
+      "project": "Thresher Solar",
+      "note": "Communications between the county and its attorney may be withheld as privileged. Ask for what was exchanged with the developers."
     },
     {
       "id": "P01",
@@ -6741,6 +7315,71 @@
       "text": "For Ironwood Windpower, provide any turbine repowering application or permit determination and related decommissioning security revisions since 2023. Exclude the ITC substation yard case.",
       "from": "2023-01-01",
       "firstFor": "ford"
+    },
+    {
+      "id": "H16",
+      "items": [
+        "H-C07"
+      ],
+      "custodian": "barber",
+      "title": "February traffic count behind the June 15 slide",
+      "from": "2026-01-01",
+      "text": "The traffic count data, counting method, locations, times and any consultant memo behind the February 11, 2026 count of Lone Tree Road movements shown on slide 7 of Google's June 15, 2026 update, and any later counts covering harvest or overnight periods.",
+      "project": "Project Helium",
+      "note": "H08 and H13 start May 1 and August 31 and do not reach the February count."
+    },
+    {
+      "id": "H17",
+      "items": [
+        "H-C13",
+        "H-G01",
+        "H-W01"
+      ],
+      "custodian": "commerce",
+      "title": "State data-center sales tax exemption (SB 98) file",
+      "from": "2025-07-01",
+      "text": "For Google’s Project Helium near Sharon, Barber County: any application under the 2025 data center sales tax exemption (SB 98), the approval or review record that precedes an incentive agreement, any executed incentive agreement and certification letter, and the ten-year electricity purchase agreement or plan and the water conservation or water plan submitted for it, from July 1, 2025 through the date of this request.",
+      "project": "Project Helium",
+      "note": "Commerce's SB 98 program requires a ten-year electricity purchase agreement with the retail utility and a water plan before certifying a project. The office may redact parts it treats as exempt; ask for the remainder."
+    },
+    {
+      "id": "F11",
+      "items": [
+        "F-C13",
+        "F-G01",
+        "F-W01"
+      ],
+      "custodian": "commerce",
+      "title": "State data-center sales tax exemption (SB 98) file",
+      "from": "2025-07-01",
+      "text": "For the Stellar Forge data center near Spearville, Ford County: any application under the 2025 data center sales tax exemption (SB 98), the approval or review record that precedes an incentive agreement, any executed incentive agreement and certification letter, and the ten-year electricity purchase agreement or plan and the water conservation or water plan submitted for it, from July 1, 2025 through the date of this request.",
+      "project": "Stellar Forge",
+      "note": "Commerce's SB 98 program requires a ten-year electricity purchase agreement with the retail utility and a water plan before certifying a project. The office may redact parts it treats as exempt; ask for the remainder."
+    },
+    {
+      "id": "U06",
+      "items": [
+        "U-G01",
+        "U-W01"
+      ],
+      "custodian": "commerce",
+      "title": "State data-center sales tax exemption (SB 98) file",
+      "from": "2025-07-01",
+      "text": "For Project Buffalo, Ford County: any application under the 2025 data center sales tax exemption (SB 98), the approval or review record that precedes an incentive agreement, any executed incentive agreement and certification letter, and the ten-year electricity purchase agreement or plan and the water conservation or water plan submitted for it, from July 1, 2025 through the date of this request.",
+      "project": "Project Buffalo",
+      "note": "Commerce's SB 98 program requires a ten-year electricity purchase agreement with the retail utility and a water plan before certifying a project. The office may redact parts it treats as exempt; ask for the remainder."
+    },
+    {
+      "id": "J05",
+      "items": [
+        "J-C13"
+      ],
+      "custodian": "commerce",
+      "title": "State data-center sales tax exemption (SB 98) file",
+      "from": "2025-07-01",
+      "text": "For Project Railhead, Dodge City and Ford County: any application under the 2025 data center sales tax exemption (SB 98), the approval or review record that precedes an incentive agreement, any executed incentive agreement and certification letter, and the ten-year electricity purchase agreement or plan and the water conservation or water plan submitted for it, from July 1, 2025 through the date of this request.",
+      "project": "Project Railhead",
+      "note": "Commerce's SB 98 program requires a ten-year electricity purchase agreement with the retail utility and a water plan before certifying a project. The office may redact parts it treats as exempt; ask for the remainder."
     }
   ],
   "offices": [
@@ -6751,6 +7390,11 @@
       "email": "arogers@grayco.org",
       "url": "https://www.grayco.org/county-clerk/page/open-records",
       "phone": "620-855-3618"
+    },
+    {
+      "id": "grayatty",
+      "name": "Gray County Attorney",
+      "url": "https://www.grayco.org/"
     },
     {
       "id": "barber",
@@ -6855,6 +7499,12 @@
       "address": "1500 SW Arrowhead Rd, Topeka, KS 66604-4027",
       "url": "https://kcc.ks.gov/records-information/make-an-open-records-request",
       "form": "https://www.kcc.ks.gov/request-for-records-under-the-kansas-open-records-act"
+    },
+    {
+      "id": "commerce",
+      "name": "Kansas Department of Commerce • Open records",
+      "address": "1000 SW Jackson St, Suite 100, Topeka, KS 66612",
+      "url": "https://www.kansascommerce.gov/contact/kora"
     }
   ],
   "log": [
@@ -7020,5 +7670,189 @@
         "N-C15"
       ]
     }
-  ]
+  ],
+  "labeling": {
+    "date": "2026-12-20",
+    "note": "evidence and path were backfilled by rule on 2026-12-20 (calculation = the finding contains arithmetic; path from review and stage). Ids in evidence_auto have not been checked by a person; remove an id after checking its label.",
+    "evidence_auto": [
+      "T-C02",
+      "T-C03",
+      "T-C06",
+      "T-C07",
+      "T-C08",
+      "T-C13",
+      "T-C14",
+      "T-C15",
+      "T-U02",
+      "T-W01",
+      "P-T03",
+      "P-C03",
+      "P-C13",
+      "P-C14",
+      "P-C15",
+      "P-E01",
+      "P-U02",
+      "P-C06",
+      "P-C10",
+      "P-I02",
+      "H-C03",
+      "H-C02",
+      "H-C13",
+      "H-C14",
+      "H-C15",
+      "H-T03",
+      "H-W01",
+      "H-G01",
+      "H-C06",
+      "H-C07",
+      "H-C08",
+      "H-I01",
+      "H-C12",
+      "L-C02",
+      "L-C14",
+      "L-C13",
+      "L-C15",
+      "L-C01",
+      "L-G01",
+      "L-W01",
+      "L-C12",
+      "L-C06",
+      "L-T03",
+      "L-U02",
+      "L-E03",
+      "L-A02",
+      "L-U03",
+      "S-C02",
+      "S-C14",
+      "S-C13",
+      "S-C15",
+      "S-C06",
+      "S-C03",
+      "S-E01",
+      "S-V02",
+      "S-C12",
+      "S-T03",
+      "S-E03",
+      "S-W01",
+      "S-A02",
+      "S-U02",
+      "S-U03",
+      "B-C02",
+      "B-C14",
+      "B-C13",
+      "B-C15",
+      "B-G01",
+      "B-C06",
+      "B-C10",
+      "B-I02",
+      "B-C12",
+      "B-F02",
+      "B-T03",
+      "B-E03",
+      "B-W01",
+      "B-A02",
+      "B-U02",
+      "B-U03",
+      "G-C02",
+      "G-W01",
+      "G-C08",
+      "G-I01",
+      "G-C12",
+      "G-F02",
+      "G-C13",
+      "G-C14",
+      "G-C15",
+      "G-C16",
+      "G-C10",
+      "G-T03",
+      "G-E03",
+      "G-A02",
+      "G-U02",
+      "G-U03",
+      "W-C02",
+      "W-V01",
+      "W-C06",
+      "W-T03",
+      "W-C13",
+      "W-C15",
+      "W-A02",
+      "W-U02",
+      "W-U03",
+      "I-C02",
+      "I-G01",
+      "I-C13",
+      "I-T03",
+      "I-F02",
+      "I-E01",
+      "I-C15",
+      "I-U02",
+      "I-V01",
+      "I-C01",
+      "M-C02",
+      "M-C03",
+      "M-C13",
+      "M-F02",
+      "M-T03",
+      "M-C15",
+      "M-E01",
+      "O-C02",
+      "O-C01",
+      "O-C03",
+      "O-T03",
+      "O-C14",
+      "O-C13",
+      "O-C15",
+      "F-C02",
+      "F-C01",
+      "F-I01",
+      "F-T03",
+      "F-C13",
+      "F-C15",
+      "F-C10",
+      "F-C12",
+      "F-G01",
+      "F-W01",
+      "R-C01",
+      "R-C02",
+      "R-C03",
+      "R-C13",
+      "R-C14",
+      "R-W01",
+      "R-C08",
+      "R-A02",
+      "R-I01",
+      "R-C16",
+      "U-C02",
+      "U-C01",
+      "U-C06",
+      "U-W01",
+      "U-G01",
+      "Y-C02",
+      "Y-C01",
+      "Y-C06",
+      "Y-C10",
+      "Y-C14",
+      "Y-C15",
+      "J-C01",
+      "J-C02",
+      "J-C06",
+      "J-C08",
+      "J-C13",
+      "X-C02",
+      "X-E01",
+      "X-C07",
+      "X-T03",
+      "X-C13",
+      "X-C14",
+      "X-V01",
+      "X-E03",
+      "N-C01",
+      "N-G01",
+      "N-C02",
+      "N-C14",
+      "N-C15"
+    ]
+  },
+  "claims": [],
+  "claims_note": "Residents claim a record option before sending it, so others don't duplicate it. A claim lasts at most 14 days unless it becomes a sent request. Claims arrive through the GitHub 'KORA claim' issue form or email and are entered by the maintainer; only the label the resident chooses is published."
 }

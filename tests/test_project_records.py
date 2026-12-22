@@ -63,6 +63,9 @@ def test_reject_misleading_or_broken_entries():
         ("records", {"custodian": "unknown"}),
         ("records", {"defer": "false"}),
         ("issues", {"review": "assume-approved"}),
+        ("issues", {"evidence": "probably"}),
+        ("issues", {"path": "ask-around"}),
+        ("issues", {"as_of": "2199-01-01"}),
         ("offices", {"form": "javascript:void(0)"}),
         ("issues", {"refs": [{"label": "bad", "url": "javascript:void(0)"}]}),
         ("issues", {"refs": [{"label": "private", "url": "https://mail.google.com/example"}]}),
@@ -81,10 +84,10 @@ def test_only_resolved_issues_can_drop_their_last_request_scope():
             rec["items"].remove(issue["id"])
     d["records"] = [r for r in d["records"] if r["items"]]
     for status in ("partial", "open", "later"):
-        issue.update(review=status, need="Additional records.")
+        issue.update(review=status, need="Additional records.", path="kora")
         with pytest.raises(ValueError, match="No record scope"):
             reviews.verify(d)
-    issue["review"] = "resolved"
+    issue.update(review="resolved", path="none")
     issue.pop("need")
     reviews.verify(d)
 
@@ -128,3 +131,43 @@ def test_ford_initial_review_and_separate_leads():
     assert len([r for r in records if "R-C14" in r["items"]]) == 1
     assert all("R-C16" not in r["items"] or r.get("defer") for r in records)
     assert all(r.get("defer") is not True for r in records if r.get("firstFor"))
+
+
+def test_non_records_paths_need_no_request_scope():
+    d = dataset()
+    issue = next(i for i in d["issues"] if i["path"] == "kora")
+    for rec in d["records"]:
+        if issue["id"] in rec["items"]:
+            rec["items"].remove(issue["id"])
+    d["records"] = [r for r in d["records"] if r["items"]]
+    with pytest.raises(ValueError, match="No record scope"):
+        reviews.verify(d)
+    issue["path"] = "technical"
+    reviews.verify(d)
+
+
+def test_claim_rules():
+    d = dataset()
+    rec = d["records"][0]
+    good = {"id": "c1", "records": [rec["id"]], "office": rec["custodian"], "label": "A Gray County resident",
+            "claimed": "2026-12-10", "expires": "2026-12-24", "status": "claimed"}
+    d["claims"] = [dict(good)]
+    reviews.verify(d)
+    for change in ({"expires": "2026-12-30"}, {"office": "nowhere"}, {"status": "sent"}, {"label": " "},
+                   {"records": ["NOPE"]}):
+        d["claims"] = [dict(good, **change)]
+        with pytest.raises(ValueError):
+            reviews.verify(d)
+
+
+def test_log_records_must_be_options_of_the_same_office():
+    d = dataset()
+    entry = d["log"][0]
+    other = next(r for r in d["records"] if r["custodian"] != entry["office"])
+    entry["records"] = [other["id"]]
+    with pytest.raises(ValueError, match="record options"):
+        reviews.verify(d)
+    same = next((r for r in d["records"] if r["custodian"] == entry["office"]), None)
+    if same:
+        entry["records"] = [same["id"]]
+        reviews.verify(d)

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Kansas energy map: wind, solar, storage and transmission | Gray County Watch</title>
+<meta name="description" content="Every Kansas wind turbine, solar array, storage site, grid connection request and transmission route we have coordinates for, grouped by project, on an aerial map.">
+<link rel="stylesheet" href="../js/vendor/leaflet/leaflet.css">
+<style>
+*{box-sizing:border-box}
+:root{--pine:#153d32;--paper:#f7f6ef;--line:#d3dcd2;--muted:#506357;--serif:Georgia,'Iowan Old Style',serif}
+body{margin:0;background:var(--paper);color:#22372d;font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+header{background:var(--pine);border-bottom:3px solid #d4a850}header a{color:white;text-decoration:none}a{color:#175b48}
+header>div,main{width:min(1300px,calc(100% - 40px));margin:auto}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;font-size:14px}header .brand{font:600 24px var(--serif)}
+main{padding:22px 0 40px}
+h1{font:600 clamp(32px,4.5vw,52px)/1.1 var(--serif);color:var(--pine);margin:.15em 0;letter-spacing:-1.2px}
+.eyebrow{font-size:12px;font-weight:750;color:#805622;letter-spacing:1.4px;text-transform:uppercase}
+.lead{font-size:17px;max-width:90ch}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;margin-top:16px}
+#map{height:min(78vh,820px);min-height:460px;border:1px solid var(--line);border-radius:10px}
+aside{background:white;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;max-height:min(78vh,820px);min-height:460px;overflow:auto}
+aside label{font-size:12px;font-weight:750;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+aside input[type=search]{width:100%;font:16px system-ui;padding:8px 10px;border:1px solid #bdcbbe;border-radius:7px;margin:4px 0 10px}
+.filters{display:grid;gap:2px;font-size:13px;margin-bottom:6px}
+.filters h3{margin:6px 0 2px;font:700 13px system-ui;color:var(--pine)}.filters span.sq{display:inline-block;width:11px;height:11px;margin:0 6px 0 2px;vertical-align:-1px;border:1px solid #0006}
+.filters span.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 6px 0 2px;vertical-align:-1px;border:1px solid #0006}
+#list{overflow:auto;flex:1 0 260px;min-height:260px;border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
+#list li{padding:6px 4px;border-bottom:1px solid #eef1ec;font-size:14px;line-height:1.3}
+#list .row{display:flex;align-items:center;gap:6px}#list .pick{flex:1;text-align:left;border:0;padding:2px 0;background:none;font:700 14px system-ui;color:var(--pine)}
+#list .exp{border:1px solid #d3dcd2;padding:1px 7px;font-size:12px}#list small{margin-left:22px}
+#list .subs{display:grid;gap:2px;margin:4px 0 2px 22px;font-size:13px}#list .subs label{text-transform:none;letter-spacing:0;font-weight:500;color:#22372d;font-size:13px}
+#list .recs{margin:4px 0 2px 22px;font-size:13px}#list .recs ul{margin:2px 0;padding-left:16px}#list .recs span{color:var(--muted)}#list .recs p{margin:2px 0;color:var(--muted)}
+.filters summary{font-size:12px;font-weight:750;color:var(--muted);letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.filters label.f{text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;color:#22372d;display:block}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 6px 0 2px;vertical-align:-1px;border:1px solid #0006}
+#list li:hover,#list li.on{background:#eef5ec}#list small{display:block;color:var(--muted)}
+#count{font-size:13px;color:var(--muted);margin:2px 0 6px}
+button{background:white;color:var(--pine);border:1px solid #bdcbbe;border-radius:7px;padding:6px 10px;font:600 13px system-ui;cursor:pointer}
+.notes{font-size:14px;color:var(--muted);max-width:95ch}.notes li{margin:.3em 0}
+.leaflet-popup-content{font:14px/1.4 system-ui}.leaflet-popup-content b{color:var(--pine)}
+.plabel{background:#ffffffd9;border:0;box-shadow:none;font:600 12px system-ui;color:var(--pine);padding:1px 4px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}aside{max-height:none}#list{max-height:340px}}
+</style>
+</head>
+<body><header><div><a class="brand" href="../">Gray County Watch</a><a href="./">Project reviews</a></div></header>
+<main>
+<div class="eyebrow">Kansas &nbsp; / &nbsp; wind, solar, storage and transmission</div>
+<h1>Kansas energy map</h1>
+<p class="lead">Every Kansas wind turbine, met tower, solar array, storage site, grid connection request and transmission route we have coordinates for, over aerial imagery. Each project is its own layer: open it in the list to turn its parts on or off. The checkboxes above the list turn a kind of data on or off for every project.</p>
+<div class="workspace">
+  <div id="map" role="region" aria-label="Map of Kansas energy projects"></div>
+  <aside>
+    <label for="q">Find a project</label>
+    <input id="q" type="search" placeholder="Name or county" autocomplete="off">
+    <label for="year" style="display:block;margin-top:2px">Timeline: through <span id="yearv"></span></label>
+    <input id="year" type="range" step="1" style="width:100%">
+    <details class="filters" open><summary>Layers</summary><div id="filters"></div></details>
+    <div id="count"></div>
+    <ul id="list"></ul>
+    <p style="margin:8px 0 0;display:flex;gap:8px"><button id="all" type="button">Show all projects</button><button id="none" type="button">Hide all projects</button></p>
+  </aside>
+</div>
+<h2 style="font:600 24px var(--serif);color:var(--pine);margin-top:26px">How the map is built</h2>
+<ul class="notes" id="notes">
+  <li>Operating turbines and project names: <a href="https://energy.usgs.gov/uswtdb/">U.S. Wind Turbine Database</a> (USGS, public domain).</li>
+  <li>Proposed, approved and recently built structures: the FAA wind turbine study file republished by the <a href="https://www.fws.gov/">U.S. Fish and Wildlife Service</a>. A study with the same FAA number as a database turbine is shown once.</li>
+  <li>An FAA study within 2 km of an existing project is grouped with that project; the popup says "within 2 km". That grouping is an inference, not a filing.</li>
+  <li>The FAA withholds the sponsor while it studies a case. Those studies are grouped when they lie within 3 km of each other and are labeled "Unnamed FAA filing".</li>
+  <li>Small turbines whose sponsor is a person or farm are grouped by county without the sponsor's name.</li>
+  <li>Solar arrays: outlines from the USGS <a href="https://energy.usgs.gov/uspvdb/">Large-Scale Solar Photovoltaic Database</a>. Solar and battery plants not in that database: EIA-860M plant locations (October 2026).</li>
+  <li>Thresher Solar and Boot Hill Energy Storage: county permit records (conditional use permit land, equipment and transmission corridor).</li>
+  <li>Grid connection requests (Southwest Power Pool queue) are drawn where the project would connect to the grid, a substation or a line. That is not where the project would be built. Requests located only to a county or town are not drawn.</li>
+  <li>Grain Belt Express: the Kansas Corporation Commission's current and September 2024 routes for the Meade-Dodge City 345 kV AC collector, with the 660 ft route allowance, as drawn on the Thresher CUP map. This is the line Thresher would tie into. The Phase 1 HVDC main line (Ford County, Kansas to Callaway County, Missouri) is traced from the overview map in the DOE final environmental impact statement (<a href="https://www.energy.gov/sites/default/files/2025-07/final-eis-0554-grain-belt-transmission-line-app-7-072025.pdf">Appendix 7</a>, July 2025, page 40). No public GIS of the route was found, so the trace is approximate, about 1 km either way. DOE ended its loan guarantee commitment for the project on July 23, 2025.</li>
+  <li>Other records: county permit areas from Ford County GIS, other planned or recent plants of every fuel at their EIA location, and Kansas Corporation Commission line siting records at their substation ends.</li>
+  <li>Timeline: operating turbines by their online year (USGS), FAA studies by build date or filing date, solar by online year, grid requests by their latest status date. Records with no date always show.</li>
+  <li>Projects with a Gray County Watch review link to it, with the records requests that have been sent or claimed. Unclaimed requests have a "claim" link so two people do not ask for the same records.</li>
+  <li>Context layers are not projects; they sit under the project layers. Existing transmission of 115 kV and up: HIFLD (federal, last updated by its source in some areas years ago). Substations: OpenStreetMap, partial. Airports, military training routes (center lines; the route width is in the popup) and special use airspace: FAA Aeronautical Information Services. Lesser prairie-chicken estimated occupied range: Interstate Working Group, 2022. Whooping crane migration corridor: USGS (the band holding 50, 75 and 95 percent of tracked crane locations). Private-use airfields are labeled by FAA identifier only.</li>
+  <li>County rules: the University of Kansas <a href="https://experience.arcgis.com/experience/f37701d386824345951016dc61859057">Kansas Energy Transition Atlas</a> (county entries from late 2024; solar updated April 2025). A county's rules may have changed since; each popup links the rule the atlas cited. Where Gray County Watch has read a county's current record, its note comes first. Counties the atlas has no entry for are marked "not yet reviewed".</li>
+  <li>Imagery: Esri World Imagery. Map data downloads: <a href="../data/wind-map/ks-wind.geojson">ks-wind.geojson</a>, <a href="../data/wind-map/ks-solar.geojson">ks-solar.geojson</a>, <a href="../data/wind-map/ks-assets.geojson">ks-assets.geojson</a>, <a href="../data/wind-map/ks-context.geojson">ks-context.geojson</a>.</li>
+</ul>
+</main>
+<script src="../js/vendor/leaflet/leaflet.js"></script>
+<script src="../data/wind-map/ks-wind.js"></script>
+<script src="../data/wind-map/ks-solar.js"></script>
+<script src="../data/wind-map/ks-assets.js"></script>
+<script src="../data/wind-map/ks-reviews.js"></script>
+<script src="../data/wind-map/ks-context.js"></script>
+<script src="../js/wind-map.js"></script>
+</body></html>

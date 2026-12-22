@@ -10,7 +10,14 @@ from common import ROOT, asset_version, public_url
 PATH = "projects/index.html"
 STAGES = {"R": "Records", "V": "Technical check", "M": "Milestone"}
 REVIEWS = {"resolved": "Resolved", "partial": "Partly answered",
-           "open": "Open", "later": "Revisit later"}
+           "open": "Open", "later": "Revisit later", "unassessed": "Not yet assessed"}
+# Every finding says what kind of evidence it rests on, when it was true and how it gets answered.
+EVIDENCE = {"documented": "Documented in a record", "calculation": "Calculation from records",
+            "inference": "Inference", "proposed": "Proposed terms, not signed", "unresolved": "Unresolved"}
+CLAIMS = {"claimed": "Claimed", "sent": "Sent", "withdrawn": "Withdrawn"}
+PATHS = {"kora": "Kansas Open Records Act request", "public": "Already public, no request needed",
+         "non_kora": "Body outside KORA (for example SPP)", "foia": "Federal FOIA request",
+         "technical": "Technical check", "milestone": "Wait for a milestone", "none": "Nothing further"}
 ASSETS = ["page.css", "worksheet.css", "letters.js", "worksheet.js", "page.js"]
 
 
@@ -26,6 +33,7 @@ def verify(d):
               and not any(h in domain for h in ["dropbox", "mail.google", "drive.google", "chatgpt", "localhost"]), url)
 
     reviewed = date.fromisoformat(d["reviewed"])
+    check(isinstance(d.get("claims"), list), "claims must be a list")
     for k in ("projects", "issues", "offices", "records", "log"):
         check(len({r["id"] for r in d[k]}) == len(d[k]) > 0, "Missing or duplicate " + k)
         for row in d[k]:
@@ -43,7 +51,10 @@ def verify(d):
     for r in d["issues"]:
         p, topic = r["id"].split("-")
         check(p in projects and topic in d["topics"] and r["stage"] in STAGES, r["id"])
-        check("review" not in r or r["review"] in REVIEWS, r["id"])
+        check(r.get("review") in REVIEWS, r["id"] + " review")
+        check(r.get("evidence") in EVIDENCE and r.get("path") in PATHS, r["id"] + " evidence or path")
+        check(date.fromisoformat(r["as_of"]) <= reviewed, r["id"] + " as_of")
+        check((r["path"] == "none") == (r["review"] == "resolved"), r["id"] + " path")
         check(r["found"] and (r.get("need") or r.get("review") == "resolved") and r["refs"], r["id"])
         for ref in r["refs"]:
             if ref["url"]:
@@ -54,10 +65,24 @@ def verify(d):
         check(date.fromisoformat(r["from"]) <= reviewed and r["text"].strip(), r["id"])
         check(all(projects[v.split("-")[0]]["name"] == r["project"] for v in r["items"]), r["id"])
         covered.update(r["items"])
-    required = {r["id"] for r in d["issues"] if r.get("review") != "resolved"}
+    # Only findings that are answered by a records request need a request scope.
+    required = {r["id"] for r in d["issues"] if r["path"] == "kora"}
     check(required <= covered, "No record scope for " + str(required - covered))
+    record_ids = {r["id"]: r for r in d["records"]}
+    claim_ids = set()
+    for c in d["claims"]:
+        check(c["id"] not in claim_ids and c["records"] and set(c["records"]) <= set(record_ids), c["id"] + " claim records")
+        claim_ids.add(c["id"])
+        check(all(record_ids[x]["custodian"] == c["office"] for x in c["records"]), c["id"] + " claim office")
+        check(c["status"] in CLAIMS and c["label"].strip() and len(c["label"]) <= 60, c["id"] + " claim status or label")
+        start, end = date.fromisoformat(c["claimed"]), date.fromisoformat(c["expires"])
+        check(start <= reviewed and 0 <= (end - start).days <= 14, c["id"] + " claim dates")
+        check(c["status"] != "sent" or c.get("log") in {l["id"] for l in d["log"]}, c["id"] + " sent claim needs a log entry")
     for r in d["log"]:
         check(set(r["items"]) <= issues and r["office"] in offices, r["id"])
+        named = r.get("records", [])
+        check(isinstance(named, list) and all(x in record_ids and record_ids[x]["custodian"] == r["office"] for x in named),
+              r["id"] + " records must be record options of the same office")
         check(set(r["project"]) == {x.split("-")[0] for x in r["items"]}, "Log projects")
         check(r["status"] in ("Draft", "Sent", "Partial reply", "Replied"), "Status")
         check(("reply" in r) == (r["status"] in ("Partial reply", "Replied")), "Reply status")
@@ -107,19 +132,20 @@ def build_project_records(config, write):
         pid, code = key.split("-")
         area = projects[pid]["county"]
         state = i.get("review")
-        badge = REVIEWS[state] if state else STAGES[i["stage"]]
-        stage = " · " + STAGES[i["stage"]] if state and state != "resolved" else ""
+        badge = REVIEWS[state]
+        stage = " · " + STAGES[i["stage"]] if state != "resolved" else ""
         next_label = {"resolved": "Conclusion", "later": "When to revisit"}.get(state, "Still to verify")
         follow_up = f'<h4>{next_label}</h4><p>{e(i["need"])}</p>' if i.get("need") else ""
         options = ''.join(option(r) for r in records if key in r['items'])
         scope = f'<div class="scope js"><h4>Choose records for your own request</h4>{options}</div>' if options else ''
         links = "".join(f'<a href="#log/{l["id"]}">{e(l["status"])} · {display(l["date"])}</a>' for l in logs if key in l["items"])
         return f"""<details class="issue" id="{key}" data-p="{pid}" data-topic="{code}" data-stage="{i['stage']}" {"open" if not n else ""}>
-        <summary><span class="badge {state or i['stage']}">{badge}</span>
+        <summary><span class="badge {state}">{badge}</span>
         <span class="headline"><strong>{e(i['title'])}</strong><small>{names[pid]} · {e(area)} · {key}{stage}</small></span>
         <span class="chevron" aria-hidden="true"></span></summary>
         <div class="finding">
           <h4>What the records show</h4><p>{e(i['found'])}</p>
+          <p class="meta" data-evidence="{i['evidence']}" data-path="{i['path']}">{EVIDENCE[i['evidence']]} · as of {display(i['as_of'])} · Next: {PATHS[i['path']]}</p>
           <div class="refs">{' '.join(ref(r) for r in i['refs'])}</div>
           {follow_up}
           {('<div class="related">Request history &nbsp; '+links+'</div>') if links else ''}
@@ -213,10 +239,10 @@ def build_project_records(config, write):
 <div class="quick"><h4>Quick links</h4>
 <a href="#H-C03">Lone Tree Road ownership</a><a href="#P-T03">Pixley’s $10,000 gravel payment</a>
 <a href="#T-W01">Thresher water supply</a>
-<a href="#G-W01">Sherlock water comparison</a><a href="#finney">Finney County projects</a><a href="triton.html#finney">Triton study map</a><a href="#ford">Ford County projects</a><a id="compare-811" href="#compare/U02">Compare Kansas 811 evidence</a></div>
+<a href="#G-W01">Sherlock water comparison</a><a href="#finney">Finney County projects</a><a href="triton.html#finney">Triton study map</a><a href="wind-map.html">Kansas wind map</a><a href="#ford">Ford County projects</a><a id="compare-811" href="#compare/U02">Compare Kansas 811 evidence</a></div>
 </div></aside></div></section>
 <section id="compare" class="view" hidden><h2>Compare projects</h2><p>Compare the evidence for one topic across projects. This review covers high-priority findings only.</p>
-<div class="compare-filters"><label>Comparison topic <select id="compare-topic">{topic_options}</select></label>
+<div class="compare-filters"><label>Comparison topic <select id="compare-topic"><option value="">Choose a topic</option>{topic_options}</select></label>
 <label>Project group <select id="compare-group"><option value="">All projects</option>{county_options}</select></label></div>
 <div id="matrix"></div><p id="unlisted"></p></section>
 <section id="log" class="view">
@@ -230,7 +256,8 @@ def build_project_records(config, write):
 <details class="card" id="catalog"><summary id="catalog-label">Browse {len(records)} suggested records</summary>
 <div class="controls"><select aria-label="Filter by project" id="menu-project"><option value="">All projects</option>{county_options}{p_options}</select>
 <select aria-label="Request timing" id="menu-timing"><option value="">Any timing</option><option value="current">Request now</option><option value="later">Revisit later</option></select>
-<input id="menu-search" type="search" aria-label="Search suggested records" placeholder="Search by office or record"></div>
+<input id="menu-search" type="search" aria-label="Search suggested records" placeholder="Search by office or record">
+<label class="inline"><input type="checkbox" id="menu-open"> Only records nobody has requested or claimed</label></div>
 <div id="choices"></div></details>
 <div id="selection" class="card"></div>
 <details id="custom" class="card"><summary>Add a custom record</summary>

@@ -1,0 +1,36 @@
+name: KORA claim
+description: Tell Gray County Watch you will send a suggested records request, so others don't duplicate it.
+title: "KORA claim: "
+labels: ["kora-claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A claim holds a record option for up to 14 days. It is published with the label you choose below and nothing else.
+        Do not post your address, phone number or the agency's reply here. You send the request yourself; this site sends nothing.
+  - type: input
+    id: records
+    attributes:
+      label: Record option IDs
+      description: From the request builder, for example H16 or T03. Separate several with commas.
+    validations:
+      required: true
+  - type: input
+    id: label
+    attributes:
+      label: Public label
+      description: How the claim should appear, for example "A Gray County resident" or a first name. 60 characters at most.
+    validations:
+      required: true
+  - type: input
+    id: send_by
+    attributes:
+      label: I expect to send it by
+      description: A date within 14 days.
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Confirm
+      options:
+        - label: I understand the claim lapses after 14 days unless I report that the request was sent.
+          required: true
