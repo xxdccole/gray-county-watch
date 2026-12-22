@@ -25,6 +25,7 @@ SCRIPTS = (
     "solar_map.py",
     "asset_map.py",
     "map_links.py",
+    "context_map.py",
     "build.py",
     "book_pdf.py",
     "check_site.py",

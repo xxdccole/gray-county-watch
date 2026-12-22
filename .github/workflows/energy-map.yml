@@ -32,10 +32,12 @@ jobs:
           python-version: "3.12"
       - name: Install tools
         run: |
-          pip install -r requirements.txt pytest openpyxl playwright
+          pip install -r requirements.txt pytest openpyxl playwright pyshp pyproj
           python -m playwright install --with-deps chromium
       - name: Fetch public sources
-        run: python scripts/fetch_wind_sources.py --faa-url "${{ github.event.inputs.faa_url || 'auto' }}"
+        run: |
+          python scripts/fetch_wind_sources.py --faa-url "${{ github.event.inputs.faa_url || 'auto' }}"
+          python scripts/fetch_context_layers.py || echo "::warning::a context layer could not be refreshed; the saved copy stays"
       - name: Rebuild and test
         run: |
           python scripts/permit_map.py
@@ -43,6 +45,7 @@ jobs:
           python scripts/solar_map.py
           python scripts/asset_map.py
           python scripts/map_links.py
+          python scripts/context_map.py
           python scripts/build.py
           python scripts/check_site.py
           python -m pytest tests/test_wind_map.py tests/test_permit_map.py -q

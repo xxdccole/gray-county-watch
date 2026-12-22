@@ -61,6 +61,10 @@ with sync_playwright() as pw:
     page.fill("#q", "")
     page.locator('input[data-c="grid"]').uncheck()
     assert page.locator("#list li").count() < total
+    assert page.evaluate("Object.keys(KS_MAP.ctx).length") >= 10
+    assert page.evaluate("KS_MAP.ctx.tx345.n") > 0 and page.evaluate("KS_MAP.ctx.lepc.on") is False
+    page.locator('input[data-x="lepc"]').check()
+    assert page.evaluate("KS_MAP.ctx.lepc.on")
     page.locator("#none").click()
     assert page.evaluate("KS_MAP.list.every(p=>!p.on)")
     page.locator("#all").click()

@@ -63,3 +63,16 @@ def test_asset_layer():
     grid = [f for f in a["features"] if f["properties"]["cat"] == "grid"]
     assert grid and all(f["properties"]["precision"] for f in grid)
     assert all(f["properties"]["cat"] in a["cats"] for f in a["features"])
+
+
+def test_context_layer():
+    before = (ROOT / "data/wind-map/ks-context.js").read_bytes()
+    subprocess.run([sys.executable, "-B", str(ROOT / "scripts/context_map.py")], check=True, capture_output=True)
+    assert (ROOT / "data/wind-map/ks-context.js").read_bytes() == before
+    c = json.loads(before.decode("utf-8")[len("window.KS_CONTEXT="):-2])
+    layers = {f["properties"]["layer"] for f in c["features"]}
+    assert {"tx345", "apt", "mtr", "sua", "lepc", "whcr", "subs"} <= layers <= set(c["layers"])
+    # private-use airfields carry only the FAA identifier, never an owner or field name
+    priv = [f["properties"] for f in c["features"] if f["properties"]["layer"] == "apt_priv"]
+    assert priv and all(p["label"].startswith("Private-use ") and not p["detail"] for p in priv)
+    assert all(f["properties"]["source"] for f in c["features"])
