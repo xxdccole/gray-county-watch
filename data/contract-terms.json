@@ -1,0 +1,922 @@
+{
+ "schema": "gcw-contract-terms-v1",
+ "as_of": "2026-12-22",
+ "stamp": "[R3 claude-opus-5-5 2026-12-22]",
+ "source": "GCW consolidated review, version 3, December 22, 2026 (evaluation workbook: Permit conditions and Test matrix sheets)",
+ "criteria": {
+  "CF01": {
+   "title": "Project and version lock",
+   "type": "Gate"
+  },
+  "CF02": {
+   "title": "Authority, process and deadlines",
+   "type": "Gate"
+  },
+  "CF03": {
+   "title": "No-development baseline",
+   "type": "Gate"
+  },
+  "CF04": {
+   "title": "Golden and plan findings",
+   "type": "Gate"
+  },
+  "CF30": {
+   "title": "Construction review, inspection and acceptance",
+   "type": "Gate"
+  },
+  "CF31": {
+   "title": "Outside approvals and order of decisions",
+   "type": "Gate"
+  },
+  "CF05": {
+   "title": "Farm operations next door",
+   "type": "Condition"
+  },
+  "CF06": {
+   "title": "Farm and emergency access",
+   "type": "Condition"
+  },
+  "CF07": {
+   "title": "Aerial application",
+   "type": "Condition"
+  },
+  "CF08": {
+   "title": "GPS, RTK and radio",
+   "type": "Condition"
+  },
+  "CF09": {
+   "title": "Airspace, military and radar",
+   "type": "Gate"
+  },
+  "CF10": {
+   "title": "Noise, glare, light, flicker and view at homes",
+   "type": "Condition"
+  },
+  "CF11": {
+   "title": "Contact voltage, induction and EMF",
+   "type": "Condition"
+  },
+  "CF12": {
+   "title": "Line clearance and asset integrity",
+   "type": "Condition"
+  },
+  "CF13": {
+   "title": "Fire start, spread and response",
+   "type": "Condition"
+  },
+  "CF14": {
+   "title": "Livestock, crops and wildlife",
+   "type": "Condition"
+  },
+  "CF15": {
+   "title": "Local heat",
+   "type": "Condition"
+  },
+  "CF16": {
+   "title": "Materials, waste and contamination",
+   "type": "Condition"
+  },
+  "CF17": {
+   "title": "Roads, sight distance and dust",
+   "type": "Condition"
+  },
+  "CF18": {
+   "title": "Buried lines and Kansas 811",
+   "type": "Condition"
+  },
+  "CF19": {
+   "title": "Water supply and wells",
+   "type": "Condition"
+  },
+  "CF20": {
+   "title": "Drainage, soil, weeds and heritage",
+   "type": "Condition"
+  },
+  "CF21": {
+   "title": "Grid and load",
+   "type": "Gate"
+  },
+  "CF22": {
+   "title": "County and school finances",
+   "type": "Gate"
+  },
+  "CF23": {
+   "title": "Local economy and who gains",
+   "type": "Gate"
+  },
+  "CF24": {
+   "title": "Liability and insurance",
+   "type": "Gate"
+  },
+  "CF25": {
+   "title": "Binding promises, changes and transfers",
+   "type": "Gate"
+  },
+  "CF26": {
+   "title": "Closure and partial abandonment",
+   "type": "Gate"
+  },
+  "CF27": {
+   "title": "Independent testing and reporting",
+   "type": "Condition"
+  },
+  "CF28": {
+   "title": "Claims and repair",
+   "type": "Condition"
+  },
+  "CF29": {
+   "title": "What remains after full compliance",
+   "type": "Closing finding"
+  }
+ },
+ "terms": [
+  {
+   "id": "K01",
+   "criterion": "CF01",
+   "title": "Fixed footprint",
+   "standard": "Permit names one dated layout, MW, height, structure count and owner. Any increase returns to the Board after notice to neighbors. Permit area shrinks to as-built.",
+   "notice": "Zoning Administrator, written",
+   "remedy": "File corrected layout or stop the unapproved part",
+   "time": "10 days",
+   "penalty": "Stop-work on the changed part",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K02",
+   "criterion": "CF09",
+   "title": "Federal determinations first",
+   "standard": "The permit is not effective, and no building permit, foundation, crane or tower is allowed, until each structure has a current FAA determination matching its position and height, or a signed statement that no notice is required. Any DOD agreement is on file. The determination must still be unexpired on the day of erection.",
+   "notice": "On filing mismatch or expiry",
+   "remedy": "File matching determination",
+   "time": "Before each step",
+   "penalty": "No effective permit; no building permit; stop-work on that structure",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K03",
+   "criterion": "CF26",
+   "title": "Closure money from day one",
+   "standard": "Security equals at least 110% of an independent engineer's gross removal cost by phase, less only salvage the county approves in writing. It is in place before the first foundation. A credit rating counts only with a signed guaranty.",
+   "notice": "At each 5-year reset or idle phase",
+   "remedy": "Replace or top up",
+   "time": "30 days",
+   "penalty": "Draw on security; Board review of permit",
+   "instrument": "Permit and closure agreement"
+  },
+  {
+   "id": "K04",
+   "criterion": "CF17",
+   "title": "Roads proven by test",
+   "standard": "Pre- and post-haul structural tests at the same stations. Repairs meet named material standards. Security stays until one freeze-thaw season passes.",
+   "notice": "Daily log or test report",
+   "remedy": "Repair by approved method",
+   "time": "24 hours if hazardous; otherwise per plan",
+   "penalty": "County repairs and bills; stop-work; $5,000 per off-route vehicle (existing form)",
+   "instrument": "Road agreement"
+  },
+  {
+   "id": "K05",
+   "criterion": "CF17",
+   "title": "Clear intersections",
+   "standard": "Sight triangles stay clear of panels, fence, crops under project control and weeds.",
+   "notice": "Any resident report or inspection",
+   "remedy": "Mow, move or sign",
+   "time": "48 hours",
+   "penalty": "County clears at developer cost",
+   "instrument": "Permit and road agreement"
+  },
+  {
+   "id": "K06",
+   "criterion": "CF20",
+   "title": "Dust, weeds and tumbleweeds",
+   "standard": "No visible plume across a road or home. Project clears weeds and tumbleweeds from its own and neighbors' fences.",
+   "notice": "Same-day call or text",
+   "remedy": "Water, treat, stop hauling, remove debris",
+   "time": "Same shift for dust; 10 days for weeds",
+   "penalty": "Stop-work for repeat dust; county cost recovery",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K07",
+   "criterion": "CF05",
+   "title": "Farm work goes first",
+   "standard": "Project moves its crews when a neighbor sprays or burns lawfully. No claim against the neighbor for the delay. One 24-hour contact.",
+   "notice": "Neighbor call; no advance notice required for urgent farm work",
+   "remedy": "Move crew or change task",
+   "time": "Before the farm operation starts",
+   "penalty": "Fixed standby payment set in agreement",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K08",
+   "criterion": "CF07",
+   "title": "Aerial application made whole",
+   "standard": "Project pays verified extra application cost and proven crop loss for nonhost fields. Notice of cranes and new towers goes to local applicators.",
+   "notice": "Invoice or operator statement",
+   "remedy": "Pay or give written reason",
+   "time": "Acknowledge 10 business days; pay undisputed sum 30 days",
+   "penalty": "Interest; draw on claims fund",
+   "instrument": "Permit and neighbor agreement"
+  },
+  {
+   "id": "K09",
+   "criterion": "CF13",
+   "title": "Fire plan that works for the district",
+   "standard": "Fire study, access, water, isolation points and yearly drill accepted by the fire district before energization. Project pays added training and equipment. Panels are treated as energized in daylight. Hazardous panel or battery materials are listed on perimeter signs.",
+   "notice": "Drill or inspection finding",
+   "remedy": "Correct and re-drill",
+   "time": "30 days; at once if life safety",
+   "penalty": "Shutdown of affected unit until corrected",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K10",
+   "criterion": "CF24",
+   "title": "Insurance for the whole life",
+   "standard": "Liability cover from construction through closure, wildfire not excluded, limits set from the fire study. Insurer waives recovery against neighbors farming with ordinary care. County named as additional insured if counsel agrees.",
+   "notice": "Yearly certificate and endorsements",
+   "remedy": "Restore cover",
+   "time": "Notice before lapse; 5 days to replace",
+   "penalty": "Operations stop while uninsured",
+   "instrument": "Permit and road agreement; counsel and broker review"
+  },
+  {
+   "id": "K11",
+   "criterion": "CF11",
+   "title": "Shock and signal complaints",
+   "standard": "Any shock report is made safe the same day. GPS, RTK or radio complaints get a paired test.",
+   "notice": "Neighbor call",
+   "remedy": "Isolate, ground, filter or relocate",
+   "time": "Same day for shock; 10 business days for signal test",
+   "penalty": "Independent test at developer cost",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K12",
+   "criterion": "CF19",
+   "title": "Neighbor wells protected",
+   "standard": "Baseline readings before pumping. Pumping stops or shifts when the trigger is met.",
+   "notice": "Reading or complaint",
+   "remedy": "Supply water, then repair or deepen",
+   "time": "24 hours for water; 30 days for repair",
+   "penalty": "Stop project pumping",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K13",
+   "criterion": "CF22",
+   "title": "Payments that can be checked",
+   "standard": "Certified MW AC with each payment. Rate stated for any start year, with a yearly increase. Interest on late sums. Tax offsets limited to property tax actually paid to the county, itemized.",
+   "notice": "Treasurer notice",
+   "remedy": "Pay or document offset",
+   "time": "10 days",
+   "penalty": "Interest; security draw",
+   "instrument": "Contribution agreement"
+  },
+  {
+   "id": "K14",
+   "criterion": "CF27",
+   "title": "Independent monitor",
+   "standard": "County selects, developer funds, raw data go to the county. Tester has no work for the developer on this project.",
+   "notice": "Any missed test or withheld data",
+   "remedy": "Test or release data",
+   "time": "10 business days",
+   "penalty": "Permit milestone withheld",
+   "instrument": "Permit and escrow"
+  },
+  {
+   "id": "K15",
+   "criterion": "CF25",
+   "title": "Sale does not release the promise",
+   "standard": "Seller stays bound until buyer signs, security is replaced and the Board accepts. No partial transfer sheds duties. Finney releases the seller once the county approves an assumption agreement; that is the fallback.",
+   "notice": "Notice before closing",
+   "remedy": "Complete transfer papers",
+   "time": "Before closing",
+   "penalty": "Transfer void as to the county",
+   "instrument": "All instruments"
+  },
+  {
+   "id": "K16",
+   "criterion": "CF10",
+   "title": "Sound at homes",
+   "standard": "50 dBA Leq 1-hour at nonparticipating homes and 60 dBA Leq at their property lines, with a lower night limit where ambient supports it. Study before the vote. Field test within 90 days of operation.",
+   "notice": "Complaint or yearly test",
+   "remedy": "Mitigate and retest",
+   "time": "30 days",
+   "penalty": "Night curtailment of the source",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K17",
+   "criterion": "CF30",
+   "title": "Two permits, not one",
+   "standard": "The conditional use permit approves the use. It does not authorize construction. A separate Construction Authorization, voted by the Board for each phase, approves the final layout and sealed plans.",
+   "notice": "Written completeness letter",
+   "remedy": "Complete the package",
+   "time": "Review clock starts when complete; 60 days proposed",
+   "penalty": "No construction on that phase",
+   "instrument": "Zoning text and permit"
+  },
+  {
+   "id": "K18",
+   "criterion": "CF30",
+   "title": "Qualified reviewer, paid by the project",
+   "standard": "County picks and directs an independent team. No county sign-off is valid without written approval from a reviewer with the applicable license, skill and experience. Developer pays through escrow. Team covers civil, geotechnical, structural, electrical, fire, roads, stormwater, survey and commissioning. No work for the developer within three years.",
+   "notice": "Escrow below minimum",
+   "remedy": "Refill escrow",
+   "time": "10 days",
+   "penalty": "Review and inspection stop, so work stops",
+   "instrument": "Permit and escrow agreement"
+  },
+  {
+   "id": "K19",
+   "criterion": "CF30",
+   "title": "Sealed submittals",
+   "standard": "Kansas-licensed professionals seal foundation, structural, electrical, drainage and survey documents for this site. Generic drawings are not accepted.",
+   "notice": "Reviewer comment log",
+   "remedy": "Correct and reseal",
+   "time": "Developer's schedule",
+   "penalty": "No authorization",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K20",
+   "criterion": "CF30",
+   "title": "Hold points",
+   "standard": "Work stops for inspection at staking, excavation, reinforcement, first pour, pile tests, grounding, cable backfill, tower erection, fire systems and energization.",
+   "notice": "48-hour inspection notice",
+   "remedy": "Expose, test, repair",
+   "time": "Before work is covered or loaded",
+   "penalty": "Uncover at developer cost; stop-work",
+   "instrument": "Construction Authorization"
+  },
+  {
+   "id": "K21",
+   "criterion": "CF30",
+   "title": "No power before acceptance",
+   "standard": "No block is energized, charged or operated until the reviewer signs its tests and as-built record and the county issues an acceptance certificate.",
+   "notice": "Punch list",
+   "remedy": "Correct open items",
+   "time": "Life-safety items first; others within 30 days",
+   "penalty": "No operation of that block",
+   "instrument": "Construction Authorization"
+  },
+  {
+   "id": "K22",
+   "criterion": "CF31",
+   "title": "Outside approvals register",
+   "standard": "Developer files a table of every federal, state and local approval, with trigger, status, expiry and matching layout. It is updated monthly during construction.",
+   "notice": "Missing, expired or mismatched approval",
+   "remedy": "File current approval",
+   "time": "10 days, and before the dependent work",
+   "penalty": "Dependent work stops",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K23",
+   "criterion": "CF25",
+   "title": "No early vesting and a reopener",
+   "standard": "No county agreement vests rights, waives permits or freezes rules before the permit is effective and the first Construction Authorization is issued. Terms reopen if MW, height, technology, owner or federal findings change.",
+   "notice": "Notice of change",
+   "remedy": "Negotiate and file amendment",
+   "time": "60 days",
+   "penalty": "Changed work not authorized",
+   "instrument": "All agreements"
+  },
+  {
+   "id": "K24",
+   "criterion": "CF25",
+   "title": "The start clock is real",
+   "standard": "Construction starts with foundation or permanent grading work under an issued Construction Authorization. Each phase has its own start date. Commercial operation follows within 48 months of approval. An extension needs a written request, a status report, current federal approvals and a public vote.",
+   "notice": "90, 60 and 30 days before expiry",
+   "remedy": "Request extension or start work",
+   "time": "Before the deadline",
+   "penalty": "Permit ends as the zoning rule provides",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K25",
+   "criterion": "CF02",
+   "title": "Certified notice and sworn application",
+   "standard": "Title company or abstractor certifies owners inside the site and within 1,000 ft. Applicant swears the filing is true and shows recorded or signed authority for every parcel.",
+   "notice": "Zoning Administrator, written",
+   "remedy": "Correct the list and mail notice again",
+   "time": "Before the hearing",
+   "penalty": "No hearing",
+   "instrument": "Application form"
+  },
+  {
+   "id": "K26",
+   "criterion": "CF01",
+   "title": "List of what is not final",
+   "standard": "Every preliminary item is listed. Everything else binds. Each later change is posted and shows who approved it.",
+   "notice": "Public posting",
+   "remedy": "Return the item to the Board",
+   "time": "Before the changed work",
+   "penalty": "Change has no effect",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K27",
+   "criterion": "CF23",
+   "title": "Independent economic and value report",
+   "standard": "County-selected firm or university. Separates guaranteed from projected benefits, compares them with exempt tax over the same years and addresses property value.",
+   "notice": "Completeness letter",
+   "remedy": "Complete the report",
+   "time": "14 days before the hearing",
+   "penalty": "No hearing",
+   "instrument": "Application form"
+  },
+  {
+   "id": "K28",
+   "criterion": "CF10",
+   "title": "What neighbors will see",
+   "standard": "Distance table for homes, parcels and roads within 2 miles. Photo-simulations, glare study and flicker study before the vote. Lights shielded, aimed down and motion-activated.",
+   "notice": "Complaint or final layout change",
+   "remedy": "Screen, move, change tracking or curtail",
+   "time": "30 days",
+   "penalty": "Unapproved units stay off",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K29",
+   "criterion": "CF25",
+   "title": "Recorded permit and waivers",
+   "standard": "Permit is recorded against project land. A setback waiver counts only if written, notarized and recorded.",
+   "notice": "Register of Deeds check",
+   "remedy": "Record or restore the setback",
+   "time": "Before construction",
+   "penalty": "No authorization on that parcel",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K30",
+   "criterion": "CF20",
+   "title": "Ground cover and damage payment",
+   "standard": "Approved seed and grazing or mowing plan. Project repairs or pays for blowing soil, erosion or weeds that reach neighbors.",
+   "notice": "Neighbor notice with photo",
+   "remedy": "Repair or pay",
+   "time": "10 days to start",
+   "penalty": "County cost recovery; security draw",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K31",
+   "criterion": "CF19",
+   "title": "Water-right report",
+   "standard": "Report shows past, present and future use, source, permit number, peak gallons per day and what happens to each right.",
+   "notice": "State or county notice",
+   "remedy": "File the correction",
+   "time": "Before pumping",
+   "penalty": "No project pumping",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K32",
+   "criterion": "CF24",
+   "title": "Indemnity",
+   "standard": "Developer defends and pays claims against the county that arise from the project. Resident and county claims against the developer stay intact.",
+   "notice": "Claim notice",
+   "remedy": "Assume the defense",
+   "time": "10 days",
+   "penalty": "Security draw",
+   "instrument": "Permit; counsel to draft"
+  },
+  {
+   "id": "K33",
+   "criterion": "CF27",
+   "title": "Public yearly report",
+   "standard": "Conditions, tests, complaints, waivers, security and payments are reported and posted. Complaints get a written answer.",
+   "notice": "Missed report",
+   "remedy": "File and post",
+   "time": "Complaint answer 30 days; report yearly",
+   "penalty": "Milestone withheld",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K34",
+   "criterion": "CF14",
+   "title": "Biological baseline first",
+   "standard": "With owner consent, livestock, crop, pollinator and wildlife records start before disturbance. No finding of harm or safety is made from one reading.",
+   "notice": "Missed season",
+   "remedy": "Extend the baseline or use matched controls and state what was lost",
+   "time": "Before disturbance",
+   "penalty": "No authorization on the affected area",
+   "instrument": "Permit"
+  },
+  {
+   "id": "K35",
+   "criterion": "CF05",
+   "title": "Chemicals and crews",
+   "standard": "Project tells crews about nearby spraying, keeps safety data sheets available and trains crews to leave an exclusion zone. This does not waive any worker's rights.",
+   "notice": "Applicator or worker report",
+   "remedy": "Clear crew and correct training",
+   "time": "At once",
+   "penalty": "Work stops in that area",
+   "instrument": "Permit and contractor terms"
+  },
+  {
+   "id": "K36",
+   "criterion": "CF12",
+   "title": "Project transmission line",
+   "standard": "Pole positions, heights and voltage are on the record. Setback from nonparticipating homes is the greater of 1.5 times pole height or 500 ft unless waived.",
+   "notice": "Final route change",
+   "remedy": "Move the pole or record a waiver",
+   "time": "Before erection",
+   "penalty": "No erection",
+   "instrument": "Permit"
+  }
+ ],
+ "tests": [
+  {
+   "id": "T01",
+   "criterion": "CF17",
+   "measure": "Road structure and surface",
+   "metric": "Deflection or DCP profile; core thickness, in; gravel depth, in; rut depth, in; load-rated bridges",
+   "where": "Every haul segment, same stations each time",
+   "method": "County's engineer or independent lab. Standard and edition to be named in the agreement",
+   "baseline": "Before first haul",
+   "commissioning": "Weekly visual, ticket audit",
+   "operation": "Within 30 days of completion notice, then after one freeze-thaw season",
+   "action": "EXISTING (Thresher Wind road agreement): restore to preconstruction condition; 4 in. crushed rock on unpaved haul routes. PROPOSED: no segment weaker than baseline beyond test uncertainty",
+   "who": "Developer repairs; 180 days in existing form"
+  },
+  {
+   "id": "T02",
+   "criterion": "CF17",
+   "measure": "Sight distance",
+   "metric": "Intersection sight distance, ft; crop, weed and fence height in triangle, ft",
+   "where": "Each project entrance and each affected county intersection",
+   "method": "AASHTO intersection sight distance for design vehicle and measured speed. Edition to verify",
+   "baseline": "Before layout approval",
+   "commissioning": "Before entrance opens",
+   "operation": "Monthly in growing season",
+   "action": "PROPOSED: required distance clear at driver eye height",
+   "who": "Developer; 48 hours to clear"
+  },
+  {
+   "id": "T03",
+   "criterion": "CF17",
+   "measure": "Dust",
+   "metric": "PM10, ug/m3, upwind and downwind; visibility, ft; time of visible crossing",
+   "where": "Homes and roads along haul route",
+   "method": "Paired continuous monitors, wind logged",
+   "baseline": "14 dry days",
+   "commissioning": "Continuous during earthwork",
+   "operation": "After complaint",
+   "action": "EXISTING: magnesium chloride 250 ft each side of a home entrance. PROPOSED: no visible plume across a road or home site for more than 5 minutes; PM10 difference trigger set from baseline",
+   "who": "Developer; same shift"
+  },
+  {
+   "id": "T04",
+   "criterion": "CF10",
+   "measure": "Sound",
+   "metric": "dBA Leq 1-hour; dBC; night L90",
+   "where": "Nearest nonparticipating homes in each direction",
+   "method": "ANSI/ASA outdoor sound method, edition to verify; weather logged",
+   "baseline": "7 days, windy and calm",
+   "commissioning": "Full load, day and night",
+   "operation": "Year 1, then after complaint or equipment change",
+   "action": "EXISTING (Cimarron storage): 50 dBA Leq 1-hour at 50 ft from home. Gray solar article sets no sound limit. PROPOSED: same limit for solar inverters plus night limit tied to measured ambient",
+   "who": "Developer; 30 days"
+  },
+  {
+   "id": "T05",
+   "criterion": "CF08",
+   "measure": "GPS and RTK",
+   "metric": "Fixed-solution rate, %; horizontal and vertical error, ft; time to re-fix, s; C/N0 by band, dB-Hz; correction dropouts",
+   "where": "Fields and survey control at fence, 100, 500 and 1,000 ft, plus distant control",
+   "method": "Same receiver, antenna height and satellite window; known points; tracker angles varied",
+   "baseline": "3 days",
+   "commissioning": "Energized, low and near-full load",
+   "operation": "Month 12, then on complaint",
+   "action": "PROPOSED: investigate when the difference from control exceeds test repeatability. No setback assumed",
+   "who": "Developer; 10 business days to retest"
+  },
+  {
+   "id": "T06",
+   "criterion": "CF11",
+   "measure": "Contact voltage",
+   "metric": "AC volts RMS across 500 ohms; mA; DC and transients separately",
+   "where": "Troughs, pivots, fences, gates within the study corridor",
+   "method": "Qualified electrical tester; farm and utility sources isolated",
+   "baseline": "Once, wet and dry",
+   "commissioning": "Energized, high load",
+   "operation": "Year 1, then on complaint",
+   "action": "COMPARATOR: 1 V / 2 mA is a Wisconsin level of concern for cattle. Not Kansas law. Any shock hazard is immediate",
+   "who": "Developer; make safe same day"
+  },
+  {
+   "id": "T07",
+   "criterion": "CF11",
+   "measure": "Magnetic field",
+   "metric": "60 Hz magnetic field, mG (0.1 uT = 1 mG) and electric field, V/m; DC field and harmonics; load at time of test",
+   "where": "Fence line, nearest homes, worker task positions; 0, 25, 50, 100, 250, 500 and 1,000 ft where safe",
+   "method": "IEC 62110 and IEC 61786-1, edition to verify",
+   "baseline": "Once",
+   "commissioning": "Near peak load",
+   "operation": "None if result matches model",
+   "action": "PROPOSED: compare with ICNIRP public guideline and model. Close after one clean peak-load survey",
+   "who": "Developer; report 30 days"
+  },
+  {
+   "id": "T08",
+   "criterion": "CF15",
+   "measure": "Local heat",
+   "metric": "Air at 5 ft and soil at 4 in., F; humidity; wind",
+   "where": "Paired transects upwind and downwind, 0 to 1,000 ft",
+   "method": "Matched shielded sensors, two or more controls",
+   "baseline": "One growing season, before construction",
+   "commissioning": "n/a",
+   "operation": "Two growing seasons",
+   "action": "SCREEN ONLY: report difference with interval. No condition unless a crop effect is shown",
+   "who": "Developer funds; independent analyst"
+  },
+  {
+   "id": "T09",
+   "criterion": "CF13",
+   "measure": "Fuel and firebreaks",
+   "metric": "Vegetation height, in; bare or mowed width, ft; litter load",
+   "where": "Fence line, inverters, poles, road edges",
+   "method": "Transects with photos at fixed points",
+   "baseline": "Seasonal map",
+   "commissioning": "Before energization",
+   "operation": "Monthly March to November and before red flag days",
+   "action": "PROPOSED: width from site fire study, not a universal number",
+   "who": "Developer; 72 hours, or before next red flag day"
+  },
+  {
+   "id": "T10",
+   "criterion": "CF12",
+   "measure": "Electrical hot spots",
+   "metric": "Temperature rise, F, corrected for load; defect class",
+   "where": "Terminations, inverters, transformers, splices",
+   "method": "Calibrated infrared scan at stated load by qualified person",
+   "baseline": "n/a",
+   "commissioning": "At representative load",
+   "operation": "Yearly and after a fault",
+   "action": "Equipment maker limits and adopted standard, to verify",
+   "who": "Developer; severity-based, repeat scan proves fix"
+  },
+  {
+   "id": "T11",
+   "criterion": "CF13",
+   "measure": "Emergency response",
+   "metric": "Minutes to alert, isolate and arrive; gallons available; crews trained",
+   "where": "Each access point and isolation zone",
+   "method": "Timed drill with fire district",
+   "baseline": "Capacity audit",
+   "commissioning": "Before energization",
+   "operation": "Yearly",
+   "action": "EXISTING (Cimarron storage): final emergency plan before operation, yearly drills offered at developer cost. PROPOSED: extend to solar and wind",
+   "who": "Developer; 30 days"
+  },
+  {
+   "id": "T12",
+   "criterion": "CF07",
+   "measure": "Aerial application",
+   "metric": "Acre-passes requested, flown, refused; added $/acre-pass",
+   "where": "Every field within the screening area, host and nonhost separate",
+   "method": "Operator invoices and statements, confidential",
+   "baseline": "Three seasons",
+   "commissioning": "Each crane or tower change",
+   "operation": "Yearly",
+   "action": "PROPOSED: verified extra cost is reimbursed. Six rotor diameters is a screening flag only",
+   "who": "Developer; pay undisputed sum in 30 days"
+  },
+  {
+   "id": "T13",
+   "criterion": "CF19",
+   "measure": "Neighbor wells",
+   "metric": "Static and pumping level, ft; gpm; nitrate, chloride, conductivity",
+   "where": "Domestic and stock wells in the hydrologist's radius",
+   "method": "Licensed driller or hydrologist, same measuring point",
+   "baseline": "Two readings, irrigation on and off",
+   "commissioning": "Weekly while project wells pump",
+   "operation": "Yearly while pumping",
+   "action": "PROPOSED: drawdown trigger set from aquifer test and seasonal range",
+   "who": "Developer; water within 24 hours, fix 30 days"
+  },
+  {
+   "id": "T14",
+   "criterion": "CF20",
+   "measure": "Runoff and erosion",
+   "metric": "Peak flow, cfs, and volume, ac-ft, at each outfall; sediment depth; slope and grade, ft",
+   "where": "Every discharge point and low spot",
+   "method": "PE model with as-built survey; storm permit records",
+   "baseline": "Existing-condition model",
+   "commissioning": "As-built survey",
+   "operation": "After each qualifying storm; yearly",
+   "action": "PROPOSED: no increase at any boundary for adopted design storms",
+   "who": "Developer; stabilize 7 days"
+  },
+  {
+   "id": "T15",
+   "criterion": "CF20",
+   "measure": "Soil and weeds",
+   "metric": "Topsoil depth, in; cone index or density; cover, %; weed count; tumbleweeds on neighbor fences",
+   "where": "Disturbed ground, laydown yards, boundary",
+   "method": "Paired points with undisturbed control",
+   "baseline": "Before stripping",
+   "commissioning": "At restoration",
+   "operation": "Yearly",
+   "action": "PROPOSED: restore to control within test uncertainty",
+   "who": "Developer; weeds 10 days"
+  },
+  {
+   "id": "T16",
+   "criterion": "CF22",
+   "measure": "Installed capacity",
+   "metric": "MW AC and MW DC, by county, by unit, with start date",
+   "where": "Interconnection meter and nameplate schedule",
+   "method": "PE certificate matched to interconnection agreement",
+   "baseline": "Filed MW",
+   "commissioning": "Certified MW",
+   "operation": "On any change",
+   "action": "EXISTING: Sections 23-107(5) and 24-107(4) require project data, including MW, after completion. The Thresher Wind payment agreement sets no certification or audit step. PROPOSED: certified MW with each payment",
+   "who": "Developer; with each December payment"
+  },
+  {
+   "id": "T17",
+   "criterion": "CF26",
+   "measure": "Closure security",
+   "metric": "Gross removal cost, $; approved salvage, $; security posted, $",
+   "where": "By phase and by county",
+   "method": "Independent PE estimate, prices dated",
+   "baseline": "Before construction",
+   "commissioning": "Before operation",
+   "operation": "Every 5 years or on any phase idle 12 months",
+   "action": "EXISTING: Thresher Wind starts at year 10; Cimarron starts at commercial operation. PROPOSED: from first foundation",
+   "who": "Developer; 30 days to top up"
+  },
+  {
+   "id": "T18",
+   "criterion": "CF30",
+   "measure": "Soils and foundations",
+   "metric": "Boring logs; bearing or pile capacity, kips; settlement, in; concrete strength, psi; sulfate and chloride, ppm",
+   "where": "Each turbine; each substation and storage pad; pile areas by soil unit",
+   "method": "Sealed geotechnical report; load tests; certified lab. Standards and editions named by the reviewer",
+   "baseline": "Before construction authorization",
+   "commissioning": "Each pour and pile test accepted before load",
+   "operation": "After settlement, cracking or an overload event",
+   "action": "COMPARATOR: Dickinson County, Kansas requires soils analysis and engineer-certified turbine foundations before a building permit. PROPOSED: no load until the reviewer accepts results",
+   "who": "Developer; no next step until accepted"
+  },
+  {
+   "id": "T19",
+   "criterion": "CF30",
+   "measure": "Grounding",
+   "metric": "Ground grid resistance, ohms; step and touch voltage, V; soil resistivity, ohm-ft",
+   "where": "Substations, inverter stations, storage, turbines, fence tie-ins",
+   "method": "Independent electrical testing firm to the adopted design standard, edition to verify",
+   "baseline": "Resistivity survey for design",
+   "commissioning": "Before energization",
+   "operation": "Every 5 years, after a fault or fence change",
+   "action": "PROPOSED: at or below the sealed design limit",
+   "who": "Developer; de-energize until corrected"
+  },
+  {
+   "id": "T20",
+   "criterion": "CF30",
+   "measure": "Electrical commissioning",
+   "metric": "Insulation resistance, megohms; relay trip time, s; polarity; torque; cable burial depth, in",
+   "where": "All medium- and high-voltage equipment; sample of low-voltage strings",
+   "method": "Independent testing firm; as-built depth survey",
+   "baseline": "Submittal review",
+   "commissioning": "Before each block is energized",
+   "operation": "Per maintenance plan",
+   "action": "PROPOSED: every required test passed or on a written, dated punch list with no life-safety item",
+   "who": "Developer; block stays off"
+  },
+  {
+   "id": "T21",
+   "criterion": "CF31",
+   "measure": "As-built position and height",
+   "metric": "Latitude, longitude, ft; ground elevation, ft; tip height, ft",
+   "where": "Every turbine, met tower, tall pole and crane class",
+   "method": "Kansas-licensed surveyor; accuracy matched to the FAA filing",
+   "baseline": "Staked position checked against determination",
+   "commissioning": "Within 5 days of topping out",
+   "operation": "On repower or model change",
+   "action": "EXISTING rule: FAA studies are specific to the filed position and height. One sample determination allowed one second of latitude and longitude. PROPOSED: no difference outside the determination's own tolerance",
+   "who": "Developer; stop erection and refile"
+  },
+  {
+   "id": "T22",
+   "criterion": "CF30",
+   "measure": "Storage fire systems",
+   "metric": "Gas detection, ppm; alarm and shutdown time, s; water flow, gpm; separation, ft",
+   "where": "Each storage unit and the site water point",
+   "method": "Acceptance test witnessed by the fire district and independent reviewer. NFPA 855 edition to be adopted by the county",
+   "baseline": "Plan review and hazard analysis",
+   "commissioning": "Before first charge",
+   "operation": "Yearly",
+   "action": "PROPOSED: all functions pass with the actual responder radio and access route",
+   "who": "Developer; no charging until passed"
+  },
+  {
+   "id": "T23",
+   "criterion": "CF14",
+   "measure": "Livestock production",
+   "metric": "Milk or gain per head per day; feed and water intake; illness; conception rate",
+   "where": "Nearest consenting herd and a matched distant herd",
+   "method": "Owner's records with veterinary review; same season and stage",
+   "baseline": "12 months of records",
+   "commissioning": "n/a",
+   "operation": "Same season after 12 months, then on a trigger",
+   "action": "SCREEN ONLY: a change beyond matched controls starts an investigation. It does not show cause",
+   "who": "Developer funds; independent veterinarian"
+  },
+  {
+   "id": "T24",
+   "criterion": "CF14",
+   "measure": "Pollinators and crops",
+   "metric": "Visits per flower per minute; seed or fruit set; yield, bu/acre",
+   "where": "Consenting fields beside the site and matched controls",
+   "method": "Fixed transects at the same bloom stage; weather and pesticide log",
+   "baseline": "One full season",
+   "commissioning": "n/a",
+   "operation": "Same bloom stage, years 1 and 2",
+   "action": "SCREEN ONLY: no universal limit exists",
+   "who": "Developer funds; independent agronomist"
+  },
+  {
+   "id": "T25",
+   "criterion": "CF14",
+   "measure": "Birds, bats and wildlife",
+   "metric": "Use counts; deaths per MW per year, corrected for search effort and scavenging",
+   "where": "Site, water features and matched habitat",
+   "method": "Agency-accepted survey plan",
+   "baseline": "Migration seasons before layout is final",
+   "commissioning": "n/a",
+   "operation": "Years 1 to 3, then as the agency asks",
+   "action": "Agency permit terms control. No cause assigned without evidence",
+   "who": "Developer; adaptive measures in the plan"
+  },
+  {
+   "id": "T26",
+   "criterion": "CF07",
+   "measure": "Wake and spray deposition",
+   "metric": "Deposition uniformity; off-target collectors; wind, stability; droplet size; release height",
+   "where": "Fields inside 6 rotor diameters, with a 10-diameter sensitivity check",
+   "method": "Matched turbine-on and turbine-off runs or control plots; no pilot is required to fly",
+   "baseline": "Only where concern persists after mapping",
+   "commissioning": "n/a",
+   "operation": "After a credible complaint",
+   "action": "SCREEN ONLY: for a 150 m rotor, 6D is 2,953 ft and 10D is 4,921 ft. These are not safe distances",
+   "who": "Developer funds independent review"
+  },
+  {
+   "id": "T27",
+   "criterion": "CF10",
+   "measure": "Shadow flicker",
+   "metric": "Hours per year; minutes per day",
+   "where": "Occupied nonparticipating homes",
+   "method": "Model with real sun and wind data, then logs after a complaint",
+   "baseline": "Before layout approval",
+   "commissioning": "n/a",
+   "operation": "After complaint",
+   "action": "COMPARATOR: Finney County limits it to 30 hours a year. Gray sets no limit",
+   "who": "Developer; curtail the source"
+  },
+  {
+   "id": "T28",
+   "criterion": "CF10",
+   "measure": "Glare",
+   "metric": "Glare intensity class; minutes per day and time of year",
+   "where": "Homes, roads and airport approaches within 1 mile",
+   "method": "Glare model at worst-case sun and tracker angles",
+   "baseline": "Before the vote; updated for final layout",
+   "commissioning": "Site check at worst-case dates",
+   "operation": "After complaint",
+   "action": "COMPARATOR: Finney's Sherlock permit requires a glare report. Gray requires glare to be minimized but no study",
+   "who": "Developer; screen or change tracking"
+  },
+  {
+   "id": "T29",
+   "criterion": "CF05",
+   "measure": "Workers beside spraying",
+   "metric": "Distance from active nozzle to worker, ft; minutes to clear; notice given",
+   "where": "Every gate, trench, staging and repair area within the federal exclusion zone",
+   "method": "Drill with a no-notice repair and a real spray window",
+   "baseline": "Plan and drill",
+   "commissioning": "Before first crew arrives",
+   "operation": "Yearly",
+   "action": "EXISTING federal rule: the applicator must stop when people are inside the exclusion zone. Distance depends on the method",
+   "who": "Project moves the crew first"
+  },
+  {
+   "id": "T30",
+   "criterion": "CF12",
+   "measure": "Line failures and ignitions",
+   "metric": "Failures and confirmed ignitions per 100 circuit-mile-years; near misses",
+   "where": "All project lines, by voltage and overhead or buried",
+   "method": "Incident log with cause grade and circuit miles",
+   "baseline": "Existing lines mapped",
+   "commissioning": "Circuit miles certified",
+   "operation": "Yearly, and after wind, ice or fire",
+   "action": "Report counts, exposure and unknowns. No denominator means no rate",
+   "who": "Developer; root-cause report 30 days"
+  }
+ ]
+}
