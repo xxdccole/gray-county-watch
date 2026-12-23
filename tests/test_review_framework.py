@@ -3,6 +3,8 @@ import json
 import re
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+
 JS = (Path(__file__).resolve().parents[1] / "projects" / "worksheet.js").read_text(encoding="utf-8")
 
 
@@ -28,5 +30,22 @@ def test_terms_page_links():
     listed = json.loads(re.search(r"const termsFor = (\[.*?\]);", JS).group(1))
     assert listed == have
     page = (root / "projects" / "terms.html").read_text(encoding="utf-8")
-    assert all(f'id="{c}"' in page for c in have) and all(f'id="{k["id"]}"' in page for k in d["terms"] + d["tests"])
-    assert "not legal, engineering or insurance advice" in page and "<script" not in page
+    assert set(d["criteria"]) == {f"CF{i:02}" for i in range(1, 32)}
+    assert {row["id"] for row in d["terms"]} == {f"K{i:02}" for i in range(1, 37)}
+    assert {row["id"] for row in d["tests"]} == {f"T{i:02}" for i in range(1, 31)}
+    for row in d["terms"]:
+        for field in ("standard", "notice", "remedy", "time", "penalty"):
+            assert row[field].strip(), (row["id"], field)
+
+    doc = BeautifulSoup(page, "html.parser")
+    ids = [node["id"] for node in doc.select("[id]")]
+    assert len(ids) == len(set(ids))
+    assert sorted(section["id"] for section in doc.select("section[id]")) == have
+    for row in d["terms"] + d["tests"]:
+        section = doc.find("section", id=row["criterion"])
+        assert section.find("article", id=row["id"]), row["id"]
+    for link in doc.select('a[href^="#"]'):
+        assert link["href"][1:] in ids, link
+    assert "Drafts to consider, not adopted rules." in doc.get_text()
+    assert "not legal, engineering or insurance advice" in doc.get_text()
+    assert not doc.find("script")

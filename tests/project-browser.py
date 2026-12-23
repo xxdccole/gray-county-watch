@@ -174,6 +174,33 @@ with sync_playwright() as playwright:
     page.wait_for_selector("#event-ford-dec19:visible")
     assert page.locator("#event-ford-dec19 .badge").inner_text() == "Draft"
     responsive()
+    # Both entry points must keep a live, unsaved worksheet in the original tab.
+    page.goto(URL + "#worksheet")
+    worksheet = page.locator("#worksheet")
+    worksheet.get_by_label("Question", exact=True).select_option("CF01")
+    worksheet.get_by_role("button", name="Add finding", exact=True).click()
+    notes = worksheet.get_by_label("What the evidence shows", exact=True)
+    notes.fill("PRIVATE UNSAVED NOTE")
+    for view, destination in (("worksheet", "terms.html#CF01"), ("analysis", "terms.html")):
+        page.locator(f'a[data-view="{view}"]').click()
+        link = page.locator(f'#{view} a[href="{destination}"]')
+        link.wait_for(state="visible")
+        assert link.get_attribute("target") == "_blank"
+        assert "noopener" in (link.get_attribute("rel") or "").split()
+        with ctx.expect_page(timeout=5000) as opened:
+            link.press("Enter")
+        terms = opened.value
+        terms.wait_for_url(URL + destination, timeout=5000)
+        terms.locator("#CF01 #K01").wait_for(state="visible", timeout=5000)
+        assert terms.evaluate("window.opener === null")
+        for width in (390, 1260):
+            terms.set_viewport_size({"width": width, "height": 860})
+            assert terms.evaluate("document.documentElement.scrollWidth") <= width
+        terms.close()
+        page.locator("a[data-view=worksheet]").click()
+        worksheet.wait_for(state="visible")
+        assert notes.input_value() == "PRIVATE UNSAVED NOTE"
+
     assert not errors, errors
     browser.close()
     print("Review, consolidation, link privacy, reset and mobile checks passed")
