@@ -19,3 +19,14 @@ def test_codes_and_parents():
 
 def test_no_private_or_unverified_case_names():
     assert "Koger" not in JS and "@" not in re.search(r"const framework = (\{.*?\});\n", JS).group(1)
+
+
+def test_terms_page_links():
+    root = Path(__file__).resolve().parents[1]
+    d = json.loads((root / "data" / "contract-terms.json").read_text(encoding="utf-8"))
+    have = sorted({r["criterion"] for r in d["terms"] + d["tests"]})
+    listed = json.loads(re.search(r"const termsFor = (\[.*?\]);", JS).group(1))
+    assert listed == have
+    page = (root / "projects" / "terms.html").read_text(encoding="utf-8")
+    assert all(f'id="{c}"' in page for c in have) and all(f'id="{k["id"]}"' in page for k in d["terms"] + d["tests"])
+    assert "not legal, engineering or insurance advice" in page and "<script" not in page
