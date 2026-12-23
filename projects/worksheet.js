@@ -431,7 +431,8 @@
         const terms = cf ? row.topic : up;
         if (terms && termsFor.includes(terms)) {
           const p = element('p', '', 'ws-prompt'), a = element('a', 'Possible contract terms for ' + terms);
-          a.href = 'terms.html#' + terms; p.append(a); editor.append(p);
+          a.href = 'terms.html#' + terms; a.target = '_blank'; a.rel = 'noopener';  // keep the unsaved worksheet open
+          p.append(a); editor.append(p);
         }
       }
       editor.append(field('What the evidence shows', input(row, 'found', 'Include assumptions, effects on neighbors and any uncertainties.', 4)),

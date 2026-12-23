@@ -1,5 +1,5 @@
 {
- "inputs": "bc4df3ebe052678364a2586eccbdbd6398adf4be34c14f9c852f0da6134e34d7",
+ "inputs": "985a9b2398a79d84c004cf7693b750d58357751b4d7516ba172b968990834c58",
  "outputs": {
   "about/index.html": "ebbbb6b0b30457f9726601fc6ef2447a689bce7bf780947711811ad8021191cd",
   "book/2018/index.html": "ad6e7c72c55fecef969dd8a237f73d206be3db287866eb70fc276373b74875e6",
@@ -610,7 +610,7 @@
   "meetings/pz/2027-11-10/index.html": "67350e215ea5058c2893dc457bb6be408b289ad3791a0cd07eff7f7051117e6b",
   "meetings/pz/2027-12-08/event.ics": "a12e0360be135d483c50a16f9c17af5bcd4c194ad81c898507d77807d120b577",
   "meetings/pz/2027-12-08/index.html": "d14793e369fa15f77faafc953192a165ab3790a5dc60d94970397f090a6a4afd",
-  "projects/index.html": "52f0320e3d56efaacb1c005f71e2809ae487995e7e8c0b977b4fbbe1271d9b59",
+  "projects/index.html": "86693d58bc6c1b3941138c98cac5eb0ee5c9fb828af26c29bb125bf99071f102",
   "resolutions/index.html": "a3f0d93e940e3dee932416d74e65e3831de7e66d0be67c3d021f776b3d27c902",
   "schedule/index.html": "e218324a87465bacb86fa271746ee4cafd3dae6ea390ece5c19569e59462ff6b",
   "sitemap.xml": "f8870a371975d9bf037f220b7d537f840b040ce11e4ecb57ec36b40ecb703ada",
