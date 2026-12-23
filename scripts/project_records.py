@@ -239,7 +239,7 @@ def build_project_records(config, write):
 <div class="quick"><h4>Quick links</h4>
 <a href="#H-C03">Lone Tree Road ownership</a><a href="#P-T03">Pixley’s $10,000 gravel payment</a>
 <a href="#T-W01">Thresher water supply</a>
-<a href="#G-W01">Sherlock water comparison</a><a href="#finney">Finney County projects</a><a href="triton.html#finney">Triton study map</a><a href="wind-map.html">Kansas wind map</a><a href="terms.html">Possible contract terms</a><a href="#ford">Ford County projects</a><a id="compare-811" href="#compare/U02">Compare Kansas 811 evidence</a></div>
+<a href="#G-W01">Sherlock water comparison</a><a href="#finney">Finney County projects</a><a href="triton.html#finney">Triton study map</a><a href="wind-map.html">Kansas wind map</a><a href="terms.html" target="_blank" rel="noopener">Possible contract terms</a><a href="#ford">Ford County projects</a><a id="compare-811" href="#compare/U02">Compare Kansas 811 evidence</a></div>
 </div></aside></div></section>
 <section id="compare" class="view" hidden><h2>Compare projects</h2><p>Compare the evidence for one topic across projects. This review covers high-priority findings only.</p>
 <div class="compare-filters"><label>Comparison topic <select id="compare-topic"><option value="">Choose a topic</option>{topic_options}</select></label>
