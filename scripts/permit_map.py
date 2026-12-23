@@ -91,7 +91,8 @@ def sections():
     for m in re.finditer(r'\["([^"\]]+)", \[(.*?)\n    \]\]', body, re.S):
         items = [{"code": c, "title": t, "question": q}
                  for c, t, q in re.findall(r'\["([A-Z]\d\d)", "([^"]+)", "([^"]+)"\]', m.group(2))]
-        groups.append({"id": "S%02d" % (len(groups) + 1), "title": m.group(1), "codes": items})
+        if items:  # the consolidated criteria (CF) and AGAV/EMC/HAE/THF groups carry no pin sections; ids stay stable
+            groups.append({"id": "S%02d" % (len(groups) + 1), "title": m.group(1), "codes": items})
     if not groups or sum(len(g["codes"]) for g in groups) < 50:
         fail("could not read the worksheet sections")
     return groups
