@@ -155,6 +155,7 @@ def build_kora(config: dict, write: Callable, html_page: Callable) -> None:
     <div class="wrap kora">
       <p class="kicker">Kansas Open Records Act</p>
       <h1>KORA request generator</h1>
+      <p><a href="counties.html">Find county and district court forms, email addresses and procedures for 17 Kansas counties</a></p>
       <p class="notice"><a href="{u('projects/')}">Project reviews and request log</a> · Choose records across Kansas projects and draft a separate request for each office.</p>
       <p>Fill in the form to get a ready-to-send open records request to a Gray County office. Then open it in your own email app, copy it, or download it. <strong>Everything stays in your browser.</strong> Nothing you type is stored or sent anywhere by this site.</p>
 
