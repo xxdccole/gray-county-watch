@@ -106,3 +106,26 @@ def test_grain_belt_records_keep_appraisals_separate_from_paid_amounts():
     assert '$3,164,460.74' in page.get_text()
     assert sum(r['Record type'] == 'Dismissal' for r in rows) == 12
     assert [(r['Caption key'], r['Final paid USD']) for r in rows if r['Final paid USD']] == [('Pepper Farms LLC', '86923')]
+
+
+def test_kora_county_and_court_routes():
+    root = Path(__file__).resolve().parents[1]
+    page = BeautifulSoup((root / 'kora/counties.html').read_text(), 'html.parser')
+    counties = {a['id'] for a in page.select('article')}
+    assert len(counties) == 17
+    assert {link['href'][1:] for link in page.select('nav a')} == counties
+    for article in page.select('article'):
+        county, court = article.select('div')
+        assert county.select_one('a[href^="mailto:"]')
+        assert court.select_one('a[href$="KORARequestForm.pdf"]')
+        for office in (county, court):
+            assert re.fullmatch(r'tel:\+1\d{10}', office.select_one('a[href^="tel:"]')['href'])
+            for link in office.select('a[href^="mailto:"]'):
+                assert link['href'][7:] in link.text
+    cases = BeautifulSoup((root / 'projects/grain-belt-kansas.html').read_text(), 'html.parser')
+    for row in cases.select('tbody tr'):
+        county = row.strong.text.split(' · ')[0].lower()
+        assert county in counties
+        assert row.find('a', string='Request records')['href'] == '../kora/counties.html#' + county
+    for file in ['scripts/civic.py', 'kora/index.html']:
+        assert 'href="counties.html"' in (root / file).read_text()
