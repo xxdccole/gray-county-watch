@@ -33,8 +33,8 @@ def label(text: str) -> str:
 def main() -> int:
     d = json.loads(SRC.read_text(encoding="utf-8"))
     cf, terms, tests = d["criteria"], d["terms"], d["tests"]
-    if len(terms) != 36 or len(tests) != 30 or len(cf) != 31:
-        fail("expected 36 terms, 30 tests and 31 criteria")
+    if len(terms) != 36 or len(tests) != 30 or len(cf) != 32:
+        fail("expected 36 terms, 30 tests and 32 criteria")
     for row in terms + tests:
         if row["criterion"] not in cf:
             fail("unknown criterion " + row["criterion"])

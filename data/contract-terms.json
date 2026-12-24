@@ -28,6 +28,10 @@
    "title": "Outside approvals and order of decisions",
    "type": "Gate"
   },
+  "CF32": {
+   "title": "Property Rights and Eminent Domain History",
+   "type": "Gate"
+  },
   "CF05": {
    "title": "Farm operations next door",
    "type": "Condition"
