@@ -99,3 +99,10 @@ def test_grain_belt_records_keep_appraisals_separate_from_paid_amounts():
         if row['Original offer USD']:
             assert row.get('Offer source')
     assert sum(int(r['Reported appraisal USD'] or 0) for r in rows if r['Caption key'].startswith(('Renard', 'Hammond'))) == 950360
+    from decimal import Decimal
+    assert len(rows) == len({(r['County'], r['Docket or filing date']) for r in rows}) == 31
+    deposits = [Decimal(r['Court deposit USD']) for r in rows if r['Court deposit USD']]
+    assert len(deposits) == 17 and sum(deposits) == Decimal('3164460.74')
+    assert '$3,164,460.74' in page.get_text()
+    assert sum(r['Record type'] == 'Dismissal' for r in rows) == 12
+    assert [(r['Caption key'], r['Final paid USD']) for r in rows if r['Final paid USD']] == [('Pepper Farms LLC', '86923')]
