@@ -65,3 +65,15 @@ def test_property_rights_coverage():
     for entry in page.select("article[id]"):
         assert entry.select_one('a[href^="https://"]')
     assert "property-rights.html" in JS and "property-rights.html" in (root / "projects/index.html").read_text(encoding="utf-8")
+
+
+def test_later_dispositions_are_visible_with_original_cases():
+    root = Path(__file__).resolve().parents[1]
+    page = BeautifulSoup((root / "projects/property-rights.html").read_text(encoding="utf-8"), "html.parser")
+    for section, phrases in {
+        "nee": ["Roberts", "1987", "new trial"],
+        "gbe": ["18 dismissals", "$2,338,539.20", "26CW-CV00030"],
+    }.items():
+        entry = page.find("article", id=section)
+        assert all(phrase in entry.get_text() for phrase in phrases)
+        assert len(entry.select('a[href^="https://"]')) >= 3
