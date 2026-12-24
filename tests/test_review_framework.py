@@ -1,4 +1,4 @@
-"""Consolidated review framework in the worksheet (Dec 22, 2026): 31 criteria, 116 sub-checks."""
+"""Consolidated review framework in the worksheet (Dec 22, 2026): 32 criteria, 116 sub-checks."""
 import json
 import re
 from pathlib import Path
@@ -10,9 +10,9 @@ JS = (Path(__file__).resolve().parents[1] / "projects" / "worksheet.js").read_te
 
 def test_codes_and_parents():
     codes = re.findall(r'^\s+\["([A-Z]+\d+)", "', JS, re.M)
-    assert len(codes) == len(set(codes)) == 147
+    assert len(codes) == len(set(codes)) == 148
     cf = [c for c in codes if c.startswith("CF")]
-    assert len(cf) == 31 and {"CF30", "CF31"} <= set(cf)
+    assert len(cf) == 32 and {"CF30", "CF31", "CF32"} <= set(cf)
     fw = json.loads(re.search(r"const framework = (\{.*?\});\n", JS).group(1))
     subs = [c for c in codes if not c.startswith("CF")]
     assert set(fw["parent"]) == set(subs) and set(fw["parent"].values()) <= set(cf)
@@ -30,7 +30,7 @@ def test_terms_page_links():
     listed = json.loads(re.search(r"const termsFor = (\[.*?\]);", JS).group(1))
     assert listed == have
     page = (root / "projects" / "terms.html").read_text(encoding="utf-8")
-    assert set(d["criteria"]) == {f"CF{i:02}" for i in range(1, 32)}
+    assert set(d["criteria"]) == {f"CF{i:02}" for i in range(1, 33)}
     assert {row["id"] for row in d["terms"]} == {f"K{i:02}" for i in range(1, 37)}
     assert {row["id"] for row in d["tests"]} == {f"T{i:02}" for i in range(1, 31)}
     for row in d["terms"]:
@@ -49,3 +49,19 @@ def test_terms_page_links():
     assert "Drafts to consider, not adopted rules." in doc.get_text()
     assert "not legal, engineering or insurance advice" in doc.get_text()
     assert not doc.find("script")
+
+
+def test_property_rights_coverage():
+    root = Path(__file__).resolve().parents[1]
+    page = BeautifulSoup((root / "projects/property-rights.html").read_text(encoding="utf-8"), "html.parser")
+    projects = json.loads((root / "data/project-records.json").read_text(encoding="utf-8"))["projects"]
+    benefits = json.loads((root / "data/project-benefits.json").read_text(encoding="utf-8"))["projects"]
+    expected = {p["id"] for p in projects}
+    expected.update({p["id"] for p in benefits} - {p.get("benefit") for p in projects} - {"pixley-ii"})
+    actual = [n["data-project"] for n in page.select("[data-project]")]
+    assert set(actual) == expected and len(actual) == len(expected)
+    for link in page.select('a[href^="#"]'):
+        assert page.find(id=link["href"][1:])
+    for entry in page.select("article[id]"):
+        assert entry.select_one('a[href^="https://"]')
+    assert "property-rights.html" in JS and "property-rights.html" in (root / "projects/index.html").read_text(encoding="utf-8")
