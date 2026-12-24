@@ -85,7 +85,8 @@ def test_grain_belt_records_keep_appraisals_separate_from_paid_amounts():
     page = BeautifulSoup((projects / 'grain-belt-kansas.html').read_text(encoding='utf-8'), 'html.parser')
     with (projects / 'grain-belt-kansas.csv').open(encoding='utf-8', newline='') as f:
         rows = list(csv.DictReader(f))
-    assert len(page.select('tbody tr')) == len(rows) >= 16
+    assert len(page.select('tbody tr')) == len(rows) >= 15
+    assert 'BR-2024-CV-000022' not in page.get_text()
     assert 'grain-belt-kansas.html' in (projects / 'property-rights.html').read_text(encoding='utf-8')
     assert page.select_one('a[download][href="grain-belt-kansas.csv"]')
     for row, tr in zip(rows, page.select('tbody tr')):
