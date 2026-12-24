@@ -77,3 +77,25 @@ def test_later_dispositions_are_visible_with_original_cases():
         entry = page.find("article", id=section)
         assert all(phrase in entry.get_text() for phrase in phrases)
         assert len(entry.select('a[href^="https://"]')) >= 3
+
+
+def test_grain_belt_records_keep_appraisals_separate_from_paid_amounts():
+    import csv
+    projects = Path(__file__).resolve().parents[1] / 'projects'
+    page = BeautifulSoup((projects / 'grain-belt-kansas.html').read_text(encoding='utf-8'), 'html.parser')
+    with (projects / 'grain-belt-kansas.csv').open(encoding='utf-8', newline='') as f:
+        rows = list(csv.DictReader(f))
+    assert len(page.select('tbody tr')) == len(rows) >= 15
+    assert 'BR-2024-CV-000022' not in page.get_text()
+    assert 'grain-belt-kansas.html' in (projects / 'property-rights.html').read_text(encoding='utf-8')
+    assert page.select_one('a[download][href="grain-belt-kansas.csv"]')
+    for row, tr in zip(rows, page.select('tbody tr')):
+        assert row['Caption key'] in tr.get_text()
+        assert tr.a['href'] == row['Source'] and row['Source'].startswith('https://')
+        if row['Reported appraisal USD']:
+            assert row['Award source'] and '$' + format(int(row['Reported appraisal USD']), ',') in tr.get_text()
+        if row['Final paid USD']:
+            assert row.get('Payment source')
+        if row['Original offer USD']:
+            assert row.get('Offer source')
+    assert sum(int(r['Reported appraisal USD'] or 0) for r in rows if r['Caption key'].startswith(('Renard', 'Hammond'))) == 950360
