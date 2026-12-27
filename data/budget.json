@@ -147,6 +147,303 @@
      ],
      "actual_source_year": 2022
     },
+    "General": {
+     "actual": [
+      {
+       "amount": 44153,
+       "breakdown": [
+        {
+         "amount": 43154,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 862,
+         "label": "Contractual"
+        },
+        {
+         "amount": 137,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Commissioners"
+      },
+      {
+       "amount": 98091,
+       "breakdown": [
+        {
+         "amount": 90880,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 3804,
+         "label": "Contractual"
+        },
+        {
+         "amount": 3407,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Clerk"
+      },
+      {
+       "amount": 158357,
+       "breakdown": [
+        {
+         "amount": 144345,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 7521,
+         "label": "Contractual"
+        },
+        {
+         "amount": 6491,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Treasurer"
+      },
+      {
+       "amount": 155808,
+       "breakdown": [
+        {
+         "amount": 93833,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 61235,
+         "label": "Contractual"
+        },
+        {
+         "amount": 740,
+         "label": "Commodities"
+        }
+       ],
+       "label": "County Attorney"
+      },
+      {
+       "amount": 79650,
+       "breakdown": [
+        {
+         "amount": 73583,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 3959,
+         "label": "Contractual"
+        },
+        {
+         "amount": 2108,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Register of Deeds"
+      },
+      {
+       "amount": 81988,
+       "breakdown": [
+        {
+         "amount": 69265,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 2456,
+         "label": "Contractual"
+        },
+        {
+         "amount": 10267,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Custodian"
+      },
+      {
+       "amount": 88810,
+       "breakdown": [
+        {
+         "amount": 52094,
+         "label": "Contractual"
+        },
+        {
+         "amount": 36716,
+         "label": "Commodities"
+        }
+       ],
+       "label": "District Court"
+      },
+      {
+       "amount": 630764,
+       "breakdown": [
+        {
+         "amount": 146580,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 357920,
+         "label": "Contractual"
+        },
+        {
+         "amount": 22925,
+         "label": "Commodities"
+        },
+        {
+         "amount": 103339,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Courthouse General"
+      },
+      {
+       "amount": 1023366,
+       "breakdown": [
+        {
+         "amount": 783706,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 156804,
+         "label": "Contractual"
+        },
+        {
+         "amount": 76821,
+         "label": "Commodities"
+        },
+        {
+         "amount": 6035,
+         "label": "Capital Outlay"
+        }
+       ],
+       "label": "Sheriff"
+      },
+      {
+       "amount": 5237,
+       "breakdown": [
+        {
+         "amount": 3235,
+         "label": "Contractual"
+        },
+        {
+         "amount": 2002,
+         "label": "Commodities"
+        }
+       ],
+       "label": "Civil Defense"
+      },
+      {
+       "amount": 12400,
+       "breakdown": [
+        {
+         "amount": 5400,
+         "label": "Personal Services"
+        },
+        {
+         "amount": 7000,
+         "label": "Contractual"
+        }
+       ],
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 666553,
+       "breakdown": [
+        {
+         "amount": 565538,
+         "label": "Transfer to Capital Improvements Fund"
+        },
+        {
+         "amount": 101015,
+         "label": "Transfer to Equipment Reserve"
+        }
+       ],
+       "label": "Operating Transfer Out"
+      },
+      {
+       "amount": -177485,
+       "breakdown": [
+        {
+         "amount": -177485,
+         "label": "Reimbursed Expenditures"
+        }
+       ],
+       "label": "Reimbursements"
+      }
+     ],
+     "actual_receipts": [
+      {
+       "amount": 627649,
+       "label": "Ad Valorem Tax"
+      },
+      {
+       "amount": 4096,
+       "label": "Delinquent Tax"
+      },
+      {
+       "amount": 70976,
+       "label": "Motor Vehicle Tax"
+      },
+      {
+       "amount": 1474,
+       "label": "Recreational Vehicle Tax"
+      },
+      {
+       "amount": 2556,
+       "label": "16/20M Vehicle Tax"
+      },
+      {
+       "amount": 4068,
+       "label": "Mineral Production Tax"
+      },
+      {
+       "amount": 569928,
+       "label": "Local Sales Tax"
+      },
+      {
+       "amount": 26583,
+       "label": "Interest on Delinquent Tax"
+      },
+      {
+       "amount": 81690,
+       "label": "County Officers Fees"
+      },
+      {
+       "amount": 34027,
+       "label": "Diversion Fees"
+      },
+      {
+       "amount": 24056,
+       "label": "Other Fees"
+      },
+      {
+       "amount": 154000,
+       "label": "Law Enforcement"
+      },
+      {
+       "amount": 741744,
+       "label": "Gifts from wind energy companies"
+      },
+      {
+       "amount": 53484,
+       "label": "Transfer from Motor Vehicle Fund"
+      },
+      {
+       "amount": 366700,
+       "label": "Transfer from Oil & Gas Depletion Fund"
+      },
+      {
+       "amount": 22492,
+       "label": "Interest on Idle Funds"
+      },
+      {
+       "amount": -5186,
+       "label": "Neighborhood Revitalization Rebate"
+      },
+      {
+       "amount": 23975,
+       "label": "Miscellaneous"
+      }
+     ],
+     "actual_source_year": 2022
+    },
     "Mental Health": {
      "actual": [
       {
@@ -2300,6 +2597,13 @@
      ]
     },
     "Special Bridge": {
+     "actual": [
+      {
+       "amount": 79068,
+       "label": "Highways and Streets"
+      }
+     ],
+     "actual_source_year": 2024,
      "adopted": [
       {
        "amount": 2085000,
@@ -5369,7 +5673,6 @@
      "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 2144,
-     "authority_restated": 1956,
      "second_read": false
     },
     "Ambulance": {
@@ -5483,7 +5786,6 @@
      "actual_check": "arithmetic",
      "actual_source_year": 2026,
      "authority": 1956,
-     "authority_restated": 0,
      "second_read": true
     },
     "Road & Bridge": {

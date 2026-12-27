@@ -665,7 +665,11 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             continue
         year = int(name)
         fund_pages = parse_fund_pages(text, cfg)
-        details[int(name)] = parse_fund_detail(text, cfg)
+        details[year] = parse_fund_detail(text, cfg)
+        # The form's prior-year column is always the filing year minus two. The scan breaks some headings
+        # ("Actual fo r 2020"), and the next year on that line is the estimate column: never date figures by it.
+        for page in (*fund_pages.values(), *details[year].values()):
+            page["actual_year"] = year - 2
         cert = parse_certificate(text.split("\x0c")[0], cfg, fund_pages)
         pages[year] = fund_pages
         funds: dict[str, dict] = {}
@@ -735,7 +739,14 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             dest["actual_check"] = "arithmetic" if checked else "page image"
             restated = (fp["budget_authority_line"] or [None])[0]
             if restated is not None and dest.get("authority") is not None and restated != dest["authority"]:
-                dest["authority_restated"] = restated
+                others = {f["authority"] for k, f in target["funds"].items() if k != fund and "authority" in f}
+                if restated == 0 or restated in others:
+                    # The forms for funds with no levy print this line one block off (another fund's budget, or zero).
+                    review.append({"kind": "budget", "where": f"{fp['actual_year']} budget restated, {fund}",
+                                   "detail": f"the {year} budget prints {restated:,} on this fund's prior budget authority line; "
+                                             f"the certificate reads {dest['authority']:,}; not published as an amendment"})
+                else:
+                    dest["authority_restated"] = restated
     # Check the expected roster even if OCR omitted a heading entirely.
     for name, target in years.items():
         filing = str(int(name) + 2)
