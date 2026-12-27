@@ -106,6 +106,7 @@
     "counties": [
      "Finney"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -175,6 +176,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -253,6 +255,7 @@
     "counties": [
      "Finney"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -326,6 +329,7 @@
     "counties": [
      "Barber"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -415,6 +419,7 @@
     "counties": [
      "Barber"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -492,6 +497,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -561,6 +567,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -630,6 +637,7 @@
     "counties": [
      "Finney"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -699,6 +707,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -777,6 +786,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -846,6 +856,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -924,6 +935,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -993,6 +1005,7 @@
     "counties": [
      "Finney"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -1064,6 +1077,7 @@
     "counties": [
      "Gray"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -1137,6 +1151,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -1208,6 +1223,7 @@
      "Gray",
      "Haskell"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -1273,6 +1289,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -1343,6 +1360,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": 345,
@@ -1423,6 +1441,7 @@
      "Meade",
      "Gray"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": 345,
@@ -1504,6 +1523,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -1570,6 +1590,7 @@
     "counties": [
      "Cherokee"
     ],
+    "county_text": null,
     "capacity_mw": 27.0,
     "technology": "Natural Gas Fired Combustion Turbine",
     "voltage_kv": null,
@@ -1636,6 +1657,7 @@
     "counties": [
      "Republic"
     ],
+    "county_text": null,
     "capacity_mw": 6.0,
     "technology": "Petroleum Liquids",
     "voltage_kv": null,
@@ -1702,6 +1724,7 @@
     "counties": [
      "Neosho"
     ],
+    "county_text": null,
     "capacity_mw": 6.6,
     "technology": "Petroleum Liquids",
     "voltage_kv": null,
@@ -1768,6 +1791,7 @@
     "counties": [
      "Thomas"
     ],
+    "county_text": null,
     "capacity_mw": 3.0,
     "technology": "Petroleum Liquids",
     "voltage_kv": null,
@@ -1834,6 +1858,7 @@
     "counties": [
      "Allen"
     ],
+    "county_text": null,
     "capacity_mw": 8.0,
     "technology": "Petroleum Liquids",
     "voltage_kv": null,
@@ -1900,6 +1925,7 @@
     "counties": [
      "Cowley"
     ],
+    "county_text": null,
     "capacity_mw": 1.6,
     "technology": "Petroleum Liquids",
     "voltage_kv": null,
@@ -1966,6 +1992,7 @@
     "counties": [
      "Ellis"
     ],
+    "county_text": null,
     "capacity_mw": 175.8,
     "technology": "Onshore Wind Turbine",
     "voltage_kv": null,
@@ -2032,6 +2059,7 @@
     "counties": [
      "Marion"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Onshore Wind Turbine",
     "voltage_kv": null,
@@ -2098,6 +2126,7 @@
     "counties": [
      "Wyandotte"
     ],
+    "county_text": null,
     "capacity_mw": 261.0,
     "technology": "Conventional Steam Coal",
     "voltage_kv": null,
@@ -2164,6 +2193,7 @@
     "counties": [
      "Wyandotte"
     ],
+    "county_text": null,
     "capacity_mw": 55.0,
     "technology": "Natural Gas Fired Combustion Turbine",
     "voltage_kv": null,
@@ -2230,6 +2260,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Onshore Wind Turbine",
     "voltage_kv": null,
@@ -2296,6 +2327,7 @@
     "counties": [
      "Cloud"
     ],
+    "county_text": null,
     "capacity_mw": 201.6,
     "technology": "Onshore Wind Turbine",
     "voltage_kv": null,
@@ -2362,6 +2394,7 @@
     "counties": [
      "Sumner"
     ],
+    "county_text": null,
     "capacity_mw": 765.0,
     "technology": "Natural Gas Fired Combined Cycle",
     "voltage_kv": null,
@@ -2428,6 +2461,7 @@
     "counties": [
      "Reno"
     ],
+    "county_text": null,
     "capacity_mw": 765.0,
     "technology": "Natural Gas Fired Combined Cycle",
     "voltage_kv": null,
@@ -2494,6 +2528,7 @@
     "counties": [
      "Bourbon"
     ],
+    "county_text": null,
     "capacity_mw": 300.0,
     "technology": "Batteries",
     "voltage_kv": null,
@@ -2560,6 +2595,7 @@
     "counties": [
      "Bourbon"
     ],
+    "county_text": null,
     "capacity_mw": 300.0,
     "technology": "Solar Photovoltaic",
     "voltage_kv": null,
@@ -2626,6 +2662,7 @@
     "counties": [
      "Wilson"
     ],
+    "county_text": null,
     "capacity_mw": 65.0,
     "technology": "Solar Photovoltaic",
     "voltage_kv": null,
@@ -2692,6 +2729,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 252.0,
     "technology": "Onshore Wind Turbine",
     "voltage_kv": null,
@@ -2763,6 +2801,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 75.0,
     "technology": "Batteries",
     "voltage_kv": null,
@@ -2829,6 +2868,7 @@
     "counties": [
      "Miami"
     ],
+    "county_text": null,
     "capacity_mw": 639.1,
     "technology": "Natural Gas Fired Combustion Turbine",
     "voltage_kv": null,
@@ -2895,6 +2935,7 @@
     "counties": [
      "Rush"
     ],
+    "county_text": null,
     "capacity_mw": 48.3,
     "technology": "Wind",
     "voltage_kv": null,
@@ -2966,6 +3007,7 @@
      "Clark",
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 178.2,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3036,6 +3078,7 @@
     "counties": [
      "Kiowa"
     ],
+    "county_text": null,
     "capacity_mw": 0.07,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3106,6 +3149,7 @@
     "counties": [
      "Ellis"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3177,6 +3221,7 @@
      "Grant",
      "Haskell"
     ],
+    "county_text": null,
     "capacity_mw": 249.75,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3247,6 +3292,7 @@
     "counties": [
      "Elk"
     ],
+    "county_text": null,
     "capacity_mw": 199.8,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3318,6 +3364,7 @@
      "Ness",
      "Trego"
     ],
+    "county_text": null,
     "capacity_mw": 198.7,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3388,6 +3435,7 @@
     "counties": [
      "Wichita"
     ],
+    "county_text": null,
     "capacity_mw": 99.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3458,6 +3506,7 @@
     "counties": [
      "Clark"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3528,6 +3577,7 @@
     "counties": [
      "Clark"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3598,6 +3648,7 @@
     "counties": [
      "Clark"
     ],
+    "county_text": null,
     "capacity_mw": 198.84,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3668,6 +3719,7 @@
     "counties": [
      "Gray"
     ],
+    "county_text": null,
     "capacity_mw": 165.6,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3738,6 +3790,7 @@
     "counties": [
      "Gray"
     ],
+    "county_text": null,
     "capacity_mw": 131.1,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3808,6 +3861,7 @@
     "counties": [
      "Cloud"
     ],
+    "county_text": null,
     "capacity_mw": 0.2,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3878,6 +3932,7 @@
     "counties": [
      "Cloud"
     ],
+    "county_text": null,
     "capacity_mw": 0.35,
     "technology": "Wind",
     "voltage_kv": null,
@@ -3948,6 +4003,7 @@
     "counties": [
      "Marion"
     ],
+    "county_text": null,
     "capacity_mw": 299.25,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4018,6 +4074,7 @@
     "counties": [
      "Thomas"
     ],
+    "county_text": null,
     "capacity_mw": 195.84,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4088,6 +4145,7 @@
     "counties": [
      "Butler"
     ],
+    "county_text": null,
     "capacity_mw": 150.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4158,6 +4216,7 @@
     "counties": [
      "Gray"
     ],
+    "county_text": null,
     "capacity_mw": 98.9,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4230,6 +4289,7 @@
      "Harper",
      "Kingman"
     ],
+    "county_text": null,
     "capacity_mw": 470.4,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4301,6 +4361,7 @@
      "Barber",
      "Harper"
     ],
+    "county_text": null,
     "capacity_mw": 470.4,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4371,6 +4432,7 @@
     "counties": [
      "Kingman"
     ],
+    "county_text": null,
     "capacity_mw": 128.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4442,6 +4504,7 @@
      "Harper",
      "Kingman"
     ],
+    "county_text": null,
     "capacity_mw": 135.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4513,6 +4576,7 @@
      "Harper",
      "Kingman"
     ],
+    "county_text": null,
     "capacity_mw": 153.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4583,6 +4647,7 @@
     "counties": [
      "Barber"
     ],
+    "county_text": null,
     "capacity_mw": 100.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4653,6 +4718,7 @@
     "counties": [
      "Ellis"
     ],
+    "county_text": null,
     "capacity_mw": 4.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4723,6 +4789,7 @@
     "counties": [
      "Gray"
     ],
+    "county_text": null,
     "capacity_mw": 112.2,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4793,6 +4860,7 @@
     "counties": [
      "Kiowa"
     ],
+    "county_text": null,
     "capacity_mw": 12.5,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4864,6 +4932,7 @@
      "Republic",
      "Washington"
     ],
+    "county_text": null,
     "capacity_mw": 643.44,
     "technology": "Wind",
     "voltage_kv": null,
@@ -4934,6 +5003,7 @@
     "counties": [
      "Marshall"
     ],
+    "county_text": null,
     "capacity_mw": 301.66,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5009,6 +5079,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 115.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5084,6 +5155,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 167.9,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5155,6 +5227,7 @@
      "Bourbon",
      "Crawford"
     ],
+    "county_text": null,
     "capacity_mw": 197.4,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5225,6 +5298,7 @@
     "counties": [
      "Kingman"
     ],
+    "county_text": null,
     "capacity_mw": 206.55,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5295,6 +5369,7 @@
     "counties": [
      "Marshall"
     ],
+    "county_text": null,
     "capacity_mw": 72.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5365,6 +5440,7 @@
     "counties": [
      "Cloud"
     ],
+    "county_text": null,
     "capacity_mw": 105.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5435,6 +5511,7 @@
     "counties": [
      "Cloud"
     ],
+    "county_text": null,
     "capacity_mw": 96.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5505,6 +5582,7 @@
     "counties": [
      "Neosho"
     ],
+    "county_text": null,
     "capacity_mw": 301.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5575,6 +5653,7 @@
     "counties": [
      "Pratt"
     ],
+    "county_text": null,
     "capacity_mw": 208.27,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5646,6 +5725,7 @@
      "Ellsworth",
      "Lincoln"
     ],
+    "county_text": null,
     "capacity_mw": 201.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5716,6 +5796,7 @@
     "counties": [
      "Allen"
     ],
+    "county_text": null,
     "capacity_mw": 199.28,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5786,6 +5867,7 @@
     "counties": [
      "Pratt"
     ],
+    "county_text": null,
     "capacity_mw": 243.8,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5857,6 +5939,7 @@
      "Lyon",
      "Osage"
     ],
+    "county_text": null,
     "capacity_mw": 200.13,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5927,6 +6010,7 @@
     "counties": [
      "Kiowa"
     ],
+    "county_text": null,
     "capacity_mw": 104.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -5997,6 +6081,7 @@
     "counties": [
      "Sumner"
     ],
+    "county_text": null,
     "capacity_mw": 150.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6067,6 +6152,7 @@
     "counties": [
      "Lincoln"
     ],
+    "county_text": null,
     "capacity_mw": 112.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6138,6 +6224,7 @@
      "Ellsworth",
      "Lincoln"
     ],
+    "county_text": null,
     "capacity_mw": 148.5,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6208,6 +6295,7 @@
     "counties": [
      "Nemaha"
     ],
+    "county_text": null,
     "capacity_mw": 300.96,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6278,6 +6366,7 @@
     "counties": [
      "Thomas"
     ],
+    "county_text": null,
     "capacity_mw": 275.63,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6348,6 +6437,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 100.5,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6418,6 +6508,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 100.8,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6488,6 +6579,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 48.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6558,6 +6650,7 @@
     "counties": [
      "Marion"
     ],
+    "county_text": null,
     "capacity_mw": 200.03,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6628,6 +6721,7 @@
     "counties": [
      "Coffey"
     ],
+    "county_text": null,
     "capacity_mw": 199.0,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6698,6 +6792,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 280.6,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6768,6 +6863,7 @@
     "counties": [
      "Gove"
     ],
+    "county_text": null,
     "capacity_mw": 2.72,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6838,6 +6934,7 @@
     "counties": [
      "Sumner"
     ],
+    "county_text": null,
     "capacity_mw": 307.24,
     "technology": "Wind",
     "voltage_kv": null,
@@ -6908,6 +7005,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -6979,6 +7077,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
@@ -7049,6 +7148,7 @@
      "Cowley",
      "Chautauqua"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": 345,
@@ -7111,6 +7211,7 @@
     "counties": [
      "Reno"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": 345,
@@ -7177,6 +7278,7 @@
     "counties": [
      "Coffey"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": 345,
@@ -7202,7 +7304,7 @@
   },
   {
    "type": "Feature",
-   "id": "spp-AFS NJG-2026-004",
+   "id": "spp-AFS-NJG-2026-004",
    "geometry": {
     "type": "Point",
     "coordinates": [
@@ -7211,7 +7313,7 @@
     ]
    },
    "properties": {
-    "id": "spp-AFS NJG-2026-004",
+    "id": "spp-AFS-NJG-2026-004",
     "layer": "request",
     "type": "spp_interconnection",
     "type_label": "SPP generator interconnection",
@@ -7236,6 +7338,7 @@
     "counties": [
      "Russell"
     ],
+    "county_text": null,
     "capacity_mw": 15.0,
     "technology": "Thermal",
     "voltage_kv": 115,
@@ -7292,9 +7395,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Hugoton"
-    ],
+    "counties": [],
+    "county_text": "Hugoton",
     "capacity_mw": 22.5,
     "technology": "Thermal",
     "voltage_kv": null,
@@ -7351,9 +7453,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Arcadia"
-    ],
+    "counties": [],
+    "county_text": "Arcadia",
     "capacity_mw": 3.55,
     "technology": "Thermal",
     "voltage_kv": null,
@@ -7411,8 +7512,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Finney County"
+     "Finney"
     ],
+    "county_text": "Finney County",
     "capacity_mw": 36.6,
     "technology": "Thermal",
     "voltage_kv": 115,
@@ -7470,8 +7572,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Pratt County"
+     "Pratt"
     ],
+    "county_text": "Pratt County",
     "capacity_mw": 6.13,
     "technology": "Thermal",
     "voltage_kv": 115,
@@ -7528,9 +7631,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Osawatomie"
-    ],
+    "counties": [],
+    "county_text": "Osawatomie",
     "capacity_mw": 12.0,
     "technology": "Thermal",
     "voltage_kv": 161,
@@ -7590,6 +7692,7 @@
     "counties": [
      "Franklin"
     ],
+    "county_text": null,
     "capacity_mw": 35.0,
     "technology": "Solar",
     "voltage_kv": null,
@@ -7649,6 +7752,7 @@
     "counties": [
      "Franklin"
     ],
+    "county_text": null,
     "capacity_mw": 35.0,
     "technology": "Solar",
     "voltage_kv": null,
@@ -7708,6 +7812,7 @@
     "counties": [
      "Morton"
     ],
+    "county_text": null,
     "capacity_mw": 79.8,
     "technology": "Solar",
     "voltage_kv": 115,
@@ -7767,6 +7872,7 @@
     "counties": [
      "McPherson"
     ],
+    "county_text": null,
     "capacity_mw": 123.73,
     "technology": "Thermal",
     "voltage_kv": 115,
@@ -7826,6 +7932,7 @@
     "counties": [
      "Reno"
     ],
+    "county_text": null,
     "capacity_mw": 717.8,
     "technology": "Thermal",
     "voltage_kv": 345,
@@ -7882,9 +7989,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Conway Springs"
-    ],
+    "counties": [],
+    "county_text": "Conway Springs",
     "capacity_mw": 721.1,
     "technology": "Thermal",
     "voltage_kv": 345,
@@ -7941,9 +8047,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Garden City"
-    ],
+    "counties": [],
+    "county_text": "Garden City",
     "capacity_mw": 400.0,
     "technology": "Hybrid",
     "voltage_kv": 345,
@@ -8000,9 +8105,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Garden City"
-    ],
+    "counties": [],
+    "county_text": "Garden City",
     "capacity_mw": 600.0,
     "technology": "Thermal",
     "voltage_kv": 345,
@@ -8059,9 +8163,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Kinsley"
-    ],
+    "counties": [],
+    "county_text": "Kinsley",
     "capacity_mw": 80.0,
     "technology": "Solar",
     "voltage_kv": null,
@@ -8118,9 +8221,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Kansas City"
-    ],
+    "counties": [],
+    "county_text": "Kansas City",
     "capacity_mw": 170.0,
     "technology": "Battery/Storage",
     "voltage_kv": 161,
@@ -8177,9 +8279,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Kansas City"
-    ],
+    "counties": [],
+    "county_text": "Kansas City",
     "capacity_mw": 150.0,
     "technology": "Thermal",
     "voltage_kv": 161,
@@ -8236,9 +8337,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "St. John"
-    ],
+    "counties": [],
+    "county_text": "St. John",
     "capacity_mw": 150.0,
     "technology": "Hybrid",
     "voltage_kv": 115,
@@ -8295,9 +8395,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Dodge City"
-    ],
+    "counties": [],
+    "county_text": "Dodge City",
     "capacity_mw": 150.0,
     "technology": "Hybrid",
     "voltage_kv": 115,
@@ -8355,8 +8454,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Neosho County"
+     "Neosho"
     ],
+    "county_text": "Neosho County",
     "capacity_mw": 47.0,
     "technology": "Thermal",
     "voltage_kv": null,
@@ -8414,8 +8514,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Kiowa County"
+     "Kiowa"
     ],
+    "county_text": "Kiowa County",
     "capacity_mw": 104.0,
     "technology": "Wind",
     "voltage_kv": 115,
@@ -8473,8 +8574,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Wichita County"
+     "Wichita"
     ],
+    "county_text": "Wichita County",
     "capacity_mw": 100.0,
     "technology": "Wind",
     "voltage_kv": 115,
@@ -8531,9 +8633,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Beaumont SE Butler Cnty"
-    ],
+    "counties": [],
+    "county_text": "Beaumont SE Butler Cnty",
     "capacity_mw": 153.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -8590,9 +8691,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Spearville"
-    ],
+    "counties": [],
+    "county_text": "Spearville",
     "capacity_mw": 100.5,
     "technology": "Wind",
     "voltage_kv": 230,
@@ -8650,8 +8750,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Cloud County"
+     "Cloud"
     ],
+    "county_text": "Cloud County",
     "capacity_mw": 201.0,
     "technology": "Wind",
     "voltage_kv": 230,
@@ -8708,9 +8809,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Salina NC Ellsworth Cnty"
-    ],
+    "counties": [],
+    "county_text": "Salina NC Ellsworth Cnty",
     "capacity_mw": 249.3,
     "technology": "Wind",
     "voltage_kv": 230,
@@ -8770,6 +8870,7 @@
     "counties": [
      "Edwards"
     ],
+    "county_text": null,
     "capacity_mw": 152.0,
     "technology": "Wind",
     "voltage_kv": 230,
@@ -8826,9 +8927,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Riverton SE Cherokee Cnty"
-    ],
+    "counties": [],
+    "county_text": "Riverton SE Cherokee Cnty",
     "capacity_mw": 250.0,
     "technology": "Thermal",
     "voltage_kv": 161,
@@ -8886,8 +8986,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Ford County"
+     "Ford"
     ],
+    "county_text": "Ford County",
     "capacity_mw": 248.4,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -8945,8 +9046,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Elk County"
+     "Elk"
     ],
+    "county_text": "Elk County",
     "capacity_mw": 199.8,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -9004,8 +9106,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Barber County"
+     "Barber"
     ],
+    "county_text": "Barber County",
     "capacity_mw": 94.0,
     "technology": "Wind",
     "voltage_kv": 138,
@@ -9065,6 +9168,7 @@
     "counties": [
      "Lyon"
     ],
+    "county_text": null,
     "capacity_mw": 380.0,
     "technology": "Thermal",
     "voltage_kv": 345,
@@ -9124,6 +9228,7 @@
     "counties": [
      "Lyon"
     ],
+    "county_text": null,
     "capacity_mw": 360.0,
     "technology": "Thermal",
     "voltage_kv": 345,
@@ -9181,8 +9286,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Ellis County"
+     "Ellis"
     ],
+    "county_text": "Ellis County",
     "capacity_mw": 75.6,
     "technology": "Thermal",
     "voltage_kv": 115,
@@ -9240,8 +9346,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Barber County"
+     "Barber"
     ],
+    "county_text": "Barber County",
     "capacity_mw": 299.2,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -9299,8 +9406,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Gray County"
+     "Gray"
     ],
+    "county_text": "Gray County",
     "capacity_mw": 131.1,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -9358,8 +9466,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Finney County"
+     "Finney"
     ],
+    "county_text": "Finney County",
     "capacity_mw": 250.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -9417,8 +9526,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Coffey County"
+     "Coffey"
     ],
+    "county_text": "Coffey County",
     "capacity_mw": 42.0,
     "technology": "Thermal",
     "voltage_kv": 345,
@@ -9476,8 +9586,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Gray County"
+     "Gray"
     ],
+    "county_text": "Gray County",
     "capacity_mw": 98.9,
     "technology": "Wind",
     "voltage_kv": 115,
@@ -9535,8 +9646,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Ellis County"
+     "Ellis"
     ],
+    "county_text": "Ellis County",
     "capacity_mw": 200.5,
     "technology": "Wind",
     "voltage_kv": 230,
@@ -9594,8 +9706,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Coffey County"
+     "Coffey"
     ],
+    "county_text": "Coffey County",
     "capacity_mw": 99.5,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -9653,8 +9766,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Ford County"
+     "Ford"
     ],
+    "county_text": "Ford County",
     "capacity_mw": 200.1,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -9712,8 +9826,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Ness County"
+     "Ness"
     ],
+    "county_text": "Ness County",
     "capacity_mw": 198.69,
     "technology": "Wind",
     "voltage_kv": 230,
@@ -9771,8 +9886,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Rush County"
+     "Rush"
     ],
+    "county_text": "Rush County",
     "capacity_mw": 48.3,
     "technology": "Wind",
     "voltage_kv": 69,
@@ -9830,8 +9946,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Marshall County"
+     "Marshall"
     ],
+    "county_text": "Marshall County",
     "capacity_mw": 72.0,
     "technology": "Wind",
     "voltage_kv": 115,
@@ -9889,8 +10006,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Coffey County"
+     "Coffey"
     ],
+    "county_text": "Coffey County",
     "capacity_mw": 99.5,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -9948,8 +10066,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Harper County"
+     "Harper"
     ],
+    "county_text": "Harper County",
     "capacity_mw": 299.2,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -10007,8 +10126,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Gray County"
+     "Gray"
     ],
+    "county_text": "Gray County",
     "capacity_mw": 165.6,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -10066,8 +10186,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Douglas County"
+     "Douglas"
     ],
+    "county_text": "Douglas County",
     "capacity_mw": 4.6,
     "technology": "Hydro",
     "voltage_kv": 115,
@@ -10125,8 +10246,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Lincoln County"
+     "Lincoln"
     ],
+    "county_text": "Lincoln County",
     "capacity_mw": 201.0,
     "technology": "Wind",
     "voltage_kv": 230,
@@ -10184,8 +10306,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Clark County"
+     "Clark"
     ],
+    "county_text": "Clark County",
     "capacity_mw": 600.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -10243,8 +10366,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Sumner County"
+     "Sumner"
     ],
+    "county_text": "Sumner County",
     "capacity_mw": 150.0,
     "technology": "Wind",
     "voltage_kv": 138,
@@ -10302,8 +10426,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Grant County"
+     "Grant"
     ],
+    "county_text": "Grant County",
     "capacity_mw": 120.0,
     "technology": "Thermal",
     "voltage_kv": 115,
@@ -10363,6 +10488,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 180.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -10422,6 +10548,7 @@
     "counties": [
      "Crawford"
     ],
+    "county_text": null,
     "capacity_mw": 2.0,
     "technology": "Thermal",
     "voltage_kv": 69,
@@ -10481,6 +10608,7 @@
     "counties": [
      "Ellis"
     ],
+    "county_text": null,
     "capacity_mw": 28.0,
     "technology": "Thermal",
     "voltage_kv": 115,
@@ -10540,6 +10668,7 @@
     "counties": [
      "Marion"
     ],
+    "county_text": null,
     "capacity_mw": 200.6,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -10599,6 +10728,7 @@
     "counties": [
      "Rush"
     ],
+    "county_text": null,
     "capacity_mw": 2.42,
     "technology": "Wind",
     "voltage_kv": 69,
@@ -10656,8 +10786,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Cherokee County"
+     "Cherokee"
     ],
+    "county_text": "Cherokee County",
     "capacity_mw": 50.0,
     "technology": "Thermal",
     "voltage_kv": 161,
@@ -10715,8 +10846,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Allen County"
+     "Allen"
     ],
+    "county_text": "Allen County",
     "capacity_mw": 200.0,
     "technology": "Wind",
     "voltage_kv": 161,
@@ -10776,6 +10908,7 @@
     "counties": [
      "Stanton"
     ],
+    "county_text": null,
     "capacity_mw": 20.0,
     "technology": "Solar",
     "voltage_kv": 115,
@@ -10833,8 +10966,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Pratt County"
+     "Pratt"
     ],
+    "county_text": "Pratt County",
     "capacity_mw": 220.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -10894,6 +11028,7 @@
     "counties": [
      "Pratt"
     ],
+    "county_text": null,
     "capacity_mw": 220.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -10953,6 +11088,7 @@
     "counties": [
      "Sumner"
     ],
+    "county_text": null,
     "capacity_mw": 300.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11010,8 +11146,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Thomas County"
+     "Thomas"
     ],
+    "county_text": "Thomas County",
     "capacity_mw": 196.56,
     "technology": "Wind",
     "voltage_kv": 115,
@@ -11069,8 +11206,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Thomas County"
+     "Thomas"
     ],
+    "county_text": "Thomas County",
     "capacity_mw": 202.4,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11128,8 +11266,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Dickenson / Marion Counties"
+     "Dickinson",
+     "Marion"
     ],
+    "county_text": "Dickenson / Marion Counties",
     "capacity_mw": 300.0,
     "technology": "Wind",
     "voltage_kv": 230,
@@ -11187,8 +11327,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Lyon County"
+     "Lyon"
     ],
+    "county_text": "Lyon County",
     "capacity_mw": 200.1,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11248,6 +11389,7 @@
     "counties": [
      "Pratt"
     ],
+    "county_text": null,
     "capacity_mw": 220.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11305,8 +11447,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Ford County"
+     "Ford"
     ],
+    "county_text": "Ford County",
     "capacity_mw": 297.6,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11366,6 +11509,7 @@
     "counties": [
      "Thomas"
     ],
+    "county_text": null,
     "capacity_mw": 73.6,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11425,6 +11569,7 @@
     "counties": [
      "McPherson"
     ],
+    "county_text": null,
     "capacity_mw": 302.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11484,6 +11629,7 @@
     "counties": [
      "Washington"
     ],
+    "county_text": null,
     "capacity_mw": 302.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11543,6 +11689,7 @@
     "counties": [
      "Nemaha"
     ],
+    "county_text": null,
     "capacity_mw": 302.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11600,8 +11747,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Harper County"
+     "Harper"
     ],
+    "county_text": "Harper County",
     "capacity_mw": 134.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11661,6 +11809,7 @@
     "counties": [
      "Ellis"
     ],
+    "county_text": null,
     "capacity_mw": 20.0,
     "technology": "Battery/Storage",
     "voltage_kv": 230,
@@ -11720,6 +11869,7 @@
     "counties": [
      "Nemaha"
     ],
+    "county_text": null,
     "capacity_mw": 302.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11777,8 +11927,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Nemaha County"
+     "Nemaha"
     ],
+    "county_text": "Nemaha County",
     "capacity_mw": 302.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11836,8 +11987,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Cloud County"
+     "Cloud"
     ],
+    "county_text": "Cloud County",
     "capacity_mw": 201.6,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11895,8 +12047,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Neoshoe County"
+     "Neosho"
     ],
+    "county_text": "Neoshoe County",
     "capacity_mw": 302.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -11954,8 +12107,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Barber County"
+     "Barber"
     ],
+    "county_text": "Barber County",
     "capacity_mw": 189.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -12013,8 +12167,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Wilson County"
+     "Wilson"
     ],
+    "county_text": "Wilson County",
     "capacity_mw": 65.0,
     "technology": "Solar",
     "voltage_kv": 138,
@@ -12072,8 +12227,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Sumner County"
+     "Sumner"
     ],
+    "county_text": "Sumner County",
     "capacity_mw": 103.5,
     "technology": "Solar",
     "voltage_kv": 138,
@@ -12131,8 +12287,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Harper County"
+     "Harper"
     ],
+    "county_text": "Harper County",
     "capacity_mw": 150.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -12192,6 +12349,7 @@
     "counties": [
      "Sumner"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Wind",
     "voltage_kv": 138,
@@ -12249,8 +12407,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Hodgeman/Ford"
+     "Hodgeman",
+     "Ford"
     ],
+    "county_text": "Hodgeman/Ford",
     "capacity_mw": 400.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -12308,8 +12468,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Hodgeman/Ford"
+     "Hodgeman",
+     "Ford"
     ],
+    "county_text": "Hodgeman/Ford",
     "capacity_mw": 400.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -12369,6 +12531,7 @@
     "counties": [
      "Johnson"
     ],
+    "county_text": null,
     "capacity_mw": 500.4,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -12428,6 +12591,7 @@
     "counties": [
      "Johnson"
     ],
+    "county_text": null,
     "capacity_mw": 128.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -12487,6 +12651,7 @@
     "counties": [
      "Sedgwick"
     ],
+    "county_text": null,
     "capacity_mw": 201.6,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -12546,6 +12711,7 @@
     "counties": [
      "Sedgwick"
     ],
+    "county_text": null,
     "capacity_mw": 152.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -12603,8 +12769,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Sedgwick County"
+     "Sedgwick"
     ],
+    "county_text": "Sedgwick County",
     "capacity_mw": 201.6,
     "technology": "Solar",
     "voltage_kv": 138,
@@ -12662,8 +12829,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Sedwick County"
+     "Sedgwick"
     ],
+    "county_text": "Sedwick County",
     "capacity_mw": 201.6,
     "technology": "Battery/Storage",
     "voltage_kv": 138,
@@ -12721,8 +12889,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Seward/Meade"
+     "Seward",
+     "Meade"
     ],
+    "county_text": "Seward/Meade",
     "capacity_mw": 150.0,
     "technology": "Wind",
     "voltage_kv": 115,
@@ -12782,6 +12952,7 @@
     "counties": [
      "Sumner"
     ],
+    "county_text": null,
     "capacity_mw": 120.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -12841,6 +13012,7 @@
     "counties": [
      "Sedgwick"
     ],
+    "county_text": null,
     "capacity_mw": 203.4,
     "technology": "Solar",
     "voltage_kv": 138,
@@ -12900,6 +13072,7 @@
     "counties": [
      "Barber"
     ],
+    "county_text": null,
     "capacity_mw": 95.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -12959,6 +13132,7 @@
     "counties": [
      "Sumner"
     ],
+    "county_text": null,
     "capacity_mw": 200.22,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -13018,6 +13192,7 @@
     "counties": [
      "Pratt"
     ],
+    "county_text": null,
     "capacity_mw": 25.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -13077,6 +13252,7 @@
     "counties": [
      "Rice"
     ],
+    "county_text": null,
     "capacity_mw": 15.56,
     "technology": "Thermal",
     "voltage_kv": 115,
@@ -13136,6 +13312,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 252.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -13195,6 +13372,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 100.0,
     "technology": "Solar",
     "voltage_kv": 115,
@@ -13252,8 +13430,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Edwards/Pawnee"
+     "Edwards",
+     "Pawnee"
     ],
+    "county_text": "Edwards/Pawnee",
     "capacity_mw": 50.0,
     "technology": "Battery/Storage",
     "voltage_kv": 230,
@@ -13313,6 +13493,7 @@
     "counties": [
      "Barton"
     ],
+    "county_text": null,
     "capacity_mw": 150.0,
     "technology": "Solar",
     "voltage_kv": 230,
@@ -13370,8 +13551,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Edwards, Pawnee"
+     "Edwards",
+     "Pawnee"
     ],
+    "county_text": "Edwards, Pawnee",
     "capacity_mw": 150.0,
     "technology": "Solar",
     "voltage_kv": 230,
@@ -13429,8 +13612,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Ford, Clark"
+     "Ford",
+     "Clark"
     ],
+    "county_text": "Ford, Clark",
     "capacity_mw": 150.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -13488,8 +13673,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Ford, Clark"
+     "Ford",
+     "Clark"
     ],
+    "county_text": "Ford, Clark",
     "capacity_mw": 50.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -13549,6 +13736,7 @@
     "counties": [
      "Barton"
     ],
+    "county_text": null,
     "capacity_mw": 50.0,
     "technology": "Battery/Storage",
     "voltage_kv": 230,
@@ -13605,9 +13793,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Winfield"
-    ],
+    "counties": [],
+    "county_text": "Winfield",
     "capacity_mw": 58.0,
     "technology": "Thermal",
     "voltage_kv": 69,
@@ -13665,8 +13852,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Linn & Bates"
+     "Linn"
     ],
+    "county_text": "Linn & Bates",
     "capacity_mw": 650.0,
     "technology": "Hybrid",
     "voltage_kv": 345,
@@ -13724,8 +13912,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Stevens County"
+     "Stevens"
     ],
+    "county_text": "Stevens County",
     "capacity_mw": 250.0,
     "technology": "Hybrid",
     "voltage_kv": 345,
@@ -13783,8 +13972,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Russell County"
+     "Russell"
     ],
+    "county_text": "Russell County",
     "capacity_mw": 20.0,
     "technology": "Solar",
     "voltage_kv": 115,
@@ -13841,9 +14031,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Garner"
-    ],
+    "counties": [],
+    "county_text": "Garner",
     "capacity_mw": 424.5,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -13900,9 +14089,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Garner"
-    ],
+    "counties": [],
+    "county_text": "Garner",
     "capacity_mw": 424.5,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -13962,6 +14150,7 @@
     "counties": [
      "Cherokee"
     ],
+    "county_text": null,
     "capacity_mw": 225.0,
     "technology": "Hybrid",
     "voltage_kv": 161,
@@ -14021,6 +14210,7 @@
     "counties": [
      "Bourbon"
     ],
+    "county_text": null,
     "capacity_mw": 204.3,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -14080,6 +14270,7 @@
     "counties": [
      "Labette"
     ],
+    "county_text": null,
     "capacity_mw": 300.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -14139,6 +14330,7 @@
     "counties": [
      "Stevens"
     ],
+    "county_text": null,
     "capacity_mw": 150.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -14198,6 +14390,7 @@
     "counties": [
      "Grant"
     ],
+    "county_text": null,
     "capacity_mw": 306.18,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -14255,8 +14448,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Linn KS and Bates MO"
+     "Linn"
     ],
+    "county_text": "Linn KS and Bates MO",
     "capacity_mw": 253.8,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -14314,8 +14508,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Linn KS and Bates MO"
+     "Linn"
     ],
+    "county_text": "Linn KS and Bates MO",
     "capacity_mw": 510.3,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -14375,6 +14570,7 @@
     "counties": [
      "Grant"
     ],
+    "county_text": null,
     "capacity_mw": 113.0,
     "technology": "Solar",
     "voltage_kv": 115,
@@ -14432,8 +14628,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Harper and Kingman"
+     "Harper",
+     "Kingman"
     ],
+    "county_text": "Harper and Kingman",
     "capacity_mw": 300.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -14491,8 +14689,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Hodgeman and Ford"
+     "Hodgeman",
+     "Ford"
     ],
+    "county_text": "Hodgeman and Ford",
     "capacity_mw": 249.6,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -14550,8 +14750,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Hodgeman and Ford"
+     "Hodgeman",
+     "Ford"
     ],
+    "county_text": "Hodgeman and Ford",
     "capacity_mw": 249.6,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -14609,8 +14811,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Hodgeman and Ford"
+     "Hodgeman",
+     "Ford"
     ],
+    "county_text": "Hodgeman and Ford",
     "capacity_mw": 504.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -14670,6 +14874,7 @@
     "counties": [
      "Coffey"
     ],
+    "county_text": null,
     "capacity_mw": 500.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -14729,6 +14934,7 @@
     "counties": [
      "Douglas"
     ],
+    "county_text": null,
     "capacity_mw": 159.0,
     "technology": "Solar",
     "voltage_kv": 115,
@@ -14788,6 +14994,7 @@
     "counties": [
      "Johnson"
     ],
+    "county_text": null,
     "capacity_mw": 150.0,
     "technology": "Battery/Storage",
     "voltage_kv": 115,
@@ -14847,6 +15054,7 @@
     "counties": [
      "Pottawatomie"
     ],
+    "county_text": null,
     "capacity_mw": 201.6,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -14906,6 +15114,7 @@
     "counties": [
      "Harper"
     ],
+    "county_text": null,
     "capacity_mw": 42.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -14965,6 +15174,7 @@
     "counties": [
      "Sedgwick"
     ],
+    "county_text": null,
     "capacity_mw": 33.0,
     "technology": "Solar",
     "voltage_kv": 138,
@@ -15024,6 +15234,7 @@
     "counties": [
      "Labette"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Solar",
     "voltage_kv": 161,
@@ -15083,6 +15294,7 @@
     "counties": [
      "Lyon"
     ],
+    "county_text": null,
     "capacity_mw": 135.0,
     "technology": "Solar",
     "voltage_kv": 115,
@@ -15142,6 +15354,7 @@
     "counties": [
      "Bourbon"
     ],
+    "county_text": null,
     "capacity_mw": 300.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -15201,6 +15414,7 @@
     "counties": [
      "Decatur"
     ],
+    "county_text": null,
     "capacity_mw": 270.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -15260,6 +15474,7 @@
     "counties": [
      "Bourbon"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -15319,6 +15534,7 @@
     "counties": [
      "Bourbon"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -15378,6 +15594,7 @@
     "counties": [
      "Edwards"
     ],
+    "county_text": null,
     "capacity_mw": 145.0,
     "technology": "Solar",
     "voltage_kv": 230,
@@ -15437,6 +15654,7 @@
     "counties": [
      "Ellis"
     ],
+    "county_text": null,
     "capacity_mw": 175.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -15496,6 +15714,7 @@
     "counties": [
      "Butler"
     ],
+    "county_text": null,
     "capacity_mw": 360.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -15555,6 +15774,7 @@
     "counties": [
      "Sumner"
     ],
+    "county_text": null,
     "capacity_mw": 239.0,
     "technology": "Solar",
     "voltage_kv": 138,
@@ -15612,8 +15832,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Finney County"
+     "Finney"
     ],
+    "county_text": "Finney County",
     "capacity_mw": 330.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -15673,6 +15894,7 @@
     "counties": [
      "Wyandotte"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Battery/Storage",
     "voltage_kv": 161,
@@ -15732,6 +15954,7 @@
     "counties": [
      "Jackson"
     ],
+    "county_text": null,
     "capacity_mw": 300.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -15789,8 +16012,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Finney/Kearny"
+     "Finney",
+     "Kearny"
     ],
+    "county_text": "Finney/Kearny",
     "capacity_mw": 300.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -15850,6 +16075,7 @@
     "counties": [
      "Kearny"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -15909,6 +16135,7 @@
     "counties": [
      "Kearny"
     ],
+    "county_text": null,
     "capacity_mw": 100.0,
     "technology": "Wind",
     "voltage_kv": 345,
@@ -15968,6 +16195,7 @@
     "counties": [
      "Osage"
     ],
+    "county_text": null,
     "capacity_mw": 250.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -16027,6 +16255,7 @@
     "counties": [
      "Osage"
     ],
+    "county_text": null,
     "capacity_mw": 250.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -16086,6 +16315,7 @@
     "counties": [
      "Ford"
     ],
+    "county_text": null,
     "capacity_mw": 150.0,
     "technology": "Solar",
     "voltage_kv": 115,
@@ -16145,6 +16375,7 @@
     "counties": [
      "Cloud"
     ],
+    "county_text": null,
     "capacity_mw": 380.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -16202,8 +16433,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Burbon"
+     "Bourbon"
     ],
+    "county_text": "Burbon",
     "capacity_mw": 130.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -16263,6 +16495,7 @@
     "counties": [
      "Elk"
     ],
+    "county_text": null,
     "capacity_mw": 400.0,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -16322,6 +16555,7 @@
     "counties": [
      "Labette"
     ],
+    "county_text": null,
     "capacity_mw": 910.0,
     "technology": "Thermal",
     "voltage_kv": 345,
@@ -16381,6 +16615,7 @@
     "counties": [
      "Sedgwick"
     ],
+    "county_text": null,
     "capacity_mw": 200.0,
     "technology": "Hybrid",
     "voltage_kv": 138,
@@ -16440,6 +16675,7 @@
     "counties": [
      "Stafford"
     ],
+    "county_text": null,
     "capacity_mw": 155.0,
     "technology": "Hybrid",
     "voltage_kv": 115,
@@ -16496,9 +16732,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Aurora"
-    ],
+    "counties": [],
+    "county_text": "Aurora",
     "capacity_mw": 300.0,
     "technology": "Hybrid",
     "voltage_kv": 345,
@@ -16558,6 +16793,7 @@
     "counties": [
      "Pottawatomie"
     ],
+    "county_text": null,
     "capacity_mw": 721.2,
     "technology": "Thermal",
     "voltage_kv": 345,
@@ -16617,6 +16853,7 @@
     "counties": [
      "Leavenworth"
     ],
+    "county_text": null,
     "capacity_mw": 300.0,
     "technology": "Hybrid",
     "voltage_kv": 345,
@@ -16676,6 +16913,7 @@
     "counties": [
      "Shawnee"
     ],
+    "county_text": null,
     "capacity_mw": 135.0,
     "technology": "Battery/Storage",
     "voltage_kv": 230,
@@ -16735,6 +16973,7 @@
     "counties": [
      "Shawnee"
     ],
+    "county_text": null,
     "capacity_mw": 135.0,
     "technology": "Battery/Storage",
     "voltage_kv": 230,
@@ -16794,6 +17033,7 @@
     "counties": [
      "Crawford"
     ],
+    "county_text": null,
     "capacity_mw": 199.8,
     "technology": "Solar",
     "voltage_kv": 345,
@@ -16853,6 +17093,7 @@
     "counties": [
      "Wyandotte"
     ],
+    "county_text": null,
     "capacity_mw": 199.0,
     "technology": "Battery/Storage",
     "voltage_kv": 161,
@@ -16912,6 +17153,7 @@
     "counties": [
      "Wyandotte"
     ],
+    "county_text": null,
     "capacity_mw": 199.0,
     "technology": "Battery/Storage",
     "voltage_kv": 115,
@@ -16971,6 +17213,7 @@
     "counties": [
      "Butler"
     ],
+    "county_text": null,
     "capacity_mw": 225.0,
     "technology": "Battery/Storage",
     "voltage_kv": 138,
@@ -17028,8 +17271,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Lavenworth"
+     "Leavenworth"
     ],
+    "county_text": "Lavenworth",
     "capacity_mw": 300.0,
     "technology": "Battery/Storage",
     "voltage_kv": 115,
@@ -17086,9 +17330,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Riverton"
-    ],
+    "counties": [],
+    "county_text": "Riverton",
     "capacity_mw": 27.14,
     "technology": "Thermal",
     "voltage_kv": null,
@@ -17145,9 +17388,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Oxford"
-    ],
+    "counties": [],
+    "county_text": "Oxford",
     "capacity_mw": 300.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -17204,9 +17446,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Minneola"
-    ],
+    "counties": [],
+    "county_text": "Minneola",
     "capacity_mw": 150.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -17263,9 +17504,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Kinsley"
-    ],
+    "counties": [],
+    "county_text": "Kinsley",
     "capacity_mw": 150.0,
     "technology": "Battery/Storage",
     "voltage_kv": 230,
@@ -17322,9 +17562,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Garden City"
-    ],
+    "counties": [],
+    "county_text": "Garden City",
     "capacity_mw": 97.844,
     "technology": "Thermal",
     "voltage_kv": null,
@@ -17381,9 +17620,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Brownell County"
-    ],
+    "counties": [],
+    "county_text": "Brownell County",
     "capacity_mw": 39.76,
     "technology": "Wind",
     "voltage_kv": 230,
@@ -17440,9 +17678,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Garden Plain"
-    ],
+    "counties": [],
+    "county_text": "Garden Plain",
     "capacity_mw": 100.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -17502,6 +17739,7 @@
     "counties": [
      "McPherson"
     ],
+    "county_text": null,
     "capacity_mw": 300.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -17558,9 +17796,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Savonburg"
-    ],
+    "counties": [],
+    "county_text": "Savonburg",
     "capacity_mw": 204.3,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -17617,9 +17854,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Oxford"
-    ],
+    "counties": [],
+    "county_text": "Oxford",
     "capacity_mw": 150.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -17679,6 +17915,7 @@
     "counties": [
      "Barber"
     ],
+    "county_text": null,
     "capacity_mw": 120.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -17735,9 +17972,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Dodge City"
-    ],
+    "counties": [],
+    "county_text": "Dodge City",
     "capacity_mw": 297.6,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -17795,8 +18031,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Thomas County"
+     "Thomas"
     ],
+    "county_text": "Thomas County",
     "capacity_mw": 196.56,
     "technology": "Battery/Storage",
     "voltage_kv": 115,
@@ -17854,8 +18091,10 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Hodgeman and Ford"
+     "Hodgeman",
+     "Ford"
     ],
+    "county_text": "Hodgeman and Ford",
     "capacity_mw": 504.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -17913,8 +18152,9 @@
     "findings": [],
     "candidate_projects": [],
     "counties": [
-     "Grant County"
+     "Grant"
     ],
+    "county_text": "Grant County",
     "capacity_mw": 113.0,
     "technology": "Battery/Storage",
     "voltage_kv": 115,
@@ -17971,9 +18211,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Wellington"
-    ],
+    "counties": [],
+    "county_text": "Wellington",
     "capacity_mw": 200.0,
     "technology": "Battery/Storage",
     "voltage_kv": 138,
@@ -18030,9 +18269,8 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [
-     "Wright"
-    ],
+    "counties": [],
+    "county_text": "Wright",
     "capacity_mw": 252.0,
     "technology": "Battery/Storage",
     "voltage_kv": 345,
@@ -18099,6 +18337,7 @@
      "Meade",
      "Seward"
     ],
+    "county_text": null,
     "capacity_mw": null,
     "technology": null,
     "voltage_kv": null,
