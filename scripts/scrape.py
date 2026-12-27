@@ -58,6 +58,8 @@ COL_TYPE = {
 # the most retries in one run, so a wholesale block cannot stretch it for long.
 RETRY_WAITS = (2, 5, 10)
 MAX_RETRIES = 30
+# Pause after a document that failed: 2 s, then 4, 6 ... for failures in a row.
+FAILURE_PAUSE, FAILURE_PAUSE_MAX = 2, 10
 
 
 class CloudflareBlocked(Exception):
@@ -219,6 +221,11 @@ async def goto(page, url: str) -> str:
     return html
 
 
+def is_complete_pdf(data: bytes) -> bool:
+    """Starts as a PDF and has the end-of-file marker near its end."""
+    return data[:4] == b"%PDF" and b"%%EOF" in data[-2048:]
+
+
 async def fetch_pdf(page, url: str) -> bytes:
     result = await page.evaluate(
         """async (url) => {
@@ -230,13 +237,20 @@ async def fetch_pdf(page, url: str) -> bytes:
           for (let i = 0; i < bytes.length; i += chunk) {
             binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
           }
-          return {status: r.status, type: r.headers.get('content-type'), b64: btoa(binary)};
+          // Content-Length counts compressed bytes when the body was compressed.
+          const length = r.headers.get('content-encoding') ? null : r.headers.get('content-length');
+          return {status: r.status, type: r.headers.get('content-type'), length, b64: btoa(binary)};
         }""",
         url,
     )
     data = base64.b64decode(result["b64"])
     if data[:4] != b"%PDF":
         raise RuntimeError(f"not a PDF from {url} status={result.get('status')} type={result.get('type')} magic={data[:20]!r}")
+    if result.get("status") != 200:
+        raise RuntimeError(f"PDF refused from {url} status={result.get('status')}")
+    stated = str(result.get("length") or "")
+    if not is_complete_pdf(data) or (stated.isdigit() and len(data) < int(stated)):
+        raise RuntimeError(f"incomplete PDF from {url} bytes={len(data)} stated={stated or 'none'}")
     return data
 
 
@@ -391,13 +405,14 @@ async def main_async(args) -> int:
         held = [is_held(meeting, doc) for meeting, doc in unique]
         staged = {}
         blocked = None
+        in_a_row = 0
         retries = [MAX_RETRIES]
         # Documents not held yet go first, while the retry allowance is full.
         for i in sorted(range(len(unique)), key=lambda i: held[i]):
             meeting, doc = unique[i]
             cache = CACHE / "pdfs" / f"{meeting['date']}-{doc['type']}-media{doc['media_id']}.pdf"
             data = None
-            if args.use_cache and cache.exists() and cache.read_bytes()[:4] == b"%PDF":
+            if args.use_cache and cache.exists() and is_complete_pdf(cache.read_bytes()):
                 # still re-fetch recent unless --cache-only
                 if args.cache_only or meeting["date"] < cutoff:
                     data = cache.read_bytes()
@@ -420,7 +435,11 @@ async def main_async(args) -> int:
                         recheck_failed += 1
                     else:
                         failed += 1
+                    in_a_row += 1
+                    if not blocked:
+                        await asyncio.sleep(min(FAILURE_PAUSE * in_a_row, FAILURE_PAUSE_MAX) * random.uniform(0.5, 1.5))
                     continue
+                in_a_row = 0
                 cache.parent.mkdir(parents=True, exist_ok=True)
                 cache.write_bytes(data)
                 fetched += 1

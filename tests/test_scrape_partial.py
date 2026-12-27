@@ -31,7 +31,7 @@ WHEN = {HELD: "November 16, 2026", NEW_A: "December 1, 2026", NEW_B: "December 1
 
 
 def pdf(name):
-    return b"%PDF-1.4 " + name.encode()
+    return b"%PDF-1.4 " + name.encode() + b"\n%%EOF\n"
 
 
 def listing(days, docs=True):
@@ -74,8 +74,9 @@ class Page:
         answer = self.answers[mid]
         if isinstance(answer, list):
             answer = answer.pop(0) if len(answer) > 1 else answer[0]
-        status, body = answer
+        status, body, *length = answer
         return {"status": status, "type": "text/html" if body[:1] == b"<" else "application/pdf",
+                "length": length[0] if length else None,
                 "b64": base64.b64encode(body).decode()}
 
 
@@ -255,3 +256,37 @@ def test_retries_are_capped_for_the_whole_run(county, monkeypatch, capsys):
     code, page = county.run([NEW_B, NEW_A, HELD], {"1861": BLOCK, "1856": BLOCK, "1851": (200, pdf("held"))})
     assert code == 1 and counts(capsys.readouterr().out) == (1, 2, 0)
     assert page.asked == ["1861"] * 3 + ["1856", "1851"]
+
+
+@pytest.mark.parametrize("answer", [
+    (403, pdf("a")), (206, pdf("a")), (200, b"%PDF-1.4 cut off"), (200, pdf("a"), str(len(pdf("a")) + 1)),
+], ids=["status 403", "status 206", "no end marker", "shorter than stated"])
+def test_incomplete_or_refused_pdf_is_treated_as_a_refused_download(county, capsys, answer):
+    good = (200, pdf("held"), str(len(pdf("held"))))
+    code, page = county.run([NEW_A, HELD], {"1856": answer, "1851": good})
+    assert code == 1 and counts(capsys.readouterr().out) == (1, 1, 0)
+    assert page.asked.count("1856") == len(scrape.RETRY_WAITS) + 1
+    assert not documents(county.root, NEW_A) and not list((county.root / "_cache").rglob("*1856*"))
+    code, _ = county.run([NEW_A, HELD], {"1856": (200, pdf("a")), "1851": answer})
+    assert code == 0 and counts(capsys.readouterr().out) == (1, 0, 1)
+    assert (county.root / f"docs/2026/{HELD}/minutes.pdf").read_bytes() == pdf("held")
+
+
+def test_pause_grows_with_consecutive_failures_and_resets(county, monkeypatch):
+    monkeypatch.setattr(scrape, "MAX_RETRIES", 0)
+    monkeypatch.setattr(scrape.random, "uniform", lambda low, high: 1)
+    county.run([NEW_B, NEW_A, HELD], {"1861": BLOCK, "1856": BLOCK, "1851": (200, pdf("held"))})
+    assert [w for w in county.waits if w != 0.35] == [2, 4]
+    county.waits.clear()
+    county.run([NEW_B, NEW_A, HELD], {"1861": BLOCK, "1856": (200, pdf("a")), "1851": BLOCK})
+    assert [w for w in county.waits if w != 0.35] == [2, 2]
+
+
+def test_cut_off_cached_pdf_is_downloaded_again(county, monkeypatch, capsys):
+    """Old meetings normally come from the cache; a cut-off copy there is not used."""
+    monkeypatch.setattr(scrape, "today_local", lambda: scrape.date(2029, 1, 1))
+    cached = county.root / f"_cache/pdfs/{NEW_A}-minutes-media1856.pdf"
+    cached.write_bytes(b"%PDF-1.4 cut off")
+    code, page = county.run([NEW_A], {"1856": (200, pdf("a"))})
+    assert code == 0 and page.asked == ["1856"] and counts(capsys.readouterr().out) == (1, 0, 0)
+    assert cached.read_bytes() == pdf("a")
