@@ -5,10 +5,13 @@ Uses Google Chrome (Playwright channel=chrome) when available, then Playwright
 Chromium. In-page fetch() is required for /media/{id} PDFs because Cloudflare
 blocks context.request and Chrome's PDF viewer intercepts navigations.
 
-Exit codes:
-  0 success
-  2 CLOUDFLARE_BLOCKED (prints that token)
-  1 other failure
+Exit codes (tools/gcw_intake.ps1 in cowork-logic reads these and the summary line):
+  0 success. Re-checks of files already held may have failed (recheck_failed=N);
+    the held files are unchanged and are checked again next run.
+  1 with the "recent=... failed=N" summary line: partial. Everything that could be
+    fetched is saved; N listed documents not held yet are retried next run.
+  1 without a summary line: failure, nothing saved.
+  2 CLOUDFLARE_BLOCKED (prints that token), nothing saved
 """
 from __future__ import annotations
 
@@ -17,6 +20,7 @@ import asyncio
 import base64
 import hashlib
 import json
+import random
 import re
 import sys
 from datetime import date, datetime, timedelta
@@ -48,6 +52,12 @@ COL_TYPE = {
     "video / audio": "video",
     "video": "video",
 }
+
+
+# Waits before the 2nd, 3rd and 4th try of one PDF (seconds, each +/- 50 %), and
+# the most retries in one run, so a wholesale block cannot stretch it for long.
+RETRY_WAITS = (2, 5, 10)
+MAX_RETRIES = 30
 
 
 class CloudflareBlocked(Exception):
@@ -230,6 +240,39 @@ async def fetch_pdf(page, url: str) -> bytes:
     return data
 
 
+async def fetch_with_retry(page, url: str, listing_url: str, retries: list[int]) -> bytes:
+    """fetch_pdf() with backoff. retries[0] is what is left of the run's allowance.
+
+    The county site refuses single files now and then (403 with an HTML page)
+    and serves the same file later. Raises the last error when tries run out.
+    """
+    for wait in (*RETRY_WAITS, None):
+        try:
+            return await fetch_pdf(page, url)
+        except Exception as exc:
+            if wait is None or retries[0] <= 0:
+                raise
+            retries[0] -= 1
+            print(f"RETRY {exc}", file=sys.stderr)
+        await asyncio.sleep(wait * random.uniform(0.5, 1.5))
+        try:
+            await goto(page, listing_url)
+        except CloudflareBlocked:
+            raise
+        except Exception as exc:
+            print(f"RETRY listing did not reload: {exc}", file=sys.stderr)
+    raise AssertionError("unreachable")
+
+
+def is_held(meeting: dict, doc: dict) -> bool:
+    """True when this exact county file is on disk and matches its recorded hash."""
+    have = (meeting.get("documents") or {}).get(doc["type"]) or {}
+    if not have.get("sha256") or not have.get("path") or have.get("media_id") != doc.get("media_id"):
+        return False
+    path = ROOT / have["path"]
+    return path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == have["sha256"]
+
+
 def maybe_bump_sequence(existing: dict, updates: dict) -> None:
     watched = ("time", "end_time", "location", "source_url")
     if any(updates.get(k) and existing.get(k) and updates.get(k) != existing.get(k) for k in watched):
@@ -335,7 +378,7 @@ async def main_async(args) -> int:
         rule = pz_rule_from_html(pz_html, config["pz"]["ruleText"])
         pz_upcoming = refresh_pz(bundle, config, today)
 
-        fetched = skipped = failed = 0
+        fetched = skipped = failed = recheck_failed = 0
         # unique by meeting id + type
         unique = []
         seen_dl = set()
@@ -345,8 +388,13 @@ async def main_async(args) -> int:
                 continue
             seen_dl.add(key)
             unique.append((meeting, doc))
-        staged = []
-        for meeting, doc in unique:
+        held = [is_held(meeting, doc) for meeting, doc in unique]
+        staged = {}
+        blocked = None
+        retries = [MAX_RETRIES]
+        # Documents not held yet go first, while the retry allowance is full.
+        for i in sorted(range(len(unique)), key=lambda i: held[i]):
+            meeting, doc = unique[i]
             cache = CACHE / "pdfs" / f"{meeting['date']}-{doc['type']}-media{doc['media_id']}.pdf"
             data = None
             if args.use_cache and cache.exists() and cache.read_bytes()[:4] == b"%PDF":
@@ -358,36 +406,37 @@ async def main_async(args) -> int:
                 failed += 1
                 continue
             if data is None:
-                err = None
-                for attempt in range(3):
-                    try:
-                        data = await fetch_pdf(page, doc["source_url"])
-                        break
-                    except CloudflareBlocked:
-                        raise
-                    except Exception as exc:
-                        err = exc
-                        try:
-                            await goto(page, config["sources"]["recent"])
-                        except CloudflareBlocked:
-                            raise
-                        await asyncio.sleep(1.5)
-                if data is None:
-                    print(f"FAIL {meeting['date']} {doc['type']} media {doc['media_id']}: {err}", file=sys.stderr)
-                    failed += 1
+                try:
+                    if blocked:
+                        raise blocked  # the site is challenging the browser: stop asking
+                    data = await fetch_with_retry(page, doc["source_url"], config["sources"]["recent"], retries)
+                except Exception as exc:
+                    if isinstance(exc, CloudflareBlocked):
+                        blocked = exc
+                    label = "RECHECK_FAILED" if held[i] else "FAIL"
+                    note = " (held file kept)" if held[i] else ""
+                    print(f"{label} {meeting['date']} {doc['type']} media {doc['media_id']}: {exc}{note}", file=sys.stderr)
+                    if held[i]:
+                        recheck_failed += 1
+                    else:
+                        failed += 1
                     continue
                 cache.parent.mkdir(parents=True, exist_ok=True)
                 cache.write_bytes(data)
                 fetched += 1
                 await asyncio.sleep(0.35)
-            staged.append((meeting, doc, cache))
+            staged[i] = (meeting, doc, cache)
 
-        # Never advance the comparison baseline after a failed download.
-        if failed:
-            print(f"failed={failed}; keeping previous schedule and fingerprint", file=sys.stderr)
+        # Nothing came through at all: save nothing and keep the comparison baseline.
+        if (failed or recheck_failed) and not fetched:
+            if blocked:
+                raise blocked
+            print(f"failed={failed} recheck_failed={recheck_failed}; nothing downloaded; "
+                  "keeping previous schedule and fingerprint", file=sys.stderr)
             return 1
-        # Keep canonical PDFs and version history intact if a later download fails.
-        for meeting, doc, cache in staged:
+        # Canonical PDFs and version history are written only here, after every
+        # download has ended, in listing order.
+        for _, (meeting, doc, cache) in sorted(staged.items()):
             data = cache.read_bytes()
             existing_hash = ((meeting.get("documents") or {}).get(doc["type"]) or {}).get("sha256")
             new_hash = hashlib.sha256(data).hexdigest()
@@ -407,6 +456,14 @@ async def main_async(args) -> int:
                 minutes_received(bundle, meeting)
 
         validate(bundle)
+        # The listings were read completely, so meetings and schedule advance
+        # together. The fingerprint also covers media ids: it stays at the last
+        # state that was fully taken in while a listed document is still missing.
+        # (Retries do not depend on it: a document without a stored hash and
+        # media id is requested on every run.)
+        fp_path = DATA / "listing-fingerprint.json"
+        if failed:
+            fp = json.loads(fp_path.read_text(encoding="utf-8")) if fp_path.exists() else None
         save_meetings(bundle)
         save_schedule({
             "bocc_upcoming": [
@@ -417,9 +474,12 @@ async def main_async(args) -> int:
             "sources": config["sources"],
             "fingerprint": fp,
         })
-        print(f"recent={len(recent)} upcoming={len(upcoming)} downloads={fetched} reused={skipped} failed={failed}")
-        (DATA / "listing-fingerprint.json").write_text(json.dumps(fp, indent=2) + "\n", encoding="utf-8")
-        return 0
+        if not failed:
+            fp_path.write_text(json.dumps(fp, indent=2) + "\n", encoding="utf-8")
+        # Last, and only when everything above is saved: the intake reads this line.
+        print(f"recent={len(recent)} upcoming={len(upcoming)} downloads={fetched} reused={skipped} "
+              f"failed={failed} recheck_failed={recheck_failed}")
+        return 1 if failed else 0
     except CloudflareBlocked as exc:
         print(str(exc), file=sys.stderr)
         print(CLOUDFLARE_TOKEN)
