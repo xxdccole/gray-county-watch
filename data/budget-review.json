@@ -11,9 +11,49 @@
    "where": "2020 actual, Employee Benefits"
   },
   {
+   "detail": "the scan garbles this fund's heading in the 2022 budget (PDF page 18), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2020 actual, Free Fair"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2022 budget (PDF page 16), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2020 actual, Intellectual Disability"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2022 budget (PDF page 21), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2020 actual, Tort Liability"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2022 budget (PDF page 14), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2020 actual, Waste Disposal"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2023 budget (PDF page 17), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2021 actual, Council on Aging"
+  },
+  {
    "detail": "the 2023 budget scan reads 157,680 but the cash-balance check did not pass; confirm against the page image and add it to confirmedActuals in data/budget-funds.json",
    "kind": "budget",
    "where": "2021 actual, Free Fair"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2023 budget (PDF page 13), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2021 actual, Noxious Weed"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2023 budget (PDF page 11), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2021 actual, Road & Bridge"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2023 budget (PDF page 19), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2021 actual, Tort Liability"
   },
   {
    "detail": "could not be read reliably from the 2024 budget (row check failed)",

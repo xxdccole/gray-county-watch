@@ -640,6 +640,32 @@ def budget_text(year_dir: Path) -> str | None:
     return txt.read_text(encoding="utf-8", errors="replace") if txt.exists() else None
 
 
+def untracked_actuals(years: dict, review: list[dict]) -> list[tuple[str, str]]:
+    """(filing year, fund) for every certificate fund whose prior-year actual is neither published nor in review."""
+    held = {item["where"] for item in review if " actual, " in item["where"]}
+    held |= {item["where"] for item in review if item["kind"] == "missing-actual"}
+    out = []
+    for filing, b in sorted(years.items()):
+        if not b["published"]:
+            continue
+        name = str(int(filing) - 2)
+        have = (years.get(name) or {}).get("funds", {})
+        out += [(filing, fund) for fund, row in b["funds"].items()
+                if "authority" in row and "actual" not in have.get(fund, {})
+                and not {f"{name} actual, {fund}", f"{name} {fund}"} & held]
+    return out
+
+
+def fund_heading_page(text: str, fund: str, cfg: dict) -> int | None:
+    """PDF page whose fund heading names this fund. A looser name match than the parser's: it only points a reviewer."""
+    for number, page in enumerate(text.split("\x0c"), 1):
+        for line in page.splitlines():
+            if re.search(r"ctual\s+f", line) and re.search(r"Estimate\s+f", line) and \
+                    match_fund(re.split(r"\s{3,}", line.strip())[0], cfg["budgetFunds"], 0.7) == fund:
+                return number
+    return None
+
+
 def extract_budgets(cfg: dict, review: list[dict]) -> dict:
     years: dict[str, dict] = {}
     pages: dict[int, dict] = {}
@@ -764,6 +790,13 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             if "actual" not in dest:
                 review.append(dict(kind="missing-actual", where=f"{name} {fund}",
                                    detail=f"Check prior-year column in {filing} filing"))
+    # A fund whose heading the scan garbles never reaches the checks above: hold its actual instead of dropping it.
+    for filing, fund in untracked_actuals(years, review):
+        page = fund_heading_page(budget_text(BUDGET_DOCS / filing) or "", fund, cfg)
+        review.append({"kind": "budget", "where": f"{int(filing) - 2} actual, {fund}",
+                       "detail": f"the scan garbles this fund's heading in the {filing} budget"
+                                 + (f" (PDF page {page})" if page else "")
+                                 + ", so its prior-year actual was not read; confirm against the page image"})
     # Expenditure lines: column 3 of the year-Y budget is the adopted line; column 1 is the actual for Y-2.
     def lines_for(rows: list[dict], col: int) -> list[dict]:
         out = []
@@ -882,6 +915,8 @@ def main() -> int:
     data, review = extract(verify=args.verify)
     failures = [item for item in review["items"] if item["kind"] in ("warrants-verify", "missing-actual")
                 or (item["kind"] == "warrants" and item["where"] != "2019-05-15")]
+    failures += [f"{int(filing) - 2} actual, {fund}: neither published nor in review"
+                 for filing, fund in untracked_actuals(data["budgets"], review["items"])]
     if failures:
         for item in failures:
             print("BLOCKED", item)

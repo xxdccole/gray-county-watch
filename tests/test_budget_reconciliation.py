@@ -147,3 +147,23 @@ def test_page_image_audit_2026_12_27_anchors():
     assert amount("2023", "Road & Bridge", "actual", "Connecting Links - budget credit") == [-85877]
     assert amount("2024", "General", "actual_receipts", "County Officers Fees") == [71185]
     assert amount("2026", "Ambulance", "adopted", "Personal Services") == [455000]
+
+
+def test_every_fund_actual_is_published_or_in_review(monkeypatch, capsys):
+    review = json.loads((ROOT / "data/budget-review.json").read_text(encoding="utf-8"))
+    assert budget.untracked_actuals(DATA["budgets"], review["items"]) == []
+    pages = {"2020 actual, Waste Disposal": 14, "2020 actual, Intellectual Disability": 16,
+             "2020 actual, Free Fair": 18, "2020 actual, Tort Liability": 21,
+             "2021 actual, Road & Bridge": 11, "2021 actual, Noxious Weed": 13,
+             "2021 actual, Council on Aging": 17, "2021 actual, Tort Liability": 19}
+    for where, page in pages.items():
+        items = [r for r in review["items"] if r["where"] == where]
+        assert len(items) == 1 and f"(PDF page {page})" in items[0]["detail"]
+        year, fund = where.split(" actual, ")
+        assert "actual" not in DATA["budgets"][year]["funds"].get(fund, {})      # held, not published
+    # Drop one item: the command must fail and name the fund.
+    gap = dict(review, items=[r for r in review["items"] if r["where"] != "2021 actual, Road & Bridge"])
+    monkeypatch.setattr(budget, "extract", lambda verify=False: (DATA, gap))
+    monkeypatch.setattr(sys, "argv", ["budget.py", "--check"])
+    assert budget.main() == 1
+    assert "2021 actual, Road & Bridge: neither published nor in review" in capsys.readouterr().out
