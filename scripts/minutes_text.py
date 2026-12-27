@@ -68,7 +68,10 @@ def unwrap_pdf(text: str) -> str:
             if (join_same or join_across_blank) and re.search(r"\$?[\d,]+(?:\.\d{2})$", prev) and re.match(r"^[A-Z][a-z]+", s):
                 join_same = join_across_blank = False
             if join_same or join_across_blank:
-                if prev.endswith("-") and (s[:1].islower() or s[:1].isdigit()):
+                if prev.endswith("-") and s[:1].isdigit():
+                    # A hyphen before a number is part of it (Resolution No 2026-\n11): keep it.
+                    out[-1] = prev + (" " if prev.endswith(" -") else "") + s
+                elif prev.endswith("-") and s[:1].islower():
                     out[-1] = prev[:-1] + s
                 else:
                     out[-1] = prev + " " + s
@@ -105,7 +108,7 @@ def sentences(text: str) -> list[str]:
 
 
 def money(text: str) -> list[str]:
-    found = re.findall(r"\$[\d,]+(?:\.\d{2})?", text)
+    found = re.findall(r"\$[\d,]+(?:\.\d{2}|\.\d(?!\d))?(?:\s+(?:thousand|million|billion)\b)?", text)
     uniq: list[str] = []
     for a in found:
         if a not in uniq:

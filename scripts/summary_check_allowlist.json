@@ -1,0 +1,29 @@
+{
+ "_stamp": "[R2 claude-sonnet-5-6 2026-12-27]",
+ "entries": [
+  {
+   "meeting": "bocc-2018-11-30",
+   "category": "number",
+   "value": "13",
+   "reason": "Count computed by book.py, not printed in the minutes: the minutes list 13 abatement numbers individually (counted in text/ and in a fresh pdftotext reading, #2018-001 first, #2018-017 last)."
+  },
+  {
+   "meeting": "bocc-2023-11-15",
+   "category": "number",
+   "value": "13",
+   "reason": "Count computed by book.py, not printed in the minutes: the minutes list 13 abatement numbers individually (counted in text/ and in a fresh pdftotext reading, #2023-001 first, #2023-021 last)."
+  },
+  {
+   "meeting": "bocc-2025-01-15",
+   "category": "number",
+   "value": "13",
+   "reason": "Count computed by book.py, not printed in the minutes: the minutes list 13 abatement numbers individually (counted in text/ and in a fresh pdftotext reading, list starts #2027-029 as printed, ends #2024-045)."
+  },
+  {
+   "meeting": "bocc-2025-12-15",
+   "category": "number",
+   "value": "17",
+   "reason": "Count computed by book.py, not printed in the minutes: the minutes list 17 abatement numbers individually (counted in text/ and in a fresh pdftotext reading, #2025-001 first, #2025-064 last)."
+  }
+ ]
+}

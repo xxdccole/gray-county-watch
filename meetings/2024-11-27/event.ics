@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-11-27@xxdccole.github.io
-DTSTAMP:20261129T201135Z
+DTSTAMP:20261227T224457Z
 DTSTART;TZID=America/Chicago:20241127T090000
 DTEND;TZID=America/Chicago:20241127T120000
 SUMMARY:Gray County Commission — 2024-11-27
@@ -46,7 +46,7 @@ DESCRIPTION:Gray County Commission — 2024-11-27\nhttps://xxdccole.github.
  ndeen for $550.69\; #2024-007\, Richard Jantz Trust for $2\,327.18\; #2024
  -010\, Flatland Equipment for $406.98\; #2024-010\, Clyde Poppe for $257.0
  6\; #2024-011\, Clyde Poppe for $145.70\; #2024-012\, Clyde Poppe for $174
- .78\; and #2024015\, Lee Koehn for $107.40\; were approved.
+ .78\; and #2024-015\, Lee Koehn for $107.40\; were approved.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-11-27/
 SEQUENCE:0
 STATUS:CONFIRMED

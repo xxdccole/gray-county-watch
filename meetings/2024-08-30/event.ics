@@ -29,7 +29,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:bocc-2024-08-30@xxdccole.github.io
-DTSTAMP:20261129T201135Z
+DTSTAMP:20261227T224457Z
 DTSTART;TZID=America/Chicago:20240830T090000
 DTEND;TZID=America/Chicago:20240830T120000
 SUMMARY:Gray County Commission — 2024-08-30
@@ -42,12 +42,12 @@ DESCRIPTION:Gray County Commission — 2024-08-30\nhttps://xxdccole.github.
  on Friday\, August 30\, 2024\, at 9:00 a.m. with Mark Busch\, Glenn Oyler\
  , Orville Williams and Ashley Rogers\, County Clerk attending. Building pe
  rmits #2024-016\, Mark Waters for a car port in Sec 1\, Twp 29S\, Rng 27W\
- ; #2024017\, Brian Beavers for temporary housing in the SE of Sec 18\, Twp
-  25S\, Rng 30W\; #2024-018\, Donald McPhail for a car port in the SW of Se
- c 25\, Twp 26S\, Rng 28W and #2024-019\, Mark Isaac for a garage and dinin
- g room in the SW of Sec 21\, Twp 26S\, Rng 30W\; were approved. Orville mo
- ved to approve the expense and Glenn seconded the motion. The motion carri
- ed.
+ ; #2024-017\, Brian Beavers for temporary housing in the SE of Sec 18\, Tw
+ p 25S\, Rng 30W\; #2024-018\, Donald McPhail for a car port in the SW of S
+ ec 25\, Twp 26S\, Rng 28W and #2024-019\, Mark Isaac for a garage and dini
+ ng room in the SW of Sec 21\, Twp 26S\, Rng 30W\; were approved. Orville m
+ oved to approve the expense and Glenn seconded the motion. The motion carr
+ ied.
 URL:https://xxdccole.github.io/gray-county-watch/meetings/2024-08-30/
 SEQUENCE:0
 STATUS:CONFIRMED

@@ -51,7 +51,7 @@ PERSON = r"[A-Z][a-zA-Z'’-]+(?:\s[A-Z][a-zA-Z'’-]+)?"
 MOTION = re.compile(
     rf"^(?:(?P<lead>(?:After|Following|Upon|Once|With|Having|Then|Next|Finally|Based)\b[^.]{{0,140}}?),?\s+)?(?P<mover>{NAME})(?:,?\s+(?:then|also|again))?\s+(?:moved|made (?:a|the) motion)\s+(?P<what>(?:to|that)\s.+?)\.(?=\s+[A-Z(]|\s*$)\s*"
     rf"(?:(?P<second>{NAME})(?:\s+(?:then|also))?\s+seconded(?:\s+the\s+motion)?\.?\s*)?"
-    r"(?:The motion (?P<result>carried|passed|failed|died)(?P<rest>[^.]*)\.)?\s*(?P<tail>.*)$",
+    r"(?:The motion (?P<result>carried|passed|failed|died)(?P<rest>(?:[^.]|\.(?=\d))*)\.)?\s*(?P<tail>.*)$",
     re.S,
 )
 DIED_ALONE = re.compile(r"^The motion (died|failed)(?P<rest>[^.]*)\.?$", re.I)
@@ -215,7 +215,7 @@ def past_tense(what: str) -> str:
 
 def vote_note(rest: str) -> str:
     rest = clean(rest or "")
-    m = re.search(r"(\d)\s*-\s*(\d)(?:\s*,?\s*with\s+(.+?)\s+(?:voting|vote)\s+(?:against|no|nay))?", rest)
+    m = re.search(r"\b(\d)\s*(?:-|to)\s*(\d)\b(?:\s*,?\s*with\s+(.+?)\s+(?:voting|vote)\s+(?:against|no|nay))?", rest)
     if m:
         who = f", {m.group(3)} against" if m.group(3) else ""
         return f"{m.group(1)}–{m.group(2)}{who}"
