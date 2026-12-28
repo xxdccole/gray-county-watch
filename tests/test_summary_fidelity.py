@@ -82,7 +82,7 @@ def test_book_motion_does_not_split_at_a_decimal():
     text, info = book.motion_prose(
         "Glenn moved to sign the contract and Orville seconded the motion. The motion carried 2 to 1 with Mark "
         "voting to not sign because they asked for a 1.5% increase.", lambda name: name)
-    assert "voted 2–1 to sign the contract" in text and "5%" not in text
+    assert "voted 2–1 (Mark against) to sign the contract" in text and "5%" not in text
     assert info["kind"] == "split"
 
 
@@ -90,3 +90,20 @@ def test_published_archive_has_no_unexplained_figure():
     from common import load_meetings
     report = cs.check(load_meetings()["meetings"], cs.load_allowlist())
     assert report["misses"] == [] and report["unused_allowlist"] == [], cs.readable(report)
+
+
+@pytest.mark.parametrize("in_pdf,status", [("$99.00", 0), ("$98.00", 1)])
+def test_pdf_check_fails_when_a_claim_is_absent_from_the_pdf(monkeypatch, capsys, in_pdf, status):
+    # [R3 claude-opus-5-6 2026-12-27]
+    import common
+    meeting = {"id": "bocc-x", "date": DAY, "summary": {"short": "A bid of $99.00."}}
+    monkeypatch.setattr(common, "load_meetings", lambda: {"meetings": [meeting]})
+    monkeypatch.setattr(cs, "source_text", lambda m: "a bid of $99.00")
+    monkeypatch.setattr(cs, "pdf_text", lambda m: f"a bid of {in_pdf}")
+    monkeypatch.setattr(cs, "load_allowlist", lambda: {})
+    monkeypatch.setattr(cs.shutil, "which", lambda name: "/usr/bin/pdftotext")
+    monkeypatch.setattr(sys, "argv", ["check_summaries.py", "--pdf"])
+    with pytest.raises(SystemExit) as stop:
+        cs.main()
+    assert stop.value.code == status
+    assert ("PDF bocc-x" in capsys.readouterr().out) == bool(status)

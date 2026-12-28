@@ -15,6 +15,7 @@ from typing import Callable
 
 from common import ROOT, long_date, meeting_page_path, public_url
 from index_minutes import RES_RE, strip_warrants
+from motions import Motion, Unplaced, commissioners, join_split, read as read_motions
 from minutes_text import sentences, strip_labels, unwrap_pdf
 
 PDF_NAME = "gray-county-minutes-book.pdf"
@@ -48,13 +49,6 @@ ABATE = re.compile(r"\babatements?\b", re.I)
 PERMIT = re.compile(r"\bbuilding permits?\b", re.I)
 NAME = r"[A-Z][a-z]+(?:\s[A-Z][a-z]+)?"
 PERSON = r"[A-Z][a-zA-Z'’-]+(?:\s[A-Z][a-zA-Z'’-]+)?"
-MOTION = re.compile(
-    rf"^(?:(?P<lead>(?:After|Following|Upon|Once|With|Having|Then|Next|Finally|Based)\b[^.]{{0,140}}?),?\s+)?(?P<mover>{NAME})(?:,?\s+(?:then|also|again))?\s+(?:moved|made (?:a|the) motion)\s+(?P<what>(?:to|that)\s.+?)\.(?=\s+[A-Z(]|\s*$)\s*"
-    rf"(?:(?P<second>{NAME})(?:\s+(?:then|also))?\s+seconded(?:\s+the\s+motion)?\.?\s*)?"
-    r"(?:The motion (?P<result>carried|passed|failed|died)(?P<rest>(?:[^.]|\.(?=\d))*)\.)?\s*(?P<tail>.*)$",
-    re.S,
-)
-DIED_ALONE = re.compile(r"^The motion (died|failed)(?P<rest>[^.]*)\.?$", re.I)
 PAST = {
     "accept": "Accepted", "approve": "Approved", "adopt": "Adopted", "sign": "Signed", "purchase": "Purchased",
     "buy": "Bought", "hire": "Hired", "appoint": "Appointed", "pay": "Paid", "renew": "Renewed", "add": "Added",
@@ -90,7 +84,7 @@ def agenda_text(meeting: dict) -> str:
 def split_sentences(text: str) -> list[str]:
     out: list[str] = []
     for sent in sentences(text):
-        out.extend(x for x in re.split(r"(?<=[ap]\.m\.)\s+(?=[A-Z][a-z])|(?<=\b(?:19|20)\d\d\.)\s+(?=[A-Z][a-z])|(?<=\d\.\d\d\.)\s+(?=[A-Z])|(?<=\.)\s+(?=[A-Z][a-z]+(?: [A-Z][a-z]+)? (?:then |also )?(?:moved|made a motion|seconded)\b)|(?<=\d [ap]m\.)\s+(?=[A-Z][a-z])", sent) if x.strip())
+        out.extend(x for x in re.split(r"(?<=[ap]\.m\.)\s+(?=[A-Z][a-z])|(?<=\b(?:19|20)\d\d\.)\s+(?=[A-Z][a-z])|(?<=\d\.\d\d\.)\s+(?=[A-Z])|(?<=\.)\s+(?=[A-Z][a-z]+(?: [A-Z][a-z]+)? (?:then |also )?(?:moved|made a motion|seconded|second the motion)\b)|(?<=\d [ap]m\.)\s+(?=[A-Z][a-z])|(?<=\bvoted no\.)\s+(?=[A-Z])", sent) if x.strip())
     return out
 
 
@@ -209,71 +203,66 @@ def past_tense(what: str) -> str:
         rest = re.sub(r"^(and|&)\s+([a-z]+)\b", lambda x: f"and {PAST.get(x.group(2), x.group(2)).lower()}", m.group(2))
         return f"{PAST[m.group(1)]} {rest}".strip()
     if m:
-        return "Voted to " + what[3:]
+        return "Voted to " + re.sub(r"^to\s+", "", what)
     return "Voted " + what
 
 
-def vote_note(rest: str) -> str:
-    rest = clean(rest or "")
-    m = re.search(r"\b(\d)\s*(?:-|to)\s*(\d)\b(?:\s*,?\s*with\s+(.+?)\s+(?:voting|vote)\s+(?:against|no|nay))?", rest)
-    if m:
-        who = f", {m.group(3)} against" if m.group(3) else ""
-        return f"{m.group(1)}–{m.group(2)}{who}"
-    m = re.search(r"with\s+(.+?)\s+(?:voting|vote)\s+(?:against|no|nay)", rest)
-    if m:
-        return f"{m.group(1)} against"
-    m = re.search(r"with\s+(.+?)\s+abstaining", rest)
-    if m:
-        return f"{m.group(1)} abstaining"
-    return ""
+def vote_note(m: Motion) -> str:
+    """'2–1, Mark Busch against': the count and the names the minutes print."""
+    parts = [m.count.replace("-", "–")] if m.count else []
+    if m.against:
+        parts.append(" and ".join(m.against) + " against")
+    return ", ".join(parts)
 
 
-def tidy_tail(tail: str) -> str:
-    out = []
-    for s in split_sentences(tail):
-        if DROP.match(s) or DROP_ANY.search(s):
-            continue
-        out.append(s)
-    return " ".join(out)
-
-
-def motion_prose(sent: str, namer: Namer) -> tuple[str, dict] | None:
-    m = MOTION.match(sent)
-    if not m:
-        return None
-    what = clean(m.group("what")).rstrip(".")
-    second_name = m.group("second")
-    inner = re.match(rf"^(.+?),?\s+and\s+({NAME})\s+seconded(?:\s+the\s+motion)?$", what)
-    if inner and not second_name:
-        what, second_name = inner.group(1), inner.group(2)
-    what = re.sub(r"^(to|that)\s+([A-Z])([a-z]+)", lambda x: f"{x.group(1)} {x.group(2).lower()}{x.group(3)}" if x.group(2) + x.group(3) not in ("I",) and not x.group(3)[:1].isupper() else x.group(0), what)
-    if re.search(r"\badjourn\b", what, re.I):
-        return "", {"kind": "routine"}
-    mover = namer(m.group("mover"))
-    second = namer(second_name) if second_name else ""
-    result = (m.group("result") or "").lower()
-    note = vote_note(m.group("rest") or "")
-    tail = tidy_tail(m.group("tail") or "")
-    verb_what = what[3:] if what.startswith("to ") else what
-    if result in ("died", "failed"):
-        why = clean(m.group("rest") or "").strip(" ,")
-        why = re.sub(r"^(?:due to|for)\s+(?:a\s+)?lack of (?:a\s+)?second", "for lack of a second", why)
-        text = f"{mover} moved {what}{', seconded by ' + second if second else ''}, but the motion {result}{(' ' + why) if why else ''}."
-        info = {"kind": "failed", "what": what, "note": note or result}
-    else:
-        lead = f"On a motion by {mover}" + (f", seconded by {second}" if second else "")
-        if note:
-            text = f"{lead}, the board voted {note.split(',')[0]}{' (' + note.split(', ', 1)[1] + ')' if ', ' in note else ''} to {verb_what}." if what.startswith("to ") else f"{lead}, the board voted {note} {what}."
-        elif result:
-            text = f"{lead}, the board voted to {verb_what}." if what.startswith("to ") else f"{lead}, the board agreed {what}."
+def motion_prose(motion: Motion | str, namer: Callable[[str], str]) -> tuple[str, dict] | None:
+    """One readable statement of a motion and its result, claiming only the result printed."""
+    if isinstance(motion, str):
+        motion = next((x for x in read_motions(split_sentences(motion)) if isinstance(x, Motion)), None)
+        if motion is None:
+            return None
+    what = clean(motion.what).rstrip(".")
+    # "moved accept the bid", "moved the approve", "moved to the approve"
+    what = re.sub(r"^(?:to\s+)?(?:the\s+)?(?=(?:accept|adopt|approve)\b)", "to ", what)
+    what = re.sub(r"^(to|that)\s+([A-Z])([a-z]+)", lambda x: f"{x.group(1)} {x.group(2).lower()}{x.group(3)}", what)
+    info = {"kind": motion.kind, "what": what, "note": vote_note(motion), "abstained": list(motion.abstained)}
+    plain = motion.kind in ("carried", "none") and not motion.abstained
+    if plain and re.search(r"\badjourn\b", what, re.I):
+        return "", {**info, "kind": "routine"}
+    if motion.kind == "unsure":
+        # The printed parts do not fit together, so show the county's own sentences.
+        return clean(" ".join([motion.printed, *motion.between, *motion.result_sentences])), info
+    mover = namer(motion.mover)
+    second = namer(motion.second) if motion.second else ""
+    after = [x for x in motion.between if not (DROP.match(x) or DROP_ANY.search(x))]
+    if motion.kind == "failed":
+        text = f"{mover} moved {what}" + (f", seconded by {second}" if second else "")
+        if motion.reason and not motion.reason.endswith(" and"):
+            text += f", but the motion {motion.word} {motion.reason}."
+        elif motion.reason:
+            text += ". " + finish(motion.result_sentences[0])
         else:
-            text = f"{mover} moved {what}" + (f", and {second} seconded" if second else "") + "."
-        info = {"kind": "split" if note else "carried", "what": what, "note": note}
-    if tail:
-        text += " " + tail
-    lead = m.group("lead")
-    if lead and not lead.lower().startswith(("then", "next", "with")):
-        text = f"{lead.strip(' ,')}, " + text[:1].lower() + text[1:] if text.startswith("On a motion") else f"{lead.strip(' ,')}, {text}"
+            text += f", but the motion {motion.word}."
+        info["note"] = info["note"] or motion.word
+    elif motion.kind == "none":
+        text = f"{mover} moved {what}" + (f", and {second} seconded" if second else "") + "."
+    else:
+        text = f"On a motion by {mover}" + (f", seconded by {second}" if second else "")
+        count, _, who = info["note"].partition(", ") if motion.count else ("", "", info["note"])
+        voted = "the board voted" + (f" {count}" if count else "") + (f" ({who})" if who else "")
+        text += f", the board agreed {what}." if what.startswith("that ") and not info["note"] else f", {voted} {what}."
+    text = " ".join([text, *map(finish, after)])
+    if motion.abstained:
+        said = [x for x in motion.result_sentences if re.search(r"\babstain", x)]
+        text += " " + " ".join(map(finish, said))
+    before, _, lead = motion.lead.rpartition(". ")
+    lead = lead.strip(" ,")
+    if re.match(r"(?:After|Following|Upon|Once|Having|Finally|Based)\b", lead):
+        text = f"{lead}, " + (text[:1].lower() + text[1:] if text.startswith("On a motion") else text)
+    elif len(lead) > 12:
+        text = finish(re.sub(r",?\s+(?:and|so)$", "", lead)) + " " + text
+    if before:
+        text = finish(before) + " " + text
     return clean(text), info
 
 
@@ -330,13 +319,15 @@ def milestone_for(kind: str, text: str, info: dict | None = None, context: str =
         if info["kind"] == "failed":
             line = f"Motion {shorten(what, 90)} {info['note'] if info['note'] in ('died', 'failed') else 'failed'}"
             return 9 + energy, line
+        if info["kind"] == "none":
+            return 4 + 2 * energy, f"Motion {shorten(what, 85)} (no result printed)"
         line = past_tense(what)
         vague = bool(VAGUE.match(what))
         if vague and context:
             line = f"{line.split(' the ')[0].split(' it')[0]}: {shorten(context, 90)}"
         if res and re.search(r"\badopt", what, re.I):
             title = re.sub(r"^.*?\b(?:Resolution|Ordinance)\s+(?:No\.?|#|Number)?\s*[\d-]+\s*,?\s*(?:a\s+(?:Resolution|Ordinance)\s*)?", "", what, flags=re.I)
-            line = f"{res.group(1).title()} {res.group(2)} adopted" + (f": {shorten(title, 80)}" if len(title) > 8 else "")
+            line = f"{res.group(1).title()} {res.group(2)} adopted" + (f": {shorten(title.lstrip(' .,;'), 80)}" if len(title) > 8 else "")
             pri = 11
             if re.search(r"unused funds|GAAP|stop signs?|Rural Opportunity Zone|depositor|speed limit|maximum speed", what, re.I):
                 pri = 8
@@ -355,10 +346,14 @@ def milestone_for(kind: str, text: str, info: dict | None = None, context: str =
             pri += 3
         if vague and not context:
             pri -= 2
-        if info["kind"] == "split":
+        note = info["note"] if info["kind"] == "split" else ""
+        if note:
             pri += 3
-            line += f" ({info['note']})"
-        return pri, shorten(line, 120)
+        if info.get("abstained"):
+            note = ", ".join(filter(None, [note, " and ".join(info["abstained"]) + " abstained"]))
+        # Cut the description, never the vote.
+        note = f" ({note})" if note else ""
+        return pri, shorten(line, 120 - len(note)) + note
     if kind == "resolution":
         return 10, shorten(text, 120)
     if kind == "notable":
@@ -391,25 +386,30 @@ def summarize_meeting(meeting: dict) -> dict:
     milestones: list[tuple[int, int, str]] = []
     exec_reasons: list[str] = []
     abatements = permits = motions = 0
-    split_votes: list[str] = []
+    votes: dict[str, list[str]] = {"split": [], "failed": [], "abstained": [], "no_result": [], "unsure": []}
     resolutions: list[str] = []
     order = 0
-    for p_index, para in enumerate(paras):
-        lines = [ln for ln in para.splitlines() if not FUND_ROW.match(ln.strip())]
-        para = " ".join(lines)
-        sents = split_sentences(para)
-        # merge a motion with its second / result sentences
-        merged: list[str] = []
-        for s in sents:
-            if merged and re.match(rf"^(?:{NAME})(?:\s+then)?\s+seconded\b|^The motion (?:carried|passed|failed|died)|^Motion carried", s) and re.search(r"\b(moved|made (?:a|the) motion)\b", merged[-1]):
-                merged[-1] = merged[-1].rstrip() + " " + s
-            else:
-                merged.append(s)
+    para_sents = []
+    for para in paras:
+        para_sents.append(split_sentences(" ".join(ln for ln in para.splitlines() if not FUND_ROW.match(ln.strip()))))
+    voters = commissioners([s for sents in para_sents for s in sents], members)
+    for p_index, sents in enumerate(join_split(para_sents)):
+        # a motion with its second, conditions, result and votes is one item
+        items = read_motions(sents, voters)
+        merged = [x if isinstance(x, str) else x.printed for x in items]
         kept: list[tuple[int, int, str]] = []
+        decided: set[int] = set()   # motions and results: never cut by the paragraph limit
         last_person = ""
         last_idx = -5
         for i, s in enumerate(merged):
             s = clean(s)
+            item = items[i]
+            if isinstance(item, Unplaced):
+                votes["unsure"].append(s)
+                decided.add(order)
+                kept.append((8, order, finish(s)))
+                order += 1
+                continue
             if not s or (p_index == 0 and i == 0 and opening and s == opening):
                 continue
             if s == opening:
@@ -418,10 +418,36 @@ def summarize_meeting(meeting: dict) -> dict:
             if ent:
                 last_person = ent.group(1)
                 last_idx = i
-            if EXEC.search(s):
+            if EXEC.search(s) and (isinstance(item, str) or item.kind in ("carried", "none") and not item.abstained):
                 r = exec_reason(s)
                 if re.search(r"\b(moved|motion|requested|went into|go into|held)\b", s, re.I):
                     exec_reasons.append(r)
+                continue
+            if isinstance(item, Motion):
+                prose, info = motion_prose(item, namer)
+                if info["kind"] == "routine":
+                    continue
+                motions += 1
+                if info["kind"] == "unsure":
+                    votes["unsure"].append(prose)
+                elif info["kind"] != "carried":
+                    votes["no_result" if info["kind"] == "none" else info["kind"]].append(
+                        item.count if info["kind"] == "split" else item.reason if info["kind"] == "failed" else info["what"])
+                votes["abstained"] += item.abstained
+                prev_ctx = ""
+                for back in range(i - 1, max(-1, i - 3), -1):
+                    prev_ctx = context_object(merged[back])
+                    if prev_ctx:
+                        break
+                if info["kind"] != "unsure":
+                    ms = milestone_for("motion", prose, info, prev_ctx)
+                    if ms:
+                        milestones.append((ms[0], order, ms[1]))
+                for r in RES_RE.finditer(info["what"]):
+                    resolutions.append(f"{r.group(1).title()} {r.group(2).replace('–', '-')}")
+                decided.add(order)
+                kept.append((score(s, i == 0) + 4, order, prose))
+                order += 1
                 continue
             if DROP.match(s) or re.match(r"^Warrants were presented", s, re.I):
                 continue
@@ -440,32 +466,6 @@ def summarize_meeting(meeting: dict) -> dict:
                 who = " and ".join(namer(n.strip()) for n in re.split(r"\s*(?:,|&|and)\s*", last_person) if n.strip())
                 s = who + s[s.index(" "):]
             s = namer.expand_lead(s)
-            mp = motion_prose(s, namer)
-            if mp:
-                prose, info = mp
-                if info.get("kind") == "routine" or not prose:
-                    continue
-                motions += 1
-                if info["kind"] == "split":
-                    split_votes.append(info["note"])
-                prev_ctx = ""
-                for back in range(i - 1, max(-1, i - 3), -1):
-                    prev_ctx = context_object(merged[back])
-                    if prev_ctx:
-                        break
-                ms = milestone_for("motion", prose, info, prev_ctx)
-                if ms:
-                    milestones.append((ms[0], order, ms[1]))
-                for r in RES_RE.finditer(info["what"]):
-                    resolutions.append(f"{r.group(1).title()} {r.group(2).replace('–', '-')}")
-                kept.append((score(s, i == 0) + 4, order, prose))
-                order += 1
-                continue
-            d = DIED_ALONE.match(s)
-            if d:
-                kept.append((8, order, finish(s)))
-                order += 1
-                continue
             if PERMIT.search(s) and re.search(r"\b(approved|granted)\b", s, re.I):
                 nums = re.findall(r"#\s?(\d{4}-\s?\d+)", s)
                 permits += max(1, len(nums))
@@ -489,7 +489,8 @@ def summarize_meeting(meeting: dict) -> dict:
             continue
         limit = 5 if any(NOTABLE.search(k[2]) for k in kept) else 4
         if len(kept) > limit:
-            top = sorted(kept, key=lambda k: (-k[0], k[1]))[:limit]
+            ranked = sorted(kept, key=lambda k: (-k[0], k[1]))
+            top = [k for n, k in enumerate(ranked) if n < limit or k[1] in decided]
             kept = sorted(top, key=lambda k: k[1])
         out_paras.append(" ".join(k[2] for k in kept))
 
@@ -550,7 +551,7 @@ def summarize_meeting(meeting: dict) -> dict:
         "permits": permits,
         "abatements": abatements,
         "motions": motions,
-        "split": split_votes,
+        **votes,
         "resolutions": res_list,
         "energy": bool(ENERGY.search(text)),
     }
@@ -567,11 +568,40 @@ def agenda_only(meeting: dict) -> dict:
     return {
         "has_minutes": False, "opening": "", "members": [], "paragraphs": [para],
         "gist": "Agenda only — minutes not yet posted", "bullets": [], "top": [], "exec": 0, "permits": 0,
-        "abatements": 0, "motions": 0, "split": [], "resolutions": [], "energy": bool(ENERGY.search(raw)),
+        "abatements": 0, "motions": 0, "split": [], "failed": [], "abstained": [], "no_result": [], "unsure": [], "resolutions": [], "energy": bool(ENERGY.search(raw)),
     }
 
 
 # ---------------------------------------------------------------- chapters
+
+def motion_tally(summaries: list[dict]) -> str:
+    """The year's motions by printed result. The parts add up to the total, and each names what it counts.
+
+    Nothing is said when a result in the year could not be read.
+    """
+    total = sum(s["motions"] for s in summaries)
+    if not total or any(s["unsure"] for s in summaries):
+        return ""
+    split = Counter(v for s in summaries for v in s["split"])
+    failed = [v for s in summaries for v in s["failed"]]
+    no_second = sum(bool(re.search(r"\bsecond\b", v)) for v in failed)
+    no_result = sum(len(s["no_result"]) for s in summaries)
+    abstained = sum(len(s["abstained"]) for s in summaries)
+    carried = total - sum(split.values()) - len(failed) - no_result
+    parts = [f"{carried} carried with no vote against recorded"] if carried else []
+    parts += [f"{n} carried " + (f"on a vote of {v.replace('-', '–')}" if v else "with a vote against") for v, n in sorted(split.items())]
+    if no_second:
+        parts.append(f"{no_second} failed or died for lack of a second")
+    if len(failed) > no_second:
+        parts.append(f"{len(failed) - no_second} failed")
+    if no_result:
+        parts.append(f"{no_result} with no result printed")
+    text = f"Not counting motions to adjourn or to go into executive session, the minutes record {total} motions: "
+    text += (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + "."
+    if abstained:
+        text += f" The minutes also record {count_word(abstained, 'abstention')}, which does not change the counts above."
+    return text
+
 
 def year_overview(year: str, items: list[tuple[dict, dict]], topic_counts: Counter) -> tuple[str, list[str]]:
     n = len(items)
@@ -583,8 +613,6 @@ def year_overview(year: str, items: list[tuple[dict, dict]], topic_counts: Count
     res_n = len(dict.fromkeys(res))
     execs = sum(s["exec"] for _, s in items)
     permits = sum(s["permits"] for _, s in items)
-    motions = sum(s["motions"] for _, s in items)
-    split = sum(len(s["split"]) for _, s in items)
     energy_days = [m["date"] for m, s in items if s["energy"]]
     parts = [
         f"This chapter covers {count_word(n, 'meeting')} of the Board of County Commissioners, from {long_date(first)} to {long_date(last)}"
@@ -593,8 +621,6 @@ def year_overview(year: str, items: list[tuple[dict, dict]], topic_counts: Count
     if regulars:
         parts.append("Commissioners recorded as attending: " + (", ".join(regulars[:-1]) + " and " + regulars[-1] if len(regulars) > 1 else regulars[0]) + ".")
     facts = []
-    if motions:
-        facts.append(f"{motions} recorded motions" + (f" ({split} not unanimous or not carried)" if split else ""))
     if res_n:
         facts.append(f"{res_n} numbered resolutions or ordinances")
     if permits:
@@ -603,6 +629,8 @@ def year_overview(year: str, items: list[tuple[dict, dict]], topic_counts: Count
         facts.append(f"{execs} executive sessions")
     if facts:
         parts.append("The minutes record " + (", ".join(facts[:-1]) + " and " + facts[-1] if len(facts) > 1 else facts[0]) + ".")
+    if tally := motion_tally([s for _, s in items]):
+        parts.append(tally)
     if topic_counts:
         top = [f"{label.lower()} ({c} meetings)" for label, c in topic_counts.most_common(4)]
         parts.append("Subjects that came up most often: " + ", ".join(top) + ".")

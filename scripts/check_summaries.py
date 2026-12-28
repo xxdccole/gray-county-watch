@@ -24,8 +24,15 @@ Categories and normalisation (both sides are normalised the same way):
               A summary date with a year needs the same year in the source (or to be the
               meeting's own date). A date without a year matches month and day.
   vote        "3-0", "2–1", "2 - 1"
+  unanimous   the word may appear only where the minutes print it; a plain "The motion
+              carried" is not enough, and the agenda and packet do not count
   number      every other number in digits (permit and section numbers, times, counts)
   spacing     OCR spacing inside a number ("1 ,234", "1, 234.00", "2026- 005") is closed up
+
+The reverse check, for votes: every vote count, failed motion and abstention printed with a
+motion in the minutes must be stated in the meeting's Minutes Book entry at least as many
+times (category "vote_missing"), and a result that book.py could not tie to a motion is
+reported (category "vote_unsure") until the reading is fixed.
 
 Not covered: numbers spelled out in words ("three years"), whether a figure is attached to
 the right thing (a swap between two amounts that are both in the minutes passes), wording,
@@ -34,7 +41,8 @@ text/ is right when the PDF's own text layer is wrong (compare the page image fo
 
 Justified exceptions live in scripts/summary_check_allowlist.json, one per line item:
   {"meeting": "bocc-2026-01-15", "category": "number", "value": "12", "reason": "..."}
-Exit status 1 when any miss is not allowlisted.
+Exit status 1 when any miss is not allowlisted, or when --pdf finds a claim that is in text/
+but not in the PDF.
 """
 from __future__ import annotations
 
@@ -44,6 +52,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from decimal import Decimal
 from pathlib import Path
 
@@ -69,6 +78,11 @@ DATE_RES = (
 )
 VOTE_RE = re.compile(r"(?<![\d.,:$#/-])([0-7])\s*(?:-|\bto\b)\s*([0-7])(?![\d:/-]|[.,]\d)")
 NUMBER_RE = re.compile(NUM)
+UNANIMOUS_RE = re.compile(r"\bunanim(?:ous(?:ly)?|ity)\b", re.I)
+# Results as the minutes print them, for the reverse check. Kept apart from motions.py on purpose.
+RESULT_RE = re.compile(r"\bmotions?\s+(?:was\s+)?(?:carried|passed|failed|died)\b(?:[^.]|\.(?=\d))*", re.I)
+FAILED_RE = re.compile(r"\bmotions?\s+(?:was\s+)?(?:failed|died)\b", re.I)
+ABSTAIN_RE = re.compile(r"\babstain(?:ed|ing)\b", re.I)
 
 
 def normalise(text: str) -> str:
@@ -137,11 +151,37 @@ def claims(text: str) -> list[dict]:
         add(m, "vote", f"{m.group(1)}-{m.group(2)}")
     for m in NUMBER_RE.finditer(text):
         add(m, "number", canon(dec(m.group(0))))
+    for m in UNANIMOUS_RE.finditer(text):
+        add(m, "unanimous", "unanimous")
     return found
 
 
+def printed_votes(minutes: str) -> Counter:
+    """Vote counts, failed motions and abstentions the minutes print with a motion."""
+    minutes = normalise(minutes)
+    out: Counter = Counter()
+    for m in RESULT_RE.finditer(minutes):
+        out.update(f"{v.group(1)}-{v.group(2)}" for v in VOTE_RE.finditer(m.group(0)))
+    out["failed"] = len(FAILED_RE.findall(minutes))
+    out["abstained"] = len(ABSTAIN_RE.findall(minutes))
+    return +out
+
+
+def missing_votes(minutes: str, book_text: str) -> list[dict]:
+    """Votes printed in the minutes that the Minutes Book entry does not state."""
+    book_text = normalise(book_text)
+    stated = Counter(f"{m.group(1)}-{m.group(2)}" for m in VOTE_RE.finditer(book_text))
+    stated["failed"] = len(FAILED_RE.findall(book_text))
+    stated["abstained"] = len(ABSTAIN_RE.findall(book_text))
+    return [{"category": "vote_missing", "value": value, "stated": value,
+             "context": f"printed {n} time(s) in the minutes, stated {stated[value]} time(s)"}
+            for value, n in printed_votes(minutes).items() if stated[value] < n]
+
+
 class Source:
-    def __init__(self, text: str):
+    def __init__(self, text: str, minutes: str | None = None):
+        # A vote is what the minutes say it is, so the agenda and packet do not count for it.
+        self.unanimous = {"unanimous"} if UNANIMOUS_RE.search(text if minutes is None else minutes) else set()
         text = normalise(text)
         self.money = {money_value(m) for m in MONEY_RE.finditer(text)}
         self.table = {canon(dec(n)) for n in NUMBER_RE.findall(text) if "," in n or re.search(r"\.\d\d$", n)}
@@ -187,6 +227,10 @@ def source_text(meeting: dict) -> str:
     return "\n\n".join(read((docs.get(k) or {}).get("text_path") or "") for k in ("minutes", "agenda", "packet"))
 
 
+def minutes_source(meeting: dict) -> str:
+    return read((((meeting.get("documents") or {}).get("minutes")) or {}).get("text_path") or "")
+
+
 def pdf_text(meeting: dict) -> str | None:
     out = []
     for doc in (meeting.get("documents") or {}).values():
@@ -198,8 +242,15 @@ def pdf_text(meeting: dict) -> str | None:
     return "\n\n".join(out) if out else None
 
 
-def surfaces(meeting: dict) -> dict[str, str]:
+def book_entry(meeting: dict) -> dict | None:
     from book import summarize_meeting
+    if meeting.get("body", "bocc") != "bocc" or not (meeting.get("documents") or {}).get("minutes"):
+        return None
+    entry = summarize_meeting(meeting)
+    return entry if entry.get("has_minutes") else None
+
+
+def surfaces(meeting: dict, book: dict | None = None) -> dict[str, str]:
     out = {}
     summary = meeting.get("summary") or {}
     if summary.get("long_path"):
@@ -207,10 +258,9 @@ def surfaces(meeting: dict) -> dict[str, str]:
         out["file"] = read(summary["long_path"])
     if summary.get("short"):
         out["short"] = summary["short"]
-    if meeting.get("body", "bocc") == "bocc" and (meeting.get("documents") or {}).get("minutes"):
-        book = summarize_meeting(meeting)
-        if book.get("has_minutes"):
-            out["book"] = "\n".join([book["opening"], book["gist"], *book["bullets"], *book["paragraphs"], *book["resolutions"]])
+    book = book or book_entry(meeting)
+    if book:
+        out["book"] = "\n".join([book["opening"], book["gist"], *book["bullets"], *book["paragraphs"], *book["resolutions"]])
     return out
 
 
@@ -227,12 +277,27 @@ def load_allowlist(path: Path = ALLOWLIST) -> dict[tuple, str]:
 def check(meetings: list[dict], allow: dict, *, pdf: bool = False) -> dict:
     report = {"meetings": 0, "claims": {}, "misses": [], "allowed": [], "pdf_only": [], "unused_allowlist": []}
     used = set()
+
+    def settle(item: dict) -> None:
+        key = (item["meeting"], item["category"], item["value"])
+        if key in allow:
+            used.add(key)
+            report["allowed"].append({**item, "reason": allow[key]})
+        else:
+            report["misses"].append(item)
+
     for meeting in meetings:
-        texts = surfaces(meeting)
+        book = book_entry(meeting)
+        texts = surfaces(meeting, book)
         if not texts:
             continue
         report["meetings"] += 1
-        source = Source(source_text(meeting))
+        minutes = minutes_source(meeting)
+        source = Source(source_text(meeting), minutes)
+        if book:
+            unsure = [{"category": "vote_unsure", "value": x, "stated": x, "context": "not tied to one motion"} for x in book["unsure"]]
+            for x in missing_votes(minutes, "\n".join(book["paragraphs"])) + unsure:
+                settle({"meeting": meeting["id"], "surface": "book", **x})
         second = None
         if pdf:
             raw = pdf_text(meeting)
@@ -242,16 +307,16 @@ def check(meetings: list[dict], allow: dict, *, pdf: bool = False) -> dict:
                 report["claims"][claim["category"]] = report["claims"].get(claim["category"], 0) + 1
                 item = {"meeting": meeting["id"], "surface": surface, **claim}
                 if not source.has(claim, meeting["date"]):
-                    key = (meeting["id"], claim["category"], claim["value"])
-                    if key in allow:
-                        used.add(key)
-                        report["allowed"].append({**item, "reason": allow[key]})
-                    else:
-                        report["misses"].append(item)
+                    settle(item)
                 elif second is not None and not second.has(claim, meeting["date"]):
                     report["pdf_only"].append(item)
     report["unused_allowlist"] = [list(k) for k in allow if k not in used]
     return report
+
+
+def exit_status(report: dict) -> int:
+    """A claim that is missing from the official PDF fails like one that is missing from text/."""
+    return 1 if report["misses"] or report["pdf_only"] else 0
 
 
 def readable(report: dict) -> str:
@@ -281,7 +346,7 @@ def main() -> None:
     if args.json:
         args.json.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     print(readable(report))
-    sys.exit(1 if report["misses"] else 0)
+    sys.exit(exit_status(report))
 
 
 if __name__ == "__main__":
