@@ -15,4 +15,4 @@ Candidate files remain in the county-budget-candidates artifact for 30 days. Rev
 
 ## Outstanding review
 
-The 88 existing exceptions remain itemized in data/budget-review.json. These include 82 detail checks, five budget checks and an unprinted 2019 County General amount. Keep unavailable amounts unknown. Obtain clarification from the clerk before assigning a value to the blank row. The Landfill to Waste Disposal mapping remains provisional. The monitor does not obtain audit reports, pre-2022 budgets or amendments outside the watched directories.
+The 98 existing exceptions remain itemized in data/budget-review.json. These include 82 detail checks, 15 budget checks and an unprinted 2019 County General amount. Keep unavailable amounts unknown. Obtain clarification from the clerk before assigning a value to the blank row. The Landfill to Waste Disposal mapping remains provisional. The monitor does not obtain audit reports, pre-2022 budgets or amendments outside the watched directories.

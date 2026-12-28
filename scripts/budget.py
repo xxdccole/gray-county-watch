@@ -410,8 +410,19 @@ def parse_certificate(page1: str, cfg: dict, fund_pages: dict | None = None) -> 
     }
 
 
-def parse_fund_pages(text: str, cfg: dict) -> dict:
-    """Fund -> the three 'Total Expenditures' columns (prior-year actual, current estimate, budget year)."""
+def other_filing(heading_year: int, filing: int | None) -> bool:
+    """True when a fund heading's year cannot belong to this filing.
+
+    The form prints the filing year minus two. Broken headings can yield the estimate column's year, minus one.
+    """
+    return filing is not None and heading_year not in (filing - 2, filing - 1)
+
+
+def parse_fund_pages(text: str, cfg: dict, filing: int | None = None) -> dict:
+    """Fund -> the three 'Total Expenditures' columns (prior-year actual, current estimate, budget year).
+
+    With a filing year, pages headed for another filing are left out.
+    """
     names = cfg["budgetFunds"]
     lines = text.replace("\x0c", "\n").splitlines()
     out: dict[str, dict] = {}
@@ -422,7 +433,7 @@ def parse_fund_pages(text: str, cfg: dict) -> dict:
             label = line[:m.start()].strip()
             heads.append((i, match_fund(label, names) if label else None, int(re.sub(r"\s", "", m.group(1)))))
     for n, (i, fund, actual_year) in enumerate(heads):
-        if not fund or fund in out:
+        if not fund or fund in out or other_filing(actual_year, filing):
             continue
         end = heads[n + 1][0] if n + 1 < len(heads) else len(lines)
         totals = subtotal = authority = resources = year_end = None
@@ -520,11 +531,12 @@ def clean_label(label: str, known: list[str]) -> str:
     return match_fund(label, known, 0.84) or label
 
 
-def parse_fund_detail(text: str, cfg: dict) -> dict:
+def parse_fund_detail(text: str, cfg: dict, filing: int | None = None, skipped: list | None = None) -> dict:
     """Fund -> expenditure lines by column, each column kept only if its lines add up to Total Expenditures.
 
     For the General fund, each department line also carries its category breakdown from the
     'General Fund - Detail Expenditures' pages when that breakdown adds up to the department total.
+    With a filing year, pages headed for another filing are left out and added to skipped as (fund, heading year).
     """
     names = cfg["budgetFunds"]
     known = cfg.get("lineLabels", [])
@@ -541,6 +553,10 @@ def parse_fund_detail(text: str, cfg: dict) -> dict:
     for n, (i, fund, actual_year) in enumerate(heads):
         end = heads[n + 1][0] if n + 1 < len(heads) else len(lines)
         block = lines[i + 1:end]
+        if fund and other_filing(actual_year, filing):
+            if skipped is not None:
+                skipped.append(("General" if fund == "General-detail" else fund, actual_year))
+            continue
         if fund == "General-detail":
             edges = None
             for line in block:
@@ -640,6 +656,32 @@ def budget_text(year_dir: Path) -> str | None:
     return txt.read_text(encoding="utf-8", errors="replace") if txt.exists() else None
 
 
+def untracked_actuals(years: dict, review: list[dict]) -> list[tuple[str, str]]:
+    """(filing year, fund) for every certificate fund whose prior-year actual is neither published nor in review."""
+    held = {item["where"] for item in review if " actual, " in item["where"]}
+    held |= {item["where"] for item in review if item["kind"] == "missing-actual"}
+    out = []
+    for filing, b in sorted(years.items()):
+        if not b["published"]:
+            continue
+        name = str(int(filing) - 2)
+        have = (years.get(name) or {}).get("funds", {})
+        out += [(filing, fund) for fund, row in b["funds"].items()
+                if "authority" in row and "actual" not in have.get(fund, {})
+                and not {f"{name} actual, {fund}", f"{name} {fund}"} & held]
+    return out
+
+
+def fund_heading_page(text: str, fund: str, cfg: dict) -> int | None:
+    """PDF page whose fund heading names this fund. A looser name match than the parser's: it only points a reviewer."""
+    for number, page in enumerate(text.split("\x0c"), 1):
+        for line in page.splitlines():
+            if re.search(r"ctual\s+f", line) and re.search(r"Estimate\s+f", line) and \
+                    match_fund(re.split(r"\s{3,}", line.strip())[0], cfg["budgetFunds"], 0.7) == fund:
+                return number
+    return None
+
+
 def extract_budgets(cfg: dict, review: list[dict]) -> dict:
     years: dict[str, dict] = {}
     pages: dict[int, dict] = {}
@@ -664,8 +706,17 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             review.append({"kind": "budget", "where": name, "detail": "adopted budget PDF has no extracted text"})
             continue
         year = int(name)
-        fund_pages = parse_fund_pages(text, cfg)
-        details[int(name)] = parse_fund_detail(text, cfg)
+        skipped: list[tuple[str, int]] = []
+        fund_pages = parse_fund_pages(text, cfg, year)
+        details[year] = parse_fund_detail(text, cfg, year, skipped)
+        for fund, heading_year in sorted(set(skipped)):
+            review.append({"kind": "budget", "where": f"{year - 2} actual, {fund}",
+                           "detail": f"a page for this fund in the {year} budget is headed {heading_year}, not {year - 2}; "
+                                     "its figures are not published; confirm against the page image"})
+        # The form's prior-year column is always the filing year minus two. The scan breaks some headings
+        # ("Actual fo r 2020"), and the next year on that line is the estimate column: never date figures by it.
+        for page in (*fund_pages.values(), *details[year].values()):
+            page["actual_year"] = year - 2
         cert = parse_certificate(text.split("\x0c")[0], cfg, fund_pages)
         pages[year] = fund_pages
         funds: dict[str, dict] = {}
@@ -735,7 +786,14 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             dest["actual_check"] = "arithmetic" if checked else "page image"
             restated = (fp["budget_authority_line"] or [None])[0]
             if restated is not None and dest.get("authority") is not None and restated != dest["authority"]:
-                dest["authority_restated"] = restated
+                others = {f["authority"] for k, f in target["funds"].items() if k != fund and "authority" in f}
+                if restated == 0 or restated in others:
+                    # The forms for funds with no levy print this line one block off (another fund's budget, or zero).
+                    review.append({"kind": "budget", "where": f"{fp['actual_year']} budget restated, {fund}",
+                                   "detail": f"the {year} budget prints {restated:,} on this fund's prior budget authority line; "
+                                             f"the certificate reads {dest['authority']:,}; not published as an amendment"})
+                else:
+                    dest["authority_restated"] = restated
     # Check the expected roster even if OCR omitted a heading entirely.
     for name, target in years.items():
         filing = str(int(name) + 2)
@@ -753,6 +811,13 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             if "actual" not in dest:
                 review.append(dict(kind="missing-actual", where=f"{name} {fund}",
                                    detail=f"Check prior-year column in {filing} filing"))
+    # A fund whose heading the scan garbles never reaches the checks above: hold its actual instead of dropping it.
+    for filing, fund in untracked_actuals(years, review):
+        page = fund_heading_page(budget_text(BUDGET_DOCS / filing) or "", fund, cfg)
+        review.append({"kind": "budget", "where": f"{int(filing) - 2} actual, {fund}",
+                       "detail": f"the scan garbles this fund's heading in the {filing} budget"
+                                 + (f" (PDF page {page})" if page else "")
+                                 + ", so its prior-year actual was not read; confirm against the page image"})
     # Expenditure lines: column 3 of the year-Y budget is the adopted line; column 1 is the actual for Y-2.
     def lines_for(rows: list[dict], col: int) -> list[dict]:
         out = []
@@ -871,6 +936,8 @@ def main() -> int:
     data, review = extract(verify=args.verify)
     failures = [item for item in review["items"] if item["kind"] in ("warrants-verify", "missing-actual")
                 or (item["kind"] == "warrants" and item["where"] != "2019-05-15")]
+    failures += [f"{int(filing) - 2} actual, {fund}: neither published nor in review"
+                 for filing, fund in untracked_actuals(data["budgets"], review["items"])]
     if failures:
         for item in failures:
             print("BLOCKED", item)

@@ -11,9 +11,49 @@
    "where": "2020 actual, Employee Benefits"
   },
   {
+   "detail": "the scan garbles this fund's heading in the 2022 budget (PDF page 18), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2020 actual, Free Fair"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2022 budget (PDF page 16), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2020 actual, Intellectual Disability"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2022 budget (PDF page 21), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2020 actual, Tort Liability"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2022 budget (PDF page 14), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2020 actual, Waste Disposal"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2023 budget (PDF page 17), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2021 actual, Council on Aging"
+  },
+  {
    "detail": "the 2023 budget scan reads 157,680 but the cash-balance check did not pass; confirm against the page image and add it to confirmedActuals in data/budget-funds.json",
    "kind": "budget",
    "where": "2021 actual, Free Fair"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2023 budget (PDF page 13), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2021 actual, Noxious Weed"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2023 budget (PDF page 11), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2021 actual, Road & Bridge"
+  },
+  {
+   "detail": "the scan garbles this fund's heading in the 2023 budget (PDF page 19), so its prior-year actual was not read; confirm against the page image",
+   "kind": "budget",
+   "where": "2021 actual, Tort Liability"
   },
   {
    "detail": "could not be read reliably from the 2024 budget (row check failed)",
@@ -24,6 +64,16 @@
    "detail": "certificate reads 2,144; fund page reads 0 (certificate kept: it passed the column checksum)",
    "kind": "budget",
    "where": "2024 Alcohol Programs"
+  },
+  {
+   "detail": "the 2026 budget prints 1,956 on this fund's prior budget authority line; the certificate reads 2,144; not published as an amendment",
+   "kind": "budget",
+   "where": "2024 budget restated, Alcohol Programs"
+  },
+  {
+   "detail": "the 2026 budget prints 0 on this fund's prior budget authority line; the certificate reads 1,956; not published as an amendment",
+   "kind": "budget",
+   "where": "2024 budget restated, Parks & Recreation"
   },
   {
    "detail": "receipt lines in the 2022 budget scan do not add up to total receipts 25,353; lines not published",
@@ -126,6 +176,11 @@
    "where": "2022 actual receipts, Road & Bridge"
   },
   {
+   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 494,756; lines not published",
+   "kind": "budget-lines",
+   "where": "2022 actual receipts, Special Bridge"
+  },
+  {
    "detail": "expenditure lines in the 2024 budget scan do not add up to the fund total 38,964; lines not published",
    "kind": "budget-lines",
    "where": "2022 actual, Direct Election Expense"
@@ -204,11 +259,6 @@
    "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 175,748; lines not published",
    "kind": "budget-lines",
    "where": "2023 actual receipts, Noxious Weed"
-  },
-  {
-   "detail": "receipt lines in the 2024 budget scan do not add up to total receipts 494,756; lines not published",
-   "kind": "budget-lines",
-   "where": "2023 actual receipts, Special Bridge"
   },
   {
    "detail": "receipt lines in the 2025 budget scan do not add up to total receipts 247,638; lines not published",
