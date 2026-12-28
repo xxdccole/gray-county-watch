@@ -212,10 +212,42 @@ def test_two_split_votes_in_one_meeting_can_be_told_apart():
 
 @pytest.mark.parametrize("day,line", [
     ("2019-05-15", "Motion to approve the purchase: 2016 Dodge Ram from the Sheriff’s Office for $18,000.00 (no result printed)"),
-    ("2020-04-15", "Motion to approve the bid: bid from Weber Refrigeration for $6,055.00 to replace it (no result printed)"),
+    ("2020-04-15", "Motion to approve the bid: bid from Weber Refrigeration for $6,055.00 (no result printed)"),
     ("2021-05-28", "Signed: Road Use Agreement for the Ensign Wind repower project"),
     ("2026-01-30", "Approved: 996.33 tons of ½ CR rock from Huber Sand for $31,882.56 (2–1, Troy against)"),
     ("2026-01-30", "Approved: rock to not exceed $456,000.00 (2–1, Troy against)"),
+    ("2024-01-31", "Approved: rock for the chip seal; rock from Huber Sand for $32.00 per ton for $150,000.00"),
+    ("2025-02-14", "Accepted: rock bids from S and S Rock Crushing and Huber Sand"),
 ])
 def test_key_actions_say_what_was_approved(day, line):
     assert line in [entry(day)["gist"], *entry(day)["bullets"]]
+
+
+@pytest.mark.parametrize("day,passage", [
+    ("2020-04-15", "One of the compressors is out and needs to be replaced. Ashley presented the bid from Weber Refrigeration"),
+    ("2022-08-31", "He also discussed the shouldering project. The total cost came in at $1,720,174.00."),
+    ("2024-01-31", "He also discussed rock for the chip seal. Decision was made to purchase the rock from Huber Sand"),
+    ("2025-02-14", "He then presented rock bids from S and S Rock Crushing and Huber Sand. He will get approx. 12,500 tons for $400,000.00."),
+    ("2025-10-30", "Sean said Noxious Weed has a 4-wheeler that needs some repairs. Country feeds can do the repairs for $2,165.90."),
+    ("2026-06-15", "Sean then presented a bid to repairing the excavator for overheating and oil leaks. Berry Tractor can do the repairs"),
+])
+def test_an_amount_follows_the_sentence_that_names_the_item(day, passage):
+    assert passage in prose(day)
+
+
+@pytest.mark.parametrize("day,passage", [
+    ("2024-09-30", "Sean Wendel discussed a few meetings he will be attending. He will also be doing a conditional use for a sand pit"),
+    ("2026-08-14", "Sean Wendel said they are currently laying one more mile of asphalt on D Road. He also needs one more load of oil"),
+])
+def test_he_follows_the_sentence_that_names_him(day, passage):
+    assert passage in prose(day)
+
+
+def test_a_sentence_does_not_end_at_approx():
+    assert book.split_sentences("He will get approx. 12,500 tons for $400,000.00. Troy left.") == [
+        "He will get approx. 12,500 tons for $400,000.00.", "Troy left."]
+
+
+def test_a_repeated_noun_leans_on_the_sentence_that_introduced_it():
+    assert book.leans_on("Berry Tractor can do the repairs for $24,537.49.", "Sean presented a bid to repairing the excavator.")
+    assert not book.leans_on("Sean presented a bid to repairing the excavator.", "He put in the new motor.")

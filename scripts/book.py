@@ -15,7 +15,7 @@ from typing import Callable
 
 from common import ROOT, long_date, meeting_page_path, public_url
 from index_minutes import RES_RE, strip_warrants
-from motions import Motion, Unplaced, commissioners, join_split, read as read_motions
+from motions import NOT_PEOPLE, Motion, Unplaced, commissioners, join_split, read as read_motions
 from minutes_text import sentences, strip_labels, unwrap_pdf
 
 PDF_NAME = "gray-county-minutes-book.pdf"
@@ -82,8 +82,14 @@ def agenda_text(meeting: dict) -> str:
 
 
 def split_sentences(text: str) -> list[str]:
-    out: list[str] = []
+    whole: list[str] = []
     for sent in sentences(text):
+        if whole and re.search(r"\bapprox\.$", whole[-1], re.I):   # "approx. 12,500 tons" is one sentence
+            whole[-1] += " " + sent
+        else:
+            whole.append(sent)
+    out: list[str] = []
+    for sent in whole:
         out.extend(x for x in re.split(r"(?<=[ap]\.m\.)\s+(?=[A-Z][a-z])|(?<=\b(?:19|20)\d\d\.)\s+(?=[A-Z][a-z])|(?<=\d\.\d\d\.)\s+(?=[A-Z])|(?<=\.)\s+(?=[A-Z][a-z]+(?: [A-Z][a-z]+)? (?:then |also )?(?:moved|made a motion|seconded|second the motion)\b)|(?<=\d [ap]m\.)\s+(?=[A-Z][a-z])|(?<=\bvoted no\.)\s+(?=[A-Z])", sent) if x.strip())
     return out
 
@@ -307,19 +313,34 @@ def score(sent: str, first: bool) -> int:
     return s
 
 
-VAGUE = re.compile(r"^to (?:approve|accept|sign|adopt|purchase|deny|table|pay|renew)(?:\s*(?:and|&)\s*(?:sign|accept|approve))? (?:it|them|the (?:agreement|bid|bids|expense|application|plan|contract|resolution|request|quote|proposal|purchase|bill|amendment|change order|permit|lease|letter|policy|proclamation|renewal|estimate|invoice))s?$", re.I)
+VAGUE = re.compile(r"^to (?:approve|accept|sign|adopt|purchase|deny|table|pay|renew)(?:\s*(?:and|&)\s*(?:sign|accept|approve))? (?:it|them|the (?:agreement|bid|bids|expense|application|plan|contract|resolution|request|quote|proposal|project|purchase|bill|amendment|change order|permit|lease|letter|policy|proclamation|renewal|estimate|invoice))s?$", re.I)
 CONTEXT = re.compile(r"\b(?:presented|discussed|requested|brought|reviewed|explained|introduced|submitted)\s+(?:a |an |the )?(.{12,})$", re.I)
 
 
 # Other wordings that name the subject of a vague motion ("approval to purchase rock to not exceed $...").
 SUBJECT = re.compile(r"\b(?:to purchase|will be getting|questions about)\s+(?:a |an |the )?(.{12,})$", re.I)
 # A sentence that only makes sense after the one before it.
-DEPENDENT = re.compile(r"^(?:(?:He|She|They|It|This|These|There)\b|(?:The\s+)?(?:total\s+)?(?:cost|purchase|amount|work|(?:\w+[ -])?fee)\b|\w+ has agreed\b)", re.I)
+DEPENDENT = re.compile(r"^(?:(?:He|She|They|It|This|These|There)\b|(?:The\s+)?(?:total\s+)?(?:cost|purchase|amount|work|(?:\w+[ -])?(?:fee|portion))\b|\w+ has agreed\b)", re.I)
 
 
 def context_object(prev: str, pattern: re.Pattern = CONTEXT) -> str:
     m = pattern.search(prev or "")
-    return clean(m.group(1)).rstrip(".") if m else ""
+    # "a bid for $6,055.00 to replace it": "it" is named in another sentence, so the line stops before it.
+    return re.sub(r"\s+to [a-z]+ (?:it|them)$", "", clean(m.group(1)).rstrip(".")) if m else ""
+
+
+def repeats_noun(sent: str, prev: str) -> bool:
+    """True when ``sent`` says "the repairs" and ``prev`` has "some repairs" or "repairing"."""
+    def stem(w: str) -> str:
+        return re.sub(r"(?:ing|ed|s)$", "", w)
+    before = {stem(w) for w in re.findall(r"\b[a-z]{4,}", prev)}
+    return any(stem(w) in before for w in re.findall(r"\bthe ([a-z]{4,})", sent))
+
+
+def leans_on(sent: str, prev: str) -> bool:
+    """True when ``sent`` does not say on its own what it is about: "It will cost ...",
+    "... to replace it", or "the repairs" after "needs some repairs"."""
+    return bool(DEPENDENT.match(sent) or re.search(r"\b(?:it|them)\.?$", sent)) or repeats_noun(sent, prev)
 
 
 def subject_sentences(items: list, i: int) -> list[int]:
@@ -338,9 +359,29 @@ def subject_sentences(items: list, i: int) -> list[int]:
         return []
     at = next((n for n in range(len(run) - 1, -1, -1) if "$" in items[run[n]]), len(run) - 1)
     first = at
-    while first and DEPENDENT.match(items[run[first]]):
+    while first and leans_on(items[run[first]], items[run[first - 1]]):
         first -= 1
     return run[first: at + 1]
+
+
+NAMED = re.compile(rf"^(?:[^.]*?,\s+)?({PERSON})\s+(?:then |also )?(?:[a-z]+ed|said|met|gave|spoke|told|brought|has|had|is|was)\b")
+
+
+def named_first(all_kept: list[tuple], top: list[tuple]) -> list[tuple]:
+    """Add back the sentence that names "He" or "She" when the limit cut it and the text
+    before it is about someone else."""
+    have = {k[1] for k in top}
+    lead, about, before = None, "", ""
+    for k in all_kept:
+        m = NAMED.match(k[2])
+        if m and m.group(1).split()[0] not in NOT_PEOPLE | {"He", "She", "They", "It"}:
+            who = m.group(1).split()[0]
+            if who != about:
+                before, about = about, who
+            lead = k
+        elif lead and before and k[1] in have and lead[1] not in have and re.match(r"(?:He|She)\b", k[2]):
+            have.add(lead[1])
+    return [k for k in all_kept if k[1] in have]
 
 
 def milestone_for(kind: str, text: str, info: dict | None = None, context: str = "") -> tuple[int, str] | None:
@@ -474,6 +515,10 @@ def summarize_meeting(meeting: dict) -> dict:
                 prev_ctx = context_object(merged[about[-1]], SUBJECT) if about else ""
                 for back in range(i - 1, max(-1, i - 3), -1):
                     prev_ctx = prev_ctx or context_object(merged[back])
+                # "purchase the rock" after "discussed rock for the chip seal": say both when they fit
+                if len(about) > 1 and (named := context_object(merged[about[-2]])) and named not in prev_ctx \
+                        and repeats_noun(merged[about[-1]], named) and len(named) + len(prev_ctx) + 2 <= 90:
+                    prev_ctx = f"{named}; {prev_ctx}" if prev_ctx else named
                 if info["kind"] != "unsure":
                     ms = milestone_for("motion", prose, info, prev_ctx)
                     if ms:
@@ -528,7 +573,7 @@ def summarize_meeting(meeting: dict) -> dict:
         if len(kept) > limit:
             ranked = sorted(kept, key=lambda k: (-k[0], k[1]))
             top = [k for n, k in enumerate(ranked) if n < limit or k[1] in decided]
-            kept = sorted(top, key=lambda k: k[1])
+            kept = named_first(kept, top)
         out_paras.append(" ".join(k[2] for k in kept))
 
     grouped: list[str] = []
