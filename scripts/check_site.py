@@ -97,6 +97,10 @@ def main() -> None:
                 errors.append(f"{rel} missing {token}")
     check_ics()
     check_build()
+    import check_summaries as _fidelity
+    _meetings = json.loads((ROOT / "data" / "meetings.json").read_text(encoding="utf-8"))["meetings"]
+    for miss in _fidelity.check(_meetings, _fidelity.load_allowlist())["misses"]:
+        errors.append(f"{miss['meeting']} [{miss['surface']}] states {miss['stated']!r}, not in its source: run scripts/check_summaries.py")
     import budget as _budget  # noqa: E402
     _budget_data, _ = _budget.extract()
     _budget_path = ROOT / "data" / "budget.json"
