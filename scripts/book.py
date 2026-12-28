@@ -215,16 +215,20 @@ def vote_note(m: Motion) -> str:
     return ", ".join(parts)
 
 
+def motion_what(motion: Motion) -> str:
+    what = clean(motion.what).rstrip(".")
+    # "moved accept the bid", "moved the approve", "moved to the approve"
+    what = re.sub(r"^(?:to\s+)?(?:the\s+)?(?=(?:accept|adopt|approve)\b)", "to ", what)
+    return re.sub(r"^(to|that)\s+([A-Z])([a-z]+)", lambda x: f"{x.group(1)} {x.group(2).lower()}{x.group(3)}", what)
+
+
 def motion_prose(motion: Motion | str, namer: Callable[[str], str]) -> tuple[str, dict] | None:
     """One readable statement of a motion and its result, claiming only the result printed."""
     if isinstance(motion, str):
         motion = next((x for x in read_motions(split_sentences(motion)) if isinstance(x, Motion)), None)
         if motion is None:
             return None
-    what = clean(motion.what).rstrip(".")
-    # "moved accept the bid", "moved the approve", "moved to the approve"
-    what = re.sub(r"^(?:to\s+)?(?:the\s+)?(?=(?:accept|adopt|approve)\b)", "to ", what)
-    what = re.sub(r"^(to|that)\s+([A-Z])([a-z]+)", lambda x: f"{x.group(1)} {x.group(2).lower()}{x.group(3)}", what)
+    what = motion_what(motion)
     info = {"kind": motion.kind, "what": what, "note": vote_note(motion), "abstained": list(motion.abstained)}
     plain = motion.kind in ("carried", "none") and not motion.abstained
     if plain and re.search(r"\badjourn\b", what, re.I):
@@ -234,7 +238,9 @@ def motion_prose(motion: Motion | str, namer: Callable[[str], str]) -> tuple[str
         return clean(" ".join([motion.printed, *motion.between, *motion.result_sentences])), info
     mover = namer(motion.mover)
     second = namer(motion.second) if motion.second else ""
-    after = [x for x in motion.between if not (DROP.match(x) or DROP_ANY.search(x))]
+    # "The budget was approved as published." says more than "carried", so it is shown too.
+    more = [x for x in motion.result_sentences if motion.word in ("approved", "adopted", "accepted")]
+    after = [x for x in motion.between + more if not (DROP.match(x) or DROP_ANY.search(x))]
     if motion.kind == "failed":
         text = f"{mover} moved {what}" + (f", seconded by {second}" if second else "")
         if motion.reason and not motion.reason.endswith(" and"):
@@ -305,9 +311,36 @@ VAGUE = re.compile(r"^to (?:approve|accept|sign|adopt|purchase|deny|table|pay|re
 CONTEXT = re.compile(r"\b(?:presented|discussed|requested|brought|reviewed|explained|introduced|submitted)\s+(?:a |an |the )?(.{12,})$", re.I)
 
 
-def context_object(prev: str) -> str:
-    m = CONTEXT.search(prev or "")
+# Other wordings that name the subject of a vague motion ("approval to purchase rock to not exceed $...").
+SUBJECT = re.compile(r"\b(?:to purchase|will be getting|questions about)\s+(?:a |an |the )?(.{12,})$", re.I)
+# A sentence that only makes sense after the one before it.
+DEPENDENT = re.compile(r"^(?:(?:He|She|They|It|This|These|There)\b|(?:The\s+)?(?:total\s+)?(?:cost|purchase|amount|work|(?:\w+[ -])?fee)\b|\w+ has agreed\b)", re.I)
+
+
+def context_object(prev: str, pattern: re.Pattern = CONTEXT) -> str:
+    m = pattern.search(prev or "")
     return clean(m.group(1)).rstrip(".") if m else ""
+
+
+def subject_sentences(items: list, i: int) -> list[int]:
+    """Where the paragraph says what a vague motion ("to approve the expense") is about.
+
+    The nearest sentence with an amount since the previous motion, or else the nearest one,
+    with the sentences before it that it leans on ("He will be getting ...").
+    """
+    if not isinstance(items[i], Motion) or not VAGUE.match(motion_what(items[i])):
+        return []
+    start = i
+    while start and isinstance(items[start - 1], str):
+        start -= 1
+    run = [j for j in range(start, i) if not (DROP.match(items[j]) or DROP_ANY.search(items[j]) or EXEC.search(items[j]))]
+    if not run:
+        return []
+    at = next((n for n in range(len(run) - 1, -1, -1) if "$" in items[run[n]]), len(run) - 1)
+    first = at
+    while first and DEPENDENT.match(items[run[first]]):
+        first -= 1
+    return run[first: at + 1]
 
 
 def milestone_for(kind: str, text: str, info: dict | None = None, context: str = "") -> tuple[int, str] | None:
@@ -316,15 +349,16 @@ def milestone_for(kind: str, text: str, info: dict | None = None, context: str =
         what = info["what"]
         res = RES_RE.search(what)
         energy = bool(ENERGY.search(what)) or (len(what) < 70 and bool(ENERGY.search(context)))
+        vague = bool(VAGUE.match(what))
+        about = f": {shorten(context, 90)}" if vague and context else ""
         if info["kind"] == "failed":
-            line = f"Motion {shorten(what, 90)} {info['note'] if info['note'] in ('died', 'failed') else 'failed'}"
+            line = f"Motion {shorten(what, 90)}{about} {info['note'] if info['note'] in ('died', 'failed') else 'failed'}"
             return 9 + energy, line
         if info["kind"] == "none":
-            return 4 + 2 * energy, f"Motion {shorten(what, 85)} (no result printed)"
+            return 4 + 2 * energy, f"Motion {shorten(what, 85)}{about} (no result printed)"
         line = past_tense(what)
-        vague = bool(VAGUE.match(what))
-        if vague and context:
-            line = f"{line.split(' the ')[0].split(' it')[0]}: {shorten(context, 90)}"
+        if about:
+            line = line.split(" the ")[0].split(" it")[0] + about
         if res and re.search(r"\badopt", what, re.I):
             title = re.sub(r"^.*?\b(?:Resolution|Ordinance)\s+(?:No\.?|#|Number)?\s*[\d-]+\s*,?\s*(?:a\s+(?:Resolution|Ordinance)\s*)?", "", what, flags=re.I)
             line = f"{res.group(1).title()} {res.group(2)} adopted" + (f": {shorten(title.lstrip(' .,;'), 80)}" if len(title) > 8 else "")
@@ -398,6 +432,7 @@ def summarize_meeting(meeting: dict) -> dict:
         items = read_motions(sents, voters)
         merged = [x if isinstance(x, str) else x.printed for x in items]
         kept: list[tuple[int, int, str]] = []
+        subjects = {j for n in range(len(items)) for j in subject_sentences(items, n)}
         decided: set[int] = set()   # motions and results: never cut by the paragraph limit
         last_person = ""
         last_idx = -5
@@ -434,11 +469,11 @@ def summarize_meeting(meeting: dict) -> dict:
                     votes["no_result" if info["kind"] == "none" else info["kind"]].append(
                         item.count if info["kind"] == "split" else item.reason if info["kind"] == "failed" else info["what"])
                 votes["abstained"] += item.abstained
-                prev_ctx = ""
+                # the sentence kept as the motion's subject first, then the two sentences before it
+                about = subject_sentences(items, i)
+                prev_ctx = context_object(merged[about[-1]], SUBJECT) if about else ""
                 for back in range(i - 1, max(-1, i - 3), -1):
-                    prev_ctx = context_object(merged[back])
-                    if prev_ctx:
-                        break
+                    prev_ctx = prev_ctx or context_object(merged[back])
                 if info["kind"] != "unsure":
                     ms = milestone_for("motion", prose, info, prev_ctx)
                     if ms:
@@ -481,7 +516,9 @@ def summarize_meeting(meeting: dict) -> dict:
                 ms = milestone_for("notable", s)
                 if ms:
                     milestones.append((ms[0], order, ms[1]))
-            if len(s) > 380:
+            if i in subjects:
+                decided.add(order)   # a vague motion is never shown without what it was about
+            elif len(s) > 380:
                 s = shorten(s, 360)
             kept.append((score(s, i == 0), order, finish(s)))
             order += 1

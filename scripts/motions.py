@@ -11,7 +11,8 @@ another motion.
 
 Each block has one result, as the minutes print it:
 
-  carried   the motion carried or passed and no vote against is recorded
+  carried   the motion carried or passed, or the thing moved was approved, and no vote
+            against is recorded
   split     a count with votes on both sides, or a commissioner named as against
   failed    the motion failed or died (``reason`` keeps the printed reason)
   none      the minutes print no result
@@ -37,6 +38,8 @@ SECOND = re.compile(rf"^(?P<second>{NAME})\s+(?:(?:then|also)\s+)?[Ss]econd(?:ed
 # ``after`` is text that follows the sentence without a break ("The motion carried. $100 will ...").
 _END = r"(?P<rest>(?:[^.]|\.(?=\d))*)(?:\.\s*(?P<after>.*))?$"
 RESULT = re.compile(rf"(?:\b[Tt]he\s+motions?|^Motion)\s+(?:was\s+|has\s+)?(?P<word>carried|passed|failed|died)\b{_END}", re.S)
+# "The budgets were approved as published.": the result of an open motion, printed without the word "motion".
+ADOPTED = re.compile(rf"^The\s+(?P<thing>[a-z]+)\s+(?:was|were)\s+(?P<word>approved|adopted|accepted){_END}", re.S)
 SECOND_CARRIED = re.compile(rf"^{NAME}\s+[Ss]econded\s+the\s+motion\s+(?P<word>carried|passed)\b{_END}", re.S)
 COUNT = re.compile(r"(?<![\d.,$#/-])(\d)\s*(?:-|–|\bto\b)\s*(\d)(?![\d/%-]|[.,]\d)")
 AGAINST = re.compile(
@@ -54,7 +57,7 @@ class Motion:
     mover: str
     what: str
     second: str = ""
-    word: str = ""            # carried, passed, failed or died, as printed
+    word: str = ""            # carried, passed, failed or died, as printed (or approved, adopted, accepted)
     kind: str = "none"
     count: str = ""           # "2-1"
     reason: str = ""          # printed after "failed" or "died"
@@ -154,6 +157,12 @@ def _close(b: Motion) -> None:
             b.kind = "split" if no or b.against else "carried"
 
 
+def _adopted(b: Motion | None, sentence: str) -> re.Match | None:
+    """The sentence as this motion's result: it is seconded, has none yet, and names the same thing."""
+    m = ADOPTED.match(sentence) if b is not None and b.second and not b.word else None
+    return m if m and re.search(rf"\b{m.group('thing')}\b", b.what) else None
+
+
 def _set_result(b: Motion, sentence: str, m: re.Match, before: str = "") -> None:
     b.word = m.group("word")
     rest = m.group("rest").strip().rstrip(".").strip()
@@ -200,7 +209,7 @@ def read(sentences: list[str], voters: set[str] | None = None) -> list[str | Mot
         voter = said_no or said_abstain
         if voter and voter.group("who").split()[0] not in voters:
             voter = None
-        result = SECOND_CARRIED.match(s) or RESULT.search(s)
+        result = SECOND_CARRIED.match(s) or RESULT.search(s) or _adopted(block, s)
         second = SECOND.match(s)
         if result or voter:
             # Text that runs on after the result is read as the next sentence.

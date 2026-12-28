@@ -87,6 +87,10 @@ def one(text: str, voters: set[str] | None = None) -> Motion:
     ("Glenn made a motion to approve it. The motion died due to a lack of a second.", "failed", "", [], []),
     ("Orville made a motion to wait. There was no second and the motion failed.", "failed", "", [], []),
     ("Mark moved to approve the expense and Glenn seconded.", "none", "", [], []),
+    ("Mark moved to approve the budget and Orville seconded. The budget was approved as published.", "carried", "", [], []),
+    ("Orville moved to approve the budgets and Glenn seconded. The budgets were approved as published.", "carried", "", [], []),
+    ("Mark moved to approve the budget and Orville seconded. The agreement was approved.", "none", "", [], []),
+    ("Mark moved to approve the bid and Glenn seconded. Payment will be from the General Fund. The bid is on file.", "none", "", [], []),
     ("Mark moved to approve it and Glenn seconded. The motion carried 1-2.", "unsure", "1-2", [], []),
 ])
 def test_one_motion_has_the_result_the_minutes_print(text, kind, count, against, abstained):
@@ -175,3 +179,43 @@ def test_unanimous_needs_the_minutes_not_the_agenda():
     source = cs.Source("The motion carried.\n\nAgenda: unanimous consent", "The motion carried.")
     assert [m["category"] for m in cs.misses("The vote was unanimous.", source, "2020-10-30")] == ["unanimous"]
     assert cs.misses("The vote was unanimous.", "The motion carried by unanimous vote.", "2020-10-30") == []
+
+
+def test_no_result_printed_is_said_only_where_the_minutes_print_none():
+    """Each of these passages was read: the minutes give a motion, sometimes a second, and no result."""
+    found = {y: sum(len(e["no_result"]) for e in entries) for y, entries in years().items()}
+    assert found == {"2018": 1, "2019": 2, "2020": 1, "2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 1, "2026": 1}
+    for day in ("2022-08-31", "2023-08-31"):
+        assert "approved as published" in prose(day)
+        assert "no result printed" not in " ".join([entry(day)["gist"], *entry(day)["bullets"]])
+
+
+@pytest.mark.parametrize("day,subject", [
+    ("2026-01-30", "996.33 tons of ½ CR rock from Huber Sand for $31,882.56"),
+    ("2026-01-30", "purchase rock to not exceed $456,000.00"),
+    ("2025-01-15", "a certified rebuild on a grader"),
+    ("2025-02-14", "for a total of $42,080.40"),
+    ("2026-12-01", "Feniex T3 Surface Mount Grille Lights from Ultra Bright Lightz for $1,600.00"),
+    ("2018-10-15", "Neighborhood Revitalization Application for Darrell Dupree"),
+])
+def test_a_vague_motion_keeps_the_sentence_that_says_what_it_was_about(day, subject):
+    assert subject in prose(day)
+
+
+def test_two_split_votes_in_one_meeting_can_be_told_apart():
+    text = prose("2026-01-30")
+    first, second = [m.start() for m in re.finditer(r"voted 2–1 \(Troy against\) to approve the expense", text)]
+    assert text.index("$31,882.56") < first < text.index("$456,000.00") < second
+    # "He" follows the sentence that says who he is.
+    assert re.search(r"Sean then said he will be needing more rock[^.]*\. He would like approval", text)
+
+
+@pytest.mark.parametrize("day,line", [
+    ("2019-05-15", "Motion to approve the purchase: 2016 Dodge Ram from the Sheriff’s Office for $18,000.00 (no result printed)"),
+    ("2020-04-15", "Motion to approve the bid: bid from Weber Refrigeration for $6,055.00 to replace it (no result printed)"),
+    ("2021-05-28", "Signed: Road Use Agreement for the Ensign Wind repower project"),
+    ("2026-01-30", "Approved: 996.33 tons of ½ CR rock from Huber Sand for $31,882.56 (2–1, Troy against)"),
+    ("2026-01-30", "Approved: rock to not exceed $456,000.00 (2–1, Troy against)"),
+])
+def test_key_actions_say_what_was_approved(day, line):
+    assert line in [entry(day)["gist"], *entry(day)["bullets"]]
