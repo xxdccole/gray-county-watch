@@ -29,6 +29,17 @@
 - Evidence line: `evidence` and `as_of`.
 - `sources[]` as links; `notes` as plain text. Text is data: render with `textContent`, never `innerHTML`.
 
+## County fields
+
+- `counties`: the Kansas counties the source names, as plain names (`["Ford"]`). It is empty when the source names no Kansas county, for example only a town. It is not worked out from the pin's position.
+- `county_text`: the source's own wording when it differs from `counties` (for example `Beaumont SE Butler Cnty`), otherwise `null`.
+- The SPP queue column is "Nearest Town or County". A bare name there that is also a Kansas county name (for example `Ellis` or `Harper`) is read as the county, although the source may mean the town. `county_text` is `null` for these rows.
+- `sources/county-exceptions.csv` lists the pins whose point lies outside every county their source names, with the county the point lies in and the reason. A connection point can be in the next county. The test compares every pin that has a county and fails on a mismatch that is not listed. The monthly refresh runs the same test, so a new mismatch stops that refresh until the pin is checked against its source and then corrected or added to the list.
+
+## What the tests do not show
+
+The tests check that ids, dates, links and geometry are well formed and that the outputs match their input files. They do not open a link or compare a value with the original record.
+
 ## Layers and filters
 
 - `layer`: `permit` (decision or signed agreement) on by default; `request` (study, pending, under review, not yet identified) off by default, toggle on.

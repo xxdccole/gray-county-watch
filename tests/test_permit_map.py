@@ -222,6 +222,20 @@ def test_pins_keep_a_county_their_source_marks_as_one():
     assert marked
 
 
+def test_readme_describes_the_county_fields_and_the_exception_list():
+    readme = (permit_map.DIR / "README.md").read_text(encoding="utf-8")
+    for term in ("`counties`", "`county_text`", "Nearest Town or County", "`sources/county-exceptions.csv`"):
+        assert term in readme, term
+
+
+def test_ring_direction_is_checked_against_known_rings():
+    east_north_west = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]  # counterclockwise by construction
+    clockwise = east_north_west[::-1]
+    assert permit_map.signed_area(east_north_west) == 1 and permit_map.signed_area(clockwise) == -1
+    wrong = {"type": "Polygon", "coordinates": [clockwise, east_north_west]}
+    assert permit_map.right_hand(wrong)["coordinates"] == [east_north_west, clockwise]
+
+
 def test_geojson_follows_rfc_7946():
     pins, routes = load("permits.geojson")["features"], load("routes.geojson")["features"]
     south, north, west, east = permit_map.BBOX
