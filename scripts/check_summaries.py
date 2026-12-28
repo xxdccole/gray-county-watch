@@ -67,6 +67,7 @@ NUM = r"\d+(?:,\d{3})*(?:\.\d+)?"
 SCALE = {"thousand": 1000, "million": 10**6, "billion": 10**9}
 
 MONEY_RE = re.compile(rf"\$\s*({NUM}|\.\d+)(?:\s*(thousand|million|billion)\b)?", re.I)
+SCALED_RE = re.compile(rf"{NUM}\s*(?:thousand|million|billion)\b", re.I)
 PERCENT_RE = re.compile(rf"({NUM})\s*(?:%|percent\b)", re.I)
 RES_RE = re.compile(r"\b(resolution|ordinance)s?\s*(?:no\.?|#|number)?\s*(\d{4}|\d{1,4})\s*-\s*(\d{1,3})\b", re.I)
 RES_ANY_RE = re.compile(r"(?<![\d-])(\d{1,4})-(\d{1,3})(?![\d-])")
@@ -184,7 +185,9 @@ class Source:
         self.unanimous = {"unanimous"} if UNANIMOUS_RE.search(text if minutes is None else minutes) else set()
         text = normalise(text)
         self.money = {money_value(m) for m in MONEY_RE.finditer(text)}
-        self.table = {canon(dec(n)) for n in NUMBER_RE.findall(text) if "," in n or re.search(r"\.\d\d$", n)}
+        # Bare table amounts only: "$3.30 million", "3.30 million" and "1.50%" are not 3.30 or 1.50 dollars.
+        bare = SCALED_RE.sub(" ", PERCENT_RE.sub(" ", MONEY_RE.sub(" ", text)))
+        self.table = {canon(dec(n)) for n in NUMBER_RE.findall(bare) if "," in n or re.search(r"\.\d\d$", n)}
         self.percent = {canon(dec(m.group(1))) for m in PERCENT_RE.finditer(text)}
         self.resolution = {f"{m.group(1).lower()} {int(m.group(2))}-{int(m.group(3))}" for m in RES_RE.finditer(text)}
         # "Resolutions No. 2019-01 and 2019-02" names the second one without the word.
