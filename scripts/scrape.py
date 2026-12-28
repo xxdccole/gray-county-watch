@@ -60,6 +60,8 @@ RETRY_WAITS = (2, 5, 10)
 MAX_RETRIES = 30
 # Pause after a document that failed: 2 s, then 4, 6 ... for failures in a row.
 FAILURE_PAUSE, FAILURE_PAUSE_MAX = 2, 10
+# Limit for one PDF request, headers and body, in milliseconds (as for a listing page).
+FETCH_TIMEOUT = 60000
 
 
 class CloudflareBlocked(Exception):
@@ -228,8 +230,8 @@ def is_complete_pdf(data: bytes) -> bool:
 
 async def fetch_pdf(page, url: str) -> bytes:
     result = await page.evaluate(
-        """async (url) => {
-          const r = await fetch(url, {credentials: 'include'});
+        """async ([url, timeout]) => {
+          const r = await fetch(url, {credentials: 'include', signal: AbortSignal.timeout(timeout)});
           const buf = await r.arrayBuffer();
           const bytes = new Uint8Array(buf);
           let binary = '';
@@ -241,7 +243,7 @@ async def fetch_pdf(page, url: str) -> bytes:
           const length = r.headers.get('content-encoding') ? null : r.headers.get('content-length');
           return {status: r.status, type: r.headers.get('content-type'), length, b64: btoa(binary)};
         }""",
-        url,
+        [url, FETCH_TIMEOUT],
     )
     data = base64.b64decode(result["b64"])
     if data[:4] != b"%PDF":

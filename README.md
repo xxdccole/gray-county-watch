@@ -83,6 +83,8 @@ The county site sometimes answers a PDF request with a 403 page and serves the s
 | No summary | 1 | Failure. Nothing is saved. |
 | `CLOUDFLARE_BLOCKED` | 2 | The site challenged the browser before any file arrived. Nothing is saved. |
 
+After a partial run, `county-meetings.yml` publishes what arrived once every check has passed, then ends as failed so the missing documents are noticed.
+
 ## Reviewing BOCC date changes
 
 On a successful refresh, the scraper compares the previous schedule with both county meeting lists. If a scheduled date disappears from both, the schedule marks it under review and the log shows `REVIEW BOCC`. The scraper suggests a replacement only when a newly listed date falls within seven days and the match is unique in both directions. It keeps checking unresolved dates on later runs. A date returning to the county list clears the automatic flag.

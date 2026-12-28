@@ -7,9 +7,12 @@ import asyncio
 import base64
 import hashlib
 import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
+import subprocess
 import sys
+import threading
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -68,7 +71,8 @@ class Page:
             return listing([(WHEN[d], MEDIA[d]) for d in self.days])
         return "<html></html>"
 
-    async def evaluate(self, _, url):
+    async def evaluate(self, _, args):
+        url = args[0]
         mid = url.rsplit("/", 1)[1]
         self.asked.append(mid)
         answer = self.answers[mid]
@@ -228,8 +232,8 @@ def test_everything_refused_fails_and_saves_nothing(county, capsys, days):
 
 
 class ChallengeAfterFirstRefusal(Page):
-    async def evaluate(self, js, url):
-        result = await super().evaluate(js, url)
+    async def evaluate(self, js, args):
+        result = await super().evaluate(js, args)
         self.challenge = result["status"] == 403
         return result
 
@@ -290,3 +294,56 @@ def test_cut_off_cached_pdf_is_downloaded_again(county, monkeypatch, capsys):
     code, page = county.run([NEW_A], {"1856": (200, pdf("a"))})
     assert code == 0 and page.asked == ["1856"] and counts(capsys.readouterr().out) == (1, 0, 0)
     assert cached.read_bytes() == pdf("a")
+
+
+class NodePage:
+    """Runs the in-page script for real, in Node instead of a browser."""
+
+    async def evaluate(self, js, args):
+        code = f"({js})({json.dumps(args)}).then(r => console.log(JSON.stringify(r)))"
+        done = subprocess.run(["node", "-e", code], capture_output=True, text=True, timeout=10)
+        if done.returncode:
+            raise RuntimeError(done.stderr)
+        return json.loads(done.stdout)
+
+
+@pytest.fixture
+def slow_site():
+    release = threading.Event()
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/silent":
+                release.wait(30)
+                return
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(pdf("a"))))
+            self.end_headers()
+            self.wfile.write(pdf("a")[:9])
+            self.wfile.flush()
+            if self.path == "/stalled":
+                release.wait(30)
+                return
+            self.wfile.write(pdf("a")[9:])
+
+        def log_message(self, *_):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    server.daemon_threads = True
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{server.server_port}"
+    release.set()
+    server.shutdown()
+    server.server_close()
+
+
+@pytest.mark.parametrize("path", ["silent", "stalled"])
+def test_request_that_never_ends_times_out(slow_site, monkeypatch, path):
+    monkeypatch.setattr(scrape, "FETCH_TIMEOUT", 500, raising=False)
+    with pytest.raises(RuntimeError, match="TimeoutError"):
+        asyncio.run(scrape.fetch_pdf(NodePage(), f"{slow_site}/{path}"))
+
+
+def test_complete_answer_arrives_within_the_timeout(slow_site):
+    assert asyncio.run(scrape.fetch_pdf(NodePage(), f"{slow_site}/whole")) == pdf("a")
