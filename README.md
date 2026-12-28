@@ -72,6 +72,19 @@ Then commit and push. `pdftotext` (poppler) is required. LibreOffice is needed o
 
 A GitHub Actions schedule (`.github/workflows/daily.yml`, 12:10 a.m. CST / 1:10 a.m. CDT) rebuilds from committed data and any inbox drops. [Refresh Facebook posts](.github/workflows/facebook-refresh.yml) checks Meta hourly at minute 37 and verifies the live cards. The [Cloudflare scheduler](cloudflare/facebook-refresh/README.md) can also dispatch the county meeting scraper and Facebook refresh.
 
+## When the county site refuses a file
+
+The county site sometimes answers a PDF request with a 403 page and serves the same file later. `scripts/scrape.py` retries with a growing wait, then carries on. A non-PDF answer is never stored. The last line of a run that saved something reads `recent=… upcoming=… downloads=… reused=… failed=N recheck_failed=N`.
+
+| Result | Exit | Meaning |
+|---|---|---|
+| Summary, `failed=0` | 0 | Everything new is in. `recheck_failed` counts files already held that could not be compared with the county copy; they are unchanged and are checked again next run. |
+| Summary, `failed` above 0 | 1 | Partial. What arrived is saved; the listed documents still missing are requested again next run. |
+| No summary | 1 | Failure. Nothing is saved. |
+| `CLOUDFLARE_BLOCKED` | 2 | The site challenged the browser before any file arrived. Nothing is saved. |
+
+After a partial run, `county-meetings.yml` publishes what arrived once every check has passed, then ends as failed so the missing documents are noticed.
+
 ## Reviewing BOCC date changes
 
 On a successful refresh, the scraper compares the previous schedule with both county meeting lists. If a scheduled date disappears from both, the schedule marks it under review and the log shows `REVIEW BOCC`. The scraper suggests a replacement only when a newly listed date falls within seven days and the match is unique in both directions. It keeps checking unresolved dates on later runs. A date returning to the county list clears the automatic flag.

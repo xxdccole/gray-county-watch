@@ -28,8 +28,22 @@ jobs:
           sudo apt-get install -y poppler-utils libpango-1.0-0 libpangoft2-1.0-0
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
+      # Exit 1 with a final summary line naming failed documents is a partial run:
+      # what arrived goes through every step below, then the job is failed.
+      # Any other non-zero exit stops the job here.
       - name: Scrape public county listings and documents
-        run: python scripts/scrape.py
+        id: scrape
+        run: |
+          set -o pipefail
+          log="$RUNNER_TEMP/scrape.out"
+          code=0
+          python scripts/scrape.py | tee "$log" || code=${PIPESTATUS[0]}
+          if [ "$code" = 1 ] && tail -n 1 "$log" | grep -qE '^recent=[0-9]+ .* failed=[1-9][0-9]* '; then
+            echo "partial=1" >> "$GITHUB_OUTPUT"
+            echo "::warning::Partial run: some listed documents could not be fetched."
+            exit 0
+          fi
+          exit "$code"
       - name: Rebuild and check the site
         run: python scripts/update_site.py
       - name: Require full financial reconciliation before publication
@@ -78,6 +92,11 @@ jobs:
               raise SystemExit("GitHub Pages did not serve the expected files: " + ", ".join(pending))
           print("Verified the live meeting archive, schedule and build manifest.")
           PY
+      - name: Fail the job when listed documents are missing
+        if: steps.scrape.outputs.partial == '1'
+        run: |
+          echo "::error::Some listed documents could not be fetched. The rest is published."
+          exit 1
       - name: Report result to Healthchecks
         if: always()
         env:
