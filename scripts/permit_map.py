@@ -2,13 +2,14 @@
 
 Usage: python -B scripts/permit_map.py [--check]
 Inputs (data/permit-map/sources/): curated.json, spp-gi-active-ks.csv, sites.csv, eia860m-ks.csv,
-ks-county-centroids.csv, ford-county-cup.geojson (scripts/fetch_ford_gis.py),
+ks-county-centroids.csv, county-exceptions.csv, ford-county-cup.geojson (scripts/fetch_ford_gis.py),
 thresher-cup-map-v5.geojson; data/project-records.json; projects/worksheet.js (analysis sections).
 Outputs (data/permit-map/): permits.geojson (pins), routes.geojson (lines and areas by segment),
 segments.json, sections.json.
 Rules only, no network. A pin never claims more precision than its source: a substation
 point marks the substation, a county point marks the county.
 [R3 claude-opus-5-5 2026-12-20]
+Integrity checks, county names, ring winding and URL-safe queue ids and a public link host list added [R2 claude-sonnet-5-6 2026-12-27].
 """
 import csv
 import json
@@ -77,6 +78,102 @@ SPP_STATUS = [("COMMERCIAL OPERATION", "in_service"), ("SUSPENSION", "suspended"
 
 def fail(msg):
     raise ValueError("Permit map • " + msg)
+
+
+# Every web address in the map data must be on one of these public source hosts.
+# Add a host here only after checking that it is a public record source.
+PUBLIC_HOSTS = {
+    "barber.ks.gov", "bcg.evergy.com", "energy.usgs.gov", "experience.arcgis.com", "kcc.ks.gov", "oeaaa.faa.gov",
+    "opsportal.spp.org", "services7.arcgis.com", "www.eia.gov", "www.energy.gov", "www.kcc.ks.gov",
+    "www.kcnonline.com", "www.openstreetmap.org",
+}
+
+
+def unlisted_hosts(text):
+    return sorted({h.lower() for h in re.findall(r"https?://([A-Za-z0-9.-]+)", text)} - PUBLIC_HOSTS)
+
+
+# Spellings seen in the SPP queue export.
+COUNTY_ALIAS = {"Burbon": "Bourbon", "Dickenson": "Dickinson", "Lavenworth": "Leavenworth",
+                "Neoshoe": "Neosho", "Sedwick": "Sedgwick"}
+
+
+def county_names(values, known):
+    """County names in the source's wording; towns and out-of-state counties are left out."""
+    out = []
+    for value in values:
+        for part in re.split(r"\s*(?:/|,|&|\band\b)\s*", value or ""):
+            name = re.sub(r"\s+(?:Counties|County|Cnty|KS)$", "", part.strip())
+            name = COUNTY_ALIAS.get(name, name)
+            if name not in known and re.search(r"\s(?:Counties|County|Cnty)$", part.strip()):
+                # "Beaumont SE Butler Cnty": a town and direction come before the county. Kansas county names are one word.
+                name = name.split()[-1]
+                name = COUNTY_ALIAS.get(name, name)
+            if name in known and name not in out:
+                out.append(name)
+    return out
+
+
+def inside(x, y, ring):
+    hit = False
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            hit = not hit
+    return hit
+
+
+def county_check(features):
+    """Compare every pin, whatever its type or precision, with the counties its source names.
+
+    Returns (outside, no_county): outside = [(pin id, named counties, county the point lies in, precision)] for points
+    outside every county they name; no_county = ids of pins whose source names no Kansas county, so nothing to compare.
+    """
+    shapes = json.loads((ROOT / "data/wind-map/sources/context-ku_wind.geojson").read_text(encoding="utf-8"))
+    shapes = {f["properties"]["NAME"].replace(" County", ""): f["geometry"]["coordinates"][0] for f in shapes["features"]}
+    outside, no_county = [], []
+    for f in features:
+        p, (lon, lat) = f["properties"], f["geometry"]["coordinates"][:2]
+        if not p["counties"]:
+            no_county.append(p["id"])
+        elif not any(inside(lon, lat, shapes[c]) for c in p["counties"]):
+            at = next((c for c, ring in shapes.items() if inside(lon, lat, ring)), None)
+            outside.append((p["id"], p["counties"], at, p["location_precision"]))
+    return outside, no_county
+
+
+def unlisted_outside(outside):
+    """Rows of `outside` that sources/county-exceptions.csv does not state with the same counties.
+
+    A connection point can lie in the next county, so a listed row is expected. A county or town point is never excepted.
+    """
+    listed = {(r["id"], r["named"], r["point_in"]) for r in read_csv(SRC / "county-exceptions.csv")}
+    return [r for r in outside if r[3] in ("county", "town") or (r[0], "/".join(r[1]), r[2] or "") not in listed]
+
+
+def iso_date(value):
+    if not value:
+        return True
+    try:
+        return date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
+
+
+def signed_area(ring):
+    return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:])) / 2
+
+
+def right_hand(geom):
+    """Copy of the geometry with RFC 7946 winding: exterior rings counterclockwise, holes clockwise."""
+    def polygon(rings):
+        return [r if (signed_area(r) > 0) == (i == 0) else r[::-1] for i, r in enumerate(rings)]
+    if geom["type"] == "Polygon":
+        return {**geom, "coordinates": polygon(geom["coordinates"])}
+    if geom["type"] == "MultiPolygon":
+        return {**geom, "coordinates": [polygon(p) for p in geom["coordinates"]]}
+    if geom["type"] == "GeometryCollection":
+        return {**geom, "geometries": [right_hand(g) for g in geom["geometries"]]}
+    return geom
 
 
 def read_csv(path):
@@ -189,7 +286,7 @@ def spp_rows(site_table, counties):
         cap = r["Capacity"] or r["Nameplate Capacity"]
         kv = re.search(r"(\d{2,3})\s*-?\s*kv", r["Substation or Line"], re.I)
         pins.append({
-            "id": "spp-" + gid, "type": "spp_interconnection", "segment": "POI",
+            "id": "spp-" + re.sub(r"\s+", "-", gid), "type": "spp_interconnection", "segment": "POI",
             "authority": "Southwest Power Pool", "docket": gid,
             "title": f'{gid}: {cap} MW {r["Generation Type"] or r["Fuel Type"]} at {r["Substation or Line"].strip()}',
             "status": status, "status_text": r["Status"].strip(), "counties_text": r["Nearest Town or County"].strip(),
@@ -217,6 +314,14 @@ def build():
     ford, ford_meta = ford_cases()
     thresher = thresher_features()
     used_cases = set()
+    county_set = {c for c in counties if c != "_places"}
+    for row in curated["permits"]:
+        for name in row.get("counties", []):
+            if name not in county_set:
+                fail("unknown county %s in %s" % (name, row["id"]))
+        for cand in row.get("candidate_projects", []):
+            if cand.get("project") not in projects or not cand.get("basis"):
+                fail("bad candidate project in " + row["id"])
     pins = []
     for p in curated["permits"]:
         p = dict(p)
@@ -329,9 +434,25 @@ def build():
         if not (BBOX[0] <= lat <= BBOX[1] and BBOX[2] <= lon <= BBOX[3]):
             fail("outside Kansas: " + p["id"])
         for s in p.get("sources", []):
-            if s["url"] and not (s["url"].startswith("https://") or s["url"].startswith("../projects/#")):
+            url = s.get("url")
+            if not s.get("label") or url is None:
+                fail("source needs a label and a url field: " + p["id"])
+            if url.startswith("../projects/#"):
+                if url.split("#", 1)[1] not in issues:
+                    fail("source links an unknown finding: " + p["id"])
+            elif url and not url.startswith("https://"):
                 fail("source must be https: " + p["id"])
+        if not p.get("sources"):
+            fail("no source for " + p["id"])
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", p["id"]):
+            fail("id is not safe for a link: " + p["id"])
+        for key in ("status_date", "deadline", "as_of"):
+            if not iso_date(p.get(key)):
+                fail("%s must be YYYY-MM-DD in %s" % (key, p["id"]))
         pid = p.get("project")
+        raw_counties = p.get("counties") or [p.get("counties_text", "")]
+        names = county_names(raw_counties, county_set)
+        raw_text = "; ".join(c for c in raw_counties if c)
         props = {
             "id": p["id"], "layer": "request" if p["status"] in REQUEST_STATUSES else "permit",
             "type": p["type"], "type_label": TYPES[p["type"]], "authority": p["authority"],
@@ -341,7 +462,7 @@ def build():
             "segment_id": (f"{pid}.{p['segment']}" if pid else p["segment"]) + (f".{p['part']}" if p.get("part") else ""),
             "segment": p["segment"], "sections": sorted(set(SEGMENTS[p["segment"]][1]) | {f.split("-", 1)[1] for f in p.get("findings", []) if "-" in f}),
             "findings": p.get("findings", []), "candidate_projects": p.get("candidate_projects", []),
-            "counties": p.get("counties") or [p.get("counties_text", "")],
+            "counties": names, "county_text": raw_text if raw_text != "; ".join(names) else None,
             "capacity_mw": p.get("capacity_mw"), "technology": p.get("technology"),
             "voltage_kv": p.get("voltage_kv"), "poi": p.get("poi"),
             "transmission_owner": p.get("transmission_owner"), "requested": p.get("requested"),
@@ -384,6 +505,7 @@ def build():
         sid = r["properties"]["segment_id"]
         if sid.split(".")[0] in projects and sid.split(".")[1] not in SEGMENTS:
             fail("unknown segment " + sid)
+    routes = [{**r, "geometry": right_hand(r["geometry"])} for r in routes]
     route_geo = {"type": "FeatureCollection", "metadata": {
         "schema": "gcw-permit-map-v1", "note": "Lines and areas for analysis segments. Not pins. Accuracy is stated per feature.",
         "kinds": {"route": "Line traced from an exhibit", "superseded_route": "Earlier approved route, kept for comparison",
@@ -405,6 +527,10 @@ def build():
         "sections.json": json.dumps({"schema": "gcw-permit-map-v1", "source": "projects/worksheet.js",
                                      "sections": secs}, ensure_ascii=False, indent=1) + "\n",
     }
+    for name, text in out.items():
+        hosts = unlisted_hosts(text)
+        if hosts:
+            fail("link host not on the public source list in %s: %s" % (name, ", ".join(hosts)))
     return out, meta
 
 
@@ -418,6 +544,12 @@ def main():
     for n in stale:
         (DIR / n).write_text(out[n], encoding="utf-8")
     print(json.dumps(meta["counts"]), "written:", ", ".join(stale) or "none")
+    outside, no_county = county_check(json.loads(out["permits.geojson"])["features"])
+    new = unlisted_outside(outside)
+    print(f"county check: {len(outside)} pins outside the county their source names, {len(outside) - len(new)} listed in "
+          f"county-exceptions.csv; {len(no_county)} pins name no Kansas county (not compared): {', '.join(no_county)}")
+    for i, names, at, precision in new:
+        print(f"REVIEW {i}: source names {'/'.join(names)}, {precision} point is in {at}")
 
 
 if __name__ == "__main__":
