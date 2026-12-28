@@ -2,7 +2,7 @@
 
 Usage: python -B scripts/permit_map.py [--check]
 Inputs (data/permit-map/sources/): curated.json, spp-gi-active-ks.csv, sites.csv, eia860m-ks.csv,
-ks-county-centroids.csv, ford-county-cup.geojson (scripts/fetch_ford_gis.py),
+ks-county-centroids.csv, county-exceptions.csv, ford-county-cup.geojson (scripts/fetch_ford_gis.py),
 thresher-cup-map-v5.geojson; data/project-records.json; projects/worksheet.js (analysis sections).
 Outputs (data/permit-map/): permits.geojson (pins), routes.geojson (lines and areas by segment),
 segments.json, sections.json.
@@ -105,9 +105,49 @@ def county_names(values, known):
         for part in re.split(r"\s*(?:/|,|&|\band\b)\s*", value or ""):
             name = re.sub(r"\s+(?:Counties|County|Cnty|KS)$", "", part.strip())
             name = COUNTY_ALIAS.get(name, name)
+            if name not in known and re.search(r"\s(?:Counties|County|Cnty)$", part.strip()):
+                # "Beaumont SE Butler Cnty": a town and direction come before the county. Kansas county names are one word.
+                name = name.split()[-1]
+                name = COUNTY_ALIAS.get(name, name)
             if name in known and name not in out:
                 out.append(name)
     return out
+
+
+def inside(x, y, ring):
+    hit = False
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            hit = not hit
+    return hit
+
+
+def county_check(features):
+    """Compare every pin, whatever its type or precision, with the counties its source names.
+
+    Returns (outside, no_county): outside = [(pin id, named counties, county the point lies in, precision)] for points
+    outside every county they name; no_county = ids of pins whose source names no Kansas county, so nothing to compare.
+    """
+    shapes = json.loads((ROOT / "data/wind-map/sources/context-ku_wind.geojson").read_text(encoding="utf-8"))
+    shapes = {f["properties"]["NAME"].replace(" County", ""): f["geometry"]["coordinates"][0] for f in shapes["features"]}
+    outside, no_county = [], []
+    for f in features:
+        p, (lon, lat) = f["properties"], f["geometry"]["coordinates"][:2]
+        if not p["counties"]:
+            no_county.append(p["id"])
+        elif not any(inside(lon, lat, shapes[c]) for c in p["counties"]):
+            at = next((c for c, ring in shapes.items() if inside(lon, lat, ring)), None)
+            outside.append((p["id"], p["counties"], at, p["location_precision"]))
+    return outside, no_county
+
+
+def unlisted_outside(outside):
+    """Rows of `outside` that sources/county-exceptions.csv does not state with the same counties.
+
+    A connection point can lie in the next county, so a listed row is expected. A county or town point is never excepted.
+    """
+    listed = {(r["id"], r["named"], r["point_in"]) for r in read_csv(SRC / "county-exceptions.csv")}
+    return [r for r in outside if r[3] in ("county", "town") or (r[0], "/".join(r[1]), r[2] or "") not in listed]
 
 
 def iso_date(value):
@@ -504,6 +544,12 @@ def main():
     for n in stale:
         (DIR / n).write_text(out[n], encoding="utf-8")
     print(json.dumps(meta["counts"]), "written:", ", ".join(stale) or "none")
+    outside, no_county = county_check(json.loads(out["permits.geojson"])["features"])
+    new = unlisted_outside(outside)
+    print(f"county check: {len(outside)} pins outside the county their source names, {len(outside) - len(new)} listed in "
+          f"county-exceptions.csv; {len(no_county)} pins name no Kansas county (not compared): {', '.join(no_county)}")
+    for i, names, at, precision in new:
+        print(f"REVIEW {i}: source names {'/'.join(names)}, {precision} point is in {at}")
 
 
 if __name__ == "__main__":

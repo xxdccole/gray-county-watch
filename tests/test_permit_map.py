@@ -104,14 +104,6 @@ def rings(geom):
             yield ring, i == 0
 
 
-def inside(x, y, ring):
-    hit = False
-    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
-        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
-            hit = not hit
-    return hit
-
-
 def test_pin_ids_are_unique_url_safe_and_derived_from_source_keys():
     pins = load("permits.geojson")["features"]
     ids = [f["id"] for f in pins]
@@ -160,7 +152,7 @@ def test_every_source_resolves_to_a_link_or_a_named_record():
                 assert f["id"] in curated and "on file" in s["label"], f["id"]
 
 
-def test_counties_are_kansas_county_names_and_approximate_pins_fall_inside():
+def test_counties_are_kansas_county_names():
     shapes = json.loads((ROOT / "data/wind-map/sources/context-ku_wind.geojson").read_text(encoding="utf-8"))
     shapes = {f["properties"]["NAME"].replace(" County", ""): f["geometry"]["coordinates"][0] for f in shapes["features"]}
     _, counties = permit_map.sites()
@@ -168,10 +160,39 @@ def test_counties_are_kansas_county_names_and_approximate_pins_fall_inside():
     for f in load("permits.geojson")["features"]:
         p = f["properties"]
         assert set(p["counties"]) <= set(shapes), (p["id"], p["counties"])
-        # Substations often sit outside the county a queue row names; county and town points must not.
-        if p["location_precision"] in ("county", "town") and p["counties"]:
-            lon, lat = f["geometry"]["coordinates"]
-            assert any(inside(lon, lat, shapes[c]) for c in p["counties"]), p["id"]
+
+
+def test_points_outside_their_named_county_are_all_listed():
+    """Every pin type is checked. A new mismatch is looked at, then corrected or added to county-exceptions.csv."""
+    pins = load("permits.geojson")["features"]
+    outside, no_county = permit_map.county_check(pins)
+    assert no_county == [f["id"] for f in pins if not f["properties"]["counties"]]
+    assert permit_map.unlisted_outside(outside) == []
+    rows = permit_map.read_csv(permit_map.SRC / "county-exceptions.csv")
+    assert len({r["id"] for r in rows}) == len(rows) and all(r["reason"] for r in rows)
+
+
+@pytest.mark.parametrize("precision", sorted(permit_map.PRECISION))
+def test_a_misplaced_pin_of_any_precision_is_reported(precision):
+    pin = deepcopy(load("permits.geojson")["features"][0])
+    pin["properties"]["id"] = "test-pin"
+    pin["properties"].update(counties=["Butler"], location_precision=precision)
+    pin["geometry"]["coordinates"] = [-96.84, 37.78]
+    assert permit_map.county_check([pin]) == ([], [])
+    pin["geometry"]["coordinates"] = [-100.4, 37.7]
+    outside, _ = permit_map.county_check([pin])
+    assert outside == [("test-pin", ["Butler"], "Gray", precision)]
+    assert permit_map.unlisted_outside(outside) == outside
+    pin["properties"]["counties"] = []
+    assert permit_map.county_check([pin]) == ([], ["test-pin"])
+
+
+def test_a_listed_exception_covers_only_the_stated_counties():
+    row = permit_map.read_csv(permit_map.SRC / "county-exceptions.csv")[0]
+    named = row["named"].split("/")
+    assert permit_map.unlisted_outside([(row["id"], named, row["point_in"], "substation")]) == []
+    assert permit_map.unlisted_outside([(row["id"], named, "Gray", "substation")])
+    assert permit_map.unlisted_outside([(row["id"], named, row["point_in"], "county")])
 
 
 def test_county_names_keep_only_what_the_source_states():
@@ -181,6 +202,24 @@ def test_county_names_keep_only_what_the_source_states():
     assert permit_map.county_names(["Neoshoe County"], known) == ["Neosho"]
     assert permit_map.county_names(["Linn KS and Bates MO"], known) == ["Linn"]
     assert permit_map.county_names(["Dodge City", ""], known) == []
+    # A town and direction before a name marked as a county.
+    known = {"Butler", "Ellsworth", "Cherokee", "Hays"}
+    assert permit_map.county_names(["Beaumont SE Butler Cnty"], known) == ["Butler"]
+    assert permit_map.county_names(["Salina NC Ellsworth Cnty", "Riverton SE Cherokee County"], known) == ["Ellsworth", "Cherokee"]
+    assert permit_map.county_names(["South Hays", "Brownell County"], known) == []
+
+
+def test_pins_keep_a_county_their_source_marks_as_one():
+    known = set(permit_map.sites()[1]) - {"_places"}
+    marked = 0
+    for f in load("permits.geojson")["features"]:
+        p = f["properties"]
+        for name in re.findall(r"(\w+) (?:County|Cnty)\b", p["county_text"] or ""):
+            name = permit_map.COUNTY_ALIAS.get(name, name)
+            if name in known:
+                marked += 1
+                assert name in p["counties"], (p["id"], p["county_text"])
+    assert marked
 
 
 def test_geojson_follows_rfc_7946():

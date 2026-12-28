@@ -8633,7 +8633,9 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [],
+    "counties": [
+     "Butler"
+    ],
     "county_text": "Beaumont SE Butler Cnty",
     "capacity_mw": 153.0,
     "technology": "Wind",
@@ -8809,7 +8811,9 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [],
+    "counties": [
+     "Ellsworth"
+    ],
     "county_text": "Salina NC Ellsworth Cnty",
     "capacity_mw": 249.3,
     "technology": "Wind",
@@ -8927,7 +8931,9 @@
     ],
     "findings": [],
     "candidate_projects": [],
-    "counties": [],
+    "counties": [
+     "Cherokee"
+    ],
     "county_text": "Riverton SE Cherokee Cnty",
     "capacity_mw": 250.0,
     "technology": "Thermal",
