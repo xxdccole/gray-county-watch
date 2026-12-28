@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -126,6 +127,36 @@ def test_prior_year_column_is_dated_by_the_filing_not_the_scan():
     for year, b in DATA["budgets"].items():
         for d in (*b["funds"].values(), *b["detail"].values()):
             assert d.get("actual_source_year", int(year) + 2) == int(year) + 2
+
+
+@pytest.mark.parametrize("page, fund, lines", [(6, "General", 19), (17, "Ambulance", 9)])
+def test_a_page_headed_for_another_filing_is_held(monkeypatch, page, fund, lines):
+    cfg, real = budget.load_funds(), budget.budget_text
+
+    def extract(heading):
+        def text(folder):
+            pages = real(folder).split("\x0c")
+            if folder.name == "2026":
+                changed = re.sub(rf"({fund}\s+Actual\s+for\s*\.?)2024", rf"\g<1>{heading}", pages[page - 1])
+                assert heading == 2024 or changed != pages[page - 1]
+                pages[page - 1] = changed
+            return "\x0c".join(pages)
+        monkeypatch.setattr(budget, "budget_text", text)
+        review = []
+        return budget.extract_budgets(cfg, review), review
+
+    def receipts(years, year, key):
+        return years[year]["detail"].get(fund, {}).get(key, [])
+
+    years, before = extract(2024)
+    assert len(receipts(years, "2024", "actual_receipts")) == lines
+    # The year before the filing is what a broken heading yields: same figures, no new item.
+    assert extract(2025) == (years, before)
+    # Any other year is another filing's page: neither of its columns is published, and the page is listed.
+    years, review = extract(2022)
+    assert not receipts(years, "2024", "actual_receipts") and not receipts(years, "2026", "adopted_receipts")
+    new = [item for item in review if item not in before]
+    assert [i["where"] for i in new if "is headed 2022, not 2024" in i["detail"]] == [f"2024 actual, {fund}"]
 
 
 def test_misaligned_prior_authority_line_is_not_an_amendment():

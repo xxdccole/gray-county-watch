@@ -410,8 +410,19 @@ def parse_certificate(page1: str, cfg: dict, fund_pages: dict | None = None) -> 
     }
 
 
-def parse_fund_pages(text: str, cfg: dict) -> dict:
-    """Fund -> the three 'Total Expenditures' columns (prior-year actual, current estimate, budget year)."""
+def other_filing(heading_year: int, filing: int | None) -> bool:
+    """True when a fund heading's year cannot belong to this filing.
+
+    The form prints the filing year minus two. Broken headings can yield the estimate column's year, minus one.
+    """
+    return filing is not None and heading_year not in (filing - 2, filing - 1)
+
+
+def parse_fund_pages(text: str, cfg: dict, filing: int | None = None) -> dict:
+    """Fund -> the three 'Total Expenditures' columns (prior-year actual, current estimate, budget year).
+
+    With a filing year, pages headed for another filing are left out.
+    """
     names = cfg["budgetFunds"]
     lines = text.replace("\x0c", "\n").splitlines()
     out: dict[str, dict] = {}
@@ -422,7 +433,7 @@ def parse_fund_pages(text: str, cfg: dict) -> dict:
             label = line[:m.start()].strip()
             heads.append((i, match_fund(label, names) if label else None, int(re.sub(r"\s", "", m.group(1)))))
     for n, (i, fund, actual_year) in enumerate(heads):
-        if not fund or fund in out:
+        if not fund or fund in out or other_filing(actual_year, filing):
             continue
         end = heads[n + 1][0] if n + 1 < len(heads) else len(lines)
         totals = subtotal = authority = resources = year_end = None
@@ -520,11 +531,12 @@ def clean_label(label: str, known: list[str]) -> str:
     return match_fund(label, known, 0.84) or label
 
 
-def parse_fund_detail(text: str, cfg: dict) -> dict:
+def parse_fund_detail(text: str, cfg: dict, filing: int | None = None, skipped: list | None = None) -> dict:
     """Fund -> expenditure lines by column, each column kept only if its lines add up to Total Expenditures.
 
     For the General fund, each department line also carries its category breakdown from the
     'General Fund - Detail Expenditures' pages when that breakdown adds up to the department total.
+    With a filing year, pages headed for another filing are left out and added to skipped as (fund, heading year).
     """
     names = cfg["budgetFunds"]
     known = cfg.get("lineLabels", [])
@@ -541,6 +553,10 @@ def parse_fund_detail(text: str, cfg: dict) -> dict:
     for n, (i, fund, actual_year) in enumerate(heads):
         end = heads[n + 1][0] if n + 1 < len(heads) else len(lines)
         block = lines[i + 1:end]
+        if fund and other_filing(actual_year, filing):
+            if skipped is not None:
+                skipped.append(("General" if fund == "General-detail" else fund, actual_year))
+            continue
         if fund == "General-detail":
             edges = None
             for line in block:
@@ -690,8 +706,13 @@ def extract_budgets(cfg: dict, review: list[dict]) -> dict:
             review.append({"kind": "budget", "where": name, "detail": "adopted budget PDF has no extracted text"})
             continue
         year = int(name)
-        fund_pages = parse_fund_pages(text, cfg)
-        details[year] = parse_fund_detail(text, cfg)
+        skipped: list[tuple[str, int]] = []
+        fund_pages = parse_fund_pages(text, cfg, year)
+        details[year] = parse_fund_detail(text, cfg, year, skipped)
+        for fund, heading_year in sorted(set(skipped)):
+            review.append({"kind": "budget", "where": f"{year - 2} actual, {fund}",
+                           "detail": f"a page for this fund in the {year} budget is headed {heading_year}, not {year - 2}; "
+                                     "its figures are not published; confirm against the page image"})
         # The form's prior-year column is always the filing year minus two. The scan breaks some headings
         # ("Actual fo r 2020"), and the next year on that line is the estimate column: never date figures by it.
         for page in (*fund_pages.values(), *details[year].values()):
