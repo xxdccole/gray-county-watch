@@ -44,7 +44,7 @@ def main() -> int:
                  "sent": sent.get(r["id"]), "claimed": claimed.get(r["id"])}
                 for r in d["records"] if r["project"] == p["name"]]
         logs = [{"date": lg["date"], "title": lg["title"], "status": lg["status"], "office": offices.get(lg["office"], lg["office"])}
-                for lg in d["log"] if lg["project"] == p["id"] and lg.get("status") != "Draft"]
+                for lg in d["log"] if p["id"] in lg["project"] and lg.get("status") != "Draft"]
         entry = {"id": p["id"], "name": p["name"], "kind": p.get("kind"), "summary": p.get("summary"),
                  "review": "./#project/" + p["id"], "records": recs, "log": logs}
         for name in [p["name"]] + ALIASES.get(p["id"], []):
