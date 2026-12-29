@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-12-20",
+  "reviewed": "2026-12-28",
   "projects": [
     {
       "id": "T",
@@ -72,9 +72,9 @@
     {
       "id": "M",
       "name": "Mako Wind",
-      "county": "Ford",
+      "county": "Ford and Kiowa",
       "kind": "Wind",
-      "summary": "The permit, application and agreements use different company names. Verify who owes the county contribution, who owes the school gift and whether taxes offset either payment."
+      "summary": "Ford and Kiowa took separate actions on Mako Wind. Kiowa approved four agreements on March 31, 2025. The signed copies and county-specific schedules are still outstanding. Ford’s filings use different company names."
     },
     {
       "id": "O",
@@ -470,9 +470,9 @@
           "url": ""
         }
       ],
-      "review": "unassessed",
+      "review": "partial",
       "evidence": "calculation",
-      "as_of": "2026-12-20",
+      "as_of": "2026-12-28",
       "path": "kora"
     },
     {
@@ -541,8 +541,8 @@
       "id": "P-C14",
       "title": "Road security and successors",
       "stage": "R",
-      "found": "Each road agreement names $375,000 subject to its terms. Phase I’s June 2025 proposal predates six operating months after reported May service. The original release requires joint certification and no outstanding road claims. Phase II adds phased repair protection.",
-      "need": "Get both issued instruments, renewals, claims, current beneficiaries, separate security agreements and any later joint certificate or amendment. Check transfer notices and express assumption of Phase II emergency duties.",
+      "found": "Each Pixley road agreement specifies $375,000 subject to its terms. Both refer to a separate agreement on claims in §4(F). Neither packet includes that agreement or the road Exhibit A map. The Pixley II contribution exhibits cover local spending and emergency response.",
+      "need": "Awaiting the two §4(F) agreements if executed and each road map. Separately verify the instruments actually posted, renewals, beneficiaries, claims, joint §4(D) releases and successor obligations. The Phase I cessation proposal alone does not establish release of the security.",
       "refs": [
         {
           "label": "Signed county packet I pp. 18–19, 22",
@@ -559,11 +559,19 @@
         {
           "label": "PSO p. 16",
           "url": "https://docs.aep.com/docs/investors/fercfilings/docs/2025/PSO%202025%20FF1_compressed.pdf#page=16"
+        },
+        {
+          "label": "Pixley I packet pp. 13, 15 and 19 · road Exhibit A and §4(F)",
+          "url": ""
+        },
+        {
+          "label": "Pixley II packet pp. 1, 4, 8 and 29–31 · road and contribution exhibits",
+          "url": ""
         }
       ],
-      "review": "unassessed",
+      "review": "partial",
       "evidence": "documented",
-      "as_of": "2026-12-20",
+      "as_of": "2026-12-28",
       "path": "kora"
     },
     {
@@ -823,8 +831,8 @@
       "id": "H-C14",
       "title": "$5 million road security",
       "stage": "R",
-      "found": "Before construction activity on roads, §4(A) calls for $5M subject to route changes. §4(C) uses operating status, payment, no claims and approval. §4(G) uses six months and joint certification. The next page anticipates a separate agreement.",
-      "need": "Get the separate agreement, actual security, any revisions and a written reconciliation of both release tests. Resolve §1(R)’s reference to §4(E) when later work appears in §4(H).",
+      "found": "Road §4(A) sets initial security at $5 million before construction activity on the roads, subject to route changes. Section 4(I) calls for a separate agreement on security and claims. The published road agreement does not show that security was posted.",
+      "need": "Awaiting the separate §4(I) agreement if executed. Still needed are the issued instrument, any changes and records reconciling release under §§4(C) and 4(G). Check the §1(R) reference to §4(E) against §4(H).",
       "refs": [
         {
           "label": "Road pp. 12–14",
@@ -835,9 +843,9 @@
           "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/road_use_agreement_-_barber_county_-_helium.pdf#page=6"
         }
       ],
-      "review": "unassessed",
+      "review": "partial",
       "evidence": "documented",
-      "as_of": "2026-12-20",
+      "as_of": "2026-12-28",
       "path": "kora"
     },
     {
@@ -862,7 +870,7 @@
       "title": "Haul routes and repair costs",
       "stage": "R",
       "found": "A transportation route is required at least 60 days before construction. Public traffic sheets alone cannot establish exhibit approval. §1(V) has a $1M ceiling and 60-day reimbursement for covered costs. Development §6(i) provides 120 days. Road repair and security are separate.",
-      "need": "Obtain the controlling Exhibit A and amendments, route submission date, baseline inventory, bridge and axle checks, repair ledger, retained improvements and maintenance budget. Separate expense categories and compare invoices with payments.",
+      "need": "Section 1(C) calls Exhibit A a preliminary site plan. Confirm whether the two August 26 traffic maps are that exhibit or obtain the filed version. Later checks include revisions, the dated route submission, baseline inventory, bridge and axle reviews, invoices, reimbursements and acceptance.",
       "refs": [
         {
           "label": "Road pp. 3–6, 8, 12–14",
@@ -881,9 +889,9 @@
           "url": "https://barber.ks.gov/uploads/5/6/1/9/56198487/november_2026_minutes.pdf#page=1"
         }
       ],
-      "review": "unassessed",
+      "review": "partial",
       "evidence": "documented",
-      "as_of": "2026-12-20",
+      "as_of": "2026-12-28",
       "path": "kora"
     },
     {
@@ -3957,8 +3965,8 @@
       "id": "M-C02",
       "title": "Which Mako company holds the permit and owes the payments?",
       "stage": "R",
-      "found": "Ford approved ZC2025-04 on June 2, 2025 after a 3–0 zoning recommendation. Resolution 2025-14 names Mako Wind Projects, LLC. The application identifies Mako Wind Energy LLC. Commission minutes identify Mako Wind Farm LLC for the four agreements. The permit requires a phased timeline, turbine GPS locations and 911 addresses.",
-      "need": "Verify legal names, any correction or assignment, and the publication date that made the resolution effective. Different labels alone do not establish a defective permit.",
+      "found": "Ford approved ZC2025-04 on June 2, 2025 after a 3–0 zoning recommendation. Resolution 2025-14 names Mako Wind Projects, LLC. The application identifies Mako Wind Energy LLC. Commission minutes identify Mako Wind Farm LLC for the four agreements. The permit requires a phased timeline, turbine GPS locations and 911 addresses. Kiowa voted 2–0 on each of four agreements on March 31, 2025. Its minutes use both “Mako Windfarm” and “Manko Wind Energy.”",
+      "need": "Obtain Kiowa’s signed contribution, development, road use and maintenance, and decommissioning agreements with exhibits. Verify the legal party and any corrections or assignments. Check Ford’s separate agreements and resolution publication date independently. The naming differences alone do not establish a defect.",
       "review": "partial",
       "refs": [
         {
@@ -3976,10 +3984,14 @@
         {
           "label": "June 2, 2025 · four separate agreement votes",
           "url": "https://www.fordcounty.net/AgendaCenter/ViewFile/Minutes/_06022025-545#page=3"
+        },
+        {
+          "label": "Kiowa County · March 31, 2025 minutes, p. 1 · four agreement votes",
+          "url": "https://www.kiowacountyks.gov/AgendaCenter/ViewFile/Minutes/_03312025-117#page=1"
         }
       ],
       "evidence": "documented",
-      "as_of": "2026-12-20",
+      "as_of": "2026-12-28",
       "path": "kora"
     },
     {
@@ -4120,7 +4132,7 @@
       "title": "Which lines and turbine locations did the county review?",
       "stage": "R",
       "found": "The two-county proposal is approximately 600 MW, roughly 300 MW in Ford. The filing describes 77 potential sites including nine alternates, 34.5 kV collection, proposed 48-inch minimum burial and a 345 kV overhead connection. After the April hearing closed, the chair said the transmission line was outside that proceeding.",
-      "need": "Identify approved routes, crossings, separate permissions and locate responsibilities. The schematic does not establish permission for every off-site line.",
+      "need": "Identify approved routes, crossings, separate permissions and locate responsibilities. The schematic does not establish permission for every off-site line. Check Kiowa’s signed schedules for turbine and MW allocations against Ford’s proposal.",
       "review": "partial",
       "refs": [
         {
@@ -4141,7 +4153,7 @@
         }
       ],
       "evidence": "documented",
-      "as_of": "2026-12-20",
+      "as_of": "2026-12-28",
       "path": "kora"
     },
     {
@@ -5512,7 +5524,7 @@
       "custodian": "barber",
       "title": "Road guarantees and release",
       "from": "2023-02-27",
-      "text": "For Pixley Solar I and II, the separate road security agreements, issued guarantees and replacements, joint release certifications under each road agreement’s §4(D), and Phase II interim repair acceptances under §4(G).",
+      "text": "For Pixley Solar I and II, issued guarantees and replacements, joint release certifications under each road agreement’s §4(D), and Phase II interim repair acceptances under §4(G).",
       "project": "Pixley Solar I & II"
     },
     {
@@ -5699,7 +5711,7 @@
       "custodian": "barber",
       "title": "Road guarantee and release terms",
       "from": "2026-08-31",
-      "text": "Project Helium’s separate road security agreement, issued $5 million instrument or replacement, amendments and any signed clarifications or release certificates under Road Use Agreement §§4(C) and 4(G).",
+      "text": "Project Helium’s issued $5 million instrument or replacement, amendments and any signed clarifications or release certificates under Road Use Agreement §§4(C) and 4(G).",
       "project": "Project Helium"
     },
     {
@@ -5722,7 +5734,7 @@
       "custodian": "barber",
       "title": "Haul route and road condition",
       "from": "2026-08-31",
-      "text": "Project Helium’s Road Use Agreement Exhibit A as adopted and revised, dated route submittal under §1(C), road condition inventories and county bridge or axle load reviews for those routes.",
+      "text": "Project Helium’s Road Use Agreement Exhibit A revisions, dated route submittal under §1(C), road condition inventories and county bridge or axle load reviews for those routes.",
       "project": "Project Helium"
     },
     {
@@ -7380,6 +7392,45 @@
       "text": "For Project Railhead, Dodge City and Ford County: any application under the 2025 data center sales tax exemption (SB 98), the approval or review record that precedes an incentive agreement, any executed incentive agreement and certification letter, and the ten-year electricity purchase agreement or plan and the water conservation or water plan submitted for it, from July 1, 2025 through the date of this request.",
       "project": "Project Railhead",
       "note": "Commerce's SB 98 program requires a ten-year electricity purchase agreement with the retail utility and a water plan before certifying a project. The office may redact parts it treats as exempt; ask for the remainder."
+    },
+    {
+      "id": "P13",
+      "items": [
+        "P-C14",
+        "P-T03"
+      ],
+      "custodian": "barber",
+      "title": "Pixley I and II road security agreements and maps",
+      "from": "2023-02-27",
+      "text": "For Pixley Solar I and Pixley II Solar and Energy Storage, each separate road security and claims agreement under §4(F), if executed, and each road Exhibit A map. Omit duplicate base agreements, the Phase I cessation proposal and the Pixley II contribution exhibits.",
+      "project": "Pixley Solar I & II",
+      "note": "Requested December 28 at no charge. Check the request log before repeating this request."
+    },
+    {
+      "id": "H18",
+      "items": [
+        "H-C14",
+        "H-T03"
+      ],
+      "custodian": "barber",
+      "title": "Helium road security agreement and preliminary plan",
+      "from": "2026-08-31",
+      "text": "For Google’s Project Helium, the separate road security and claims agreement under §4(I), if executed, and the filed road Exhibit A under §1(C). If the August 26 traffic maps are Exhibit A, a link or confirmation is sufficient.",
+      "project": "Project Helium",
+      "note": "Requested December 28 at no charge. Check the request log before repeating this request."
+    },
+    {
+      "id": "M08",
+      "items": [
+        "M-C02",
+        "M-E01"
+      ],
+      "custodian": "kiowa",
+      "title": "Kiowa County’s four signed Mako Wind agreements",
+      "from": "2025-03-31",
+      "text": "Kiowa County’s signed contribution, development, road use and maintenance, and decommissioning agreements approved March 31, 2025, with their filed exhibits and schedules. The minutes use Mako Windfarm and Manko Wind Energy. Omit the minutes and Ford County records.",
+      "project": "Mako Wind",
+      "note": "Requested December 28 at no charge. Check the request log before repeating this request."
     }
   ],
   "offices": [
@@ -7505,9 +7556,112 @@
       "name": "Kansas Department of Commerce • Open records",
       "address": "1000 SW Jackson St, Suite 100, Topeka, KS 66612",
       "url": "https://www.kansascommerce.gov/contact/kora"
+    },
+    {
+      "id": "kiowa",
+      "name": "Kiowa County Clerk",
+      "address": "211 E Florida Avenue, Greensburg, KS 67054",
+      "phone": "620-723-3366",
+      "url": "https://www.kiowacountyks.gov/161/County-Clerk"
     }
   ],
   "log": [
+    {
+      "id": "barber-road-files",
+      "project": "PH",
+      "office": "barber",
+      "date": "2026-12-28",
+      "status": "Sent",
+      "title": "Pixley and Helium · missing road documents",
+      "scope": "Requested free links or copies from the clerk’s agreement files only. For both Pixley phases, the §4(F) agreements if executed and road Exhibit A maps. For Helium, the §4(I) agreement if executed and road Exhibit A, or confirmation that the posted maps match. Also asked how to verify ID securely. No repeat packets or correspondence search at this stage.",
+      "result": "Awaiting a reply. No fees authorized. Asked about in-person inspection and phone photos if copies would cost money. The remaining categories are still requested. Confirmation that the county will keep them pending is outstanding.",
+      "items": [
+        "P-C14",
+        "P-T03",
+        "H-C14",
+        "H-T03"
+      ],
+      "records": [
+        "P13",
+        "H18"
+      ]
+    },
+    {
+      "id": "kiowa-mako-agreements",
+      "project": "M",
+      "office": "kiowa",
+      "date": "2026-12-28",
+      "status": "Sent",
+      "title": "Kiowa County · four Mako Wind agreements",
+      "scope": "Requested free links or copies of the signed contribution, development, road use and maintenance, and decommissioning agreements approved March 31, 2025, including exhibits and schedules. The minutes are already available. No correspondence search or paid attorney review at this stage.",
+      "result": "Awaiting a reply. No fees authorized. Asked about in-person inspection and phone photos if copies would cost money. The remaining categories are still requested. Confirmation that the county will keep them pending is outstanding.",
+      "items": [
+        "M-C02",
+        "M-E01"
+      ],
+      "records": [
+        "M08"
+      ]
+    },
+    {
+      "id": "barber-supplement",
+      "project": "PH",
+      "office": "barber",
+      "date": "2026-12-22",
+      "title": "Pixley and Project Helium records supplement",
+      "status": "Partial reply",
+      "scope": "Expanded the earlier Pixley requests. From first inquiry through receipt, requested agreements and changes, transfers, payment schedules, battery and emergency terms, security, roads, utilities, water, inspections, closure, permits, studies, financial records, drafts and communications. Exact duplicates can be skipped.",
+      "result": "Barber requested identification and $7,200 in advance for the full search, with unused funds refundable and additional costs possible. The estimate supplied no new agreements. No fees authorized. The December 28 follow-up asks for missing road documents first.",
+      "items": [
+        "P-C14",
+        "P-C13",
+        "P-C10",
+        "P-I02",
+        "P-E01",
+        "H-C14",
+        "H-T03",
+        "H-C08",
+        "H-W01",
+        "H-G01",
+        "H-C13",
+        "H-C15",
+        "P-T03",
+        "P-C03",
+        "P-C15",
+        "H-C07"
+      ],
+      "reply": "2026-12-28",
+      "records": [
+        "P01",
+        "P02",
+        "P03",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H11"
+      ]
+    },
+    {
+      "id": "kiowa-mako",
+      "project": "M",
+      "office": "kiowa",
+      "date": "2026-12-22",
+      "status": "Partial reply",
+      "reply": "2026-12-28",
+      "title": "Kiowa County · Mako Wind records",
+      "scope": "Requested records from first inquiry through receipt, including the four agreements, party corrections, Kiowa turbine and MW allocations, payment credits, haul routes, restoration security, approvals, studies, payments, drafts and communications.",
+      "result": "Kiowa acknowledged receipt December 22. On December 28 the clerk distinguished the agreements from other records requiring attorney review and estimated about $2,600 in wages over 40 hours. The split between staff is unclear. No price was quoted for the agreements alone. No fees authorized.",
+      "items": [
+        "M-C02",
+        "M-E01"
+      ]
+    },
     {
       "id": "gray-agreements",
       "project": "T",
@@ -7575,30 +7729,6 @@
         "T-W01",
         "T-C13",
         "T-C14"
-      ]
-    },
-    {
-      "id": "barber-supplement",
-      "project": "PH",
-      "office": "barber",
-      "date": "2026-12-19",
-      "title": "Pixley and Helium follow-up",
-      "status": "Draft",
-      "scope": "Pixley transfers, revised payments, battery security and emergency terms. Helium road security, Exhibit A, water and utility commitments, payment, road, inspection and restoration records.",
-      "result": "No transmission verified. No separate sent Helium request was confirmed in the correspondence reviewed.",
-      "items": [
-        "P-C14",
-        "P-C13",
-        "P-C10",
-        "P-I02",
-        "P-E01",
-        "H-C14",
-        "H-T03",
-        "H-C08",
-        "H-W01",
-        "H-G01",
-        "H-C13",
-        "H-C15"
       ]
     },
     {

@@ -116,7 +116,7 @@ def test_finney_water_windows_and_starter():
 
 def test_ford_initial_review_and_separate_leads():
     d = dataset()
-    projects = {p["id"] for p in d["projects"] if p["county"] == "Ford"}
+    projects = set(reviews.county_groups(d["projects"])["ford"][1])
     assert projects == set("IMOFRUYJXN")
     issues = {i["id"]: i for i in d["issues"] if i["id"][0] in projects}
     assert len(issues) == 73
@@ -171,3 +171,28 @@ def test_log_records_must_be_options_of_the_same_office():
     if same:
         entry["records"] = [same["id"]]
         reviews.verify(d)
+
+
+def test_december_agreement_followups_and_map_history():
+    d = dataset()
+    history = {x["id"]: x for x in d["log"]}
+    records = {x["id"]: x for x in d["records"]}
+    assert history["ford-dec19"]["status"] == "Draft"
+    assert records["P12"]["custodian"] == "treasurer"
+    for original, followup, office, scopes in [
+        ("barber-supplement", "barber-road-files", "barber", {"P13", "H18"}),
+        ("kiowa-mako", "kiowa-mako-agreements", "kiowa", {"M08"}),
+    ]:
+        first, later = history[original], history[followup]
+        assert first["office"] == later["office"] == office
+        assert first["date"] == "2026-12-22"
+        assert first["reply"] == later["date"] == "2026-12-28"
+        assert later["status"] != "Draft" and set(later["records"]) == scopes
+        assert all(records[x]["custodian"] == office for x in scopes)
+    script = (SOURCE / "data/wind-map/ks-reviews.js").read_text(encoding="utf-8")
+    entries = json.loads(script.removeprefix("window.KS_REVIEWS=").strip().removesuffix(";"))
+    for pid, scope in [("P", "P13"), ("H", "H18"), ("M", "M08")]:
+        project = next(value for value in entries.values() if value["id"] == pid)
+        event = history["kiowa-mako-agreements" if pid == "M" else "barber-road-files"]
+        assert any(x["title"] == event["title"] for x in project["log"])
+        assert next(x for x in project["records"] if x["id"] == scope)["sent"] == event["date"]
